@@ -134,8 +134,8 @@ class MainActivity : ComponentActivity() {
        LazyColumn(modifier=Modifier.weight(1f),contentPadding=PaddingValues(bottom=18.dp),verticalArrangement=Arrangement.spacedBy(11.dp)) {
         items(allItems,key={it.id}) { item ->
          Card(modifier=Modifier.fillMaxWidth().clickable {
-          selectedId=item.id;count=0;target=item.target;page=AppPage.COUNTER
-          prefs.edit().putString("selected",selectedId).putInt("count",0).putInt("target",target).apply()
+          selectedId=item.id;count=0;target=item.target;unlimited=false;page=AppPage.COUNTER
+          prefs.edit().putString("selected",selectedId).putInt("count",0).putInt("target",target).putBoolean("unlimited",false).apply()
          },colors=CardDefaults.cardColors(containerColor=if(item.id==selectedId) scheme.primary.copy(alpha=.15f) else scheme.surface),shape=RoundedCornerShape(20.dp),border=if(item.id==selectedId) BorderStroke(1.dp,scheme.primary.copy(alpha=.5f)) else null) {
           Column(Modifier.fillMaxWidth().padding(18.dp)) {
            Row(verticalAlignment=Alignment.CenterVertically) {
@@ -188,18 +188,22 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun AddDhikrDialog(language:String,onDismiss:()->Unit,onSave:(Dhikr)->Unit) {
  var title by remember { mutableStateOf("") }
+ var titleArabic by remember { mutableStateOf("") }
  var arabic by remember { mutableStateOf("") }
  var meaning by remember { mutableStateOf("") }
+ var meaningArabic by remember { mutableStateOf("") }
  var targetText by remember { mutableStateOf("100") }
  AlertDialog(onDismissRequest=onDismiss,title={Text(if(language=="en") "Add personal dhikr" else if(language=="ar") "إضافة ذكر" else "افزودن ذکر شخصی")},text={
   Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
-   OutlinedTextField(title,{title=it},label={Text(if(language=="en") "Title" else "عنوان ذکر")},singleLine=true)
+   OutlinedTextField(title,{title=it},label={Text(if(language=="en") "Title (Persian)" else "عنوان فارسی")},singleLine=true)
+   OutlinedTextField(titleArabic,{titleArabic=it},label={Text("عنوان عربی")},singleLine=true)
    OutlinedTextField(arabic,{arabic=it},label={Text(if(language=="en") "Arabic text" else "متن عربی")})
-   OutlinedTextField(meaning,{meaning=it},label={Text(if(language=="en") "Meaning / translation" else "ترجمه")})
+   OutlinedTextField(meaning,{meaning=it},label={Text(if(language=="en") "Persian meaning" else "ترجمهٔ فارسی")})
+   OutlinedTextField(meaningArabic,{meaningArabic=it},label={Text("الترجمة العربية")})
    OutlinedTextField(targetText,{targetText=it.filter{c->c.isDigit()}.take(5)},label={Text(if(language=="en") "Target" else "هدف شمارش")},singleLine=true)
   }
  },confirmButton={TextButton(enabled=title.isNotBlank()&&arabic.isNotBlank(),onClick={
   val n=targetText.toIntOrNull()?.coerceAtLeast(1)?:100
-  onSave(Dhikr("custom_"+System.currentTimeMillis(),arabic.trim(),title.trim(),title.trim(),meaning.trim(),meaning.trim(),n,true))
+  onSave(Dhikr("custom_"+System.currentTimeMillis(),arabic.trim(),title.trim(),title.trim(),meaning.trim(),meaning.trim(),n,true,titleArabic.ifBlank{title}.trim(),meaningArabic.ifBlank{meaning}.trim()))
  }){Text(if(language=="en") "Save" else "ذخیره")}},dismissButton={TextButton(onClick=onDismiss){Text(if(language=="en") "Cancel" else "انصراف")}})
 }

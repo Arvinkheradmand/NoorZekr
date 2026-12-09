@@ -9,8 +9,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -95,42 +93,38 @@ class MainActivity : ComponentActivity() {
       if(page==AppPage.COUNTER) {
        Spacer(Modifier.height(8.dp))
        Card(colors=CardDefaults.cardColors(containerColor=scheme.surface),shape=RoundedCornerShape(30.dp),modifier=Modifier.fillMaxWidth().weight(1f)) {
-        Column(Modifier.fillMaxWidth().fillMaxHeight().verticalScroll(rememberScrollState()).padding(horizontal=22.dp, vertical=16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
-         Text(if(language=="fa") "ذکرِ در حال تکرار" else if(language=="ar") "الذكر الحالي" else "CURRENT DHIKR",color=scheme.primary,fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.5.sp)
-         Spacer(Modifier.height(14.dp))
-         Text(activeArabic,fontSize=if(isTasbih) 30.sp else 27.sp,lineHeight=46.sp,textAlign=TextAlign.Center,fontWeight=FontWeight.Medium)
-         Spacer(Modifier.height(8.dp))
-         Text(if(isTasbih) {
-          if(language=="fa") listOf("۳۴ مرتبه الله‌اکبر","۳۳ مرتبه الحمدلله","۳۳ مرتبه سبحان‌الله")[tasbihStage]
-          else if(language=="ar") listOf("٣٤ مرة الله أكبر","٣٣ مرة الحمد لله","٣٣ مرة سبحان الله")[tasbihStage]
-          else listOf("34 times Allahu Akbar","33 times Alhamdulillah","33 times SubhanAllah")[tasbihStage]
-         } else if(language=="fa") selected.meaningFa else if(language=="ar") selected.meaningAr else selected.meaningEn,color=scheme.onSurface.copy(alpha=.62f),fontSize=12.sp,textAlign=TextAlign.Center)
-         Spacer(Modifier.height(14.dp))
-         Box(contentAlignment=Alignment.Center,modifier=Modifier.requiredSize(190.dp).aspectRatio(1f).clip(CircleShape).background(scheme.surfaceVariant).clickable { incrementCount() }) {
-          Canvas(Modifier.fillMaxSize().padding(7.dp)) {
-           val sw=11.dp.toPx()
-           drawCircle(color=scheme.primary.copy(alpha=.13f),style=Stroke(width=sw))
-           drawArc(color=scheme.primary,startAngle=-90f,sweepAngle=360f*progress,useCenter=false,style=Stroke(width=sw,cap=StrokeCap.Round))
+        BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal=18.dp, vertical=10.dp)) {
+         val ringSize = minOf(190.dp, maxHeight * 0.37f, maxWidth * 0.72f)
+         Column(modifier=Modifier.fillMaxSize(),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.SpaceEvenly) {
+          Text(if(language=="fa") "ذکرِ در حال تکرار" else if(language=="ar") "الذكر الحالي" else "CURRENT DHIKR",color=scheme.primary,fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.2.sp)
+          Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(5.dp)) {
+           Text(activeArabic,fontSize=if(isTasbih) 29.sp else 26.sp,lineHeight=40.sp,textAlign=TextAlign.Center,fontWeight=FontWeight.Medium,maxLines=2)
+           Text(if(isTasbih) {
+            if(language=="fa") listOf("۳۴ مرتبه الله‌اکبر","۳۳ مرتبه الحمدلله","۳۳ مرتبه سبحان‌الله")[tasbihStage]
+            else if(language=="ar") listOf("٣٤ مرة الله أكبر","٣٣ مرة الحمد لله","٣٣ مرة سبحان الله")[tasbihStage]
+            else listOf("34 times Allahu Akbar","33 times Alhamdulillah","33 times SubhanAllah")[tasbihStage]
+           } else if(language=="fa") selected.meaningFa else if(language=="ar") selected.meaningAr else selected.meaningEn,color=scheme.onSurface.copy(alpha=.62f),fontSize=11.sp,textAlign=TextAlign.Center,maxLines=2)
           }
-          Column(horizontalAlignment=Alignment.CenterHorizontally) {
-           Text(count.toString(),fontSize=58.sp,fontWeight=FontWeight.Light,letterSpacing=1.sp)
-           Text(if(language=="en") "COUNT" else if(language=="ar") "العدد" else "شمارش",fontSize=11.sp,color=scheme.onSurface.copy(alpha=.6f),letterSpacing=2.sp)
-           Spacer(Modifier.height(4.dp))
-           Text(if(unlimited) "∞" else "${(progress*100).toInt()}%",fontSize=12.sp,color=scheme.primary,fontWeight=FontWeight.SemiBold)
+          Box(contentAlignment=Alignment.Center,modifier=Modifier.size(ringSize).clip(CircleShape).background(scheme.surfaceVariant).clickable { incrementCount() }) {
+           Canvas(Modifier.fillMaxSize().padding(7.dp)) {
+            val sw=11.dp.toPx()
+            drawCircle(color=scheme.primary.copy(alpha=.13f),style=Stroke(width=sw))
+            if(!unlimited || isTasbih) drawArc(color=scheme.primary,startAngle=-90f,sweepAngle=360f*progress,useCenter=false,style=Stroke(width=sw,cap=StrokeCap.Round))
+           }
+           Column(horizontalAlignment=Alignment.CenterHorizontally) {
+            Text(count.toString(),fontSize=54.sp,fontWeight=FontWeight.Light,letterSpacing=1.sp)
+            Text(if(language=="en") "COUNT" else if(language=="ar") "العدد" else "شمارش",fontSize=11.sp,color=scheme.onSurface.copy(alpha=.6f),letterSpacing=2.sp)
+            Spacer(Modifier.height(3.dp))
+            Text(if(unlimited&&!isTasbih) "∞" else "\${(progress*100).toInt()}%",fontSize=12.sp,color=scheme.primary,fontWeight=FontWeight.SemiBold)
+           }
           }
-         }
-         Spacer(Modifier.height(14.dp))
-         Text(if(isTasbih) { if(language=="fa") "مرحله ${tasbihStage+1} از ۳ • هدف $activeTarget" else if(language=="ar") "المرحلة ${tasbihStage+1} من ٣ • الهدف $activeTarget" else "Step ${tasbihStage+1} of 3 • Target $activeTarget" } else if(unlimited) { if(language=="fa") "بدون محدودیت" else if(language=="ar") "بلا حدود" else "No limit" } else if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
-         Spacer(Modifier.height(10.dp))
-         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
-          OutlinedButton(onClick={count=(count-1).coerceAtLeast(0);prefs.edit().putInt("count",count).apply()},modifier=Modifier.size(48.dp),contentPadding=PaddingValues(0.dp)) { Text("−",fontSize=22.sp) }
-          Button(onClick={incrementCount()},modifier=Modifier.weight(1f).height(58.dp),shape=RoundedCornerShape(20.dp)) { Text(if(language=="en") "TAP TO COUNT  +1" else if(language=="ar") "اضغط للتسبيح  +١" else "لمس کن و بشمار  +۱",fontSize=15.sp,fontWeight=FontWeight.Bold) }
-          OutlinedButton(onClick={count=0;if(isTasbih)tasbihStage=0;prefs.edit().putInt("count",0).putInt("tasbih_stage",0).apply()},modifier=Modifier.height(48.dp),contentPadding=PaddingValues(horizontal=12.dp)) {
-           Icon(Icons.Rounded.Refresh,contentDescription=null,modifier=Modifier.size(17.dp));Spacer(Modifier.width(4.dp));Text(if(language=="en") "Reset" else if(language=="ar") "تصفير" else "ریست",fontSize=12.sp)
+          Text(if(isTasbih) { if(language=="fa") "مرحله \${tasbihStage+1} از ۳ • هدف $activeTarget" else if(language=="ar") "المرحلة \${tasbihStage+1} من ٣ • الهدف $activeTarget" else "Step \${tasbihStage+1} of 3 • Target $activeTarget" } else if(unlimited) { if(language=="fa") "بدون محدودیت" else if(language=="ar") "بلا حدود" else "No limit" } else if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
+          OutlinedButton(onClick={count=0;if(isTasbih)tasbihStage=0;prefs.edit().putInt("count",0).putInt("tasbih_stage",0).apply()},modifier=Modifier.height(44.dp),contentPadding=PaddingValues(horizontal=20.dp)) {
+           Icon(Icons.Rounded.Refresh,contentDescription=null,modifier=Modifier.size(17.dp))
+           Spacer(Modifier.width(6.dp))
+           Text(if(language=="en") "Reset" else if(language=="ar") "تصفير" else "ریست",fontSize=12.sp)
           }
          }
-         Spacer(Modifier.height(12.dp))
-         Text(if(language=="en") "Tap the counter or the button" else if(language=="ar") "المس العداد أو الزر" else "برای ثبت ذکر، دایره یا دکمه را لمس کن",fontSize=10.sp,color=scheme.onSurface.copy(alpha=.48f))
         }
        }
        Spacer(Modifier.height(14.dp))

@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -27,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -80,10 +83,14 @@ class MainActivity : ComponentActivity() {
          Spacer(Modifier.height(8.dp))
          Text(if(language=="fa") selected.meaningFa else if(language=="ar") selected.fa else selected.meaningEn,color=scheme.onSurface.copy(alpha=.62f),fontSize=12.sp,textAlign=TextAlign.Center)
          Spacer(Modifier.height(24.dp))
-         Box(contentAlignment=Alignment.Center,modifier=Modifier.size(244.dp).clip(CircleShape).background(scheme.surfaceVariant).clickable { count++;prefs.edit().putInt("count",count).apply() }) {
-          CircularProgressIndicator(progress=progress,modifier=Modifier.fillMaxSize().padding(5.dp),strokeWidth=9.dp,trackColor=scheme.primary.copy(alpha=.12f),color=scheme.primary)
+         Box(contentAlignment=Alignment.Center,modifier=Modifier.size(224.dp).clip(CircleShape).background(scheme.surfaceVariant).clickable { count++;prefs.edit().putInt("count",count).apply() }) {
+          Canvas(Modifier.fillMaxSize().padding(7.dp)) {
+           val sw=11.dp.toPx()
+           drawCircle(color=scheme.primary.copy(alpha=.13f),style=Stroke(width=sw))
+           drawArc(color=scheme.primary,startAngle=-90f,sweepAngle=360f*progress,useCenter=false,style=Stroke(width=sw,cap=StrokeCap.Round))
+          }
           Column(horizontalAlignment=Alignment.CenterHorizontally) {
-           Text(count.toString(),fontSize=62.sp,fontWeight=FontWeight.Light,letterSpacing=1.sp)
+           Text(count.toString(),fontSize=58.sp,fontWeight=FontWeight.Light,letterSpacing=1.sp)
            Text(if(language=="en") "COUNT" else if(language=="ar") "العدد" else "شمارش",fontSize=11.sp,color=scheme.onSurface.copy(alpha=.6f),letterSpacing=2.sp)
            Spacer(Modifier.height(4.dp))
            Text("${(progress*100).toInt()}%",fontSize=12.sp,color=scheme.primary,fontWeight=FontWeight.SemiBold)
@@ -92,10 +99,12 @@ class MainActivity : ComponentActivity() {
          Spacer(Modifier.height(14.dp))
          Text(if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
          Spacer(Modifier.height(18.dp))
-         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-          OutlinedButton(onClick={count=(count-1).coerceAtLeast(0);prefs.edit().putInt("count",count).apply()},modifier=Modifier.size(52.dp),contentPadding=PaddingValues(0.dp)) { Text("−",fontSize=22.sp) }
+         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
+          OutlinedButton(onClick={count=(count-1).coerceAtLeast(0);prefs.edit().putInt("count",count).apply()},modifier=Modifier.size(48.dp),contentPadding=PaddingValues(0.dp)) { Text("−",fontSize=22.sp) }
           Button(onClick={count++;prefs.edit().putInt("count",count).apply()},modifier=Modifier.weight(1f).height(58.dp),shape=RoundedCornerShape(20.dp)) { Text(if(language=="en") "TAP TO COUNT  +1" else if(language=="ar") "اضغط للتسبيح  +١" else "لمس کن و بشمار  +۱",fontSize=15.sp,fontWeight=FontWeight.Bold) }
-          OutlinedButton(onClick={count=0;prefs.edit().putInt("count",0).apply()},modifier=Modifier.size(52.dp),contentPadding=PaddingValues(0.dp)) { Icon(Icons.Rounded.Refresh,contentDescription="Reset") }
+          OutlinedButton(onClick={count=0;prefs.edit().putInt("count",0).apply()},modifier=Modifier.height(48.dp),contentPadding=PaddingValues(horizontal=12.dp)) {
+           Icon(Icons.Rounded.Refresh,contentDescription=null,modifier=Modifier.size(17.dp));Spacer(Modifier.width(4.dp));Text(if(language=="en") "Reset" else if(language=="ar") "تصفير" else "ریست",fontSize=12.sp)
+          }
          }
          Spacer(Modifier.height(12.dp))
          Text(if(language=="en") "Tap the counter or the button" else if(language=="ar") "المس العداد أو الزر" else "برای ثبت ذکر، دایره یا دکمه را لمس کن",fontSize=10.sp,color=scheme.onSurface.copy(alpha=.48f))

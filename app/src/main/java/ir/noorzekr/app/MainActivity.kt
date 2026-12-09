@@ -1,6 +1,8 @@
 package ir.noorzekr.app
 
 import android.os.Bundle
+import org.json.JSONArray
+import org.json.JSONObject
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.core.animateFloatAsState
@@ -18,6 +20,8 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
@@ -50,9 +54,10 @@ class MainActivity : ComponentActivity() {
    var unlimited by remember { mutableStateOf(prefs.getBoolean("unlimited",false)) }
    var customTargetText by remember { mutableStateOf(prefs.getInt("target",100).toString()) }
    var selectedId by remember { mutableStateOf(prefs.getString("selected","salawat") ?: "salawat") }
-   var customItems by remember { mutableStateOf(emptyList<Dhikr>()) }
+   var customItems by remember { mutableStateOf(loadCustomDhikrs(prefs)) }
    var page by remember { mutableStateOf(AppPage.COUNTER) }
    var showAdd by remember { mutableStateOf(false) }
+   var editingDhikr by remember { mutableStateOf<Dhikr?>(null) }
    var showSettings by remember { mutableStateOf(false) }
    val allItems=DhikrCatalog.defaults+customItems
    val selected=allItems.firstOrNull{it.id==selectedId} ?: DhikrCatalog.defaults.first()
@@ -156,7 +161,9 @@ class MainActivity : ComponentActivity() {
              Text(if(language=="en") item.en else if(language=="ar") item.ar else item.fa,fontWeight=FontWeight.Bold,fontSize=16.sp)
              Text(if(language=="en") "Suggested count: ${item.target}" else if(language=="ar") "العدد المقترح: ${item.target}" else "تعداد پیشنهادی: ${item.target}",fontSize=11.sp,color=scheme.onSurface.copy(alpha=.55f))
             }
-            if(item.id==selectedId) Icon(Icons.Rounded.Check,contentDescription="Selected",tint=scheme.primary)
+            if(item.custom) {
+             IconButton(onClick={editingDhikr=item}) { Icon(Icons.Rounded.Edit,contentDescription=if(language=="en") "Edit dhikr" else "ویرایش ذکر",tint=scheme.primary) }
+            } else if(item.id==selectedId) Icon(Icons.Rounded.Check,contentDescription="Selected",tint=scheme.primary)
            }
            Spacer(Modifier.height(14.dp))
            Text(item.arabic,fontSize=23.sp,lineHeight=40.sp,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
@@ -169,10 +176,28 @@ class MainActivity : ComponentActivity() {
       }
      }
     }
-    if(showAdd) AddDhikrDialog(language,{showAdd=false}) { item ->
-     customItems=customItems+item;selectedId=item.id;count=0;target=item.target
+    if(showAdd) AddDhikrDialog(language,initial=null,onDismiss={showAdd=false},onSave={ item ->
+     customItems=customItems+item
+     saveCustomDhikrs(prefs,customItems)
+     selectedId=item.id;count=0;target=item.target
      prefs.edit().putString("selected",selectedId).putInt("count",0).putInt("target",target).apply()
      showAdd=false;page=AppPage.COUNTER
+    })
+    editingDhikr?.let { editing ->
+     AddDhikrDialog(language,initial=editing,onDismiss={editingDhikr=null},onSave={ updated ->
+      customItems=customItems.map { if(it.id==editing.id) updated else it }
+      saveCustomDhikrs(prefs,customItems)
+      editingDhikr=null
+     },onDelete={
+      customItems=customItems.filterNot { it.id==editing.id }
+      saveCustomDhikrs(prefs,customItems)
+      if(selectedId==editing.id) {
+       selectedId=DhikrCatalog.defaults.first().id
+       count=0;target=DhikrCatalog.defaults.first().target
+       prefs.edit().putString("selected",selectedId).putInt("count",0).putInt("target",target).apply()
+      }
+      editingDhikr=null
+     })
     }
     if(showSettings) AlertDialog(onDismissRequest={showSettings=false},title={Text(if(language=="en") "Settings" else if(language=="ar") "الإعدادات" else "تنظیمات")},text={
      Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -198,25 +223,66 @@ class MainActivity : ComponentActivity() {
  }
 }
 
+private fun loadCustomDhikrs(prefs: android.content.SharedPreferences): List<Dhikr> {
+ return try {
+  val array=JSONArray(prefs.getString("custom_dhikr_json","[]") ?: "[]")
+  (0 until array.length()).mapNotNull { i ->
+   val o=array.optJSONObject(i) ?: return@mapNotNull null
+   Dhikr(
+    id=o.optString("id"),arabic=o.optString("arabic"),fa=o.optString("fa"),en=o.optString("en"),
+    meaningFa=o.optString("meaningFa"),meaningEn=o.optString("meaningEn"),target=o.optInt("target",100).coerceAtLeast(1),
+    custom=true,ar=o.optString("ar",o.optString("fa")),meaningAr=o.optString("meaningAr",o.optString("meaningFa"))
+   ).takeIf { it.id.isNotBlank() && it.arabic.isNotBlank() }
+  }
+ } catch (_:Exception) { emptyList() }
+}
+
+private fun saveCustomDhikrs(prefs: android.content.SharedPreferences,items:List<Dhikr>) {
+ val array=JSONArray()
+ items.forEach { d ->
+  array.put(JSONObject().put("id",d.id).put("arabic",d.arabic).put("fa",d.fa).put("en",d.en)
+   .put("meaningFa",d.meaningFa).put("meaningEn",d.meaningEn).put("target",d.target)
+   .put("ar",d.ar).put("meaningAr",d.meaningAr))
+ }
+ prefs.edit().putString("custom_dhikr_json",array.toString()).apply()
+}
+
 @Composable
-private fun AddDhikrDialog(language:String,onDismiss:()->Unit,onSave:(Dhikr)->Unit) {
- var title by remember { mutableStateOf("") }
- var titleArabic by remember { mutableStateOf("") }
- var arabic by remember { mutableStateOf("") }
- var meaning by remember { mutableStateOf("") }
- var meaningArabic by remember { mutableStateOf("") }
- var targetText by remember { mutableStateOf("100") }
- AlertDialog(onDismissRequest=onDismiss,title={Text(if(language=="en") "Add personal dhikr" else if(language=="ar") "إضافة ذكر" else "افزودن ذکر شخصی")},text={
+private fun AddDhikrDialog(
+ language:String,
+ initial:Dhikr?=null,
+ onDismiss:()->Unit,
+ onSave:(Dhikr)->Unit,
+ onDelete:(()->Unit)?=null
+) {
+ var title by remember(initial?.id) { mutableStateOf(initial?.fa ?: "") }
+ var titleArabic by remember(initial?.id) { mutableStateOf(initial?.ar ?: "") }
+ var titleEnglish by remember(initial?.id) { mutableStateOf(initial?.en ?: "") }
+ var arabic by remember(initial?.id) { mutableStateOf(initial?.arabic ?: "") }
+ var meaning by remember(initial?.id) { mutableStateOf(initial?.meaningFa ?: "") }
+ var meaningArabic by remember(initial?.id) { mutableStateOf(initial?.meaningAr ?: "") }
+ var meaningEnglish by remember(initial?.id) { mutableStateOf(initial?.meaningEn ?: "") }
+ var targetText by remember(initial?.id) { mutableStateOf((initial?.target ?: 100).toString()) }
+ AlertDialog(onDismissRequest=onDismiss,title={Text(if(initial!=null) { if(language=="en") "Edit personal dhikr" else if(language=="ar") "تعديل الذكر" else "ویرایش ذکر شخصی" } else if(language=="en") "Add personal dhikr" else if(language=="ar") "إضافة ذكر" else "افزودن ذکر شخصی")},text={
   Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
-   OutlinedTextField(title,{title=it},label={Text(if(language=="en") "Title (Persian)" else "عنوان فارسی")},singleLine=true)
+   OutlinedTextField(title,{title=it},label={Text("عنوان فارسی")},singleLine=true)
    OutlinedTextField(titleArabic,{titleArabic=it},label={Text("عنوان عربی")},singleLine=true)
+   OutlinedTextField(titleEnglish,{titleEnglish=it},label={Text("English title")},singleLine=true)
    OutlinedTextField(arabic,{arabic=it},label={Text(if(language=="en") "Arabic text" else "متن عربی")})
-   OutlinedTextField(meaning,{meaning=it},label={Text(if(language=="en") "Persian meaning" else "ترجمهٔ فارسی")})
+   OutlinedTextField(meaning,{meaning=it},label={Text("ترجمهٔ فارسی")})
    OutlinedTextField(meaningArabic,{meaningArabic=it},label={Text("الترجمة العربية")})
+   OutlinedTextField(meaningEnglish,{meaningEnglish=it},label={Text("English translation")})
    OutlinedTextField(targetText,{targetText=it.filter{c->c.isDigit()}.take(5)},label={Text(if(language=="en") "Target" else "هدف شمارش")},singleLine=true)
   }
  },confirmButton={TextButton(enabled=title.isNotBlank()&&arabic.isNotBlank(),onClick={
-  val n=targetText.toIntOrNull()?.coerceAtLeast(1)?:100
-  onSave(Dhikr("custom_"+System.currentTimeMillis(),arabic.trim(),title.trim(),title.trim(),meaning.trim(),meaning.trim(),n,true,titleArabic.ifBlank{title}.trim(),meaningArabic.ifBlank{meaning}.trim()))
- }){Text(if(language=="en") "Save" else "ذخیره")}},dismissButton={TextButton(onClick=onDismiss){Text(if(language=="en") "Cancel" else "انصراف")}})
+  val n=targetText.toIntOrNull()?.takeIf{it>0}?:100
+  val id=initial?.id ?: "custom_"+System.currentTimeMillis()
+  onSave(Dhikr(id,arabic.trim(),title.trim(),titleEnglish.ifBlank{title}.trim(),meaning.trim(),meaningEnglish.trim(),n,true,titleArabic.ifBlank{title}.trim(),meaningArabic.ifBlank{meaning}.trim()))
+ }){Text(if(language=="en") "Save" else "ذخیره")}},
+ dismissButton={
+  Row {
+   if(initial!=null && onDelete!=null) TextButton(onClick=onDelete){Text(if(language=="en") "Delete" else if(language=="ar") "حذف" else "حذف",color=MaterialTheme.colorScheme.error)}
+   TextButton(onClick=onDismiss){Text(if(language=="en") "Cancel" else "انصراف")}
+  }
+ })
 }

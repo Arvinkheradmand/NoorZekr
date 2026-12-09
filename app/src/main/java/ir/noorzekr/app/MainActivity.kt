@@ -94,7 +94,7 @@ class MainActivity : ComponentActivity() {
        Spacer(Modifier.height(8.dp))
        Card(colors=CardDefaults.cardColors(containerColor=scheme.surface),shape=RoundedCornerShape(30.dp),modifier=Modifier.fillMaxWidth().weight(1f)) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal=18.dp, vertical=10.dp)) {
-         val ringSize = minOf(190.dp, maxHeight * 0.37f, maxWidth * 0.72f)
+         val ringSize = minOf(230.dp, maxHeight * 0.48f, maxWidth * 0.78f)
          Column(modifier=Modifier.fillMaxSize(),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.SpaceEvenly) {
           Text(if(language=="fa") "ذکرِ در حال تکرار" else if(language=="ar") "الذكر الحالي" else "CURRENT DHIKR",color=scheme.primary,fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.2.sp)
           Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(5.dp)) {
@@ -111,14 +111,14 @@ class MainActivity : ComponentActivity() {
             drawCircle(color=scheme.primary.copy(alpha=.13f),style=Stroke(width=sw))
             if(!unlimited || isTasbih) drawArc(color=scheme.primary,startAngle=-90f,sweepAngle=360f*progress,useCenter=false,style=Stroke(width=sw,cap=StrokeCap.Round))
            }
-           Column(horizontalAlignment=Alignment.CenterHorizontally) {
-            Text(count.toString(),fontSize=54.sp,fontWeight=FontWeight.Light,letterSpacing=1.sp)
+           Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
+            Text(count.toString(),fontSize=58.sp,fontWeight=FontWeight.Light,letterSpacing=1.sp)
             Text(if(language=="en") "COUNT" else if(language=="ar") "العدد" else "شمارش",fontSize=11.sp,color=scheme.onSurface.copy(alpha=.6f),letterSpacing=2.sp)
             Spacer(Modifier.height(3.dp))
-            Text(if(unlimited&&!isTasbih) "∞" else "\${(progress*100).toInt()}%",fontSize=12.sp,color=scheme.primary,fontWeight=FontWeight.SemiBold)
+            Text(if(unlimited&&!isTasbih) "∞" else "${(progress*100).toInt()}%",fontSize=12.sp,color=scheme.primary,fontWeight=FontWeight.SemiBold)
            }
           }
-          Text(if(isTasbih) { if(language=="fa") "مرحله \${tasbihStage+1} از ۳ • هدف $activeTarget" else if(language=="ar") "المرحلة \${tasbihStage+1} من ٣ • الهدف $activeTarget" else "Step \${tasbihStage+1} of 3 • Target $activeTarget" } else if(unlimited) { if(language=="fa") "بدون محدودیت" else if(language=="ar") "بلا حدود" else "No limit" } else if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
+          Text(if(isTasbih) { if(language=="fa") "مرحله ${tasbihStage+1} از ۳ • هدف $activeTarget" else if(language=="ar") "المرحلة ${tasbihStage+1} من ٣ • الهدف $activeTarget" else "Step ${tasbihStage+1} of 3 • Target $activeTarget" } else if(unlimited) { if(language=="fa") "بدون محدودیت" else if(language=="ar") "بلا حدود" else "No limit" } else if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
           OutlinedButton(onClick={count=0;if(isTasbih)tasbihStage=0;prefs.edit().putInt("count",0).putInt("tasbih_stage",0).apply()},modifier=Modifier.height(44.dp),contentPadding=PaddingValues(horizontal=20.dp)) {
            Icon(Icons.Rounded.Refresh,contentDescription=null,modifier=Modifier.size(17.dp))
            Spacer(Modifier.width(6.dp))

@@ -1,35 +1,45 @@
 name: Android CI
 on:
- push:
-  branches: [ main ]
- pull_request:
-  branches: [ main ]
- workflow_dispatch:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
 permissions:
- contents: read
+  contents: read
+
 jobs:
- build-and-test:
-  runs-on: ubuntu-latest
-  steps:
-   - name: Checkout main branch
-     uses: actions/checkout@v4
-     with:
-      ref: refs/heads/main
-      fetch-depth: 0
-   - uses: actions/setup-java@v4
-     with:
-      distribution: temurin
-      java-version: '17'
-   - uses: gradle/actions/setup-gradle@v4
-     with:
-      gradle-version: '8.9'
-   - name: Unit tests
-     run: gradle :app:testDebugUnitTest
-   - name: Build APK
-     run: gradle :app:assembleDebug
-   - uses: actions/upload-artifact@v4
-     with:
-      name: NoorZekr-debug-apk
-      path: app/build/outputs/apk/debug/app-debug.apk
-      if-no-files-found: error
-      retention-days: 14
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/refs/heads/main" \
+            -o source.tar.gz
+          mkdir source
+          tar -xzf source.tar.gz --strip-components=1 -C source
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Unit tests
+        working-directory: source
+        run: gradle :app:testDebugUnitTest
+      - name: Build APK
+        working-directory: source
+        run: gradle :app:assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoorZekr-debug-apk
+          path: source/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

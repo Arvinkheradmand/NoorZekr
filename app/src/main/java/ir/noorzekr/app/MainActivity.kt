@@ -86,8 +86,8 @@ class MainActivity : ComponentActivity() {
          Text(selected.arabic,fontSize=27.sp,lineHeight=46.sp,textAlign=TextAlign.Center,fontWeight=FontWeight.Medium)
          Spacer(Modifier.height(8.dp))
          Text(if(language=="fa") selected.meaningFa else if(language=="ar") selected.meaningAr else selected.meaningEn,color=scheme.onSurface.copy(alpha=.62f),fontSize=12.sp,textAlign=TextAlign.Center)
-         Spacer(Modifier.height(24.dp))
-         Box(contentAlignment=Alignment.Center,modifier=Modifier.requiredSize(220.dp).aspectRatio(1f).clip(CircleShape).background(scheme.surfaceVariant).clickable { count++;prefs.edit().putInt("count",count).apply() }) {
+         Spacer(Modifier.height(14.dp))
+         Box(contentAlignment=Alignment.Center,modifier=Modifier.requiredSize(190.dp).aspectRatio(1f).clip(CircleShape).background(scheme.surfaceVariant).clickable { count++;prefs.edit().putInt("count",count).apply() }) {
           Canvas(Modifier.fillMaxSize().padding(7.dp)) {
            val sw=11.dp.toPx()
            drawCircle(color=scheme.primary.copy(alpha=.13f),style=Stroke(width=sw))
@@ -102,7 +102,7 @@ class MainActivity : ComponentActivity() {
          }
          Spacer(Modifier.height(14.dp))
          Text(if(unlimited) { if(language=="fa") "بدون محدودیت" else if(language=="ar") "بلا حدود" else "No limit" } else if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
-         Spacer(Modifier.height(18.dp))
+         Spacer(Modifier.height(10.dp))
          Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
           OutlinedButton(onClick={count=(count-1).coerceAtLeast(0);prefs.edit().putInt("count",count).apply()},modifier=Modifier.size(48.dp),contentPadding=PaddingValues(0.dp)) { Text("−",fontSize=22.sp) }
           Button(onClick={count++;prefs.edit().putInt("count",count).apply()},modifier=Modifier.weight(1f).height(58.dp),shape=RoundedCornerShape(20.dp)) { Text(if(language=="en") "TAP TO COUNT  +1" else if(language=="ar") "اضغط للتسبيح  +١" else "لمس کن و بشمار  +۱",fontSize=15.sp,fontWeight=FontWeight.Bold) }

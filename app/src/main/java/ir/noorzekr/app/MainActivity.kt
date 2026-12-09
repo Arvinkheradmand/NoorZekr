@@ -47,6 +47,7 @@ class MainActivity : ComponentActivity() {
    var language by remember { mutableStateOf(prefs.getString("language","fa") ?: "fa") }
    var dark by remember { mutableStateOf(prefs.getBoolean("dark",true)) }
    var count by remember { mutableIntStateOf(prefs.getInt("count",0)) }
+   var tasbihStage by remember { mutableIntStateOf(prefs.getInt("tasbih_stage",0).coerceIn(0,2)) }
    var target by remember { mutableIntStateOf(prefs.getInt("target",100)) }
    var unlimited by remember { mutableStateOf(prefs.getBoolean("unlimited",false)) }
    var customTargetText by remember { mutableStateOf(prefs.getInt("target",100).toString()) }
@@ -57,7 +58,21 @@ class MainActivity : ComponentActivity() {
    var showSettings by remember { mutableStateOf(false) }
    val allItems=DhikrCatalog.defaults+customItems
    val selected=allItems.firstOrNull{it.id==selectedId} ?: DhikrCatalog.defaults.first()
-   val progress by animateFloatAsState(if(unlimited) 0f else (count.toFloat()/target.coerceAtLeast(1)).coerceIn(0f,1f),label="progress")
+   val isTasbih=selectedId=="tasbih_fatima"
+   val tasbihTargets=listOf(34,33,33)
+   val tasbihPhrases=listOf("اللَّهُ أَكْبَرُ","الْحَمْدُ لِلَّهِ","سُبْحَانَ اللَّهِ")
+   val activeTarget=if(isTasbih) tasbihTargets[tasbihStage] else target
+   val activeArabic=if(isTasbih) tasbihPhrases[tasbihStage] else selected.arabic
+   val incrementCount:()->Unit = {
+    if(isTasbih) {
+     if(count+1>=activeTarget) {
+      count=0
+      tasbihStage=(tasbihStage+1)%3
+      prefs.edit().putInt("count",0).putInt("tasbih_stage",tasbihStage).apply()
+     } else { count++;prefs.edit().putInt("count",count).apply() }
+    } else { count++;prefs.edit().putInt("count",count).apply() }
+   }
+   val progress by animateFloatAsState(if(unlimited&&!isTasbih) 0f else (count.toFloat()/activeTarget.coerceAtLeast(1)).coerceIn(0f,1f),label="progress")
    val scheme=if(dark) darkColorScheme(primary=Color(0xFFD8B66A),secondary=Color(0xFF9BC9B4),background=Color(0xFF0D1916),surface=Color(0xFF182823),surfaceVariant=Color(0xFF223831),onBackground=Color(0xFFF4F0E5),onSurface=Color(0xFFF4F0E5))
     else lightColorScheme(primary=Color(0xFF176B57),secondary=Color(0xFFB18A43),background=Color(0xFFF5F2E9),surface=Color(0xFFFFFEFA),surfaceVariant=Color(0xFFE9EEE6),onBackground=Color(0xFF1B2925),onSurface=Color(0xFF1B2925))
    MaterialTheme(colorScheme=scheme) {
@@ -83,11 +98,15 @@ class MainActivity : ComponentActivity() {
         Column(Modifier.fillMaxWidth().fillMaxHeight().verticalScroll(rememberScrollState()).padding(horizontal=22.dp, vertical=16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
          Text(if(language=="fa") "ذکرِ در حال تکرار" else if(language=="ar") "الذكر الحالي" else "CURRENT DHIKR",color=scheme.primary,fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.5.sp)
          Spacer(Modifier.height(14.dp))
-         Text(selected.arabic,fontSize=27.sp,lineHeight=46.sp,textAlign=TextAlign.Center,fontWeight=FontWeight.Medium)
+         Text(activeArabic,fontSize=if(isTasbih) 30.sp else 27.sp,lineHeight=46.sp,textAlign=TextAlign.Center,fontWeight=FontWeight.Medium)
          Spacer(Modifier.height(8.dp))
-         Text(if(language=="fa") selected.meaningFa else if(language=="ar") selected.meaningAr else selected.meaningEn,color=scheme.onSurface.copy(alpha=.62f),fontSize=12.sp,textAlign=TextAlign.Center)
+         Text(if(isTasbih) {
+          if(language=="fa") listOf("۳۴ مرتبه الله‌اکبر","۳۳ مرتبه الحمدلله","۳۳ مرتبه سبحان‌الله")[tasbihStage]
+          else if(language=="ar") listOf("٣٤ مرة الله أكبر","٣٣ مرة الحمد لله","٣٣ مرة سبحان الله")[tasbihStage]
+          else listOf("34 times Allahu Akbar","33 times Alhamdulillah","33 times SubhanAllah")[tasbihStage]
+         } else if(language=="fa") selected.meaningFa else if(language=="ar") selected.meaningAr else selected.meaningEn,color=scheme.onSurface.copy(alpha=.62f),fontSize=12.sp,textAlign=TextAlign.Center)
          Spacer(Modifier.height(14.dp))
-         Box(contentAlignment=Alignment.Center,modifier=Modifier.requiredSize(190.dp).aspectRatio(1f).clip(CircleShape).background(scheme.surfaceVariant).clickable { count++;prefs.edit().putInt("count",count).apply() }) {
+         Box(contentAlignment=Alignment.Center,modifier=Modifier.requiredSize(190.dp).aspectRatio(1f).clip(CircleShape).background(scheme.surfaceVariant).clickable { incrementCount() }) {
           Canvas(Modifier.fillMaxSize().padding(7.dp)) {
            val sw=11.dp.toPx()
            drawCircle(color=scheme.primary.copy(alpha=.13f),style=Stroke(width=sw))
@@ -101,12 +120,12 @@ class MainActivity : ComponentActivity() {
           }
          }
          Spacer(Modifier.height(14.dp))
-         Text(if(unlimited) { if(language=="fa") "بدون محدودیت" else if(language=="ar") "بلا حدود" else "No limit" } else if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
+         Text(if(isTasbih) { if(language=="fa") "مرحله ${tasbihStage+1} از ۳ • هدف $activeTarget" else if(language=="ar") "المرحلة ${tasbihStage+1} من ٣ • الهدف $activeTarget" else "Step ${tasbihStage+1} of 3 • Target $activeTarget" } else if(unlimited) { if(language=="fa") "بدون محدودیت" else if(language=="ar") "بلا حدود" else "No limit" } else if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
          Spacer(Modifier.height(10.dp))
          Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
           OutlinedButton(onClick={count=(count-1).coerceAtLeast(0);prefs.edit().putInt("count",count).apply()},modifier=Modifier.size(48.dp),contentPadding=PaddingValues(0.dp)) { Text("−",fontSize=22.sp) }
-          Button(onClick={count++;prefs.edit().putInt("count",count).apply()},modifier=Modifier.weight(1f).height(58.dp),shape=RoundedCornerShape(20.dp)) { Text(if(language=="en") "TAP TO COUNT  +1" else if(language=="ar") "اضغط للتسبيح  +١" else "لمس کن و بشمار  +۱",fontSize=15.sp,fontWeight=FontWeight.Bold) }
-          OutlinedButton(onClick={count=0;prefs.edit().putInt("count",0).apply()},modifier=Modifier.height(48.dp),contentPadding=PaddingValues(horizontal=12.dp)) {
+          Button(onClick={incrementCount()},modifier=Modifier.weight(1f).height(58.dp),shape=RoundedCornerShape(20.dp)) { Text(if(language=="en") "TAP TO COUNT  +1" else if(language=="ar") "اضغط للتسبيح  +١" else "لمس کن و بشمار  +۱",fontSize=15.sp,fontWeight=FontWeight.Bold) }
+          OutlinedButton(onClick={count=0;if(isTasbih)tasbihStage=0;prefs.edit().putInt("count",0).putInt("tasbih_stage",0).apply()},modifier=Modifier.height(48.dp),contentPadding=PaddingValues(horizontal=12.dp)) {
            Icon(Icons.Rounded.Refresh,contentDescription=null,modifier=Modifier.size(17.dp));Spacer(Modifier.width(4.dp));Text(if(language=="en") "Reset" else if(language=="ar") "تصفير" else "ریست",fontSize=12.sp)
           }
          }
@@ -134,8 +153,8 @@ class MainActivity : ComponentActivity() {
        LazyColumn(modifier=Modifier.weight(1f),contentPadding=PaddingValues(bottom=18.dp),verticalArrangement=Arrangement.spacedBy(11.dp)) {
         items(allItems,key={it.id}) { item ->
          Card(modifier=Modifier.fillMaxWidth().clickable {
-          selectedId=item.id;count=0;target=item.target;unlimited=false;page=AppPage.COUNTER
-          prefs.edit().putString("selected",selectedId).putInt("count",0).putInt("target",target).putBoolean("unlimited",false).apply()
+          selectedId=item.id;count=0;target=item.target;unlimited=false;tasbihStage=0;page=AppPage.COUNTER
+          prefs.edit().putString("selected",selectedId).putInt("count",0).putInt("target",target).putBoolean("unlimited",false).putInt("tasbih_stage",0).apply()
          },colors=CardDefaults.cardColors(containerColor=if(item.id==selectedId) scheme.primary.copy(alpha=.15f) else scheme.surface),shape=RoundedCornerShape(20.dp),border=if(item.id==selectedId) BorderStroke(1.dp,scheme.primary.copy(alpha=.5f)) else null) {
           Column(Modifier.fillMaxWidth().padding(18.dp)) {
            Row(verticalAlignment=Alignment.CenterVertically) {

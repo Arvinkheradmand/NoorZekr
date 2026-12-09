@@ -10,6 +10,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -263,16 +265,23 @@ private fun AddDhikrDialog(
  var meaningArabic by remember(initial?.id) { mutableStateOf(initial?.meaningAr ?: "") }
  var meaningEnglish by remember(initial?.id) { mutableStateOf(initial?.meaningEn ?: "") }
  var targetText by remember(initial?.id) { mutableStateOf((initial?.target ?: 100).toString()) }
- AlertDialog(onDismissRequest=onDismiss,title={Text(if(initial!=null) { if(language=="en") "Edit personal dhikr" else if(language=="ar") "تعديل الذكر" else "ویرایش ذکر شخصی" } else if(language=="en") "Add personal dhikr" else if(language=="ar") "إضافة ذكر" else "افزودن ذکر شخصی")},text={
-  Column(verticalArrangement=Arrangement.spacedBy(9.dp)) {
-   OutlinedTextField(title,{title=it},label={Text("عنوان فارسی")},singleLine=true)
-   OutlinedTextField(titleArabic,{titleArabic=it},label={Text("عنوان عربی")},singleLine=true)
-   OutlinedTextField(titleEnglish,{titleEnglish=it},label={Text("English title")},singleLine=true)
-   OutlinedTextField(arabic,{arabic=it},label={Text(if(language=="en") "Arabic text" else "متن عربی")})
-   OutlinedTextField(meaning,{meaning=it},label={Text("ترجمهٔ فارسی")})
-   OutlinedTextField(meaningArabic,{meaningArabic=it},label={Text("الترجمة العربية")})
-   OutlinedTextField(meaningEnglish,{meaningEnglish=it},label={Text("English translation")})
-   OutlinedTextField(targetText,{targetText=it.filter{c->c.isDigit()}.take(5)},label={Text(if(language=="en") "Target" else "هدف شمارش")},singleLine=true)
+ AlertDialog(
+ modifier=Modifier.widthIn(max=520.dp),
+ onDismissRequest=onDismiss,
+ title={Text(if(initial!=null) { if(language=="en") "Edit personal dhikr" else if(language=="ar") "تعديل الذكر" else "ویرایش ذکر شخصی" } else if(language=="en") "Add personal dhikr" else if(language=="ar") "إضافة ذكر" else "افزودن ذکر شخصی")},
+ text={
+  Column(
+   modifier=Modifier.fillMaxWidth().heightIn(max=390.dp).verticalScroll(rememberScrollState()),
+   verticalArrangement=Arrangement.spacedBy(10.dp)
+  ) {
+   OutlinedTextField(value=title,onValueChange={title=it},modifier=Modifier.fillMaxWidth(),label={Text("عنوان فارسی")},singleLine=true)
+   OutlinedTextField(value=titleArabic,onValueChange={titleArabic=it},modifier=Modifier.fillMaxWidth(),label={Text("عنوان عربی")},singleLine=true)
+   OutlinedTextField(value=titleEnglish,onValueChange={titleEnglish=it},modifier=Modifier.fillMaxWidth(),label={Text("English title")},singleLine=true)
+   OutlinedTextField(value=arabic,onValueChange={arabic=it},modifier=Modifier.fillMaxWidth(),label={Text(if(language=="en") "Arabic text" else "متن عربی")},minLines=2,maxLines=3)
+   OutlinedTextField(value=meaning,onValueChange={meaning=it},modifier=Modifier.fillMaxWidth(),label={Text("ترجمهٔ فارسی")},minLines=2,maxLines=3)
+   OutlinedTextField(value=meaningArabic,onValueChange={meaningArabic=it},modifier=Modifier.fillMaxWidth(),label={Text("الترجمة العربية")},minLines=2,maxLines=3)
+   OutlinedTextField(value=meaningEnglish,onValueChange={meaningEnglish=it},modifier=Modifier.fillMaxWidth(),label={Text("English translation")},minLines=2,maxLines=3)
+   OutlinedTextField(value=targetText,onValueChange={targetText=it.filter{c->c.isDigit()}.take(5)},modifier=Modifier.fillMaxWidth(),label={Text(if(language=="en") "Target" else "هدف شمارش")},singleLine=true)
   }
  },confirmButton={TextButton(enabled=title.isNotBlank()&&arabic.isNotBlank(),onClick={
   val n=targetText.toIntOrNull()?.takeIf{it>0}?:100

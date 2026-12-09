@@ -9,6 +9,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -46,6 +48,8 @@ class MainActivity : ComponentActivity() {
    var dark by remember { mutableStateOf(prefs.getBoolean("dark",true)) }
    var count by remember { mutableIntStateOf(prefs.getInt("count",0)) }
    var target by remember { mutableIntStateOf(prefs.getInt("target",100)) }
+   var unlimited by remember { mutableStateOf(prefs.getBoolean("unlimited",false)) }
+   var customTargetText by remember { mutableStateOf(prefs.getInt("target",100).toString()) }
    var selectedId by remember { mutableStateOf(prefs.getString("selected","salawat") ?: "salawat") }
    var customItems by remember { mutableStateOf(emptyList<Dhikr>()) }
    var page by remember { mutableStateOf(AppPage.COUNTER) }
@@ -53,7 +57,7 @@ class MainActivity : ComponentActivity() {
    var showSettings by remember { mutableStateOf(false) }
    val allItems=DhikrCatalog.defaults+customItems
    val selected=allItems.firstOrNull{it.id==selectedId} ?: DhikrCatalog.defaults.first()
-   val progress by animateFloatAsState((count.toFloat()/target.coerceAtLeast(1)).coerceIn(0f,1f),label="progress")
+   val progress by animateFloatAsState(if(unlimited) 0f else (count.toFloat()/target.coerceAtLeast(1)).coerceIn(0f,1f),label="progress")
    val scheme=if(dark) darkColorScheme(primary=Color(0xFFD8B66A),secondary=Color(0xFF9BC9B4),background=Color(0xFF0D1916),surface=Color(0xFF182823),surfaceVariant=Color(0xFF223831),onBackground=Color(0xFFF4F0E5),onSurface=Color(0xFFF4F0E5))
     else lightColorScheme(primary=Color(0xFF176B57),secondary=Color(0xFFB18A43),background=Color(0xFFF5F2E9),surface=Color(0xFFFFFEFA),surfaceVariant=Color(0xFFE9EEE6),onBackground=Color(0xFF1B2925),onSurface=Color(0xFF1B2925))
    MaterialTheme(colorScheme=scheme) {
@@ -76,14 +80,14 @@ class MainActivity : ComponentActivity() {
       if(page==AppPage.COUNTER) {
        Spacer(Modifier.height(8.dp))
        Card(colors=CardDefaults.cardColors(containerColor=scheme.surface),shape=RoundedCornerShape(30.dp),modifier=Modifier.fillMaxWidth().weight(1f)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal=22.dp, vertical=20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
+        Column(Modifier.fillMaxWidth().fillMaxHeight().verticalScroll(rememberScrollState()).padding(horizontal=22.dp, vertical=16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
          Text(if(language=="fa") "ذکرِ در حال تکرار" else if(language=="ar") "الذكر الحالي" else "CURRENT DHIKR",color=scheme.primary,fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.5.sp)
          Spacer(Modifier.height(14.dp))
          Text(selected.arabic,fontSize=27.sp,lineHeight=46.sp,textAlign=TextAlign.Center,fontWeight=FontWeight.Medium)
          Spacer(Modifier.height(8.dp))
-         Text(if(language=="fa") selected.meaningFa else if(language=="ar") selected.fa else selected.meaningEn,color=scheme.onSurface.copy(alpha=.62f),fontSize=12.sp,textAlign=TextAlign.Center)
+         Text(if(language=="fa") selected.meaningFa else if(language=="ar") selected.meaningAr else selected.meaningEn,color=scheme.onSurface.copy(alpha=.62f),fontSize=12.sp,textAlign=TextAlign.Center)
          Spacer(Modifier.height(24.dp))
-         Box(contentAlignment=Alignment.Center,modifier=Modifier.size(224.dp).clip(CircleShape).background(scheme.surfaceVariant).clickable { count++;prefs.edit().putInt("count",count).apply() }) {
+         Box(contentAlignment=Alignment.Center,modifier=Modifier.requiredSize(220.dp).aspectRatio(1f).clip(CircleShape).background(scheme.surfaceVariant).clickable { count++;prefs.edit().putInt("count",count).apply() }) {
           Canvas(Modifier.fillMaxSize().padding(7.dp)) {
            val sw=11.dp.toPx()
            drawCircle(color=scheme.primary.copy(alpha=.13f),style=Stroke(width=sw))
@@ -93,11 +97,11 @@ class MainActivity : ComponentActivity() {
            Text(count.toString(),fontSize=58.sp,fontWeight=FontWeight.Light,letterSpacing=1.sp)
            Text(if(language=="en") "COUNT" else if(language=="ar") "العدد" else "شمارش",fontSize=11.sp,color=scheme.onSurface.copy(alpha=.6f),letterSpacing=2.sp)
            Spacer(Modifier.height(4.dp))
-           Text("${(progress*100).toInt()}%",fontSize=12.sp,color=scheme.primary,fontWeight=FontWeight.SemiBold)
+           Text(if(unlimited) "∞" else "${(progress*100).toInt()}%",fontSize=12.sp,color=scheme.primary,fontWeight=FontWeight.SemiBold)
           }
          }
          Spacer(Modifier.height(14.dp))
-         Text(if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
+         Text(if(unlimited) { if(language=="fa") "بدون محدودیت" else if(language=="ar") "بلا حدود" else "No limit" } else if(language=="fa") "هدف $target مرتبه" else if(language=="ar") "الهدف $target" else "Target: $target",color=scheme.onSurface.copy(alpha=.65f),fontSize=12.sp)
          Spacer(Modifier.height(18.dp))
          Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
           OutlinedButton(onClick={count=(count-1).coerceAtLeast(0);prefs.edit().putInt("count",count).apply()},modifier=Modifier.size(48.dp),contentPadding=PaddingValues(0.dp)) { Text("−",fontSize=22.sp) }
@@ -136,7 +140,7 @@ class MainActivity : ComponentActivity() {
           Column(Modifier.fillMaxWidth().padding(18.dp)) {
            Row(verticalAlignment=Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-             Text(if(language=="en") item.en else item.fa,fontWeight=FontWeight.Bold,fontSize=16.sp)
+             Text(if(language=="en") item.en else if(language=="ar") item.ar else item.fa,fontWeight=FontWeight.Bold,fontSize=16.sp)
              Text(if(language=="en") "Suggested count: ${item.target}" else if(language=="ar") "العدد المقترح: ${item.target}" else "تعداد پیشنهادی: ${item.target}",fontSize=11.sp,color=scheme.onSurface.copy(alpha=.55f))
             }
             if(item.id==selectedId) Icon(Icons.Rounded.Check,contentDescription="Selected",tint=scheme.primary)
@@ -144,7 +148,7 @@ class MainActivity : ComponentActivity() {
            Spacer(Modifier.height(14.dp))
            Text(item.arabic,fontSize=23.sp,lineHeight=40.sp,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
            Spacer(Modifier.height(8.dp))
-           Text(if(language=="en") item.meaningEn else item.meaningFa,fontSize=12.sp,color=scheme.onSurface.copy(alpha=.68f),lineHeight=20.sp)
+           Text(if(language=="en") item.meaningEn else if(language=="ar") item.meaningAr else item.meaningFa,fontSize=12.sp,color=scheme.onSurface.copy(alpha=.68f),lineHeight=20.sp)
           }
          }
         }
@@ -166,9 +170,14 @@ class MainActivity : ComponentActivity() {
        }
       }
       Text(if(language=="en") "Target count" else if(language=="ar") "العدد المستهدف" else "هدف شمارش")
-      Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-       listOf(33,100,500).forEach { value -> FilterChip(selected=target==value,onClick={target=value;prefs.edit().putInt("target",target).apply()},label={Text(value.toString())}) }
+      Row(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalAlignment=Alignment.CenterVertically) {
+       listOf(33,100,500).forEach { value -> FilterChip(selected=!unlimited&&target==value,onClick={target=value;unlimited=false;customTargetText=value.toString();prefs.edit().putInt("target",target).putBoolean("unlimited",false).apply()},label={Text(value.toString())}) }
+       FilterChip(selected=unlimited,onClick={unlimited=true;prefs.edit().putBoolean("unlimited",true).apply()},label={Text(if(language=="fa") "نامحدود" else if(language=="ar") "بلا حدود" else "Unlimited")})
       }
+      OutlinedTextField(value=customTargetText,onValueChange={customTargetText=it.filter{c->c.isDigit()}.take(7)},label={Text(if(language=="fa") "هدف دلخواه" else if(language=="ar") "هدف مخصص" else "Custom target")},singleLine=true)
+      TextButton(onClick={
+       customTargetText.toIntOrNull()?.takeIf{it>0}?.let { target=it;unlimited=false;prefs.edit().putInt("target",target).putBoolean("unlimited",false).apply() }
+      }) { Text(if(language=="fa") "ثبت هدف دلخواه" else if(language=="ar") "حفظ الهدف" else "Save custom target") }
      }
     },confirmButton={TextButton(onClick={showSettings=false}){Text(if(language=="en") "Done" else if(language=="ar") "تم" else "بستن")}})
    }

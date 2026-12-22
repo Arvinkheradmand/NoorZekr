@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: noorzekr-flutter-migration
@@ -16,12 +16,19 @@ jobs:
   android:
     name: Analyze, test and build Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - name: Checkout NoorZekr
-        uses: actions/checkout@v4
-        with:
-          ref: feature/flutter-iqra-foundation
+      - name: Download this NoorZekr revision (SHA-256 repository compatible)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE"
+          curl --fail --location --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
+            --output /tmp/noorzekr.tar.gz
+          tar -xzf /tmp/noorzekr.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
 
       - name: Checkout pinned IQRA source
         uses: actions/checkout@v4
@@ -30,19 +37,13 @@ jobs:
           ref: 4cc11f4d9befab7cde694dfb7e9b44f96257ca34
           path: upstream/IQRA
 
-      - name: Vendor pinned IQRA source into NoorZekr
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Prepare vendored build source
         run: |
           mkdir -p vendor/IQRA
           rsync -a --delete --exclude='.git' --exclude='build/' upstream/IQRA/ vendor/IQRA/
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vendor/IQRA
-          if ! git diff --cached --quiet; then
-            git commit -m "Vendor IQRA source at 4cc11f4d9befab7cde694dfb7e9b44f96257ca34"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          test -f vendor/IQRA/iqra_app/pubspec.yaml
+          test -f vendor/IQRA/LICENSE
+          python3 scripts/brand_iqra.py
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -55,9 +56,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Apply NoorZekr Android identity
-        run: python3 scripts/brand_iqra.py
 
       - name: Resolve Flutter dependencies
         working-directory: vendor/IQRA/iqra_app

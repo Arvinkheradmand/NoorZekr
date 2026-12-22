@@ -120,7 +120,7 @@ class AdhanService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val stop = PendingIntent.getService(this, 1, Intent(this, AdhanService::class.java).setAction("STOP"), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val live = NotificationCompat.Builder(this, "adhan_live")
-            .setSmallIcon(R.drawable.ic_stat_adhan).setContentTitle(title).setContentText(body)
+            .setSmallIcon(resources.getIdentifier("ic_stat_adhan", "drawable", packageName)).setContentTitle(title).setContentText(body)
             .setCategory(NotificationCompat.CATEGORY_ALARM).setPriority(NotificationCompat.PRIORITY_MAX)
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
             .addAction(0, "Stop", stop).build()
@@ -128,7 +128,7 @@ class AdhanService : Service() {
 
         // the notice that stays in the tray afterwards
         val keep = NotificationCompat.Builder(this, "adhan_note")
-            .setSmallIcon(R.drawable.ic_stat_adhan).setContentTitle(title).setContentText(body)
+            .setSmallIcon(resources.getIdentifier("ic_stat_adhan", "drawable", packageName)).setContentTitle(title).setContentText(body)
             .setContentIntent(open).setAutoCancel(true).build()
         (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(7100 + id, keep)
 
@@ -149,7 +149,7 @@ class AdhanService : Service() {
                     setDataSource(custom)
                 } else {
                     var res = resources.getIdentifier("adhan_${if (n in 1..5) n else 1}", "raw", packageName)
-                    if (res == 0) res = R.raw.adhan_1
+                    if (res == 0) res = resources.getIdentifier("adhan_1", "raw", packageName)
                     val afd = resources.openRawResourceFd(res)
                     setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                     afd.close()

@@ -55,7 +55,7 @@ class QuranRepository private constructor(context: Context) {
         require(english.size == 6236) { "English translation must contain 6,236 verses" }
         require(pageStarts.size == 604) { "Madinah metadata must contain 604 page boundaries" }
         require(juzStarts.size == 30) { "Quran metadata must contain 30 juz boundaries" }
-        require(hizbStarts.isNotEmpty()) { "Quran metadata must contain hizb boundaries" }
+        require(hizbStarts.size == 60) { "Quran metadata must contain 60 hizb boundaries" }
     }
 
     private fun readAsset(name: String): String =
@@ -111,7 +111,7 @@ class QuranRepository private constructor(context: Context) {
                                 when (group) {
                                     "pages" -> pageStarts[key] = index
                                     "juzs" -> juzStarts[key] = index
-                                    "hizbs" -> hizbStarts[key] = index
+                                    "hizbs" -> if (tag == "quarter" && (index - 1) % 4 == 0) hizbStarts[key] = (index + 3) / 4
                                 }
                             }
                         }

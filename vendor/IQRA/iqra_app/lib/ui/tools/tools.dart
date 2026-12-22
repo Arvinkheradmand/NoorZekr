@@ -232,7 +232,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final stage = sequence.isEmpty ? 0 : store.dhikrStage.clamp(0, sequence.length - 1);
     final target = sequence.isEmpty ? store.tasbihTarget : sequence[stage].$2;
     final arabic = sequence.isEmpty ? selected.arabic : sequence[stage].$1;
-    final progress = target <= 0 ? 0.0 : (store.tasbihCount / target).clamp(0.0, 1.0);
+    final progress = target <= 0 ? 0.0 : (store.tasbihCount / target).clamp(0.0, 1.0).toDouble();
 
     return LargePage(
       title: _t('Tasbih', 'ذکرشمار', 'المسبحة'),

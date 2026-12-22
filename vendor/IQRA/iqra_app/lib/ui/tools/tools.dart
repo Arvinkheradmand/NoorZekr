@@ -20,6 +20,8 @@ import 'qibla_screen.dart';
 
 void _open(BuildContext context, Widget w) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
 
+double tasbihCounterDiameter(double viewportWidth) => (viewportWidth - 56).clamp(120.0, 248.0).toDouble();
+
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
 
@@ -233,7 +235,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final target = sequence.isEmpty ? store.tasbihTarget : sequence[stage].$2;
     final arabic = sequence.isEmpty ? selected.arabic : sequence[stage].$1;
     final progress = target <= 0 ? 0.0 : (store.tasbihCount / target).clamp(0.0, 1.0).toDouble();
-    final counterSize = (MediaQuery.sizeOf(context).width - 56).clamp(180.0, 248.0).toDouble();
+    final counterSize = tasbihCounterDiameter(MediaQuery.sizeOf(context).width);
 
     return LargePage(
       title: _t('Tasbih', 'ذکرشمار', 'المسبحة'),

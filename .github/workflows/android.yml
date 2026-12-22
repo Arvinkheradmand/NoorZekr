@@ -1,7 +1,8 @@
 name: Android CI
+
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feature/quran-reader ]
   workflow_dispatch:
 
 permissions:
@@ -11,16 +12,14 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Download repository archive
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          curl --fail --location --silent --show-error \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/refs/heads/main" \
-            -o source.tar.gz
-          mkdir source
-          tar -xzf source.tar.gz --strip-components=1 -C source
+      - name: Check out the selected revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate bundled Quran corpus
+        run: python scripts/validate_quran_data.py
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -31,15 +30,13 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Unit tests
-        working-directory: source
         run: gradle :app:testDebugUnitTest
       - name: Build APK
-        working-directory: source
         run: gradle :app:assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NoorZekr-debug-apk
-          path: source/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

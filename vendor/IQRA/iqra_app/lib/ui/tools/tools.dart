@@ -77,59 +77,275 @@ class ToolsScreen extends StatelessWidget {
 
 // ---------------------------------------------------------------- Tasbih and dhikr library
 class _Dhikr {
-  const _Dhikr(this.id,this.ar,this.fa,this.en,this.mf,this.me,{this.ma='',this.target=100,this.sequence=const []});
-  final String id,ar,fa,en,mf,me,ma;
-  final int target;
-  final List<(String,int)> sequence;
-  static const defaults=[
-    _Dhikr('salawat','اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ','صلوات','Salawat','خدایا بر محمد و خاندان محمد درود فرست','O Allah, bless Muhammad and the family of Muhammad'),
-    _Dhikr('istighfar','أَسْتَغْفِرُ اللَّهَ رَبِّي وَأَتُوبُ إِلَيْهِ','استغفار','Istighfar','از خداوند آمرزش می‌خواهم و به سوی او بازمی‌گردم','I seek forgiveness from Allah and repent to Him'),
-    _Dhikr('subhanallah','سُبْحَانَ اللَّهِ','سبحان‌الله','SubhanAllah','خداوند پاک و منزّه است','Glory be to Allah',target:33),
-    _Dhikr('alhamdulillah','الْحَمْدُ لِلَّهِ','الحمدلله','Alhamdulillah','همه ستایش‌ها مخصوص خداوند است','All praise is for Allah',target:33),
-    _Dhikr('allahuakbar','اللَّهُ أَكْبَرُ','الله‌اکبر','Allahu Akbar','خداوند بزرگ‌تر است','Allah is the Greatest',target:34),
-    _Dhikr('hasbunallah','حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ','حسبنا الله','HasbunAllah','خدا ما را کافی است و او بهترین کارساز است','Allah is sufficient for us'),
-    _Dhikr('la_ilaha','لَا إِلَٰهَ إِلَّا اللَّهُ','لا اله الا الله','La ilaha illa Allah','معبودی جز خداوند نیست','There is no deity except Allah'),
-    _Dhikr('ayat_kursi','اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ','آیت‌الکرسی','Ayat al-Kursi','خداوندی جز او نیست؛ زنده و برپادارنده است','Allah, there is no deity except Him',target:1),
-    _Dhikr('tasbih_fatima','اللَّهُ أَكْبَرُ • الْحَمْدُ لِلَّهِ • سُبْحَانَ اللَّهِ','تسبیحات حضرت زهرا (س)','Tasbih of Fatimah','۳۴ الله‌اکبر، ۳۳ الحمدلله و ۳۳ سبحان‌الله','34 Allahu Akbar, 33 Alhamdulillah, 33 SubhanAllah',target:100,sequence:[('اللَّهُ أَكْبَرُ',34),('الْحَمْدُ لِلَّهِ',33),('سُبْحَانَ اللَّهِ',33)]),
-    _Dhikr('tasbihat_ali','سُبْحَانَ اللَّهِ • الْحَمْدُ لِلَّهِ • اللَّهُ أَكْبَرُ • لَا إِلَٰهَ إِلَّا اللَّهُ','تسبیحات امیرالمؤمنین (ع)','Tasbihat of Imam Ali','پس از هر نماز واجب: ۱۰ سبحان‌الله، ۱۰ الحمدلله، ۱۰ الله‌اکبر و ۱۰ لا اله الا الله؛ در مجموع ۴۰ ذکر.','After each obligatory prayer: 10 SubhanAllah, 10 Alhamdulillah, 10 Allahu Akbar and 10 La ilaha illa Allah; 40 total.',target:40,sequence:[('سُبْحَانَ اللَّهِ',10),('الْحَمْدُ لِلَّهِ',10),('اللَّهُ أَكْبَرُ',10),('لَا إِلَٰهَ إِلَّا اللَّهُ',10)]),
+  const _Dhikr(this.id, this.arabic, this.fa, this.en, this.meaningFa, this.meaningEn,
+      {this.meaningAr = '', this.sequence = const []});
+  final String id, arabic, fa, en, meaningFa, meaningEn, meaningAr;
+  final List<(String, int)> sequence;
+
+  static const defaults = <_Dhikr>[
+    _Dhikr('salawat', 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ', 'صلوات', 'Salawat', 'خدایا بر محمد و خاندان محمد درود فرست', 'O Allah, bless Muhammad and the family of Muhammad'),
+    _Dhikr('istighfar', 'أَسْتَغْفِرُ اللَّهَ رَبِّي وَأَتُوبُ إِلَيْهِ', 'استغفار', 'Istighfar', 'از خداوند آمرزش می‌خواهم و به سوی او بازمی‌گردم', 'I seek forgiveness from Allah and repent to Him'),
+    _Dhikr('subhanallah', 'سُبْحَانَ اللَّهِ', 'سبحان‌الله', 'SubhanAllah', 'خداوند پاک و منزّه است', 'Glory be to Allah'),
+    _Dhikr('alhamdulillah', 'الْحَمْدُ لِلَّهِ', 'الحمدلله', 'Alhamdulillah', 'همه ستایش‌ها مخصوص خداوند است', 'All praise is for Allah'),
+    _Dhikr('allahuakbar', 'اللَّهُ أَكْبَرُ', 'الله‌اکبر', 'Allahu Akbar', 'خداوند بزرگ‌تر است', 'Allah is the Greatest'),
+    _Dhikr('hasbunallah', 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', 'حسبنا الله', 'HasbunAllah', 'خدا ما را کافی است و او بهترین کارساز است', 'Allah is sufficient for us'),
+    _Dhikr('la_ilaha', 'لَا إِلَٰهَ إِلَّا اللَّهُ', 'لا اله الا الله', 'La ilaha illa Allah', 'معبودی جز خداوند نیست', 'There is no deity except Allah'),
+    _Dhikr('ayat_kursi', 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ', 'آیت‌الکرسی', 'Ayat al-Kursi', 'خداوندی جز او نیست؛ زنده و برپادارنده است', 'Allah, there is no deity except Him'),
+    _Dhikr('tasbih_fatima', 'اللَّهُ أَكْبَرُ • الْحَمْدُ لِلَّهِ • سُبْحَانَ اللَّهِ', 'تسبیحات حضرت زهرا (س)', 'Tasbih of Fatimah', '۳۴ الله‌اکبر، ۳۳ الحمدلله و ۳۳ سبحان‌الله', '34 Allahu Akbar, 33 Alhamdulillah, 33 SubhanAllah', sequence: [('اللَّهُ أَكْبَرُ', 34), ('الْحَمْدُ لِلَّهِ', 33), ('سُبْحَانَ اللَّهِ', 33)]),
+    _Dhikr('tasbihat_ali', 'سُبْحَانَ اللَّهِ • الْحَمْدُ لِلَّهِ • اللَّهُ أَكْبَرُ • لَا إِلَٰهَ إِلَّا اللَّهُ', 'تسبیحات امیرالمؤمنین (ع)', 'Tasbihat of Imam Ali', 'پس از هر نماز واجب: ۱۰ سبحان‌الله، ۱۰ الحمدلله، ۱۰ الله‌اکبر و ۱۰ لا اله الا الله؛ در مجموع ۴۰ ذکر.', 'After each obligatory prayer: 10 SubhanAllah, 10 Alhamdulillah, 10 Allahu Akbar and 10 La ilaha illa Allah; 40 total.', sequence: [('سُبْحَانَ اللَّهِ', 10), ('الْحَمْدُ لِلَّهِ', 10), ('اللَّهُ أَكْبَرُ', 10), ('لَا إِلَٰهَ إِلَّا اللَّهُ', 10)]),
   ];
 }
+
 class TasbihScreen extends StatefulWidget {
- const TasbihScreen({super.key});
- @override State<TasbihScreen> createState()=>_TasbihScreenState();
-}
-class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderStateMixin {
- late final AnimationController _pulse=AnimationController(vsync:this,duration:const Duration(milliseconds:160));
- late String _id=context.read<AppStore>().uiStr('dhikrSelected')??'subhanallah';
- String t(String en,String fa,String ar){final l=context.read<AppStore>().languageCode;return l=='fa'?fa:l=='ar'?ar:en;}
- @override void dispose(){_pulse.dispose();super.dispose();}
- List<Map<String,dynamic>> get custom=>context.read<AppStore>().customDhikr;
- List<_Dhikr> get items=>[..._Dhikr.defaults,...custom.map((j)=>_Dhikr(j['id'] as String,j['arabic'] as String,j['fa'] as String,j['en'] as String,j['meaningFa'] as String? ?? '',j['meaningEn'] as String? ?? '',ma:j['meaningAr'] as String? ?? ''))];
- void choose(AppStore s,_Dhikr d){setState(()=>_id=d.id);s.setUiStr('dhikrSelected',d.id);s.tasbihCount=0;s.dhikrStage=0;}
- void tap(AppStore s,_Dhikr d){HapticFeedback.lightImpact();if(d.sequence.isEmpty){s.tasbihTap();}else{final i=s.dhikrStage.clamp(0,d.sequence.length-1),goal=d.sequence[i].$2,n=s.tasbihCount+1;s.tasbihTotal++;if(n>=goal){s.tasbihCount=0;s.dhikrStage=(i+1)%d.sequence.length;HapticFeedback.heavyImpact();}else{s.tasbihCount=n;}}_pulse.forward(from:0);}
- Future<void> edit(AppStore s,{Map<String,dynamic>? old})async{
-  final fa=TextEditingController(text:old?['fa']??''),en=TextEditingController(text:old?['en']??''),ar=TextEditingController(text:old?['arabic']??''),mf=TextEditingController(text:old?['meaningFa']??''),me=TextEditingController(text:old?['meaningEn']??''),ma=TextEditingController(text:old?['meaningAr']??'');
-  final key=GlobalKey<FormState>();
-  final ok=await showDialog<bool>(context:context,builder:(x)=>AlertDialog(title:Text(t(old==null?'Add dhikr':'Edit dhikr',old==null?'افزودن ذکر':'ویرایش ذکر',old==null?'إضافة ذكر':'تعديل الذكر')),content:Form(key:key,child:SizedBox(width:420,child:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[for(final e in [(fa,t('Persian name','نام فارسی','الاسم الفارسي')),(en, 'English name'),(ar,t('Arabic text','متن عربی','النص العربي')),(mf,t('Persian meaning','معنی فارسی','المعنى الفارسي')),(me,'English meaning'),(ma,t('Arabic meaning','معنی عربی','المعنى العربي'))])Padding(padding:const EdgeInsets.only(bottom:9),child:TextFormField(controller:e.$1,decoration:InputDecoration(labelText:e.$2,border:const OutlineInputBorder()),validator:(v)=>v==null||v.trim().isEmpty?t('Required','ضروری','مطلوب'):null,maxLines:2))])))),actions:[TextButton(onPressed:()=>Navigator.pop(x,false),child:Text(t('Cancel','انصراف','إلغاء'))),FilledButton(onPressed:()=>Navigator.pop(x,key.currentState!.validate()),child:Text(t('Save','ذخیره','حفظ')))]));
-  if(ok==true){final all=s.customDhikr,id=old?['id']??'custom_${DateTime.now().microsecondsSinceEpoch}',data={'id':id,'fa':fa.text.trim(),'en':en.text.trim(),'arabic':ar.text.trim(),'meaningFa':mf.text.trim(),'meaningEn':me.text.trim(),'meaningAr':ma.text.trim()};if(old==null)all.add(data);else{final i=all.indexWhere((e)=>e['id']==id);if(i>=0)all[i]=data;}s.customDhikr=all;if(old==null)choose(s,_Dhikr(id,ar.text,fa.text,en.text,mf.text,me.text,ma:ma.text));}
-  for(final c in [fa,en,ar,mf,me,ma]){c.dispose();}
- }
- @override Widget build(BuildContext context){
-  final s=context.watch<AppStore>(),c=context.c,all=items,d=all.firstWhere((x)=>x.id==_id,orElse:()=>all.first),seq=d.sequence,stage=seq.isEmpty?0:s.dhikrStage.clamp(0,seq.length-1),goal=seq.isEmpty?s.tasbihTarget:seq[stage].$2,arabic=seq.isEmpty?d.ar:seq[stage].$1;
-  return LargePage(title:t('Tasbih','ذکرشمار','المسبحة'),subtitle:'${s.tasbihTotal} ${t('total counted','ذکر ثبت‌شده','إجمالي الأذكار')}',maxWidth:680,slivers:[SliverToBoxAdapter(child:Padding(padding:const EdgeInsets.fromLTRB(20,8,20,0),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-   Row(children:[Expanded(child:Text(t('Dhikr library','کتابخانه اذکار','مكتبة الأذكار'),style:const TextStyle(fontWeight:FontWeight.w800,fontSize:17))),IconButton(onPressed:()=>edit(s),icon:const Icon(Icons.add_circle_outline),tooltip:t('Add dhikr','افزودن ذکر','إضافة ذكر'))]),
-   SizedBox(height:52,child:ListView(scrollDirection:Axis.horizontal,children:[for(final x in all)Padding(padding:const EdgeInsetsDirectional.only(end:8),child:Pill(s.languageCode=='fa'?x.fa:s.languageCode=='ar'?x.fa:x.en,selected:x.id==d.id,onTap:()=>choose(s,x)))])),
-   const SizedBox(height:12),Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:c.surface,borderRadius:BorderRadius.circular(16)),child:Column(children:[Directionality(textDirection:TextDirection.rtl,child:Text(arabic,textAlign:TextAlign.center,style:TextStyle(fontFamily:kArabicFont,fontSize:30,color:c.text,height:1.7))),const SizedBox(height:8),Text(s.languageCode=='fa'?d.mf:s.languageCode=='ar'?d.ma:d.me,textAlign:TextAlign.center,style:TextStyle(color:c.textSecondary,height:1.5)),if(seq.isNotEmpty)Text('${t('Step','مرحله','المرحلة')} ${stage+1}/${seq.length}',style:TextStyle(color:c.accent,fontWeight:FontWeight.w700))])),
-   const SizedBox(height:22),Center(child:GestureDetector(onTap:()=>tap(s,d),child:AnimatedBuilder(animation:_pulse,builder:(_,__)=>Transform.scale(scale:1-0.035*math.sin(_pulse.value*math.pi),child:SizedBox(width:260,height:260,child:Stack(alignment:Alignment.center,children:[SizedBox.expand(child:CircularProgressIndicator(value:goal==0?0:s.tasbihCount/goal,strokeWidth:13,strokeCap:StrokeCap.round,backgroundColor:c.surface,color:c.accent)),Container(width:216,height:216,decoration:BoxDecoration(shape:BoxShape.circle,color:c.surface,boxShadow:[BoxShadow(color:c.accent.withValues(alpha:.22),blurRadius:28,offset:const Offset(0,10))]),alignment:Alignment.center,child:Column(mainAxisSize:MainAxisSize.min,children:[Text('${s.tasbihCount}',style:const TextStyle(fontSize:76,fontWeight:FontWeight.w800)),Text(goal==0?t('No limit','نامحدود','بلا حد'):'${t('of','از','من')} $goal',style:TextStyle(color:c.textSecondary))]))])))))),
-   const SizedBox(height:18),if(seq.isEmpty)Wrap(alignment:WrapAlignment.center,spacing:8,children:[for(final n in const [33,100,500,0])Pill(n==0?t('No limit','نامحدود','بلا حد'):'$n',selected:s.tasbihTarget==n,onTap:(){s.tasbihTarget=n;s.tasbihCount=0;})]),
-   Row(mainAxisAlignment:MainAxisAlignment.center,children:[TextButton.icon(onPressed:(){s.tasbihCount=0;s.dhikrStage=0;},icon:const Icon(Icons.restart_alt),label:Text(t('Reset','بازنشانی','إعادة ضبط'))),if(!d.id.startsWith('custom_')&& !d.id.startsWith('user_')==false)const SizedBox.shrink(),if(d.id.startsWith('custom_'))TextButton.icon(onPressed:()=>edit(s,old:custom.firstWhere((x)=>x['id']==d.id)),icon:const Icon(Icons.edit_outlined),label:Text(t('Edit','ویرایش','تعديل'))),if(d.id.startsWith('custom_'))IconButton(onPressed:(){final a=custom..removeWhere((x)=>x['id']==d.id);s.customDhikr=a;choose(s,_Dhikr.defaults.first);},icon:const Icon(Icons.delete_outline))]),
-   if(d.id=='tasbihat_ali')Text(t('After each obligatory prayer · 4 phrases × 10 = 40','پس از هر نماز واجب · چهار ذکر، هرکدام ۱۰ مرتبه، در مجموع ۴۰ مرتبه','بعد كل صلاة واجبة · أربعة أذكار × ١٠ = ٤٠'),textAlign:TextAlign.center,style:TextStyle(color:c.textSecondary,fontSize:12.5)),
-   const SizedBox(height:24),
-  ]))))]);
- }
+  const TasbihScreen({super.key});
+  @override
+  State<TasbihScreen> createState() => _TasbihScreenState();
 }
 
-// ---------------------------------------------------------------- Calendar// ---------------------------------------------------------------- Calendar
+class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 150));
+  late String _selected = context.read<AppStore>().uiStr('dhikrSelected') ?? 'subhanallah';
+
+  String _t(String en, String fa, String ar) {
+    final language = context.read<AppStore>().languageCode;
+    return language == 'fa' ? fa : language == 'ar' ? ar : en;
+  }
+
+  List<Map<String, dynamic>> get _custom => context.read<AppStore>().customDhikr;
+  List<_Dhikr> _items() => [
+    ..._Dhikr.defaults,
+    for (final item in _custom)
+      _Dhikr(item['id'] as String, item['arabic'] as String, item['fa'] as String,
+        item['en'] as String, item['meaningFa'] as String? ?? '',
+        item['meaningEn'] as String? ?? '', meaningAr: item['meaningAr'] as String? ?? ''),
+  ];
+
+  void _select(AppStore store, _Dhikr dhikr) {
+    setState(() => _selected = dhikr.id);
+    store.setUiStr('dhikrSelected', dhikr.id);
+    store.tasbihCount = 0;
+    store.dhikrStage = 0;
+  }
+
+  void _increment(AppStore store, _Dhikr dhikr) {
+    HapticFeedback.selectionClick();
+    if (dhikr.sequence.isEmpty) {
+      store.tasbihTap();
+    } else {
+      final stage = store.dhikrStage.clamp(0, dhikr.sequence.length - 1);
+      final target = dhikr.sequence[stage].$2;
+      store.tasbihTotal = store.tasbihTotal + 1;
+      if (store.tasbihCount + 1 >= target) {
+        store.tasbihCount = 0;
+        store.dhikrStage = (stage + 1) % dhikr.sequence.length;
+        HapticFeedback.heavyImpact();
+      } else {
+        store.tasbihCount = store.tasbihCount + 1;
+      }
+    }
+    _pulse.forward(from: 0);
+  }
+
+  Future<void> _edit(AppStore store, {Map<String, dynamic>? existing}) async {
+    final fields = <String, TextEditingController>{
+      'fa': TextEditingController(text: existing?['fa'] as String? ?? ''),
+      'en': TextEditingController(text: existing?['en'] as String? ?? ''),
+      'arabic': TextEditingController(text: existing?['arabic'] as String? ?? ''),
+      'meaningFa': TextEditingController(text: existing?['meaningFa'] as String? ?? ''),
+      'meaningEn': TextEditingController(text: existing?['meaningEn'] as String? ?? ''),
+      'meaningAr': TextEditingController(text: existing?['meaningAr'] as String? ?? ''),
+    };
+    final formKey = GlobalKey<FormState>();
+    final labels = <String, String>{
+      'fa': _t('Persian name', 'نام فارسی', 'الاسم الفارسي'),
+      'en': 'English name',
+      'arabic': _t('Arabic text', 'متن عربی', 'النص العربي'),
+      'meaningFa': _t('Persian meaning', 'معنی فارسی', 'المعنى الفارسي'),
+      'meaningEn': 'English meaning',
+      'meaningAr': _t('Arabic meaning', 'معنی عربی', 'المعنى العربي'),
+    };
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(_t(existing == null ? 'Add dhikr' : 'Edit dhikr', existing == null ? 'افزودن ذکر' : 'ویرایش ذکر', existing == null ? 'إضافة ذكر' : 'تعديل الذكر')),
+        content: Form(
+          key: formKey,
+          child: SizedBox(
+            width: 420,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final entry in fields.entries)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: TextFormField(
+                        controller: entry.value,
+                        maxLines: entry.key == 'arabic' || entry.key.startsWith('meaning') ? 3 : 1,
+                        textDirection: entry.key == 'arabic' || entry.key == 'meaningAr' ? TextDirection.rtl : null,
+                        decoration: InputDecoration(labelText: labels[entry.key], border: const OutlineInputBorder()),
+                        validator: (value) => value == null || value.trim().isEmpty ? _t('Required', 'تکمیل این بخش ضروری است', 'هذا الحقل مطلوب') : null,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(_t('Cancel', 'انصراف', 'إلغاء'))),
+          FilledButton(onPressed: () => Navigator.pop(dialogContext, formKey.currentState?.validate() ?? false), child: Text(_t('Save', 'ذخیره', 'حفظ'))),
+        ],
+      ),
+    );
+    if (saved == true) {
+      final all = store.customDhikr;
+      final id = existing?['id'] as String? ?? 'custom_${DateTime.now().microsecondsSinceEpoch}';
+      final data = <String, dynamic>{'id': id, for (final entry in fields.entries) entry.key: entry.value.text.trim()};
+      if (existing == null) {
+        all.add(data);
+      } else {
+        final index = all.indexWhere((item) => item['id'] == id);
+        if (index >= 0) all[index] = data;
+      }
+      store.customDhikr = all;
+      if (existing == null) _select(store, _Dhikr(id, data['arabic'] as String, data['fa'] as String, data['en'] as String, data['meaningFa'] as String, data['meaningEn'] as String, meaningAr: data['meaningAr'] as String));
+    }
+    for (final controller in fields.values) {
+      controller.dispose();
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final store = context.watch<AppStore>();
+    final colors = context.c;
+    final items = _items();
+    final selected = items.firstWhere((item) => item.id == _selected, orElse: () => _Dhikr.defaults[2]);
+    final sequence = selected.sequence;
+    final stage = sequence.isEmpty ? 0 : store.dhikrStage.clamp(0, sequence.length - 1);
+    final target = sequence.isEmpty ? store.tasbihTarget : sequence[stage].$2;
+    final arabic = sequence.isEmpty ? selected.arabic : sequence[stage].$1;
+    final progress = target <= 0 ? 0.0 : (store.tasbihCount / target).clamp(0.0, 1.0);
+
+    return LargePage(
+      title: _t('Tasbih', 'ذکرشمار', 'المسبحة'),
+      subtitle: '${store.tasbihTotal} ${_t('total counted', 'ذکر ثبت‌شده', 'إجمالي الأذكار')}',
+      maxWidth: 680,
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: Text(_t('Dhikr library', 'کتابخانه اذکار', 'مكتبة الأذكار'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
+                    IconButton(tooltip: _t('Add custom dhikr', 'افزودن ذکر دلخواه', 'إضافة ذكر مخصص'), onPressed: () => _edit(store), icon: const Icon(Icons.add_circle_outline_rounded)),
+                  ],
+                ),
+                SizedBox(
+                  height: 48,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      for (final item in items)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 8),
+                          child: Pill(store.languageCode == 'fa' ? item.fa : store.languageCode == 'ar' ? item.fa : item.en, selected: item.id == selected.id, onTap: () => _select(store, item)),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(18)),
+                  child: Column(
+                    children: [
+                      Directionality(textDirection: TextDirection.rtl, child: Text(arabic, textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 29, color: colors.text, height: 1.7))),
+                      const SizedBox(height: 8),
+                      Text(store.languageCode == 'fa' ? selected.meaningFa : store.languageCode == 'ar' ? selected.meaningAr : selected.meaningEn, textAlign: TextAlign.center, style: TextStyle(color: colors.textSecondary, height: 1.5)),
+                      if (sequence.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text('${_t('Step', 'مرحله', 'المرحلة')} ${stage + 1} / ${sequence.length}', style: TextStyle(color: colors.accent, fontWeight: FontWeight.w700))),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 22),
+                Center(
+                  child: GestureDetector(
+                    onTap: () => _increment(store, selected),
+                    child: AnimatedBuilder(
+                      animation: _pulse,
+                      builder: (context, child) => Transform.scale(
+                        scale: 1 - 0.025 * math.sin(_pulse.value * math.pi),
+                        child: SizedBox(
+                          width: 248,
+                          height: 248,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 12, strokeCap: StrokeCap.round, backgroundColor: colors.surface, color: colors.accent)),
+                              Container(
+                                width: 204,
+                                height: 204,
+                                decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface, boxShadow: [BoxShadow(color: colors.accent.withValues(alpha: 0.18), blurRadius: 24, offset: const Offset(0, 8))]),
+                                alignment: Alignment.center,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text('${store.tasbihCount}', style: const TextStyle(fontSize: 70, fontWeight: FontWeight.w800)),
+                                    Text(target == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '${_t('of', 'از', 'من')} $target', style: TextStyle(color: colors.textSecondary)),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                if (sequence.isEmpty)
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final value in const [33, 100, 500, 0])
+                        Pill(value == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '$value', selected: store.tasbihTarget == value, onTap: () { store.tasbihTarget = value; store.tasbihCount = 0; }),
+                    ],
+                  ),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    TextButton.icon(onPressed: () { store.tasbihCount = 0; store.dhikrStage = 0; }, icon: const Icon(Icons.restart_alt_rounded), label: Text(_t('Reset', 'بازنشانی', 'إعادة ضبط'))),
+                    if (selected.id.startsWith('custom_'))
+                      TextButton.icon(onPressed: () => _edit(store, existing: _custom.firstWhere((item) => item['id'] == selected.id)), icon: const Icon(Icons.edit_outlined), label: Text(_t('Edit', 'ویرایش', 'تعديل'))),
+                    if (selected.id.startsWith('custom_'))
+                      IconButton(tooltip: _t('Delete', 'حذف', 'حذف'), onPressed: () { final all = store.customDhikr..removeWhere((item) => item['id'] == selected.id); store.customDhikr = all; _select(store, _Dhikr.defaults[2]); }, icon: const Icon(Icons.delete_outline_rounded)),
+                  ],
+                ),
+                if (selected.id == 'tasbihat_ali')
+                  Text(_t('After each obligatory prayer · 4 phrases × 10 = 40', 'پس از هر نماز واجب · چهار ذکر، هرکدام ۱۰ مرتبه، در مجموع ۴۰ مرتبه', 'بعد كل صلاة واجبة · أربعة أذكار × ١٠ = ٤٠'), textAlign: TextAlign.center, style: TextStyle(color: colors.textSecondary, fontSize: 12.5)),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Calendar
+// ---------------------------------------------------------------- Calendar
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
 

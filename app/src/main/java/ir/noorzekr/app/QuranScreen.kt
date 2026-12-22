@@ -401,7 +401,12 @@ fun QuranScreen(
                             trailingContent = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     TextButton(onClick = {
-                                        savePosition(mark.surah, mark.ayah, mark.page)
+                                        if (mark.isPage) {
+                                            val first = repository?.page(mark.page)?.firstOrNull()
+                                            if (first != null) savePosition(first.surah, first.ayah, mark.page)
+                                        } else {
+                                            savePosition(mark.surah, mark.ayah, mark.page)
+                                        }
                                         showBookmarks = false
                                     }) { Text(if (language == "en") "Open" else "بازکردن") }
                                     TextButton(onClick = {

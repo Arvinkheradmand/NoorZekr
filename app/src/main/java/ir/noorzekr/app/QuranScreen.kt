@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
@@ -240,6 +241,7 @@ fun QuranScreen(
                                     }
                                 }
                                 Spacer(Modifier.height(8.dp))
+                                SelectionContainer {
                                 Text(
                                     verse.arabic,
                                     modifier = Modifier.fillMaxWidth(),
@@ -251,10 +253,12 @@ fun QuranScreen(
                                     ),
                                     textAlign = TextAlign.Right
                                 )
+                                }
                                 if (language != "ar") {
                                     val translation = if (language == "fa") verse.persian else verse.english
                                     if (!translation.isNullOrBlank()) {
                                         Spacer(Modifier.height(10.dp))
+                                        SelectionContainer {
                                         Text(
                                             translation,
                                             modifier = Modifier.fillMaxWidth(),
@@ -267,6 +271,7 @@ fun QuranScreen(
                                             textAlign = if (language == "fa") TextAlign.Right else TextAlign.Left,
                                             color = scheme.onSurface.copy(alpha = .82f)
                                         )
+                                        }
                                     }
                                 }
                                 LaunchedEffect(verse.key) {

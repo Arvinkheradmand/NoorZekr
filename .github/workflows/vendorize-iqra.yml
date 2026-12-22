@@ -97,7 +97,7 @@ jobs:
               raise RuntimeError(f"GitHub API retries exhausted: {method} {url}")
 
           def git_blob_sha(data):
-              header = b"blob " + str(len(data)).encode("ascii") + b"\\0"
+              header = b"blob " + str(len(data)).encode("ascii") + b"\0"
               return hashlib.sha256(header + data).hexdigest()
 
           source = pathlib.Path(os.environ["IQRA_SOURCE_DIR"]).resolve()
@@ -130,7 +130,7 @@ jobs:
               relative = path.relative_to(source).as_posix()
               mode = "100755" if os.access(path, os.X_OK) else "100644"
               text_content = None
-              if len(data) <= 128 * 1024 and b"\\0" not in data:
+              if len(data) <= 128 * 1024 and b"\0" not in data:
                   try:
                       text_content = data.decode("utf-8")
                   except UnicodeDecodeError:

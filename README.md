@@ -35,7 +35,7 @@ flutter test --no-pub
 flutter build apk --debug
 ```
 
-The repository's Android workflow is manual-only. It builds from the committed `vendor/IQRA` source and does not download or replace it with a temporary upstream checkout.
+The Android workflow runs on pushes to `feature/flutter-iqra-foundation` and can also be started manually. It builds from the committed `vendor/IQRA` source and does not replace the committed application with a temporary upstream checkout.
 
 ## Fonts
 

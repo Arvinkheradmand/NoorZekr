@@ -270,7 +270,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         SliverToBoxAdapter(
           child: group('About', [
-            ListTile(title: const Text('IQRA'), subtitle: Text('Version ${up.current.isEmpty ? '…' : up.current} · free and open source (MIT)')),
+            ListTile(title: const Text('NoorZekr'), subtitle: Text('Version ${up.current.isEmpty ? '…' : up.current} · free and open source (MIT)')),
             ListTile(
               title: Text(up.available ? 'Update to ${up.latest}' : 'Check for updates'),
               subtitle: Text(up.downloading ? (up.installMessage ?? 'Downloading…') : (up.checking ? 'Checking…' : (up.installMessage ?? up.message ?? 'See if a newer version is available'))),

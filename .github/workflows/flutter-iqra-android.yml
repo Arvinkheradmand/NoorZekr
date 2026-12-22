@@ -62,26 +62,33 @@ jobs:
         working-directory: vendor/IQRA/iqra_app
         run: flutter test --no-pub
 
-      - name: Build optimized release APK
-        working-directory: vendor/IQRA/iqra_app
+      - name: Prepare optional release signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
-            echo "::error::Release signing secrets are not configured. Configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD before building a distributable APK."
-            exit 1
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/noorzekr-release.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/noorzekr-release.jks" >> "$GITHUB_ENV"
+            echo "Release signing key configured."
+          else
+            echo "::warning::No private release keystore configured. Building an optimized unsigned release APK; it must be signed with a private key before installation or distribution."
           fi
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/noorzekr-release.jks"
-          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/noorzekr-release.jks"
-          flutter build apk --release --obfuscate --split-debug-info="$RUNNER_TEMP/symbols"
 
-      - name: Upload signed release APK
+      - name: Build optimized release APK
+        working-directory: vendor/IQRA/iqra_app
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: flutter build apk --release --obfuscate --split-debug-info="$RUNNER_TEMP/symbols"
+
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
           name: NoorZekr-Android-Release
-          path: vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-release.apk
+          path: vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-release*.apk
           if-no-files-found: error
           retention-days: 30

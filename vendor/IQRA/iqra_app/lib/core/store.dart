@@ -279,6 +279,12 @@ class AppStore extends ChangeNotifier {
     tasbihCount = tasbihCount + 1;
   }
 
+  // ---- complete dhikr library ----
+  List<Map<String, dynamic>> get customDhikr => [for (final item in _get<List>('customDhikr', const [])) if (item is Map) Map<String, dynamic>.from(item)];
+  set customDhikr(List<Map<String, dynamic>> value) => _set('customDhikr', value);
+  int get dhikrStage => _get<num>('dhikrStage', 0).toInt();
+  set dhikrStage(int value) => _set('dhikrStage', value);
+
   // ---- hifz ----
   bool get hifzMode => _get('hifz', false);
   set hifzMode(bool v) => _set('hifz', v);

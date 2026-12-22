@@ -42,8 +42,13 @@ jobs:
           sudo apt-get install -y p7zip-full
           7z t /tmp/IQRA-main_2.zip
           7z x /tmp/IQRA-main_2.zip -o/tmp/iqra-extracted -y
-          test -f /tmp/iqra-extracted/IQRA-main/iqra_app/pubspec.yaml
-          test -f /tmp/iqra-extracted/IQRA-main/LICENSE
+          app_manifest="$(find /tmp/iqra-extracted -type f -path '*/iqra_app/pubspec.yaml' -print -quit)"
+          test -n "$app_manifest"
+          source_dir="$(dirname "$(dirname "$app_manifest")")"
+          test -f "$source_dir/LICENSE"
+          echo "IQRA_SOURCE_DIR=$source_dir" >> "$GITHUB_ENV"
+          echo "Located upstream project at: $source_dir"
+
 
       - name: Commit the complete upstream source into this repository
         env:
@@ -82,7 +87,7 @@ jobs:
           commit = request("GET", f"{api}/repos/{repo}/git/commits/{parent}")
           base_tree = commit["tree"]["sha"]
 
-          source = pathlib.Path("/tmp/iqra-extracted/IQRA-main")
+          source = pathlib.Path(os.environ["IQRA_SOURCE_DIR"])
           if not (source / "iqra_app/pubspec.yaml").is_file():
               raise SystemExit("Flutter app source missing after extraction")
           files = sorted(p for p in source.rglob("*") if p.is_file() and

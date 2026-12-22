@@ -130,7 +130,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text(_settingsText(s, 'Visual effects', 'جلوه‌های بصری', 'التأثيرات البصرية'), style: TextStyle(fontSize: 16)),
+                Text(_settingsText(s, 'Visual effects', 'جلوه‌های بصری', 'التأثيرات البصرية'), style: TextStyle(fontSize: 16)),
                 const SizedBox(height: 2),
                 Text('Automatic keeps everything smooth by itself and drops the fancy reveals on a device that struggles. Light is the smoothest on older hardware. Full adds the frosted-glass blur on a computer with a good graphics chip.', style: TextStyle(color: c.textSecondary, fontSize: 13)),
                 const SizedBox(height: 10),

@@ -90,7 +90,7 @@ Future<void> main() async {
   DevHook.start(shotKey);
   FlutterError.onError = (details) {
     FlutterError.presentError(details);
-    debugPrint('IQRA error: ${details.exceptionAsString()}');
+    debugPrint('NoorZekr error: ${details.exceptionAsString()}');
   };
   runApp(Bootstrap(store: store));
 }
@@ -117,7 +117,7 @@ class _BootstrapState extends State<Bootstrap> {
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) return _Splash(store: widget.store);
         if (snap.hasError) {
-          return MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('IQRA could not load its data: ${snap.error}')))));
+          return MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('NoorZekr could not load its data: ${snap.error}')))));
         }
         return MultiProvider(
           providers: [

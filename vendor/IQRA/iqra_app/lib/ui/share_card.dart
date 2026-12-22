@@ -390,7 +390,7 @@ class _Card extends StatelessWidget {
                 ]),
               ),
               const SizedBox(width: 10),
-              Text('IQRA', style: TextStyle(color: text.withValues(alpha: 0.7), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 3)),
+              Text('NoorZekr', style: TextStyle(color: text.withValues(alpha: 0.7), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 3)),
             ]),
           ]),
         ),

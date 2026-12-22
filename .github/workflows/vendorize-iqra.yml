@@ -133,3 +133,5 @@ jobs:
           print(f"Committed {len(files)} upstream files ({total} bytes).")
           print(f"Commit: {new_commit['sha']}")
           PY
+
+# Triggered once to import the already-uploaded split archive.

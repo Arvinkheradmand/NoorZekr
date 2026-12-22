@@ -205,85 +205,50 @@ fun QuranScreen(
                 }
             } else {
                 LazyColumn(
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    modifier = Modifier.weight(1f).fillMaxWidth()
+                        .background(Color(0xFFF8FCFD), RoundedCornerShape(8.dp))
+                        .border(1.dp, Color(0xFF83C5D6), RoundedCornerShape(8.dp))
+                        .padding(horizontal = 14.dp),
+                    contentPadding = PaddingValues(start = 7.dp, end = 7.dp, top = 14.dp, bottom = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
                     items(verses, key = { it.key }) { verse ->
                         val saved = bookmarks.any { it.key == verse.key }
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(18.dp),
-                            colors = CardDefaults.cardColors(containerColor = scheme.surface),
-                            border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = .55f))
-                        ) {
-                            Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Surface(
-                                        shape = CircleShape,
-                                        color = scheme.primary.copy(alpha = .12f)
-                                    ) {
-                                        Text(
-                                            "${verse.surah}:${verse.ayah}",
-                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
-                                            fontSize = 10.sp, color = scheme.primary, fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                    Spacer(Modifier.weight(1f))
-                                    IconButton(
-                                        onClick = {
-                                            bookmarks = if (saved) bookmarks.filterNot { it.key == verse.key }
-                                            else bookmarks + QuranBookmark(verse.surah, verse.ayah, verse.page)
-                                            writeQuranBookmarks(prefs, bookmarks)
-                                        },
-                                        modifier = Modifier.size(34.dp)
-                                    ) {
-                                        Icon(
-                                            if (saved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                                            contentDescription = "Bookmark",
-                                            tint = if (saved) scheme.primary else scheme.onSurfaceVariant
-                                        )
-                                    }
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 8.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("۞ ${verse.ayah} ۞", fontSize = 12.sp, color = Color(0xFF438FA8), fontWeight = FontWeight.Medium)
+                                Spacer(Modifier.weight(1f))
+                                IconButton(onClick = {
+                                    bookmarks = if (saved) bookmarks.filterNot { it.key == verse.key }
+                                    else bookmarks + QuranBookmark(verse.surah, verse.ayah, verse.page)
+                                    writeQuranBookmarks(prefs, bookmarks)
+                                }, modifier = Modifier.size(30.dp)) {
+                                    Icon(if (saved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, contentDescription = "Bookmark", tint = if (saved) Color(0xFF438FA8) else scheme.onSurfaceVariant)
                                 }
-                                Spacer(Modifier.height(8.dp))
-                                SelectionContainer {
-                                Text(
-                                    verse.arabic,
-                                    modifier = Modifier.fillMaxWidth(),
-                                    style = TextStyle(
-                                        fontSize = 25.sp,
-                                        lineHeight = 48.sp,
-                                        textDirection = TextDirection.Rtl,
-                                        platformStyle = PlatformTextStyle(includeFontPadding = false)
-                                    ),
-                                    textAlign = TextAlign.Right
-                                )
-                                }
-                                if (language != "ar") {
-                                    val translation = if (language == "fa") verse.persian else verse.english
-                                    if (!translation.isNullOrBlank()) {
-                                        Spacer(Modifier.height(10.dp))
-                                        SelectionContainer {
-                                        Text(
-                                            translation,
-                                            modifier = Modifier.fillMaxWidth(),
-                                            style = TextStyle(
-                                                fontSize = 14.sp,
-                                                lineHeight = 25.sp,
+                            }
+                            SelectionContainer {
+                                Text(verse.arabic, modifier = Modifier.fillMaxWidth(),
+                                    style = TextStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif, fontSize = 27.sp, lineHeight = 52.sp,
+                                        textDirection = TextDirection.Rtl, platformStyle = PlatformTextStyle(includeFontPadding = false)),
+                                    textAlign = TextAlign.Justify, color = Color(0xFF242A2C))
+                            }
+                            if (language != "ar") {
+                                val translation = if (language == "fa") verse.persian else verse.english
+                                if (!translation.isNullOrBlank()) {
+                                    Spacer(Modifier.height(2.dp))
+                                    SelectionContainer {
+                                        Text(translation, modifier = Modifier.fillMaxWidth(),
+                                            style = TextStyle(fontSize = 12.sp, lineHeight = 21.sp,
                                                 textDirection = if (language == "fa") TextDirection.Rtl else TextDirection.Ltr,
-                                                platformStyle = PlatformTextStyle(includeFontPadding = false)
-                                            ),
+                                                platformStyle = PlatformTextStyle(includeFontPadding = false)),
                                             textAlign = if (language == "fa") TextAlign.Right else TextAlign.Left,
-                                            color = scheme.onSurface.copy(alpha = .82f)
-                                        )
-                                        }
+                                            color = Color(0xFF687477))
                                     }
                                 }
-                                LaunchedEffect(verse.key) {
-                                    if (verse.surah == currentSurah && verse.ayah == currentAyah) {
-                                        // Current reading position is restored by page and verse keys.
-                                    }
-                                }
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                Text("۞  ❦  ۞", color = Color(0xFF78B8C9), fontSize = 10.sp)
                             }
                         }
                     }

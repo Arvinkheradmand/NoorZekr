@@ -233,6 +233,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final target = sequence.isEmpty ? store.tasbihTarget : sequence[stage].$2;
     final arabic = sequence.isEmpty ? selected.arabic : sequence[stage].$1;
     final progress = target <= 0 ? 0.0 : (store.tasbihCount / target).clamp(0.0, 1.0).toDouble();
+    final counterSize = (MediaQuery.sizeOf(context).width - 56).clamp(180.0, 248.0).toDouble();
 
     return LargePage(
       title: _t('Tasbih', 'ذکرشمار', 'المسبحة'),
@@ -286,21 +287,21 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                       builder: (context, child) => Transform.scale(
                         scale: 1 - 0.025 * math.sin(_pulse.value * math.pi),
                         child: SizedBox(
-                          width: 248,
-                          height: 248,
+                          width: counterSize,
+                          height: counterSize,
                           child: Stack(
                             alignment: Alignment.center,
                             children: [
                               SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 12, strokeCap: StrokeCap.round, backgroundColor: colors.surface, color: colors.accent)),
                               Container(
-                                width: 204,
-                                height: 204,
+                                width: counterSize * 0.82,
+                                height: counterSize * 0.82,
                                 decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface, boxShadow: [BoxShadow(color: colors.accent.withValues(alpha: 0.18), blurRadius: 24, offset: const Offset(0, 8))]),
                                 alignment: Alignment.center,
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text('${store.tasbihCount}', style: const TextStyle(fontSize: 70, fontWeight: FontWeight.w800)),
+                                    Text('${store.tasbihCount}', style: TextStyle(fontSize: counterSize * 0.28, fontWeight: FontWeight.w800)),
                                     Text(target == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '${_t('of', 'از', 'من')} $target', style: TextStyle(color: colors.textSecondary)),
                                   ],
                                 ),

@@ -207,6 +207,7 @@ class DevHook {
           final data = await img.toByteData(format: ui.ImageByteFormat.png);
           File('$dir${Platform.pathSeparator}iqra-${p[1]}.png').writeAsBytesSync(data!.buffer.asUint8List());
         }
+      // ignore: invalid_use_of_visible_for_testing_member
       case 'fakeupdate':
         if (ctx != null) ctx.read<UpdateChecker>().debugOffer(p[1]);
       case 'pop':

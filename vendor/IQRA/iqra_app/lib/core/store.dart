@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ui' show Brightness;
+import 'dart:ui' show Brightness, PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,6 +31,13 @@ const kMaxPrayerAdjust = 180;
 class AppStore extends ChangeNotifier {
   AppStore._(this._prefs, Map<String, dynamic> j) : _j = j {
     hijriShiftDays = (j['hadj'] as num?)?.toInt() ?? 0;
+    if (!_j.containsKey('appLanguage')) {
+      final systemLanguage = PlatformDispatcher.instance.locale.languageCode;
+      if (systemLanguage == 'fa' || systemLanguage == 'ar') {
+        _j['appLanguage'] = systemLanguage;
+        if (systemLanguage == 'fa' && !_j.containsKey('tr1')) _j['tr1'] = 'fa.makarem';
+      }
+    }
   }
 
   static const _key = 'iqra-flutter-state';

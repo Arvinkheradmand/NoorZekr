@@ -25,7 +25,7 @@ replace_once(MANIFEST, 'android:label="IQRA"', 'android:label="NoorZekr"')
 # package names, licence notices, URLs or explanatory references to IQRA.
 for dart_file in (APP / "lib").rglob("*.dart"):
     source = dart_file.read_text(encoding="utf-8")
-    branded = re.sub(r"""(['"])IQRA\\1""", lambda m: m.group(1) + "NoorZekr" + m.group(1), source)
+    branded = re.sub(r"""(['"])IQRA\1""", lambda m: m.group(1) + "NoorZekr" + m.group(1), source)
     if branded != source:
         dart_file.write_text(branded, encoding="utf-8")
 

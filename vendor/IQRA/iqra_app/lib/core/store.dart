@@ -55,6 +55,16 @@ class AppStore extends ChangeNotifier {
     _saveTimer = Timer(const Duration(milliseconds: 400), () => _prefs.setString(_key, jsonEncode(_j)));
   }
 
+  // ---- interface language ----
+  String get languageCode => _get('appLanguage', 'en');
+  set languageCode(String value) {
+    if (!const ['en', 'fa', 'ar'].contains(value) || value == languageCode) return;
+    _set('appLanguage', value);
+    // Keep the Quran translation aligned with the selected interface language.
+    if (value == 'fa' && !translationId.startsWith('fa.')) translationId = 'fa.makarem';
+    if (value == 'en' && !translationId.startsWith('en.')) translationId = 'en.sahih';
+  }
+
   // ---- appearance ----
   String get theme => _get('theme', 'auto');
   set theme(String v) {

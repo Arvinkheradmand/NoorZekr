@@ -49,3 +49,7 @@ python3 scripts/validate_quran_data.py
 ```
 
 The check verifies the 114-surah order, per-surah verse totals, 6,236 unique and matching verse identifiers in all three text datasets, 604 ordered page starts, 30 juz starts and 240 ordered quarter-hizb starts. It also checks that every boundary points to a real verse.
+
+## Reader behavior
+
+The reader restores the last visible verse and page, allows direct navigation by surah/ayah/page/juz/hizb, and stores both verse and page bookmarks locally. Arabic verses and available translations are selectable for copying. Arabic UI mode deliberately omits translation text.

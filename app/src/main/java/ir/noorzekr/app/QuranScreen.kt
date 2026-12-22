@@ -231,7 +231,7 @@ fun QuranScreen(
                             }
                             SelectionContainer {
                                 Text(verse.arabic, modifier = Modifier.fillMaxWidth(),
-                                    style = TextStyle(fontFamily = FontFamily(Font(R.font.noto_naskh_arabic)), fontSize = 27.sp, lineHeight = 52.sp,
+                                    style = TextStyle(fontFamily = FontFamily(Font(R.font.amiri_quran)), fontSize = 27.sp, lineHeight = 52.sp,
                                         textDirection = TextDirection.Rtl, platformStyle = PlatformTextStyle(includeFontPadding = false)),
                                     textAlign = TextAlign.Justify, color = Color(0xFF242A2C))
                             }

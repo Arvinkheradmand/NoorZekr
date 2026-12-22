@@ -26,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
@@ -228,7 +230,7 @@ fun QuranScreen(
                             }
                             SelectionContainer {
                                 Text(verse.arabic, modifier = Modifier.fillMaxWidth(),
-                                    style = TextStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif, fontSize = 27.sp, lineHeight = 52.sp,
+                                    style = TextStyle(fontFamily = FontFamily(Font(R.font.noto_naskh_arabic)), fontSize = 27.sp, lineHeight = 52.sp,
                                         textDirection = TextDirection.Rtl, platformStyle = PlatformTextStyle(includeFontPadding = false)),
                                     textAlign = TextAlign.Justify, color = Color(0xFF242A2C))
                             }

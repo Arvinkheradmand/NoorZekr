@@ -1,0 +1,135 @@
+name: Vendor IQRA source archive
+
+on:
+  push:
+    branches:
+      - feature/flutter-iqra-foundation
+    paths:
+      - .github/workflows/vendorize-iqra.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vendorize-iqra-source
+  cancel-in-progress: false
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download all six archive parts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/iqra-parts /tmp/iqra-extracted
+          base="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}"
+          for part in 001 002 003 004 005 006; do
+            curl --fail --location --retry 4 --retry-all-errors \
+              "${base}/IQRA-main_2.zip.${part}" \
+              --output "/tmp/iqra-parts/IQRA-main_2.zip.${part}"
+          done
+          cat /tmp/iqra-parts/IQRA-main_2.zip.001 \
+              /tmp/iqra-parts/IQRA-main_2.zip.002 \
+              /tmp/iqra-parts/IQRA-main_2.zip.003 \
+              /tmp/iqra-parts/IQRA-main_2.zip.004 \
+              /tmp/iqra-parts/IQRA-main_2.zip.005 \
+              /tmp/iqra-parts/IQRA-main_2.zip.006 > /tmp/IQRA-main_2.zip
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+          7z t /tmp/IQRA-main_2.zip
+          7z x /tmp/IQRA-main_2.zip -o/tmp/iqra-extracted -y
+          test -f /tmp/iqra-extracted/IQRA-main/iqra_app/pubspec.yaml
+          test -f /tmp/iqra-extracted/IQRA-main/LICENSE
+
+      - name: Commit the complete upstream source into this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib, requests, sys, time
+
+          token = os.environ["GH_TOKEN"]
+          repo = os.environ["REPOSITORY"]
+          branch = os.environ["BRANCH"]
+          api = "https://api.github.com"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {token}",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+          session = requests.Session()
+          session.headers.update(headers)
+
+          def request(method, url, **kwargs):
+              for attempt in range(6):
+                  response = session.request(method, url, timeout=120, **kwargs)
+                  if response.status_code < 400:
+                      return response.json() if response.content else {}
+                  if response.status_code in (403, 429, 500, 502, 503, 504):
+                      time.sleep(min(2 ** attempt, 30))
+                      continue
+                  raise RuntimeError(f"{method} {url}: {response.status_code} {response.text[:2000]}")
+              raise RuntimeError(f"GitHub API retries exhausted: {method} {url}")
+
+          ref = request("GET", f"{api}/repos/{repo}/git/ref/heads/{branch}")
+          parent = ref["object"]["sha"]
+          commit = request("GET", f"{api}/repos/{repo}/git/commits/{parent}")
+          base_tree = commit["tree"]["sha"]
+
+          source = pathlib.Path("/tmp/iqra-extracted/IQRA-main")
+          if not (source / "iqra_app/pubspec.yaml").is_file():
+              raise SystemExit("Flutter app source missing after extraction")
+          files = sorted(p for p in source.rglob("*") if p.is_file() and
+                         not any(part in {".git", ".dart_tool", "build", ".idea"} for part in p.parts))
+          if not files:
+              raise SystemExit("No upstream source files found")
+
+          tree = []
+          total = 0
+          for index, path in enumerate(files, 1):
+              relative = path.relative_to(source).as_posix()
+              content = path.read_bytes()
+              total += len(content)
+              payload = {
+                  "content": base64.b64encode(content).decode("ascii"),
+                  "encoding": "base64",
+              }
+              blob = request("POST", f"{api}/repos/{repo}/git/blobs", json=payload)
+              mode = "100755" if os.access(path, os.X_OK) else "100644"
+              tree.append({
+                  "path": f"vendor/IQRA/{relative}",
+                  "mode": mode,
+                  "type": "blob",
+                  "sha": blob["sha"],
+              })
+              if index % 25 == 0:
+                  print(f"Uploaded {index}/{len(files)} source files")
+
+          # Remove the six temporary archive volumes from the repository root.
+          for part in range(1, 7):
+              tree.append({
+                  "path": f"IQRA-main_2.zip.{part:03d}",
+                  "mode": "100644",
+                  "type": "blob",
+                  "sha": None,
+              })
+
+          new_tree = request("POST", f"{api}/repos/{repo}/git/trees",
+                             json={"base_tree": base_tree, "tree": tree})
+          new_commit = request("POST", f"{api}/repos/{repo}/git/commits",
+                               json={
+                                   "message": "Vendor complete IQRA upstream source with attribution",
+                                   "tree": new_tree["sha"],
+                                   "parents": [parent],
+                               })
+          request("PATCH", f"{api}/repos/{repo}/git/refs/heads/{branch}",
+                  json={"sha": new_commit["sha"], "force": False})
+          print(f"Committed {len(files)} upstream files ({total} bytes).")
+          print(f"Commit: {new_commit['sha']}")
+          PY

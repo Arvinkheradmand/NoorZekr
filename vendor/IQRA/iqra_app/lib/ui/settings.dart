@@ -63,7 +63,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       maxWidth: 760,
       slivers: [
         SliverToBoxAdapter(
-          child: group('Language', [
+          child: group(_settingsText(s, 'Language', 'زبان', 'اللغة'), [
             ListTile(
               title: Text(_settingsText(s, 'Interface language', 'زبان برنامه', 'لغة التطبيق')),
               subtitle: Text(s.languageCode == 'fa' ? 'فارسی' : s.languageCode == 'ar' ? 'العربية' : 'English'),

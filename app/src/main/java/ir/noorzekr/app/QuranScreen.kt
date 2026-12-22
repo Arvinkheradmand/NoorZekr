@@ -158,6 +158,11 @@ fun QuranScreen(
                                 fontSize = 13.sp, fontWeight = FontWeight.Bold
                             )
                         }
+                        IconButton(onClick = {
+                            val pageBookmark = QuranBookmark(verses.firstOrNull()?.surah ?: currentSurah, 0, currentPage, true)
+                            bookmarks = if (bookmarks.any { it.key == pageBookmark.key }) bookmarks else bookmarks + pageBookmark
+                            writeQuranBookmarks(prefs, bookmarks)
+                        }) { Icon(Icons.Rounded.BookmarkBorder, contentDescription = "Bookmark page") }
                         TextButton(onClick = { showJump = true }) {
                             Text(if (isArabicUi) "انتقال" else if (isPersianUi) "رفتن" else "Go to")
                         }
@@ -385,7 +390,7 @@ fun QuranScreen(
                 else LazyColumn(Modifier.heightIn(max = 420.dp)) {
                     items(bookmarks, key = { it.key }) { mark ->
                         ListItem(
-                            headlineContent = { Text("${repository?.chapterName(mark.surah)} • ${mark.surah}:${mark.ayah}") },
+                            headlineContent = { Text(if (mark.isPage) { if (language == "en") "Page ${mark.page}" else "صفحه ${mark.page}" } else "${repository?.chapterName(mark.surah)} • ${mark.surah}:${mark.ayah}") },
                             supportingContent = { Text(if (language == "en") "Page ${mark.page}" else "صفحه ${mark.page}") },
                             trailingContent = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -412,12 +417,12 @@ private fun readQuranBookmarks(prefs: SharedPreferences): List<QuranBookmark> = 
     val array = JSONArray(prefs.getString("quran_bookmarks", "[]"))
     (0 until array.length()).mapNotNull { i ->
         val item = array.optJSONObject(i) ?: return@mapNotNull null
-        QuranBookmark(item.optInt("surah"), item.optInt("ayah"), item.optInt("page"))
+        QuranBookmark(item.optInt("surah"), item.optInt("ayah"), item.optInt("page"), item.optBoolean("isPage", false))
     }
 }.getOrDefault(emptyList())
 
 private fun writeQuranBookmarks(prefs: SharedPreferences, items: List<QuranBookmark>) {
     val array = JSONArray()
-    items.forEach { array.put(org.json.JSONObject().put("surah", it.surah).put("ayah", it.ayah).put("page", it.page)) }
+    items.forEach { array.put(org.json.JSONObject().put("surah", it.surah).put("ayah", it.ayah).put("page", it.page).put("isPage", it.isPage)) }
     prefs.edit().putString("quran_bookmarks", array.toString()).apply()
 }

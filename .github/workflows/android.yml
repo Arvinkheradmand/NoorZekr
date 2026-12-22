@@ -12,15 +12,23 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the selected revision
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
+      - name: Download selected branch snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_REF}" \
+            -o source.tar.gz
+          mkdir source
+          tar -xzf source.tar.gz --strip-components=1 -C source
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
       - name: Validate bundled Quran corpus
+        working-directory: source
         run: python scripts/validate_quran_data.py
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -32,13 +40,15 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Unit tests
+        working-directory: source
         run: gradle :app:testDebugUnitTest
       - name: Build APK
+        working-directory: source
         run: gradle :app:assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NoorZekr-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: source/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

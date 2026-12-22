@@ -331,12 +331,12 @@ class AppStore extends ChangeNotifier {
     'hanafi', 'adhanSound', 'adhanFile', 'clock24', 'arSize', 'trSize', 'showTr', 'motion', 'review', 'dailyVerseAt', 'translit', 'planRead', 'adhan', 'padj', 'alertp', 'hadj', 'whole',
   ];
 
-  String exportBackup() => jsonEncode({'app': 'IQRA', 'version': 1, 'data': {for (final k in _backupKeys) if (_j.containsKey(k)) k: _j[k]}});
+  String exportBackup() => jsonEncode({'app': 'NoorZekr', 'version': 1, 'data': {for (final k in _backupKeys) if (_j.containsKey(k)) k: _j[k]}});
 
   /// Restores a backup made by [exportBackup]. Returns the number of settings restored.
   int importBackup(String text) {
     final m = jsonDecode(text);
-    if (m is! Map || m['app'] != 'IQRA' || m['data'] is! Map) throw const FormatException('This is not an IQRA backup.');
+    if (m is! Map || m['app'] != 'NoorZekr' || m['data'] is! Map) throw const FormatException('This is not an IQRA backup.');
     final data = (m['data'] as Map).cast<String, dynamic>();
     var n = 0;
     for (final k in _backupKeys) {

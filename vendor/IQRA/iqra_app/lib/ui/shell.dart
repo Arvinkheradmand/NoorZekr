@@ -497,7 +497,7 @@ class _Sidebar extends StatelessWidget {
                 : Row(children: [
                     logo,
                     const SizedBox(width: 10),
-                    const Expanded(child: Text('IQRA', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 1.2))),
+                    const Expanded(child: Text('NoorZekr', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 1.2))),
                     IconButton(tooltip: 'Hide sidebar', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_left_rounded, color: c.textSecondary, size: 22)),
                   ]),
           ),

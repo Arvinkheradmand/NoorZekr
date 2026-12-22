@@ -52,6 +52,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       maxWidth: 760,
       slivers: [
         SliverToBoxAdapter(
+          child: group('Language', [
+            ListTile(
+              title: const Text('Interface language'),
+              subtitle: Text(s.languageCode == 'fa' ? 'فارسی' : s.languageCode == 'ar' ? 'العربية' : 'English'),
+              trailing: DropdownButton<String>(
+                value: s.languageCode,
+                items: const [
+                  DropdownMenuItem(value: 'en', child: Text('English')),
+                  DropdownMenuItem(value: 'fa', child: Text('فارسی')),
+                  DropdownMenuItem(value: 'ar', child: Text('العربية')),
+                ],
+                onChanged: (value) {
+                  if (value != null) s.languageCode = value;
+                },
+              ),
+            ),
+          ]),
+        ),
+        SliverToBoxAdapter(
           child: group('Theme', [
             Builder(builder: (context) {
               final dark = resolveTheme(s.theme, MediaQuery.platformBrightnessOf(context)).colors.dark;

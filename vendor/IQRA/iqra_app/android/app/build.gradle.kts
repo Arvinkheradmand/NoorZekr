@@ -50,8 +50,10 @@ android {
             }
             isDebuggable = false
             isJniDebuggable = false
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // Keep Android plugin entry points intact until the device smoke tests prove R8-safe.
+            // Flutter release AOT remains optimized; disabling R8 is not a debug build.
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

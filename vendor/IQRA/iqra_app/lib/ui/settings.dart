@@ -24,6 +24,17 @@ import 'theme_wave.dart';
 import 'tools/prayer_screen.dart';
 import 'widgets.dart';
 
+String _settingsText(AppStore store, String en, String fa, String ar) {
+  switch (store.languageCode) {
+    case 'fa':
+      return fa;
+    case 'ar':
+      return ar;
+    default:
+      return en;
+  }
+}
+
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -48,13 +59,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     void push(Widget w) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
 
     return LargePage(
-      title: 'Settings',
+      title: _settingsText(s, 'Settings', 'تنظیمات', 'الإعدادات'),
       maxWidth: 760,
       slivers: [
         SliverToBoxAdapter(
           child: group('Language', [
             ListTile(
-              title: const Text('Interface language'),
+              title: Text(_settingsText(s, 'Interface language', 'زبان برنامه', 'لغة التطبيق')),
               subtitle: Text(s.languageCode == 'fa' ? 'فارسی' : s.languageCode == 'ar' ? 'العربية' : 'English'),
               trailing: DropdownButton<String>(
                 value: s.languageCode,
@@ -71,11 +82,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Theme', [
+          child: group(_settingsText(s, 'Theme', 'ظاهر', 'المظهر'), [
             Builder(builder: (context) {
               final dark = resolveTheme(s.theme, MediaQuery.platformBrightnessOf(context)).colors.dark;
               return ListTile(
-                title: const Text('Dark mode'),
+                title: Text(_settingsText(s, 'Dark mode', 'حالت تاریک', 'الوضع الداكن')),
                 subtitle: Text(dark ? 'On. Tap to go back to a light look.' : 'Off. Tap for a dark look that is easier on the eyes at night.'),
                 trailing: const ThemeToggleButton(),
                 onTap: () => ThemeWave.run(context, () => s.toggleDark(MediaQuery.platformBrightnessOf(context))),
@@ -114,12 +125,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ]),
               ]),
             ),
-            SwitchListTile(title: const Text('Quick access button'), subtitle: const Text('A small floating button on every screen of the phone: light/dark, search, home and settings. Drag it where you like.'), value: s.uiInt('qa', 1) == 1, onChanged: (v) => s.setUiInt('qa', v ? 1 : 0)),
-            SwitchListTile(title: const Text('Gentle animations'), subtitle: const Text('Cards glide in, pages turn smoothly'), value: s.motion, onChanged: (v) => s.motion = v),
+            SwitchListTile(title: Text(_settingsText(s, 'Quick access button', 'دکمه دسترسی سریع', 'زر الوصول السريع')), subtitle: const Text('A small floating button on every screen of the phone: light/dark, search, home and settings. Drag it where you like.'), value: s.uiInt('qa', 1) == 1, onChanged: (v) => s.setUiInt('qa', v ? 1 : 0)),
+            SwitchListTile(title: Text(_settingsText(s, 'Gentle animations', 'پویانمایی نرم', 'حركات سلسة')), subtitle: const Text('Cards glide in, pages turn smoothly'), value: s.motion, onChanged: (v) => s.motion = v),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Visual effects', style: TextStyle(fontSize: 16)),
+                const Text(_settingsText(s, 'Visual effects', 'جلوه‌های بصری', 'التأثيرات البصرية'), style: TextStyle(fontSize: 16)),
                 const SizedBox(height: 2),
                 Text('Automatic keeps everything smooth by itself and drops the fancy reveals on a device that struggles. Light is the smoothest on older hardware. Full adds the frosted-glass blur on a computer with a good graphics chip.', style: TextStyle(color: c.textSecondary, fontSize: 13)),
                 const SizedBox(height: 10),
@@ -129,7 +140,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Reading', [
+          child: group(_settingsText(s, 'Reading', 'مطالعه قرآن', 'القراءة'), [
             ListTile(
               title: const Text('Translation'),
               subtitle: Text(Quran.I.translations.firstWhere((t) => t.id == s.translationId, orElse: () => Quran.I.translations.first).name),
@@ -144,7 +155,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Audio', [
+          child: group(_settingsText(s, 'Audio', 'صوت', 'الصوت'), [
             ListTile(
               title: const Text('Reciter'),
               subtitle: Text(reciterName(s.reciter)),
@@ -158,7 +169,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Prayer', [
+          child: group(_settingsText(s, 'Prayer', 'نماز', 'الصلاة'), [
             ListTile(
               title: const Text('City and calculation'),
               subtitle: Text(s.place == null ? 'Not set' : '${s.place!.name}${s.place!.country.isEmpty ? '' : ', ${s.place!.country}'}'),
@@ -269,7 +280,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Your data', [
+          child: group(_settingsText(s, 'Your data', 'اطلاعات شما', 'بياناتك'), [
             ListTile(
               title: const Text('Copy a backup'),
               subtitle: const Text('Bookmarks, notes, progress and settings, as text you can keep'),
@@ -288,7 +299,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('About', [
+          child: group(_settingsText(s, 'About', 'درباره برنامه', 'حول التطبيق'), [
             ListTile(title: const Text('NoorZekr'), subtitle: Text('Version ${up.current.isEmpty ? '…' : up.current} · free and open source (MIT)')),
             ListTile(
               title: Text(up.available ? 'Update to ${up.latest}' : 'Check for updates'),

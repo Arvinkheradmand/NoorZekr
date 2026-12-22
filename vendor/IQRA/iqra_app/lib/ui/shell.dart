@@ -45,6 +45,30 @@ const _meta = <Section, (String, IconData, IconData)>{
   Section.settings: ('Settings', Icons.settings_outlined, Icons.settings_rounded),
 };
 
+String _sectionLabel(Section section, String language) {
+  const fa = {
+    Section.today: 'امروز',
+    Section.read: 'قرآن',
+    Section.listen: 'تلاوت',
+    Section.discover: 'معارف',
+    Section.tools: 'ابزارها',
+    Section.library: 'کتابخانه',
+    Section.search: 'جستجو',
+    Section.settings: 'تنظیمات',
+  };
+  const ar = {
+    Section.today: 'اليوم',
+    Section.read: 'القرآن',
+    Section.listen: 'التلاوة',
+    Section.discover: 'اكتشف',
+    Section.tools: 'الأدوات',
+    Section.library: 'المكتبة',
+    Section.search: 'بحث',
+    Section.settings: 'الإعدادات',
+  };
+  return (language == 'fa' ? fa : language == 'ar' ? ar : const <Section, String>{})[section] ?? _sectionLabel(section, language);
+}
+
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
   static AppShellState? of(BuildContext context) => context.findAncestorStateOfType<AppShellState>();
@@ -353,6 +377,7 @@ class _FloatingTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final language = context.watch<AppStore>().languageCode;
     final accent = context.c.accent;
     final highlight = Color.lerp(accent, Colors.white, 0.68)!;
     final surface = Color.alphaBlend(accent.withValues(alpha: 0.18), const Color(0xFF151C25));
@@ -435,6 +460,7 @@ class _Sidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    final language = context.watch<AppStore>().languageCode;
     Widget item(Section s) {
       final sel = current == s;
       final icon = Icon(sel ? _meta[s]!.$3 : _meta[s]!.$2, size: 21, color: sel ? c.accent : c.text);
@@ -453,7 +479,7 @@ class _Sidebar extends StatelessWidget {
               : Row(children: [
                   icon,
                   const SizedBox(width: 12),
-                  Expanded(child: Text(_meta[s]!.$1, maxLines: 1, overflow: TextOverflow.clip, style: TextStyle(fontSize: 14.5, fontWeight: sel ? FontWeight.w700 : FontWeight.w500, color: sel ? c.accent : c.text))),
+                  Expanded(child: Text(_sectionLabel(s, language), maxLines: 1, overflow: TextOverflow.clip, style: TextStyle(fontSize: 14.5, fontWeight: sel ? FontWeight.w700 : FontWeight.w500, color: sel ? c.accent : c.text))),
                 ]),
         ),
       );

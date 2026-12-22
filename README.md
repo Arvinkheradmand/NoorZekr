@@ -21,7 +21,7 @@ The imported Flutter foundation includes:
 - Prayer-time calculations, Qibla compass, adhan/reminders, Hijri calendar and tasbih.
 - Search, sharing, themes and reading settings.
 
-The upstream project documents its translation and content sources in `vendor/IQRA/NOTICE.md`. Availability of a Quran translation is separate from translating the application's entire interface. Full Persian interface localization is still a development task and is not claimed as complete in this foundation.
+The upstream project documents its translation and content sources in `vendor/IQRA/NOTICE.md`. English, Persian and Arabic interface locales are available, including right-to-left direction and localized main navigation labels. Selecting Persian defaults the verse translation to Persian; selecting Arabic suppresses the extra translation beneath the Arabic verse. Translation of every screen and dialog is still in progress, so some interface text remains English.
 
 ## Build the Android app
 

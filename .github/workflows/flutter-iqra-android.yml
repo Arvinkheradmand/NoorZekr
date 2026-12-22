@@ -1,8 +1,6 @@
 name: NoorZekr Flutter migration (IQRA foundation)
 
 on:
-  push:
-    branches: [feature/flutter-iqra-foundation]
   workflow_dispatch:
 
 permissions:
@@ -30,19 +28,11 @@ jobs:
             --output /tmp/noorzekr.tar.gz
           tar -xzf /tmp/noorzekr.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
 
-      - name: Checkout pinned IQRA source
-        uses: actions/checkout@v4
-        with:
-          repository: SamaOmmy/IQRA
-          ref: 4cc11f4d9befab7cde694dfb7e9b44f96257ca34
-          path: upstream/IQRA
-
-      - name: Prepare vendored build source
+      - name: Verify and brand the committed IQRA source
         run: |
-          mkdir -p vendor/IQRA
-          rsync -a --delete --exclude='.git' --exclude='build/' upstream/IQRA/ vendor/IQRA/
           test -f vendor/IQRA/iqra_app/pubspec.yaml
           test -f vendor/IQRA/LICENSE
+          test -f vendor/IQRA/NOTICE.md
           python3 scripts/brand_iqra.py
 
       - name: Set up Flutter

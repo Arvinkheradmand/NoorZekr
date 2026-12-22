@@ -145,7 +145,7 @@ class DesktopNowPlaying extends StatelessWidget {
           decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(10)),
           clipBehavior: Clip.antiAlias,
           child: v == null
-              ? Center(child: Text('IQRA', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, letterSpacing: 4)))
+              ? Center(child: Text('NoorZekr', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, letterSpacing: 4)))
               : Stack(children: [
                   Row(children: [
                     SurahArt(surah: v.s, size: 52, showName: false, radius: 0),

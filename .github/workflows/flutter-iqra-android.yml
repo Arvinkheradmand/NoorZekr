@@ -1,0 +1,66 @@
+name: NoorZekr Flutter migration (IQRA foundation)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noorzekr-flutter-migration
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Analyze, test and build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout NoorZekr
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned IQRA source
+        uses: actions/checkout@v4
+        with:
+          repository: SamaOmmy/IQRA
+          ref: 4cc11f4d9befab7cde694dfb7e9b44f96257ca34
+          path: vendor/IQRA
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Apply NoorZekr Android identity
+        run: python3 scripts/brand_iqra.py
+
+      - name: Resolve Flutter dependencies
+        working-directory: vendor/IQRA/iqra_app
+        run: flutter pub get
+
+      - name: Analyze Dart source
+        working-directory: vendor/IQRA/iqra_app
+        run: flutter analyze --no-pub
+
+      - name: Run Flutter tests
+        working-directory: vendor/IQRA/iqra_app
+        run: flutter test --no-pub
+
+      - name: Build universal debug APK
+        working-directory: vendor/IQRA/iqra_app
+        run: flutter build apk --debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoorZekr-IQRA-foundation-debug
+          path: vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

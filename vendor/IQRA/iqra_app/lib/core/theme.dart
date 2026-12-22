@@ -220,7 +220,7 @@ const kAccents = <(String, Color?)>[
 ThemeData buildTheme(IqraColors c) {
   final base = ThemeData(
     useMaterial3: true,
-    fontFamily: 'Inter',
+    fontFamily: 'Vazirmatn',
     brightness: c.dark ? Brightness.dark : Brightness.light,
     colorScheme: ColorScheme.fromSeed(seedColor: c.accent, brightness: c.dark ? Brightness.dark : Brightness.light).copyWith(
       primary: c.accent,

@@ -170,7 +170,7 @@ class PrayerNotifier {
 
   static Future<void> test({bool adhan = false, int sound = 1, String? file}) async {
     if (Platform.isWindows) {
-      await _windowsToast('IQRA', 'Prayer reminders are working.');
+      await _windowsToast('NoorZekr', 'Prayer reminders are working.');
       if (adhan) AdhanPlayer.play(sound: sound, file: file);
       return;
     }
@@ -178,7 +178,7 @@ class PrayerNotifier {
       await requestPermission();
       try {
         await setSound(sound, path: file);
-        await _native.invokeMethod('test', {'title': 'IQRA', 'body': 'Prayer reminders are working.', 'adhan': adhan});
+        await _native.invokeMethod('test', {'title': 'NoorZekr', 'body': 'Prayer reminders are working.', 'adhan': adhan});
         return;
       } catch (_) {}
     }
@@ -186,7 +186,7 @@ class PrayerNotifier {
     if (!_ready) return;
     await _plugin.show(
       id: 999,
-      title: 'IQRA',
+      title: 'NoorZekr',
       body: 'Prayer reminders are working.',
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(

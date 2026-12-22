@@ -154,6 +154,12 @@ class QuranRepository private constructor(context: Context) {
 
     fun pageFor(surah: Int, ayah: Int): Int = verse(surah, ayah)?.page ?: 1
 
+    fun startOfJuz(number: Int): Pair<Int, Int>? =
+        juzStarts.entries.firstOrNull { it.value == number }?.key?.let { (it / 1000) to (it % 1000) }
+
+    fun startOfHizb(number: Int): Pair<Int, Int>? =
+        hizbStarts.entries.firstOrNull { it.value == number }?.key?.let { (it / 1000) to (it % 1000) }
+
     fun chapterName(surah: Int): String = chapters.getOrNull(surah - 1)?.arabicName.orEmpty()
 
     companion object {

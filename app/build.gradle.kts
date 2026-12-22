@@ -36,3 +36,21 @@ dependencies {
  androidTestImplementation("androidx.compose.ui:ui-test-junit4")
  debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
+
+
+// Bundle Noto Naskh Arabic for offline Quran reading. The font is distributed
+// under the SIL Open Font License 1.1 by the Noto project.
+val quranFontFile = layout.projectDirectory.file("src/main/res/font/noto_naskh_arabic.ttf")
+val downloadQuranFont by tasks.registering {
+    outputs.file(quranFontFile)
+    doLast {
+        val target = quranFontFile.asFile
+        if (!target.exists() || target.length() < 100_000L) {
+            target.parentFile.mkdirs()
+            val source = uri("https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf").toURL()
+            source.openStream().use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+            require(target.length() > 100_000L) { "Noto Naskh Arabic font download was incomplete" }
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn(downloadQuranFont) }

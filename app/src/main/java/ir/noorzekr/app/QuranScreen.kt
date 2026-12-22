@@ -315,8 +315,14 @@ fun QuranScreen(
                             ListItem(
                                 headlineContent = { Text("${chapter.id}. ${chapter.arabicName}") },
                                 supportingContent = {
+                                    val name = if (language == "en") chapter.englishName else chapter.transliteration
+                                    val revelation = if (chapter.isMeccan) {
+                                        if (language == "en") "Meccan" else if (language == "ar") "مكية" else "مکی"
+                                    } else {
+                                        if (language == "en") "Medinan" else if (language == "ar") "مدنية" else "مدنی"
+                                    }
                                     Text(
-                                        "${if (language == "en") chapter.englishName else chapter.transliteration} • ${chapter.versesCount} • ${if (chapter.isMeccan) "Meccan" else "Medinan"}",
+                                        "$name • ${chapter.versesCount} • $revelation",
                                         maxLines = 1, overflow = TextOverflow.Ellipsis
                                     )
                                 },

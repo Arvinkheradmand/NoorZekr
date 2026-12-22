@@ -591,7 +591,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
             final ay = sr.ayahs[index - 1];
             return _VerseTile(
               ayah: ay,
-              translation: store.showTranslation ? tr.text(ay) : '',
+              translation: store.showTranslation && store.languageCode != 'ar' ? tr.text(ay) : '',
               playing: audio.current != null && audio.current!.s == ay.surah && audio.current!.a == ay.n,
               selected: _selected != null && _selected!.s == ay.surah && _selected!.a == ay.n,
               onTap: () {
@@ -652,7 +652,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     Slider(min: 22, max: 48, value: store.arabicSize.clamp(22, 48), onChanged: (v) => store.arabicSize = v),
                     Text('Translation size', style: TextStyle(color: c.textSecondary)),
                     Slider(min: 13, max: 26, value: store.translationSize.clamp(13, 26), onChanged: (v) => store.translationSize = v),
-                    SwitchListTile(
+                    if (store.languageCode != 'ar') SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: const Text('Show translation'),
                       value: store.showTranslation,
@@ -810,7 +810,7 @@ class _SidePanel extends StatelessWidget {
             act(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, 'Memorised', () => store.toggleMemorised(key), on: store.memorised.contains(key)),
             act(Icons.image_rounded, 'Share as image', () {
               final a = Quran.I.ayah(ref.s, ref.a);
-              showShareCard(context, arabic: a.ar, translation: context.read<TranslationModel>().text(a), reference: '${Quran.I.surah(ref.s).en} $key', surah: ref.s);
+              showShareCard(context, arabic: a.ar, translation: store.languageCode == 'ar' || !store.showTranslation ? '' : context.read<TranslationModel>().text(a), reference: '${Quran.I.surah(ref.s).en} $key', surah: ref.s);
             }),
             const Spacer(),
             IconButton(onPressed: onClose, icon: const Icon(Icons.close_rounded)),

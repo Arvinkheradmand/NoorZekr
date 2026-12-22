@@ -66,7 +66,7 @@ String _sectionLabel(Section section, String language) {
     Section.search: 'بحث',
     Section.settings: 'الإعدادات',
   };
-  return (language == 'fa' ? fa : language == 'ar' ? ar : const <Section, String>{})[section] ?? _meta[section]!.$1;
+  return (language == 'fa' ? fa : language == 'ar' ? ar : const <Section, String>{})[section] ?? _sectionLabel(section, language);
 }
 
 class AppShell extends StatefulWidget {
@@ -399,7 +399,7 @@ class _FloatingTabs extends StatelessWidget {
             for (final section in _tabs)
               Expanded(
                 child: Semantics(
-                  label: _meta[section]!.$1,
+                  label: _sectionLabel(section, language),
                   selected: section == current,
                   button: true,
                   excludeSemantics: true,
@@ -428,7 +428,7 @@ class _FloatingTabs extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2),
                         child: Text(
-                          _meta[section]!.$1,
+                          _sectionLabel(section, language),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -485,7 +485,7 @@ class _Sidebar extends StatelessWidget {
       );
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: collapsed ? 10 : 12, vertical: 1.5),
-        child: collapsed ? Tooltip(message: _meta[s]!.$1, preferBelow: false, child: body) : body,
+        child: collapsed ? Tooltip(message: _sectionLabel(s, language), preferBelow: false, child: body) : body,
       );
     }
 

@@ -66,7 +66,7 @@ String _sectionLabel(Section section, String language) {
     Section.search: 'بحث',
     Section.settings: 'الإعدادات',
   };
-  return (language == 'fa' ? fa : language == 'ar' ? ar : const <Section, String>{})[section] ?? _sectionLabel(section, language);
+  return (language == 'fa' ? fa : language == 'ar' ? ar : const <Section, String>{})[section] ?? _meta[section]!.$1;
 }
 
 class AppShell extends StatefulWidget {

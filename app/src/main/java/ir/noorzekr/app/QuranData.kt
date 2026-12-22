@@ -28,8 +28,8 @@ data class QuranVerse(
     val key: String get() = "$surah:$ayah"
 }
 
-data class QuranBookmark(val surah: Int, val ayah: Int, val page: Int) {
-    val key: String get() = "$surah:$ayah"
+data class QuranBookmark(val surah: Int, val ayah: Int, val page: Int, val isPage: Boolean = false) {
+    val key: String get() = if (isPage) "page:$page" else "$surah:$ayah"
 }
 
 class QuranRepository private constructor(context: Context) {

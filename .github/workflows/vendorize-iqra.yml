@@ -42,20 +42,29 @@ jobs:
           sudo apt-get install -y p7zip-full
           7z t /tmp/IQRA-main_2.zip
           7z x /tmp/IQRA-main_2.zip -o/tmp/iqra-extracted -y
-          echo "Extracted archive entries:"
-          find /tmp/iqra-extracted -maxdepth 5 -type f \( -name pubspec.yaml -o -iname license -o -name README.md \) -print | head -100
-          app_manifest="$(find /tmp/iqra-extracted -type f -name pubspec.yaml -print -quit)"
+          inner_zip="$(find /tmp/iqra-extracted -type f -name '*.zip' -print -quit)"
+          if [ -n "$inner_zip" ]; then
+            mkdir -p /tmp/iqra-inner
+            7z t "$inner_zip"
+            7z x "$inner_zip" -o/tmp/iqra-inner -y
+            extract_root="/tmp/iqra-inner"
+          else
+            extract_root="/tmp/iqra-extracted"
+          fi
+          echo "Extracted project manifests:"
+          find "$extract_root" -maxdepth 6 -type f \( -name pubspec.yaml -o -iname license -o -name README.md \) -print | head -100
+          app_manifest="$(find "$extract_root" -type f -name pubspec.yaml -print -quit)"
           if [ -z "$app_manifest" ]; then
-            echo "No pubspec.yaml found; archive listing follows:"
-            7z l -ba /tmp/IQRA-main_2.zip | head -100
+            echo "No pubspec.yaml found in extracted archive."
+            7z l -ba "$inner_zip" | head -100
             exit 1
           fi
           app_dir="$(dirname "$app_manifest")"
           source_dir="$app_dir"
-          while [ "$source_dir" != "/tmp/iqra-extracted" ] && [ ! -f "$source_dir/LICENSE" ] && [ ! -f "$source_dir/license" ]; do
+          while [ "$source_dir" != "$extract_root" ] && [ ! -f "$source_dir/LICENSE" ] && [ ! -f "$source_dir/license" ]; do
             source_dir="$(dirname "$source_dir")"
           done
-          test "$source_dir" != "/tmp/iqra-extracted"
+          test "$source_dir" != "$extract_root"
           echo "IQRA_SOURCE_DIR=$source_dir" >> "$GITHUB_ENV"
           echo "Located upstream project at: $source_dir"
 

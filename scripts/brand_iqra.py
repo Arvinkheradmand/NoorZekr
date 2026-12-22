@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Apply NoorZekr Android identity to the pinned IQRA Flutter checkout."""
+"""Apply NoorZekr identity to the pinned IQRA Flutter checkout, preserving upstream attribution."""
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "vendor" / "IQRA" / "iqra_app"
 GRADLE = APP / "android" / "app" / "build.gradle.kts"
 MANIFEST = APP / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
 MAIN = APP / "lib" / "main.dart"
-SHELL = APP / "lib" / "ui" / "shell.dart"
 
 def replace_once(path: Path, old: str, new: str) -> None:
     source = path.read_text(encoding="utf-8")
@@ -20,7 +20,13 @@ def replace_once(path: Path, old: str, new: str) -> None:
 replace_once(GRADLE, 'namespace = "com.samaommy.iqra"', 'namespace = "ir.noorzekr.app"')
 replace_once(GRADLE, 'applicationId = "com.samaommy.iqra"', 'applicationId = "ir.noorzekr.app"')
 replace_once(MANIFEST, 'android:label="IQRA"', 'android:label="NoorZekr"')
-replace_once(MAIN, "title: 'IQRA',", "title: 'NoorZekr',")
-replace_once(MAIN, "debugPrint('IQRA error:", "debugPrint('NoorZekr error:")
-replace_once(SHELL, "('Today', Icons.wb_sunny_outlined", "('Today', Icons.wb_sunny_outlined")
-print("NoorZekr Android identity applied (applicationId=ir.noorzekr.app).")
+
+# Update only exact quoted product-name literals; do not rewrite source credits,
+# package names, licence notices, URLs or explanatory references to IQRA.
+for dart_file in (APP / "lib").rglob("*.dart"):
+    source = dart_file.read_text(encoding="utf-8")
+    branded = re.sub(r"""(['"])IQRA\\1""", lambda m: m.group(1) + "NoorZekr" + m.group(1), source)
+    if branded != source:
+        dart_file.write_text(branded, encoding="utf-8")
+
+print("NoorZekr identity applied (applicationId=ir.noorzekr.app); upstream credits are untouched.")

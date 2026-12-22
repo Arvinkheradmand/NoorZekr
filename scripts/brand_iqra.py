@@ -29,4 +29,14 @@ for dart_file in (APP / "lib").rglob("*.dart"):
     if branded != source:
         dart_file.write_text(branded, encoding="utf-8")
 
+# Keep the upstream debug-only update hook, but make its intentional test API use explicit.
+DEV_HOOK = APP / "lib" / "dev" / "dev_hook.dart"
+dev_source = DEV_HOOK.read_text(encoding="utf-8")
+needle = "      case 'fakeupdate':\\n"
+replacement = "      // ignore: invalid_use_of_visible_for_testing_member\\n" + needle
+if "case 'fakeupdate':" in dev_source and "ignore: invalid_use_of_visible_for_testing_member" not in dev_source:
+    if needle not in dev_source:
+        raise SystemExit("DevHook lint anchor not found")
+    DEV_HOOK.write_text(dev_source.replace(needle, replacement, 1), encoding="utf-8")
+
 print("NoorZekr identity applied (applicationId=ir.noorzekr.app); upstream credits are untouched.")

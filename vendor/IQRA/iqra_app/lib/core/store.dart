@@ -274,6 +274,7 @@ class AppStore extends ChangeNotifier {
   int get tasbihTarget => _get('tasbihTarget', 33);
   set tasbihTarget(int v) => _set('tasbihTarget', v);
   int get tasbihTotal => _get('tasbihTotal', 0);
+  set tasbihTotal(int v) => _set('tasbihTotal', v);
   void tasbihTap() {
     _j['tasbihTotal'] = tasbihTotal + 1;
     tasbihCount = tasbihCount + 1;
@@ -350,7 +351,7 @@ class AppStore extends ChangeNotifier {
   // ---- backup ----
   static const _backupKeys = [
     'bookmarks', 'favs', 'notes', 'memorised', 'pagesRead', 'days', 'khatams', 'salah', 'storiesRead', 'plan', 'goal',
-    'tasbihTotal', 'tasbihTarget', 'quizBest', 'recentSurahs', 'theme', 'lastLight', 'lastDark', 'accent', 'tr1', 'tafsir', 'reciter', 'place', 'pmethod',
+    'tasbihTotal', 'tasbihTarget', 'customDhikr', 'dhikrStage', 'quizBest', 'recentSurahs', 'theme', 'lastLight', 'lastDark', 'accent', 'tr1', 'tafsir', 'reciter', 'place', 'pmethod',
     'hanafi', 'adhanSound', 'adhanFile', 'clock24', 'arSize', 'trSize', 'showTr', 'motion', 'review', 'dailyVerseAt', 'translit', 'planRead', 'adhan', 'padj', 'alertp', 'hadj', 'whole',
   ];
 

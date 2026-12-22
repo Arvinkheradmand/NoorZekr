@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:provider/provider.dart';
@@ -189,6 +190,9 @@ class IqraApp extends StatelessWidget {
     ));
     return MaterialApp(
       title: 'NoorZekr',
+      locale: Locale(store.languageCode),
+      supportedLocales: const [Locale('en'), Locale('fa'), Locale('ar')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
       theme: buildTheme(colors),
       themeAnimationDuration: store.motion && !ThemeWave.busy ? const Duration(milliseconds: 380) : Duration.zero,

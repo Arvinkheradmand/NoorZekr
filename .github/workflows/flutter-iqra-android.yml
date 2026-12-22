@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: noorzekr-flutter-migration
@@ -26,7 +26,21 @@ jobs:
         with:
           repository: SamaOmmy/IQRA
           ref: 4cc11f4d9befab7cde694dfb7e9b44f96257ca34
-          path: vendor/IQRA
+          path: upstream/IQRA
+
+      - name: Vendor pinned IQRA source into NoorZekr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p vendor/IQRA
+          rsync -a --delete --exclude='.git' --exclude='build/' upstream/IQRA/ vendor/IQRA/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor/IQRA
+          if ! git diff --cached --quiet; then
+            git commit -m "Vendor IQRA source at 4cc11f4d9befab7cde694dfb7e9b44f96257ca34"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2

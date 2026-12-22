@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -61,8 +62,24 @@ fun QuranScreen(
     var jumpSurah by remember { mutableStateOf(currentSurah.toString()) }
     var jumpAyah by remember { mutableStateOf(currentAyah.toString()) }
     var jumpPage by remember { mutableStateOf(currentPage.toString()) }
+    var jumpJuz by remember { mutableStateOf("") }
+    var jumpHizb by remember { mutableStateOf("") }
+    val listState = rememberLazyListState()
     var bookmarks by remember { mutableStateOf(readQuranBookmarks(prefs)) }
     val verses = remember(repository, currentPage) { repository?.page(currentPage).orEmpty() }
+    LaunchedEffect(repository, currentPage, currentSurah, currentAyah) {
+        val targetIndex = verses.indexOfFirst { it.surah == currentSurah && it.ayah == currentAyah }
+        if (targetIndex >= 0) listState.scrollToItem(targetIndex)
+    }
+    LaunchedEffect(listState, verses, currentPage) {
+        snapshotFlow { listState.firstVisibleItemIndex }.collect { index ->
+            verses.getOrNull(index)?.let { visible ->
+                prefs.edit().putInt("quran_last_surah", visible.surah)
+                    .putInt("quran_last_ayah", visible.ayah)
+                    .putInt("quran_last_page", currentPage).apply()
+            }
+        }
+    }
     val scheme = MaterialTheme.colorScheme
     val isArabicUi = language == "ar"
     val isPersianUi = language == "fa"
@@ -361,15 +378,21 @@ fun QuranScreen(
             text = {
                 if (bookmarks.isEmpty()) Text(if (language == "en") "No bookmarks yet." else "هنوز نشانکی ذخیره نشده است.")
                 else LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                    items(bookmarks) { mark ->
+                    items(bookmarks, key = { it.key }) { mark ->
                         ListItem(
                             headlineContent = { Text("${repository?.chapterName(mark.surah)} • ${mark.surah}:${mark.ayah}") },
                             supportingContent = { Text(if (language == "en") "Page ${mark.page}" else "صفحه ${mark.page}") },
                             trailingContent = {
-                                TextButton(onClick = {
-                                    savePosition(mark.surah, mark.ayah, mark.page)
-                                    showBookmarks = false
-                                }) { Text(if (language == "en") "Open" else "بازکردن") }
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    TextButton(onClick = {
+                                        savePosition(mark.surah, mark.ayah, mark.page)
+                                        showBookmarks = false
+                                    }) { Text(if (language == "en") "Open" else "بازکردن") }
+                                    TextButton(onClick = {
+                                        bookmarks = bookmarks.filterNot { it.key == mark.key }
+                                        writeQuranBookmarks(prefs, bookmarks)
+                                    }) { Text(if (language == "en") "Delete" else "حذف", color = scheme.error) }
+                                }
                             }
                         )
                     }

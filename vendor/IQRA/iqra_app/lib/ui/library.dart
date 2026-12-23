@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../core/achievements.dart';
@@ -32,8 +33,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final memorised = s.memorised.toList()..sort((a, b) => VerseRef.parse(a).s != VerseRef.parse(b).s ? VerseRef.parse(a).s - VerseRef.parse(b).s : VerseRef.parse(a).a - VerseRef.parse(b).a);
 
     return LargePage(
-      title: 'Library',
-      subtitle: 'Your bookmarks, notes and progress',
+      title: uiText(context, 'Library', 'کتابخانه', 'المكتبة'),
+      subtitle: uiText(context, 'Your bookmarks, notes and progress', 'نشانک‌ها، یادداشت‌ها و میزان پیشرفت شما', 'إشاراتك المرجعية وملاحظاتك وتقدمك'),
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -80,7 +81,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       Icon(Icons.psychology_rounded, color: c.accent, size: 30),
                       const SizedBox(width: 14),
                       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        const Text('Review what you know', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                        Text(uiText(context, 'Review what you know', 'مرور آموخته‌ها', 'راجع ما تعلمته'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                         Text('${s.dueReviews().length} due today · spaced over days and weeks', style: TextStyle(color: c.textSecondary, fontSize: 13)),
                       ])),
                       Icon(Icons.chevron_right_rounded, color: c.textSecondary),
@@ -178,7 +179,7 @@ class _Progress extends StatelessWidget {
             const SizedBox(width: 22),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Current khatam', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+                Text(uiText(context, 'Current khatam', 'ختم فعلی قرآن', 'الختمة الحالية'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
                 const SizedBox(height: 4),
                 Text('$read of 604 pages read', style: TextStyle(color: c.textSecondary)),
                 Text('${store.khatams} completed', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
@@ -192,7 +193,7 @@ class _Progress extends StatelessWidget {
           decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(22)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Expanded(child: Text('This week', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
+              Expanded(child: Text(uiText(context, 'This week', 'این هفته', 'هذا الأسبوع'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
               Icon(Icons.local_fire_department_rounded, color: c.accent),
               const SizedBox(width: 4),
               Text('${store.streak} day streak', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
@@ -226,7 +227,7 @@ class _Progress extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(22)),
           child: Row(children: [
-            const Expanded(child: Text('Daily goal (pages)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
+            Expanded(child: Text(uiText(context, 'Daily goal (pages)', 'هدف روزانه (صفحه)', 'الهدف اليومي (صفحات)'), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
             IconButton(onPressed: store.dailyGoalPages > 1 ? () => store.dailyGoalPages = store.dailyGoalPages - 1 : null, icon: const Icon(Icons.remove_circle_outline_rounded)),
             Text('${store.dailyGoalPages}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
             IconButton(onPressed: () => store.dailyGoalPages = store.dailyGoalPages + 1, icon: const Icon(Icons.add_circle_outline_rounded)),
@@ -245,15 +246,15 @@ class _Progress extends StatelessWidget {
               Icon(Icons.flag_rounded, color: c.accent),
               const SizedBox(width: 14),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Khatam plan', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                Text(store.plan == null ? 'Finish the Qur’an in a time you choose' : 'In progress · tap to see today’s pages', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+                Text(uiText(context, 'Khatam plan', 'برنامه ختم قرآن', 'خطة ختم القرآن'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                Text(store.plan == null ? uiText(context, 'Finish the Qur’an in a time you choose', 'قرآن را در مدت دلخواه خود ختم کنید', 'اختم القرآن خلال المدة التي تختارها') : uiText(context, 'In progress · tap to see today’s pages', 'در حال اجرا · برای دیدن صفحات امروز لمس کنید', 'قيد التنفيذ · اضغط لعرض صفحات اليوم'), style: TextStyle(color: c.textSecondary, fontSize: 13)),
               ])),
               Icon(Icons.chevron_right_rounded, color: c.textSecondary),
             ]),
           ),
         ),
         const SizedBox(height: 22),
-        Align(alignment: Alignment.centerLeft, child: Text('Milestones', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20))),
+        Align(alignment: Alignment.centerLeft, child: Text(uiText(context, 'Milestones', 'دستاوردها', 'المراحل'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20))),
         const SizedBox(height: 10),
         LayoutBuilder(builder: (context, box) {
           final badges = milestonesFor(store);
@@ -277,7 +278,7 @@ class _Progress extends StatelessWidget {
                     child: LinearProgressIndicator(value: b.progress, minHeight: 5, backgroundColor: c.bg, color: c.accent),
                   ),
                   const SizedBox(height: 4),
-                  Text(b.unlocked ? 'Done' : '${b.value} / ${b.target}', style: TextStyle(color: b.unlocked ? c.accent : c.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w700)),
+                  Text(b.unlocked ? uiText(context, 'Done', 'انجام‌شده', 'مكتمل') : '${b.value} / ${b.target}', style: TextStyle(color: b.unlocked ? c.accent : c.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w700)),
                 ]),
               ),
           ]);
@@ -301,9 +302,9 @@ class _JuzMap extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('The 30 juz', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+        Text(uiText(context, 'The 30 juz', '۳۰ جزء قرآن', 'الأجزاء الثلاثون'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
         const SizedBox(height: 4),
-        Text('Each bar fills as you read its pages.', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+        Text(uiText(context, 'Each bar fills as you read its pages.', 'با خواندن صفحات هر جزء، نوار آن تکمیل می‌شود.', 'يمتلئ كل شريط كلما قرأت صفحات الجزء.'), style: TextStyle(color: c.textSecondary, fontSize: 13)),
         const SizedBox(height: 14),
         LayoutBuilder(builder: (context, box) {
           const cols = 10;

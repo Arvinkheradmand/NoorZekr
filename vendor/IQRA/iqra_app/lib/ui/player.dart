@@ -677,8 +677,8 @@ class _ControlsState extends State<_Controls> {
       const SizedBox(height: 4),
       Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
         _chip(context, Icons.speed_rounded, '${store.speed}×', () => _speedSheet(context)),
-        _chip(context, Icons.repeat_rounded, audio.repeatEach > 1 ? '${audio.repeatEach}×' : 'Repeat', () => _repeatSheet(context)),
-        _chip(context, Icons.record_voice_over_rounded, 'Reciter', () => _reciterSheet(context)),
+        _chip(context, Icons.repeat_rounded, audio.repeatEach > 1 ? '${audio.repeatEach}×' : uiText(context, 'Repeat', 'تکرار', 'تكرار'), () => _repeatSheet(context)),
+        _chip(context, Icons.record_voice_over_rounded, uiText(context, 'Reciter', 'قاری', 'القارئ'), () => _reciterSheet(context)),
         _chip(context, Icons.bedtime_rounded, audio.sleepAt == null ? 'Sleep' : 'On', () => _sleepSheet(context)),
         _chip(context, Icons.menu_book_rounded, 'Open', () {
           final v = audio.current!;

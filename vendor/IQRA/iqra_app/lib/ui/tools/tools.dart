@@ -67,8 +67,8 @@ class ToolsScreen extends StatelessWidget {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Icon(it.$3, color: Colors.white, size: 32),
                         const Spacer(),
-                        Text(it.$1, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-                        Text(it.$2, style: TextStyle(color: Colors.white.withValues(alpha: 0.88), fontSize: 13)),
+                        Text(it.$1, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
+                        Text(it.$2, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.88), fontSize: 13, height: 1.2)),
                       ]),
                     ),
                   ),

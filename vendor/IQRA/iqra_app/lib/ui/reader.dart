@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -360,7 +361,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     if (MediaQuery.of(context).size.width < 520)
                       IconButton(
                         onPressed: () => _switchMode(!_mushaf),
-                        tooltip: _mushaf ? 'Verse by verse' : 'Mushaf pages',
+                        tooltip: _mushaf ? uiText(context, 'Verse by verse', 'آیه به آیه', 'آيةً بآية') : uiText(context, 'Mushaf pages', 'صفحات مصحف', 'صفحات المصحف'),
                         icon: Icon(_mushaf ? Icons.view_agenda_outlined : Icons.menu_book_rounded),
                       )
                     else
@@ -377,7 +378,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       },
                       icon: Icon(Icons.play_circle_fill_rounded, color: c.accent, size: 30),
                     ),
-                    if (_mushaf) IconButton(onPressed: () => store.readerFocus = true, tooltip: 'Focus: hide this bar (F)', icon: const Icon(Icons.fullscreen_rounded)),
+                    if (_mushaf) IconButton(onPressed: () => store.readerFocus = true, tooltip: uiText(context, 'Focus: hide this bar (F)', 'حالت تمرکز: پنهان‌کردن نوار (F)', 'وضع التركيز: إخفاء الشريط (F)'), icon: const Icon(Icons.fullscreen_rounded)),
                     IconButton(onPressed: () => _readerSettings(context), icon: const Icon(Icons.text_fields_rounded)),
                     const SizedBox(width: 4),
                   ]),
@@ -433,14 +434,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Go to page'),
+        title: Text(uiText(context, 'Go to page', 'رفتن به صفحه', 'الانتقال إلى صفحة')),
         content: TextField(controller: ctl, autofocus: true, keyboardType: TextInputType.number, decoration: const InputDecoration(hintText: '1 – 604'), onSubmitted: (_) {
           final p = int.tryParse(ctl.text.trim());
           Navigator.pop(ctx);
           if (p != null && p >= 1 && p <= 604) _goToPage(p, animate: false);
         }),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(uiText(context, 'Cancel', 'انصراف', 'إلغاء'))),
           FilledButton(
             onPressed: () {
               final p = int.tryParse(ctl.text.trim());
@@ -575,7 +576,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     FilledButton.icon(
                       onPressed: () => audio.playVerse(_surah, 1, scope: PlayScope.surah),
                       icon: const Icon(Icons.play_arrow_rounded),
-                      label: const Text('Play'),
+                      label: Text(uiText(context, 'Play', 'پخش', 'تشغيل')),
                       style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14)),
                     ),
                   ]),
@@ -628,18 +629,18 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(22, 18, 22, 20),
                   child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Reading', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                    Text(uiText(context, 'Reading', 'مطالعه', 'القراءة'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 12),
                     if (_mushaf)
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('Compact reading'),
-                        subtitle: const Text('Hides the top bar so the whole page is as big as it can be (F)'),
+                        title: Text(uiText(context, 'Compact reading', 'مطالعه فشرده', 'قراءة مضغوطة')),
+                        subtitle: Text(uiText(context, 'Hides the top bar so the whole page is as big as it can be (F)', 'نوار بالا را پنهان می‌کند تا صفحه در بزرگ‌ترین اندازه نمایش داده شود (F)', 'يخفي الشريط العلوي لتكبير الصفحة قدر الإمكان (F)')),
                         value: store.readerFocus,
                         onChanged: (v) => store.readerFocus = v,
                       ),
                     if (_mushaf && MediaQuery.of(ctx).size.width > 700) ...[
-                      Text('Page size', style: TextStyle(color: c.textSecondary)),
+                      Text(uiText(context, 'Page size', 'اندازه صفحه', 'حجم الصفحة'), style: TextStyle(color: c.textSecondary)),
                       const SizedBox(height: 6),
                       Segmented(
                         items: const ['Fit', 'Large', 'Extra large'],
@@ -648,34 +649,34 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       ),
                       const SizedBox(height: 14),
                     ],
-                    Text('Arabic size', style: TextStyle(color: c.textSecondary)),
+                    Text(uiText(context, 'Arabic size', 'اندازه متن عربی', 'حجم النص العربي'), style: TextStyle(color: c.textSecondary)),
                     Slider(min: 22, max: 48, value: store.arabicSize.clamp(22, 48), onChanged: (v) => store.arabicSize = v),
-                    Text('Translation size', style: TextStyle(color: c.textSecondary)),
+                    Text(uiText(context, 'Translation size', 'اندازه ترجمه', 'حجم الترجمة'), style: TextStyle(color: c.textSecondary)),
                     Slider(min: 13, max: 26, value: store.translationSize.clamp(13, 26), onChanged: (v) => store.translationSize = v),
                     if (store.languageCode != 'ar') SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Show translation'),
+                      title: Text(uiText(context, 'Show translation', 'نمایش ترجمه', 'عرض الترجمة')),
                       value: store.showTranslation,
                       onChanged: (v) => store.showTranslation = v,
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Word by word'),
-                      subtitle: const Text('Meaning and transliteration under every word'),
+                      title: Text(uiText(context, 'Word by word', 'کلمه به کلمه', 'كلمة بكلمة')),
+                      subtitle: Text(uiText(context, 'Meaning and transliteration under every word', 'معنی و آوانویسی زیر هر کلمه', 'المعنى والنقل الصوتي أسفل كل كلمة')),
                       value: store.wordByWord,
                       onChanged: (v) => store.wordByWord = v,
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Transliteration'),
-                      subtitle: const Text('Read the verse in Latin letters'),
+                      title: Text(uiText(context, 'Transliteration', 'آوانویسی', 'النقل الصوتي')),
+                      subtitle: Text(uiText(context, 'Read the verse in Latin letters', 'خواندن آیه با حروف لاتین', 'اقرأ الآية بحروف لاتينية')),
                       value: store.transliteration,
                       onChanged: (v) => store.transliteration = v,
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Memorisation mode'),
-                      subtitle: const Text('Hides the Arabic until you tap it'),
+                      title: Text(uiText(context, 'Memorisation mode', 'حالت حفظ', 'وضع الحفظ')),
+                      subtitle: Text(uiText(context, 'Hides the Arabic until you tap it', 'متن عربی را تا زمان لمس پنهان می‌کند', 'يخفي النص العربي حتى تضغط عليه')),
                       value: store.hifzMode,
                       onChanged: (v) => store.hifzMode = v,
                     ),
@@ -757,7 +758,7 @@ class _VerseTileState extends State<_VerseTile> {
                             height: 54,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(12)),
-                            child: Text('Tap to reveal', style: TextStyle(color: c.textSecondary)),
+                            child: Text(uiText(context, 'Tap to reveal', 'برای نمایش لمس کنید', 'اضغط للكشف عن النص'), style: TextStyle(color: c.textSecondary)),
                           )
                         : (store.wordByWord
                             ? WordGrid(key: const ValueKey('wbw'), ayah: ay, fontSize: store.arabicSize)

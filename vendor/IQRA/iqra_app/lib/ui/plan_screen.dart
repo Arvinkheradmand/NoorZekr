@@ -98,8 +98,8 @@ class _Active extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(complete ? uiText(context, 'KHATAM COMPLETE', 'ختم قرآن کامل شد', 'اكتملت الختمة') : uiText(context, 'TODAY', 'امروز', 'اليوم'), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
               const SizedBox(height: 6),
-              Text(complete ? uiText(context, 'MashaAllah', 'ماشاءالله', 'ما شاء الله') : (from == to ? 'Page $from' : 'Pages $from – $to'), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
-              Text(complete ? 'You finished the Qur’an on this plan.' : '${Quran.I.surah(first.surah).en} · $todayDone of $todayTotal pages read today', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
+              Text(complete ? uiText(context, 'MashaAllah', 'ماشاءالله', 'ما شاء الله') : (from == to ? uiText(context, 'Page $from', 'صفحه $from', 'صفحة $from') : uiText(context, 'Pages $from – $to', 'صفحات $from تا $to', 'الصفحات من $from إلى $to')), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
+              Text(complete ? uiText(context, 'You finished the Qur’an on this plan.', 'شما قرآن را طبق این برنامه به پایان رساندید.', 'أتممت القرآن وفق هذه الخطة.') : '${Quran.I.surah(first.surah).en} · $todayDone of $todayTotal pages read today', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
               const Spacer(),
               if (!complete)
                 FilledButton.icon(
@@ -135,7 +135,7 @@ class _Active extends StatelessWidget {
               style: TextStyle(color: behind > 0 ? Colors.orange : c.textSecondary, height: 1.4),
             ),
             const SizedBox(height: 6),
-            Text('Ends ${plan.endDate.day}/${plan.endDate.month}/${plan.endDate.year} · ${plan.endsInDays} day${plan.endsInDays == 1 ? '' : 's'} left · ${plan.perDay} pages a day',
+            Text(uiText(context, 'Ends ${plan.endDate.day}/${plan.endDate.month}/${plan.endDate.year} · ${plan.endsInDays} day${plan.endsInDays == 1 ? '' : 's'} left · ${plan.perDay} pages a day', 'پایان ${plan.endDate.day}/${plan.endDate.month}/${plan.endDate.year} · ${plan.endsInDays} روز باقی‌مانده · روزی ${plan.perDay} صفحه', 'ينتهي في ${plan.endDate.day}/${plan.endDate.month}/${plan.endDate.year} · متبقي ${plan.endsInDays} يوم · ${plan.perDay} صفحات يوميًا'),
                 style: TextStyle(color: c.textSecondary, fontSize: 13)),
           ]),
         ),

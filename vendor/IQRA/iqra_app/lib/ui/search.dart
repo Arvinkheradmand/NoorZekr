@@ -110,7 +110,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Row(children: [
                   SurahArt(surah: s.n, size: 48, showName: false, radius: 10),
                   const SizedBox(width: 12),
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(s.en, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)), Text('${s.meaning} · ${s.ayahs.length} verses', style: TextStyle(color: c.textSecondary, fontSize: 13))])),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, s.en, 'سوره ${s.n}', s.ar), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: c.textSecondary, fontSize: 13))])),
                   Text(s.ar, style: TextStyle(fontFamily: kArabicFont, fontSize: 19, color: c.textSecondary)),
                 ]),
               ),
@@ -222,7 +222,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               if (q.length < 2) ...[
                 if (store.recentSearches.isNotEmpty) ...[
-                  const SectionHeader('Recent'),
+                  SectionHeader(uiText(context, 'Recent', 'جستجوهای اخیر', 'عمليات البحث الأخيرة')),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Wrap(spacing: 8, runSpacing: 8, children: [
@@ -230,7 +230,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ]),
                   ),
                 ],
-                const SectionHeader('Try'),
+                SectionHeader(uiText(context, 'Try', 'پیشنهادها', 'جرّب')),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Wrap(spacing: 8, runSpacing: 8, children: [

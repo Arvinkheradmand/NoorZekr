@@ -71,7 +71,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
           const SizedBox(height: 14),
           Text(uiText(context, 'Review complete', 'مرور کامل شد', 'اكتملت المراجعة'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
           const SizedBox(height: 6),
-          Text('$_correct of ${_queue.length} remembered', style: TextStyle(color: c.textSecondary, fontSize: 16)),
+          Text(uiText(context, '$_correct of ${_queue.length} remembered', '$_correct مورد از ${_queue.length} به‌خاطر سپرده شد', 'تم تذكّر $_correct من ${_queue.length}'), style: TextStyle(color: c.textSecondary, fontSize: 16)),
           const SizedBox(height: 20),
           FilledButton(onPressed: () => Navigator.of(context).maybePop(), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent), child: Text(uiText(context, 'Done', 'تمام', 'تم'))),
         ]),
@@ -85,7 +85,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: _done / _queue.length, minHeight: 6, color: c.accent, backgroundColor: c.surface)),
           const SizedBox(height: 6),
-          Text('${_done + 1} of ${_queue.length}', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+          Text(uiText(context, '${_done + 1} of ${_queue.length}', '${_done + 1} از ${_queue.length}', '${_done + 1} من ${_queue.length}'), style: TextStyle(color: c.textSecondary, fontSize: 13)),
           const SizedBox(height: 18),
           Expanded(
             child: Container(
@@ -93,7 +93,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(24)),
               child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('${Quran.I.surah(ref.s).en} · ${ref.s}:${ref.a}', textAlign: TextAlign.center, style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 16)),
+                  Text(uiText(context, '${Quran.I.surah(ref.s).en} · ${ref.s}:${ref.a}', 'سوره ${ref.s} · ${ref.s}:${ref.a}', '${Quran.I.surah(ref.s).ar} · ${ref.s}:${ref.a}'), textAlign: TextAlign.center, style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 16),
                   Text(tr.text(a), textAlign: TextAlign.center, style: const TextStyle(fontSize: 19, height: 1.5)),
                   const SizedBox(height: 22),

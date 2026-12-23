@@ -61,14 +61,14 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
 
     return LargePage(
       title: uiText(context, 'Downloads', 'دریافت‌ها', 'التنزيلات'),
-      subtitle: '${_mb(_bytes)} on this device',
+      subtitle: uiText(context, '${_mb(_bytes)} on this device', '${_mb(_bytes)} در این دستگاه', '${_mb(_bytes)} على هذا الجهاز'),
       maxWidth: 760,
       slivers: [
         SliverToBoxAdapter(
           child: card([
-            Text('Recitation · ${reciterName(reciter)}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+            Text(uiText(context, 'Recitation · ${reciterName(reciter)}', 'تلاوت · ${reciterName(reciter)}', 'التلاوة · ${reciterName(reciter)}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
             const SizedBox(height: 4),
-            Text('${fullSurahs.length} of 114 surahs are fully available offline for this reciter. Change the reciter in Listen.', style: TextStyle(color: c.textSecondary, height: 1.4)),
+            Text(uiText(context, '${fullSurahs.length} of 114 surahs are fully available offline for this reciter. Change the reciter in Listen.', '${fullSurahs.length} سوره از ۱۱۴ سوره برای این قاری به‌طور کامل آفلاین در دسترس است. قاری را در بخش شنیدن تغییر دهید.', '${fullSurahs.length} سورة من أصل ١١٤ متاحة بالكامل دون اتصال لهذا القارئ. غيّر القارئ من قسم الاستماع.'), style: TextStyle(color: c.textSecondary, height: 1.4)),
             const SizedBox(height: 14),
             Wrap(spacing: 10, runSpacing: 10, children: [
               FilledButton.tonalIcon(
@@ -92,7 +92,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 onPressed: dl.busy ? null : () async {
                   await AudioCache.clear();
                   _refresh();
-                  if (mounted) showToast(context, 'Downloaded recitations removed');
+                  if (mounted) showToast(context, uiText(context, 'Downloaded recitations removed', 'تلاوت‌های دانلودشده حذف شدند', 'تم حذف التلاوات التي تم تنزيلها'));
                 },
                 icon: const Icon(Icons.delete_outline_rounded),
                 label: Text(uiText(context, 'Remove all', 'حذف همه', 'إزالة الكل')),
@@ -103,7 +103,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
         ),
         SliverToBoxAdapter(
           child: card([
-            Text('Tafsir · ${tafsir.name}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+            Text(uiText(context, 'Tafsir · ${tafsir.name}', 'تفسیر · ${tafsir.name}', 'التفسير · ${tafsir.name}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
             const SizedBox(height: 4),
             Text(uiText(context, 'Tafsir downloads one surah at a time as you read. Download the whole book to use it offline.', 'تفسیر هنگام مطالعه، هر بار یک سوره را دریافت می‌کند. برای استفاده آفلاین، کل کتاب را دریافت کنید.', 'يُنزل التفسير سورةً تلو الأخرى أثناء القراءة. نزّل الكتاب كاملًا لاستخدامه دون اتصال.'), style: TextStyle(color: c.textSecondary, height: 1.4)),
             const SizedBox(height: 12),

@@ -40,7 +40,7 @@ class PlanScreen extends StatelessWidget {
                 child: Pressable(
                   onTap: () {
                     store.setPlan(DateTime.now(), o.$1);
-                    showToast(context, 'Plan started: ${o.$2}');
+                    showToast(context, uiText(context, 'Plan started: ${o.$2}', 'برنامه آغاز شد: ${o.$2}', 'بدأت الخطة: ${o.$2}'));
                   },
                   radius: 18,
                   child: Container(
@@ -117,7 +117,7 @@ class _Active extends StatelessWidget {
           decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(22)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Expanded(child: Text('${read.length} of 604 pages', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
+              Expanded(child: Text(uiText(context, '${read.length} of 604 pages', '${read.length} صفحه از ۶۰۴ صفحه', '${read.length} صفحة من أصل ٦٠٤'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
               Text('${(read.length / 604 * 100).round()}%', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 17)),
             ]),
             const SizedBox(height: 12),

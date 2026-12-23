@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../l10n.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:provider/provider.dart';
 
@@ -122,7 +123,7 @@ class _CityPickerState extends State<CityPicker> {
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
               child: TextField(
                 onChanged: (v) => setState(() => _q = v),
-                decoration: InputDecoration(hintText: 'Search a city or country', prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
+                decoration: InputDecoration(hintText: uiText(context, 'Search a city or country', 'جستجوی شهر یا کشور', 'ابحث عن مدينة أو دولة'), prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
               ),
             ),
             Padding(
@@ -132,7 +133,7 @@ class _CityPickerState extends State<CityPicker> {
                   child: OutlinedButton.icon(
                     onPressed: _locating ? null : _useLocation,
                     icon: _locating ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location_rounded, size: 18),
-                    label: Text(_locating ? 'Finding…' : 'Use my location', maxLines: 1, overflow: TextOverflow.ellipsis),
+                    label: Text(_locating ? uiText(context, 'Finding…', 'در حال یافتن…', 'جارٍ البحث…') : uiText(context, 'Use my location', 'استفاده از موقعیت من', 'استخدم موقعي'), maxLines: 1, overflow: TextOverflow.ellipsis),
                     style: OutlinedButton.styleFrom(foregroundColor: c.accent, side: BorderSide(color: c.accent.withValues(alpha: 0.5)), shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(vertical: 12)),
                   ),
                 ),
@@ -141,7 +142,7 @@ class _CityPickerState extends State<CityPicker> {
                   child: OutlinedButton.icon(
                     onPressed: _manual,
                     icon: const Icon(Icons.pin_drop_outlined, size: 18),
-                    label: const Text('Enter coordinates', maxLines: 1, overflow: TextOverflow.ellipsis),
+                    label: Text(uiText(context, 'Enter coordinates', 'واردکردن مختصات', 'إدخال الإحداثيات'), maxLines: 1, overflow: TextOverflow.ellipsis),
                     style: OutlinedButton.styleFrom(foregroundColor: c.text, side: BorderSide(color: c.separator), shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(vertical: 12)),
                   ),
                 ),
@@ -151,7 +152,7 @@ class _CityPickerState extends State<CityPicker> {
             const SizedBox(height: 6),
             Expanded(
               child: list.isEmpty
-                  ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('No city matches “$_q”. Use “Enter coordinates” to add your place.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary))))
+                  ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(uiText(context, 'No city matches “$_q”. Use “Enter coordinates” to add your place.', 'شهری با «$_q» پیدا نشد. برای افزودن مکان خود، «واردکردن مختصات» را انتخاب کنید.', 'لا توجد مدينة تطابق «$_q». استخدم «إدخال الإحداثيات» لإضافة موقعك.'), textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary))))
                   : ListView.builder(
                       itemCount: list.length,
                       itemBuilder: (_, i) => ListTile(
@@ -212,7 +213,7 @@ class _ManualPlaceState extends State<_ManualPlace> {
           child: TextField(controller: c, keyboardType: number ? const TextInputType.numberWithOptions(decimal: true, signed: true) : TextInputType.text, decoration: InputDecoration(labelText: label, border: const OutlineInputBorder())),
         );
     return AlertDialog(
-      title: const Text('Enter a place'),
+      title: Text(uiText(context, 'Enter a place', 'واردکردن مکان', 'إدخال موقع')),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           field(_name, 'Name', number: false),
@@ -223,8 +224,8 @@ class _ManualPlaceState extends State<_ManualPlace> {
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-        FilledButton(onPressed: _save, child: const Text('Save')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(uiText(context, 'Cancel', 'انصراف', 'إلغاء'))),
+        FilledButton(onPressed: _save, child: Text(uiText(context, 'Save', 'ذخیره', 'حفظ'))),
       ],
     );
   }

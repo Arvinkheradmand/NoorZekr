@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../core/theme.dart';
@@ -33,7 +34,7 @@ class UpdateBanner extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                        Text('IQRA ${u.latest} is available', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5)),
+                        Text(uiText(context, 'NoorZekr ${u.latest} is available', 'نسخه ${u.latest} نورذکر آماده است', 'الإصدار ${u.latest} من نورذكر متاح'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5)),
                         if (text.isNotEmpty) Text(text, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.3)),
                       ]),
                     ),
@@ -41,10 +42,10 @@ class UpdateBanner extends StatelessWidget {
                     FilledButton(
                       onPressed: busy ? null : () => u.install(),
                       style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 16)),
-                      child: Text(busy ? '${(u.progress * 100).round()}%' : (u.ready ? 'Install' : (u.canInstallHere ? 'Update' : 'Download'))),
+                      child: Text(busy ? '${(u.progress * 100).round()}%' : (u.ready ? uiText(context, 'Install', 'نصب', 'تثبيت') : (u.canInstallHere ? uiText(context, 'Update', 'به‌روزرسانی', 'تحديث') : uiText(context, 'Download', 'دریافت', 'تنزيل')))),
                     ),
                     if (!busy)
-                      IconButton(visualDensity: VisualDensity.compact, tooltip: 'Not now', onPressed: u.dismiss, icon: Icon(Icons.close_rounded, size: 20, color: c.textSecondary))
+                      IconButton(visualDensity: VisualDensity.compact, tooltip: uiText(context, 'Not now', 'فعلاً نه', 'ليس الآن'), onPressed: u.dismiss, icon: Icon(Icons.close_rounded, size: 20, color: c.textSecondary))
                     else
                       const SizedBox(width: 8),
                   ]),

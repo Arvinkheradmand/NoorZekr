@@ -21,13 +21,13 @@ class _Playlist {
 }
 
 final _playlists = <_Playlist>[
-  _Playlist('Juz’ ‘Amma', 'جزء عم', uiText(context, 'The last part of the Qur’an, surah by surah', 'بخش پایانی قرآن، سوره به سوره', 'الجزء الأخير من القرآن، سورةً بعد سورة'), [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114], 3),
-  _Playlist('Before sleep', 'قبل النوم', uiText(context, 'Al-Mulk, As-Sajdah and the three Quls', 'سوره‌های ملک، سجده و سه سوره توحید، فلق و ناس', 'الملك والسجدة والمعوذات الثلاث'), [67, 32, 112, 113, 114], 7),
-  _Playlist('Friday', 'الجمعة', uiText(context, 'Surah al-Kahf, recommended every Friday', 'سوره کهف؛ خواندن آن در روز جمعه سفارش شده است', 'سورة الكهف، ويُستحب قراءتها يوم الجمعة'), [18], 1),
-  _Playlist('Heart softeners', 'تلين القلوب', uiText(context, 'Reminders of mercy and the Hereafter', 'یادآورهایی درباره رحمت و آخرت', 'تذكيرات بالرحمة والآخرة'), [55, 56, 67, 75, 78, 81, 82, 99, 101], 5),
-  _Playlist('Stories of the prophets', 'قصص الأنبياء', uiText(context, 'Yusuf, Maryam, Ibrahim, Nuh, Al-Anbiya', 'یوسف، مریم، ابراهیم، نوح و پیامبران', 'يوسف ومريم وإبراهيم ونوح والأنبياء'), [12, 19, 14, 71, 21], 9),
-  _Playlist('Short surahs for prayer', 'قصار السور', uiText(context, 'Easy to memorise and recite in prayer', 'کوتاه و مناسب حفظ و قرائت در نماز', 'قصار وسهلة الحفظ والقراءة في الصلاة'), [112, 113, 114, 108, 110, 103, 105, 106, 107, 109, 111], 11),
-  _Playlist('The Qur’an from the start', 'المصحف كاملا', uiText(context, 'All 114 surahs, in order', 'هر ۱۱۴ سوره به ترتیب', 'السور الـ١١٤ كلها بالترتيب'), [for (var i = 1; i <= 114; i++) i], 2),
+  _Playlist('Juz’ ‘Amma', 'جزء عم', 'The last part of the Qur’an, surah by surah', [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114], 3),
+  _Playlist('Before sleep', 'قبل النوم', 'Al-Mulk, As-Sajdah and the three Quls', [67, 32, 112, 113, 114], 7),
+  _Playlist('Friday', 'الجمعة', 'Surah al-Kahf, recommended every Friday', [18], 1),
+  _Playlist('Heart softeners', 'تلين القلوب', 'Reminders of mercy and the Hereafter', [55, 56, 67, 75, 78, 81, 82, 99, 101], 5),
+  _Playlist('Stories of the prophets', 'قصص الأنبياء', 'Yusuf, Maryam, Ibrahim, Nuh, Al-Anbiya', [12, 19, 14, 71, 21], 9),
+  _Playlist('Short surahs for prayer', 'قصار السور', 'Easy to memorise and recite in prayer', [112, 113, 114, 108, 110, 103, 105, 106, 107, 109, 111], 11),
+  _Playlist('The Qur’an from the start', 'المصحف كاملا', 'All 114 surahs, in order', [for (var i = 1; i <= 114; i++) i], 2),
 ];
 
 class ListenScreen extends StatefulWidget {

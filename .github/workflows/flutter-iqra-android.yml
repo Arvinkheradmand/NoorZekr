@@ -127,9 +127,29 @@ jobs:
             echo "ANDROID_KEY_PASSWORD=$KEY_PASS"
           } >> "$GITHUB_ENV"
  
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          cache-cleanup: on-success
+
       - name: Build optimized signed release APK
         working-directory: vendor/IQRA/iqra_app
-        run: flutter build apk --release --obfuscate --split-debug-info="$RUNNER_TEMP/symbols"
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            echo "Release build attempt $attempt of 4"
+            if flutter build apk --release --obfuscate --split-debug-info="$RUNNER_TEMP/symbols"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              echo "Release build failed after four attempts."
+              exit 1
+            fi
+            delay=$((attempt * 30))
+            echo "Build failed, likely due to transient dependency repository throttling. Retrying in $delay seconds."
+            sleep "$delay"
+          done
 
       - name: Verify APK signature and package
         run: |

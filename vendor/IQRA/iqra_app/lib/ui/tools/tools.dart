@@ -13,6 +13,7 @@ import '../../core/quran.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
 import '../page_scaffold.dart';
+import '../l10n.dart';
 import '../discover/story_screen.dart';
 import '../widgets.dart';
 import 'prayer_screen.dart';

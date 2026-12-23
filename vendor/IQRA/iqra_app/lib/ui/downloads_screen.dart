@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../core/audio_cache.dart';
@@ -59,7 +60,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final fullSurahs = [for (final s in Quran.I.surahs) if ((_cached[s.n] ?? 0) >= s.ayahs.length) s.n];
 
     return LargePage(
-      title: 'Downloads',
+      title: uiText(context, 'Downloads', 'دریافت‌ها', 'التنزيلات'),
       subtitle: '${_mb(_bytes)} on this device',
       maxWidth: 760,
       slivers: [
@@ -76,7 +77,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   _refresh();
                 },
                 icon: const Icon(Icons.download_rounded),
-                label: const Text('Juz’ ‘Amma'),
+                label: Text(uiText(context, 'Juz’ ‘Amma', 'جزء عمّ', 'جزء عمّ')),
               ),
               FilledButton.tonalIcon(
                 onPressed: dl.busy ? null : () async {
@@ -84,9 +85,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   _refresh();
                 },
                 icon: const Icon(Icons.cloud_download_rounded),
-                label: const Text('Whole Qur’an (large)'),
+                label: Text(uiText(context, 'Whole Qur’an (large)', 'کل قرآن (حجم زیاد)', 'القرآن كاملًا (حجم كبير)')),
               ),
-              if (dl.busy) OutlinedButton.icon(onPressed: dl.cancel, icon: const Icon(Icons.stop_rounded), label: const Text('Stop')),
+              if (dl.busy) OutlinedButton.icon(onPressed: dl.cancel, icon: const Icon(Icons.stop_rounded), label: Text(uiText(context, 'Stop', 'توقف', 'إيقاف'))),
               OutlinedButton.icon(
                 onPressed: dl.busy ? null : () async {
                   await AudioCache.clear();
@@ -94,7 +95,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   if (mounted) showToast(context, 'Downloaded recitations removed');
                 },
                 icon: const Icon(Icons.delete_outline_rounded),
-                label: const Text('Remove all'),
+                label: Text(uiText(context, 'Remove all', 'حذف همه', 'إزالة الكل')),
               ),
             ]),
             if (dl.error != null) Padding(padding: const EdgeInsets.only(top: 10), child: Text(dl.error!, style: const TextStyle(color: Colors.redAccent))),
@@ -104,7 +105,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           child: card([
             Text('Tafsir · ${tafsir.name}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
             const SizedBox(height: 4),
-            Text('Tafsir downloads one surah at a time as you read. Download the whole book to use it offline.', style: TextStyle(color: c.textSecondary, height: 1.4)),
+            Text(uiText(context, 'Tafsir downloads one surah at a time as you read. Download the whole book to use it offline.', 'تفسیر هنگام مطالعه، هر بار یک سوره را دریافت می‌کند. برای استفاده آفلاین، کل کتاب را دریافت کنید.', 'يُنزل التفسير سورةً تلو الأخرى أثناء القراءة. نزّل الكتاب كاملًا لاستخدامه دون اتصال.'), style: TextStyle(color: c.textSecondary, height: 1.4)),
             const SizedBox(height: 12),
             if (dl.tafsirProgress != null) ...[
               LinearProgressIndicator(value: dl.tafsirProgress, color: c.accent, backgroundColor: c.bg, minHeight: 6, borderRadius: BorderRadius.circular(4)),
@@ -114,7 +115,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               FilledButton.tonalIcon(
                 onPressed: dl.busy ? null : () => dl.downloadTafsir(tafsir.id, tafsir.name),
                 icon: const Icon(Icons.download_rounded),
-                label: const Text('Download this tafsir'),
+                label: Text(uiText(context, 'Download this tafsir', 'دریافت این تفسیر', 'تنزيل هذا التفسير')),
               ),
           ]),
         ),

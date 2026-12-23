@@ -522,13 +522,13 @@ class _Sidebar extends StatelessWidget {
                 ? Column(children: [
                     logo,
                     const SizedBox(height: 10),
-                    IconButton(tooltip: _store.languageCode == 'fa' ? 'نمایش نوار کناری' : _store.languageCode == 'ar' ? 'إظهار الشريط الجانبي' : 'Show sidebar', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_right_rounded, color: c.textSecondary, size: 22)),
+                    IconButton(tooltip: language == 'fa' ? 'نمایش نوار کناری' : language == 'ar' ? 'إظهار الشريط الجانبي' : 'Show sidebar', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_right_rounded, color: c.textSecondary, size: 22)),
                   ])
                 : Row(children: [
                     logo,
                     const SizedBox(width: 10),
                     const Expanded(child: Text('NoorZekr', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 1.2))),
-                    IconButton(tooltip: _store.languageCode == 'fa' ? 'پنهان‌کردن نوار کناری' : _store.languageCode == 'ar' ? 'إخفاء الشريط الجانبي' : 'Hide sidebar', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_left_rounded, color: c.textSecondary, size: 22)),
+                    IconButton(tooltip: language == 'fa' ? 'پنهان‌کردن نوار کناری' : language == 'ar' ? 'إخفاء الشريط الجانبي' : 'Hide sidebar', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_left_rounded, color: c.textSecondary, size: 22)),
                   ]),
           ),
           if (collapsed)

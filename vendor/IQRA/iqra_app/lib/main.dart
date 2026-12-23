@@ -117,7 +117,7 @@ class _BootstrapState extends State<Bootstrap> {
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) return _Splash(store: widget.store);
         if (snap.hasError) {
-          return MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('NoorZekr could not load its data: ${snap.error}')))));
+          return MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(widget.store.languageCode == 'fa' ? 'بارگذاری داده‌های نورذکر ناموفق بود: ${snap.error}' : widget.store.languageCode == 'ar' ? 'تعذّر تحميل بيانات نورذكر: ${snap.error}' : 'NoorZekr could not load its data: ${snap.error}')))));
         }
         return MultiProvider(
           providers: [

@@ -20,6 +20,11 @@ import 'qibla_screen.dart';
 
 void _open(BuildContext context, Widget w) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
 
+String _toolText(BuildContext context, String en, String fa, String ar) {
+  final language = context.read<AppStore>().languageCode;
+  return language == 'fa' ? fa : language == 'ar' ? ar : en;
+}
+
 double tasbihCounterDiameter(double viewportWidth) => (viewportWidth - 56).clamp(120.0, 248.0).toDouble();
 
 class ToolsScreen extends StatelessWidget {
@@ -28,17 +33,17 @@ class ToolsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <(String, String, IconData, Widget Function())>[
-      ('Prayer times', 'Times and qibla for your city', Icons.access_time_filled_rounded, () => const PrayerScreen()),
-      ('Qibla', 'A live compass to the Ka‘bah', Icons.explore_rounded, () => const QiblaScreen()),
-      ('Tasbih', 'A counter with haptics', Icons.touch_app_rounded, () => const TasbihScreen()),
-      ('Hijri calendar', 'Occasions and a date converter', Icons.calendar_month_rounded, () => const CalendarScreen()),
-      ('Salah tracker', 'Mark your prayers, keep a streak', Icons.check_circle_rounded, () => const SalahScreen()),
-      ('Quiz', 'Names, surahs, stories and basics', Icons.quiz_rounded, () => const QuizScreen()),
-      ('Zakat calculator', 'Work out zakat on your wealth', Icons.volunteer_activism_rounded, () => const ZakatScreen()),
+      (_toolText(context, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة'), _toolText(context, 'Times and qibla for your city', 'اوقات نماز و قبله شهر شما', 'مواقيت الصلاة والقبلة لمدينتك'), Icons.access_time_filled_rounded, () => const PrayerScreen()),
+      (_toolText(context, 'Qibla', 'قبله‌نما', 'القبلة'), _toolText(context, 'A live compass to the Ka‘bah', 'قطب‌نمای زنده به سوی کعبه', 'بوصلة مباشرة نحو الكعبة'), Icons.explore_rounded, () => const QiblaScreen()),
+      (_toolText(context, 'Tasbih', 'ذکرشمار', 'المسبحة'), _toolText(context, 'A counter with haptics', 'شمارش ذکر همراه با بازخورد لمسی', 'عداد للأذكار مع اهتزاز'), Icons.touch_app_rounded, () => const TasbihScreen()),
+      (_toolText(context, 'Hijri calendar', 'تقویم هجری', 'التقويم الهجري'), _toolText(context, 'Occasions and a date converter', 'مناسبت‌ها و تبدیل تاریخ', 'المناسبات وتحويل التاريخ'), Icons.calendar_month_rounded, () => const CalendarScreen()),
+      (_toolText(context, 'Salah tracker', 'پیگیری نمازها', 'متابعة الصلاة'), _toolText(context, 'Mark your prayers, keep a streak', 'نمازها را ثبت و پیوستگی را دنبال کنید', 'سجّل صلواتك وتابع المواظبة'), Icons.check_circle_rounded, () => const SalahScreen()),
+      (_toolText(context, 'Quiz', 'آزمون', 'اختبار'), _toolText(context, 'Names, surahs, stories and basics', 'نام‌ها، سوره‌ها، داستان‌ها و مبانی', 'الأسماء والسور والقصص والأساسيات'), Icons.quiz_rounded, () => const QuizScreen()),
+      (_toolText(context, 'Zakat calculator', 'محاسبه زکات', 'حاسبة الزكاة'), _toolText(context, 'Work out zakat on your wealth', 'محاسبه زکات دارایی', 'احسب زكاة أموالك'), Icons.volunteer_activism_rounded, () => const ZakatScreen()),
     ];
     return LargePage(
-      title: 'Tools',
-      subtitle: 'Everyday helpers, all on your device',
+      title: _toolText(context, 'Tools', 'ابزارها', 'الأدوات'),
+      subtitle: _toolText(context, 'Everyday helpers, all on your device', 'ابزارهای کاربردی، همگی روی دستگاه شما', 'أدوات يومية مفيدة على جهازك'),
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -97,6 +102,19 @@ class _Dhikr {
     _Dhikr('tasbihat_ali', 'سُبْحَانَ اللَّهِ • الْحَمْدُ لِلَّهِ • اللَّهُ أَكْبَرُ • لَا إِلَٰهَ إِلَّا اللَّهُ', 'تسبیحات امیرالمؤمنین (ع)', 'Tasbihat of Imam Ali', 'پس از هر نماز واجب: ۱۰ سبحان‌الله، ۱۰ الحمدلله، ۱۰ الله‌اکبر و ۱۰ لا اله الا الله؛ در مجموع ۴۰ ذکر.', 'After each obligatory prayer: 10 SubhanAllah, 10 Alhamdulillah, 10 Allahu Akbar and 10 La ilaha illa Allah; 40 total.', sequence: [('سُبْحَانَ اللَّهِ', 10), ('الْحَمْدُ لِلَّهِ', 10), ('اللَّهُ أَكْبَرُ', 10), ('لَا إِلَٰهَ إِلَّا اللَّهُ', 10)]),
   ];
 }
+
+String _arabicDhikrName(String id, String fallback) => const {
+  'salawat': 'الصلاة على النبي',
+  'istighfar': 'الاستغفار',
+  'subhanallah': 'سبحان الله',
+  'alhamdulillah': 'الحمد لله',
+  'allahuakbar': 'الله أكبر',
+  'hasbunallah': 'حسبنا الله',
+  'la_ilaha': 'لا إله إلا الله',
+  'ayat_kursi': 'آية الكرسي',
+  'tasbih_fatima': 'تسبيح الزهراء',
+  'tasbihat_ali': 'تسبيحات أمير المؤمنين',
+}[id] ?? fallback;
 
 class TasbihScreen extends StatefulWidget {
   const TasbihScreen({super.key});
@@ -160,10 +178,10 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final formKey = GlobalKey<FormState>();
     final labels = <String, String>{
       'fa': _t('Persian name', 'نام فارسی', 'الاسم الفارسي'),
-      'en': 'English name',
+      'en': _t('English name', 'نام انگلیسی', 'الاسم بالإنجليزية'),
       'arabic': _t('Arabic text', 'متن عربی', 'النص العربي'),
       'meaningFa': _t('Persian meaning', 'معنی فارسی', 'المعنى الفارسي'),
-      'meaningEn': 'English meaning',
+      'meaningEn': _t('English meaning', 'معنی انگلیسی', 'المعنى بالإنجليزية'),
       'meaningAr': _t('Arabic meaning', 'معنی عربی', 'المعنى العربي'),
     };
     final saved = await showDialog<bool>(
@@ -262,7 +280,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                       for (final item in items)
                         Padding(
                           padding: const EdgeInsetsDirectional.only(end: 8),
-                          child: Pill(store.languageCode == 'fa' ? item.fa : store.languageCode == 'ar' ? item.fa : item.en, selected: item.id == selected.id, onTap: () => _select(store, item)),
+                          child: Pill(store.languageCode == 'fa' ? item.fa : store.languageCode == 'ar' ? _arabicDhikrName(item.id, item.fa) : item.en, selected: item.id == selected.id, onTap: () => _select(store, item)),
                         ),
                     ],
                   ),

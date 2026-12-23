@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:provider/provider.dart';
 
@@ -186,7 +187,7 @@ class _ContinueCard extends StatelessWidget {
             child: Directionality(textDirection: TextDirection.rtl, child: Text(sr.ar, style: TextStyle(fontFamily: kArabicFont, color: Colors.white.withValues(alpha: 0.95), fontSize: 46))),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(started ? 'CONTINUE READING' : 'START READING', style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
+            Text(started ? uiText(context, 'CONTINUE READING', 'ادامه مطالعه', 'متابعة القراءة') : uiText(context, 'START READING', 'شروع مطالعه', 'ابدأ القراءة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
             const SizedBox(height: 6),
             Text(sr.en, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
             Text(started ? 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}' : sr.meaning, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)),
@@ -195,7 +196,7 @@ class _ContinueCard extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () => audio.playVerse(s, a, scope: PlayScope.continuous),
                 icon: const Icon(Icons.play_arrow_rounded),
-                label: const Text('Listen'),
+                label: Text(uiText(context, 'Listen', 'تلاوت', 'استماع')),
                 style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black87, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12)),
               ),
               const SizedBox(width: 10),
@@ -247,11 +248,11 @@ class _PrayerCardState extends State<_PrayerCard> {
         decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(24)),
         child: place == null
             ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [Icon(Icons.access_time_filled_rounded, color: c.accent), const SizedBox(width: 8), const Text('Prayer times', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))]),
+                Row(children: [Icon(Icons.access_time_filled_rounded, color: c.accent), const SizedBox(width: 8), Text(uiText(context, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))]),
                 const SizedBox(height: 22),
-                Text('Choose your city to see today’s prayer times and the time left to the next one.', style: TextStyle(color: c.textSecondary, height: 1.4)),
+                Text(uiText(context, 'Choose your city to see today’s prayer times and the time left to the next one.', 'شهر خود را انتخاب کنید تا اوقات نماز امروز و زمان باقی‌مانده تا نماز بعدی را ببینید.', 'اختر مدينتك لعرض مواقيت الصلاة اليوم والوقت المتبقي للصلاة التالية.'), style: TextStyle(color: c.textSecondary, height: 1.4)),
                 const SizedBox(height: 10),
-                Text('Set up  ›', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+                Text(uiText(context, 'Set up  ›', 'تنظیم شهر  ›', 'إعداد  ›'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
               ])
             : Builder(builder: (_) {
                 final n = store.upcoming();
@@ -261,7 +262,7 @@ class _PrayerCardState extends State<_PrayerCard> {
                   Row(children: [
                     Icon(Icons.access_time_filled_rounded, color: c.accent, size: 20),
                     const SizedBox(width: 8),
-                    Text('NEXT PRAYER', maxLines: 1, style: TextStyle(color: c.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
+                    Text(uiText(context, 'NEXT PRAYER', 'نماز بعدی', 'الصلاة التالية'), maxLines: 1, style: TextStyle(color: c.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
                     const SizedBox(width: 8),
                     Expanded(child: Text(place.name, textAlign: TextAlign.right, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 13))),
                   ]),
@@ -418,15 +419,15 @@ class _UpdateBanner extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('IQRA ${u.latest} is available', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
-                Text(u.installMessage ?? (u.personal ? 'This copy includes the licensed fonts, so it is updated from your PC.' : 'You have ${u.current}. Update now to get the newest features.'), style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.35)),
+                Text(uiText(context, 'NoorZekr ${u.latest} is available', 'نسخه ${u.latest} نورذکر آماده است', 'الإصدار ${u.latest} من نورذكر متاح'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
+                Text(u.installMessage ?? (u.personal ? uiText(context, 'This copy includes the licensed fonts, so it is updated from your PC.', 'این نسخه شامل قلم‌های دارای مجوز است و از رایانه شما به‌روزرسانی می‌شود.', 'تتضمن هذه النسخة الخطوط المرخّصة، لذا يتم تحديثها من جهاز الكمبيوتر.') : uiText(context, 'You have ${u.current}. Update now to get the newest features.', 'نسخه فعلی شما ${u.current} است. برای دریافت قابلیت‌های جدید به‌روزرسانی کنید.', 'لديك الإصدار ${u.current}. حدّث الآن للحصول على أحدث الميزات.')), style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.35)),
               ]),
             ),
             const SizedBox(width: 8),
             if (!u.personal) FilledButton(
               onPressed: busy ? null : () => u.install(),
               style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder()),
-              child: Text(busy ? '${(u.progress * 100).round()}%' : (u.ready ? 'Install' : (u.canInstallHere ? 'Update' : 'Download'))),
+              child: Text(busy ? '${(u.progress * 100).round()}%' : (u.ready ? uiText(context, 'Install', 'نصب', 'تثبيت') : (u.canInstallHere ? uiText(context, 'Update', 'به‌روزرسانی', 'تحديث') : uiText(context, 'Download', 'دریافت', 'تنزيل')))),
             ),
           ]),
           if (busy) Padding(padding: const EdgeInsets.only(top: 10), child: ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: u.progress == 0 ? null : u.progress, minHeight: 5, color: c.accent, backgroundColor: c.accent.withValues(alpha: 0.2)))),
@@ -504,7 +505,7 @@ class _ComingUp extends StatelessWidget {
                 Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
                 Text(sub, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 13.5, height: 1.35)),
-                if (storyId != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Read the story  ›', style: TextStyle(color: Colors.white.withValues(alpha: 0.95), fontSize: 13, fontWeight: FontWeight.w700))),
+                if (storyId != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(uiText(context, 'Read the story  ›', 'خواندن داستان  ›', 'اقرأ القصة  ›'), style: TextStyle(color: Colors.white.withValues(alpha: 0.95), fontSize: 13, fontWeight: FontWeight.w700))),
               ]),
             ),
           ]),
@@ -536,8 +537,8 @@ class _PlanCard extends StatelessWidget {
             Container(width: 46, height: 46, decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.14), shape: BoxShape.circle), child: Icon(Icons.flag_rounded, color: c.accent)),
             const SizedBox(width: 14),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Finish the Qur’an', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
-              Text('Choose a pace and get a daily reading', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
+              Text(uiText(context, 'Finish the Qur’an', 'ختم قرآن', 'اختم القرآن'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+              Text(uiText(context, 'Choose a pace and get a daily reading', 'سرعت دلخواه را انتخاب کنید و برنامه مطالعه روزانه بگیرید', 'اختر وتيرتك واحصل على ورد يومي للقراءة'), style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
             ])),
             Icon(Icons.chevron_right_rounded, color: c.textSecondary),
           ]),
@@ -594,20 +595,20 @@ class _FridayCard extends StatelessWidget {
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Jumu‘ah mubarak', style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w800)),
+                Text(uiText(context, 'Jumu‘ah mubarak', 'جمعه مبارک', 'جمعة مباركة'), style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 3),
-                Text('Read Surah al-Kahf today, and send many blessings upon the Prophet ﷺ.', style: TextStyle(color: Colors.white.withValues(alpha: 0.92), fontSize: 13.5, height: 1.35)),
+                Text(uiText(context, 'Read Surah al-Kahf today, and send many blessings upon the Prophet ﷺ.', 'امروز سوره کهف را بخوانید و بر پیامبر اکرم ﷺ بسیار صلوات بفرستید.', 'اقرأ سورة الكهف اليوم وأكثر من الصلاة على النبي ﷺ.'), style: TextStyle(color: Colors.white.withValues(alpha: 0.92), fontSize: 13.5, height: 1.35)),
                 const SizedBox(height: 12),
                 Wrap(spacing: 10, runSpacing: 8, children: [
                   FilledButton(
                     onPressed: () => openReader(context, surah: 18),
                     style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black87, shape: const StadiumBorder()),
-                    child: const Text('Read'),
+                    child: Text(uiText(context, 'Read', 'خواندن', 'قراءة')),
                   ),
                   OutlinedButton(
                     onPressed: () => audio.playVerse(18, 1, scope: PlayScope.surah),
                     style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white70), shape: const StadiumBorder()),
-                    child: const Text('Listen'),
+                    child: Text(uiText(context, 'Listen', 'گوش‌دادن', 'استماع')),
                   ),
                 ]),
               ]),
@@ -642,7 +643,7 @@ class _ReviewDue extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('$due verse${due == 1 ? '' : 's'} to review', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
-              Text('A few minutes keeps what you have memorised', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
+              Text(uiText(context, 'A few minutes keeps what you have memorised', 'چند دقیقه تمرین به حفظیات شما کمک می‌کند', 'بضع دقائق تساعدك على تثبيت ما حفظته'), style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
             ])),
             Icon(Icons.chevron_right_rounded, color: c.textSecondary),
           ]),

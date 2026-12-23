@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 
 import '../core/theme.dart';
 import 'settings.dart';
@@ -64,14 +65,14 @@ class _LargePageState extends State<LargePage> {
                       IconButton(
                         onPressed: () => AppShell.of(context)?.go(Section.search),
                         icon: Icon(Icons.search_rounded, color: c.accent),
-                        tooltip: 'Search',
+                        tooltip: uiText(context, 'Search', 'جستجو', 'بحث'),
                       ),
                     if (!canPop && compactShell) const ThemeToggleButton(color: null, size: 22),
                     if (!canPop && compactShell)
                       IconButton(
                         onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
                         icon: Icon(Icons.settings_rounded, color: c.accent),
-                        tooltip: 'Settings',
+                        tooltip: uiText(context, 'Settings', 'تنظیمات', 'الإعدادات'),
                       ),
                   ],
                   leading: leading ?? (canPop ? const _BackButton() : null),

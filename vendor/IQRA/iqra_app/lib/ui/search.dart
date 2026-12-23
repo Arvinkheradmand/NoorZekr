@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../core/content.dart';
@@ -171,13 +172,13 @@ class _SearchScreenState extends State<SearchScreen> {
           ));
       if (collections.isNotEmpty || guides.isNotEmpty || hisn.isNotEmpty) results.add(header('More'));
       for (final x in collections) {
-        row(x['title'] as String, 'Collection', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
+        row(x['title'] as String, uiText(context, 'Collection', 'مجموعه', 'مجموعة'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
       }
       for (final g in guides) {
-        row(g['title'] as String, 'Guide', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
+        row(g['title'] as String, uiText(context, 'Guide', 'راهنما', 'دليل'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
       }
       for (final i in hisn) {
-        row((content.hisn[i] as Map)['en'] as String, 'Hisn al-Muslim', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
+        row((content.hisn[i] as Map)['en'] as String, uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
       }
       if (names.isNotEmpty) {
         results.add(header('Names of Allah'));
@@ -200,7 +201,7 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
-                child: Text('Search', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -0.9, color: c.text)),
+                child: Text(uiText(context, 'Search', 'جستجو', 'بحث'), style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -0.9, color: c.text)),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -210,7 +211,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   onChanged: _onChanged,
                   textInputAction: TextInputAction.search,
                   decoration: InputDecoration(
-                    hintText: 'Verses, surahs, stories, hadith, duas…',
+                    hintText: uiText(context, 'Verses, surahs, stories, hadith, duas…', 'آیه‌ها، سوره‌ها، داستان‌ها، حدیث‌ها و دعاها…', 'الآيات والسور والقصص والأحاديث والأدعية…'),
                     prefixIcon: const Icon(Icons.search_rounded),
                     suffixIcon: _ctl.text.isEmpty ? null : IconButton(onPressed: () => setState(() { _ctl.clear(); _q = ''; }), icon: const Icon(Icons.close_rounded)),
                     filled: true,

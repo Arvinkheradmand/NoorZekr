@@ -287,7 +287,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               trailing: const Icon(Icons.copy_all_rounded),
               onTap: () async {
                 await Clipboard.setData(ClipboardData(text: s.exportBackup()));
-                if (context.mounted) showToast(context, 'Backup copied. Paste it somewhere safe.');
+                if (context.mounted) showToast(context, _settingsText(s, 'Backup copied. Paste it somewhere safe.', 'نسخه پشتیبان کپی شد. آن را در جای امنی نگهداری کنید.', 'تم نسخ النسخة الاحتياطية. احتفظ بها في مكان آمن.'));
               },
             ),
             ListTile(
@@ -321,11 +321,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     },
             ),
             ListTile(title: Text(_settingsText(s, 'Source code and licences', 'کد منبع و مجوزها', 'الشيفرة المصدرية والتراخيص')), subtitle: const Text('github.com/SamaOmmy/IQRA'), trailing: const Icon(Icons.open_in_new_rounded), onTap: () => launchUrl(Uri.parse('https://github.com/$kRepo'))),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 4, 16, 14),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
               child: Text(
                 _settingsText(s, 'Qur’an text and word data: quran.com (Quran Foundation). Recitations: everyayah.com. Translations and tafsir: the open-data sources credited in NOTICE.md. Stories, guides and hadith summaries are written for NoorZekr; please review them with a scholar.', 'متن قرآن و داده‌های واژگانی: quran.com (بنیاد قرآن). تلاوت‌ها: everyayah.com. ترجمه‌ها و تفسیرها از منابع داده‌بازِ درج‌شده در NOTICE.md هستند. داستان‌ها، راهنماها و خلاصه حدیث‌ها برای نورذکر تهیه شده‌اند؛ لطفاً آن‌ها را با عالم دینی بررسی کنید.', 'نص القرآن وبيانات الكلمات: quran.com (مؤسسة القرآن). التلاوات: everyayah.com. الترجمات والتفاسير من مصادر البيانات المفتوحة المذكورة في NOTICE.md. أُعدّت القصص والأدلة وملخصات الأحاديث لنورذكر؛ يُرجى مراجعتها مع عالم.'),
-                style: TextStyle(fontSize: 12.5, height: 1.5),
+                style: const TextStyle(fontSize: 12.5, height: 1.5),
               ),
             ),
           ]),

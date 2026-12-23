@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/audio.dart';
@@ -88,7 +89,7 @@ class _HadithScreenState extends State<HadithScreen> {
   Widget build(BuildContext context) {
     final all = [for (final h in Content.I.hadith) h as Map<String, dynamic>];
     final list = _theme == null ? all : all.where((h) => h['theme'] == _theme).toList();
-    final title = _theme == null ? 'Hadith' : kHadithThemes.firstWhere((t) => t.$1 == _theme).$2;
+    final title = _theme == null ? uiText(context, 'Hadith', 'حدیث', 'حديث') : kHadithThemes.firstWhere((t) => t.$1 == _theme).$2;
     return LargePage(
       title: title,
       subtitle: '${list.length} hadith · Arabic, translation and explanation',
@@ -121,7 +122,7 @@ class NawawiScreen extends StatelessWidget {
     final ar = Content.I.nawawiArabic;
     final notes = Content.I.nawawiNotes;
     return LargePage(
-      title: 'The Forty Hadith',
+      title: uiText(context, 'The Forty Hadith', 'چهل حدیث', 'الأحاديث الأربعون'),
       subtitle: 'Imam an-Nawawi · ${ar.length} hadith',
       maxWidth: 860,
       slivers: [
@@ -157,7 +158,7 @@ class NawawiScreen extends StatelessWidget {
                   Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, maxLines: 4, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: 24, height: 1.9, color: c.text))),
                   if (h['en'] != null || note != null) ...[
                     const SizedBox(height: 10),
-                    Text('TRANSLATION', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
+                    Text(uiText(context, 'TRANSLATION', 'ترجمه', 'الترجمة'), style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
                     const SizedBox(height: 3),
                     Text((h['en'] as String?) ?? note!['s'] as String, maxLines: 5, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text, fontSize: 15, height: 1.5)),
                   ],
@@ -165,7 +166,7 @@ class NawawiScreen extends StatelessWidget {
                   Row(children: [
                     Icon(hasX ? Icons.auto_stories_rounded : Icons.chevron_right_rounded, size: 18, color: c.accent),
                     const SizedBox(width: 6),
-                    Text(hasX ? 'Read the explanation' : 'Open', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+                    Text(hasX ? uiText(context, 'Read the explanation', 'خواندن شرح', 'قراءة الشرح') : uiText(context, 'Open', 'بازکردن', 'فتح'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
                   ]),
                 ]),
               ),
@@ -184,7 +185,7 @@ class CollectionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cols = Content.I.collections;
     return LargePage(
-      title: 'Collections',
+      title: uiText(context, 'Collections', 'مجموعه‌ها', 'المجموعات'),
       subtitle: '${cols.length} collections of verses and duas',
       slivers: [
         SliverPadding(
@@ -208,7 +209,7 @@ class CollectionsScreen extends StatelessWidget {
                       Align(alignment: Alignment.centerRight, child: Directionality(textDirection: TextDirection.rtl, child: Text(col['ar'] as String, style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 21)))),
                       const Spacer(),
                       Text(col['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.15)),
-                      Text('${(col['items'] as List).length} items', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
+                      Text(uiText(context, '${(col['items'] as List).length} items', '${(col['items'] as List).length} مورد', '${(col['items'] as List).length} عناصر'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
                     ]),
                   ),
                 ),
@@ -271,7 +272,7 @@ class CollectionScreen extends StatelessWidget {
                   child: Row(children: [
                     SurahArt(surah: sn, size: 56, showName: false, radius: 12),
                     const SizedBox(width: 14),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Surah ${s.en}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), Text('${s.meaning} · ${s.ayahs.length} verses', style: TextStyle(color: context.c.textSecondary, fontSize: 13))])),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, 'Surah ${s.en}', 'سوره ${s.en}', 'سورة ${s.en}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: context.c.textSecondary, fontSize: 13))])),
                     IconButton(onPressed: () => context.read<AudioController>().playVerse(sn, 1, scope: PlayScope.surah), icon: Icon(Icons.play_circle_fill_rounded, color: context.c.accent, size: 32)),
                   ]),
                 ),
@@ -297,8 +298,8 @@ class GuidesScreen extends StatelessWidget {
     final c = context.c;
     final guides = Content.I.guides;
     return LargePage(
-      title: 'Guides',
-      subtitle: 'Step by step, with the words to say',
+      title: uiText(context, 'Guides', 'راهنماها', 'الأدلة'),
+      subtitle: uiText(context, 'Step by step, with the words to say', 'گام‌به‌گام، همراه با عبارت‌هایی که باید گفته شوند', 'خطوة بخطوة مع العبارات التي ينبغي قولها'),
       maxWidth: 860,
       slivers: [
         SliverList.builder(
@@ -400,7 +401,7 @@ class GuideScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(color: c.accent.withValues(alpha: c.dark ? 0.16 : 0.09), borderRadius: BorderRadius.circular(20)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('Good to know', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+                  Text(uiText(context, 'Good to know', 'دانستنی‌ها', 'معلومات مفيدة'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                   const SizedBox(height: 8),
                   for (final n in notes) Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Text('•  $n', style: const TextStyle(height: 1.5, fontSize: 15))),
                 ]),
@@ -422,7 +423,7 @@ class NamesScreen extends StatelessWidget {
     final names = Content.I.names;
     return LargePage(
       title: '99 Names',
-      subtitle: 'Asma’ Allah al-Husna',
+      subtitle: uiText(context, 'Asma’ Allah al-Husna', 'اسماء الحسنی', 'أسماء الله الحسنى'),
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -476,8 +477,8 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
         if (q.isEmpty || '${s.en} ${s.meaning} ${s.n} ${Content.I.surahIntro(s.n)}'.toLowerCase().contains(q)) s,
     ];
     return LargePage(
-      title: 'About each surah',
-      subtitle: 'A short introduction to all 114',
+      title: uiText(context, 'About each surah', 'درباره هر سوره', 'عن كل سورة'),
+      subtitle: uiText(context, 'A short introduction to all 114', 'معرفی کوتاهی از هر ۱۱۴ سوره', 'مقدمة موجزة عن السور الـ 114'),
       maxWidth: 860,
       slivers: [
         SliverToBoxAdapter(
@@ -486,7 +487,7 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _q = v),
               decoration: InputDecoration(
-                hintText: 'Filter by name, meaning or topic…',
+                hintText: uiText(context, 'Filter by name, meaning or topic…', 'جستجو بر اساس نام، معنی یا موضوع…', 'تصفية حسب الاسم أو المعنى أو الموضوع…'),
                 prefixIcon: const Icon(Icons.search_rounded),
                 filled: true,
                 fillColor: c.surface,
@@ -515,7 +516,7 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
                           Expanded(child: Text(s.en, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
                           Text(s.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17)),
                         ]),
-                        Text('${s.meaning} · ${s.ayahs.length} verses · ${s.meccan ? 'Makkan' : 'Madinan'}', style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                        Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses · ${s.meccan ? 'Makkan' : 'Madinan'}', '${s.meaning} · ${s.ayahs.length} آیه · ${s.meccan ? 'مکی' : 'مدنی'}', '${s.meaning} · ${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}'), style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 4),
                         Text(Content.I.surahIntro(s.n), style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.4)),
                       ]),
@@ -539,8 +540,8 @@ class FastingScreen extends StatelessWidget {
     final c = context.c;
     final list = Content.I.fasting;
     return LargePage(
-      title: 'Fasting',
-      subtitle: 'Recommended days through the year',
+      title: uiText(context, 'Fasting', 'روزه', 'الصيام'),
+      subtitle: uiText(context, 'Recommended days through the year', 'روزهای مستحب در طول سال', 'الأيام المستحبة على مدار العام'),
       maxWidth: 820,
       slivers: [
         SliverList.builder(
@@ -570,8 +571,8 @@ class MomentsScreen extends StatelessWidget {
     final c = context.c;
     final list = Content.I.moments;
     return LargePage(
-      title: 'Duas for moments',
-      subtitle: 'From Hisn al-Muslim',
+      title: uiText(context, 'Duas for moments', 'دعاهای موقعیت‌های مختلف', 'أدعية للمواقف المختلفة'),
+      subtitle: uiText(context, 'From Hisn al-Muslim', 'از کتاب حصن المسلم', 'من حصن المسلم'),
       maxWidth: 860,
       slivers: [
         SliverList.builder(
@@ -625,7 +626,7 @@ class SavedScreen extends StatelessWidget {
       }
     }
     return LargePage(
-      title: 'Saved',
+      title: uiText(context, 'Saved', 'ذخیره‌شده‌ها', 'المحفوظات'),
       subtitle: '${favs.length} items',
       maxWidth: 860,
       slivers: [
@@ -647,8 +648,8 @@ class AdhkarScreen extends StatelessWidget {
     final morning = kind == 'morning';
     final list = [for (final z in Content.I.azkar) z as Map<String, dynamic>].where((x) => x['type'] == 0 || x['type'] == (morning ? 1 : 2)).toList();
     return LargePage(
-      title: morning ? 'Morning adhkar' : 'Evening adhkar',
-      subtitle: 'Tap the counter each time you recite',
+      title: morning ? uiText(context, 'Morning adhkar', 'اذکار صبح', 'أذكار الصباح') : uiText(context, 'Evening adhkar', 'اذکار شامگاه', 'أذكار المساء'),
+      subtitle: uiText(context, 'Tap the counter each time you recite', 'پس از هر بار ذکر، شمارنده را لمس کنید', 'اضغط العداد بعد كل مرة تذكر فيها'),
       maxWidth: 820,
       slivers: [
         SliverList.builder(
@@ -688,7 +689,7 @@ class _HisnScreenState extends State<HisnScreen> {
     final q = _q.trim().toLowerCase();
     final idx = [for (var i = 0; i < all.length; i++) if (q.isEmpty || (all[i] as Map)['en'].toString().toLowerCase().contains(q)) i];
     return LargePage(
-      title: 'Hisn al-Muslim',
+      title: uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'),
       subtitle: '${all.length} chapters of duas',
       maxWidth: 860,
       slivers: [
@@ -698,7 +699,7 @@ class _HisnScreenState extends State<HisnScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _q = v),
               decoration: InputDecoration(
-                hintText: 'Search chapters, e.g. travel, sleep, rain…',
+                hintText: uiText(context, 'Search chapters, e.g. travel, sleep, rain…', 'جستجوی فصل‌ها، مانند سفر، خواب، باران…', 'ابحث في الأبواب، مثل السفر والنوم والمطر…'),
                 prefixIcon: const Icon(Icons.search_rounded),
                 filled: true,
                 fillColor: c.surface,
@@ -768,7 +769,7 @@ class HisnChapterByTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final i = Content.I.hisn.indexWhere((c) => (c as Map)['en'].toString().toLowerCase().contains(title));
-    if (i < 0) return const LargePage(title: 'Not found', slivers: []);
+    if (i < 0) return LargePage(title: uiText(context, 'Not found', 'پیدا نشد', 'غير موجود'), slivers: const []);
     return HisnChapterScreen(index: i, heading: heading);
   }
 }

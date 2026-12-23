@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../core/cities.dart';
@@ -59,7 +60,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
   Widget build(BuildContext context) {
     final c = context.c;
     final store = context.watch<AppStore>();
-    final titles = ['Welcome to IQRA', 'Where are you?', 'Make it yours'];
+    final titles = [uiText(context, 'Welcome to NoorZekr', 'به نورذکر خوش آمدید', 'مرحبًا بك في نورذكر'), uiText(context, 'Where are you?', 'کجا هستید؟', 'أين أنت؟'), uiText(context, 'Make it yours', 'برنامه را شخصی‌سازی کنید', 'خصّص تجربتك')];
     final subs = [
       'A quiet place to read, listen to and learn from the Qur’an. Everything works offline, nothing is tracked, and it is free.',
       'Choose a city for accurate prayer times and the qibla direction. You can skip this and set it later.',
@@ -118,12 +119,12 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                             child: TextButton.icon(
                               onPressed: _locating ? null : _useLocation,
                               icon: _locating ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location_rounded, size: 18),
-                              label: Text(_locating ? 'Finding your location…' : (_locError ?? 'Use my location')),
+                              label: Text(_locating ? uiText(context, 'Finding your location…', 'در حال یافتن موقعیت شما…', 'جارٍ تحديد موقعك…') : (_locError ?? uiText(context, 'Use my location', 'استفاده از موقعیت من', 'استخدم موقعي'))),
                             ),
                           ),
                           TextField(
                             onChanged: (v) => setState(() => _q = v),
-                            decoration: InputDecoration(hintText: 'Search a city', prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
+                            decoration: InputDecoration(hintText: uiText(context, 'Search a city', 'جستجوی شهر', 'ابحث عن مدينة'), prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
                           ),
                           const SizedBox(height: 8),
                           Expanded(
@@ -168,7 +169,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                               ),
                           ]),
                           const SizedBox(height: 22),
-                          Text('Translation', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, fontSize: 12.5, letterSpacing: 0.6)),
+                          Text(uiText(context, 'Translation', 'ترجمه', 'الترجمة'), style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, fontSize: 12.5, letterSpacing: 0.6)),
                           DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
                               isExpanded: true,
@@ -184,12 +185,12 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                 ),
                 const SizedBox(height: 12),
                 Row(children: [
-                  if (_step == 1) TextButton(onPressed: _next, child: const Text('Skip')),
+                  if (_step == 1) TextButton(onPressed: _next, child: Text(uiText(context, 'Skip', 'رد کردن', 'تخطّي'))),
                   const Spacer(),
                   FilledButton(
                     onPressed: _next,
                     style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 15)),
-                    child: Text(_step == 2 ? 'Start reading' : 'Continue', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                    child: Text(_step == 2 ? uiText(context, 'Start reading', 'شروع مطالعه', 'ابدأ القراءة') : uiText(context, 'Continue', 'ادامه', 'متابعة')), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                   ),
                 ]),
               ]),

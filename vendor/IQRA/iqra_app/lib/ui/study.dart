@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -128,7 +129,7 @@ class _VerseActions extends StatelessWidget {
           showToast(context, 'Verse copied');
         }),
         action(Icons.image_rounded, 'Share as image', () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${sr.en} $s:$a', surah: s)),
-        action(Icons.ios_share_rounded, 'Share text', () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
+        action(Icons.ios_share_rounded, uiText(context, 'Share text', 'اشتراک‌گذاری متن', 'مشاركة النص'), () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
       ]),
     );
   }
@@ -213,7 +214,7 @@ class _TranslationTab extends StatelessWidget {
       Text(tr.info.name, style: TextStyle(color: c.textSecondary, fontSize: 13)),
       if (tr.error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(tr.error!, style: const TextStyle(color: Colors.redAccent))),
       const SizedBox(height: 18),
-      Text('Translation', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, fontSize: 12.5, letterSpacing: 0.6)),
+      Text(uiText(context, 'Translation', 'ترجمه', 'الترجمة'), style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, fontSize: 12.5, letterSpacing: 0.6)),
       const SizedBox(height: 8),
       DropdownButtonHideUnderline(
         child: DropdownButton<String>(
@@ -226,7 +227,7 @@ class _TranslationTab extends StatelessWidget {
           onChanged: (v) => v == null ? null : store.translationId = v,
         ),
       ),
-      Text('Translations other than the default download once and are then kept for offline use.', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.4)),
+      Text(uiText(context, 'Translations other than the default download once and are then kept for offline use.', 'ترجمه‌های دیگر یک‌بار دریافت می‌شوند و سپس برای استفاده آفلاین نگهداری می‌شوند.', 'تُنزّل الترجمات الأخرى مرة واحدة ثم تُحفظ للاستخدام دون اتصال.'), style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.4)),
     ]);
   }
 }
@@ -294,12 +295,12 @@ class _TafsirTab extends StatelessWidget {
         key: ValueKey('${info.id}-${ayah.surah}'),
         future: Quran.I.tafsir(info.id, ayah.surah),
         builder: (context, snap) {
-          if (snap.hasError) return Text('Could not load the tafsir. Check your connection and try again.', style: TextStyle(color: c.textSecondary));
+          if (snap.hasError) return Text(uiText(context, 'Could not load the tafsir. Check your connection and try again.', 'بارگذاری تفسیر ممکن نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.', 'تعذّر تحميل التفسير. تحقّق من اتصالك وحاول مجددًا.'), style: TextStyle(color: c.textSecondary));
           if (!snap.hasData) return const Padding(padding: EdgeInsets.all(30), child: Center(child: CircularProgressIndicator(strokeWidth: 2)));
           final text = ayah.n - 1 < snap.data!.length ? snap.data![ayah.n - 1] : '';
           return Directionality(
             textDirection: info.rtl ? TextDirection.rtl : TextDirection.ltr,
-            child: selectableText(text.isEmpty ? 'No commentary for this verse in this tafsir.' : text, style: const TextStyle(fontSize: 16.5, height: 1.65)),
+            child: selectableText(text.isEmpty ? uiText(context, 'No commentary for this verse in this tafsir.', 'برای این آیه در این تفسیر توضیحی وجود ندارد.', 'لا يوجد شرح لهذه الآية في هذا التفسير.') : text, style: const TextStyle(fontSize: 16.5, height: 1.65)),
           );
         },
       ),
@@ -341,14 +342,14 @@ class _NoteTabState extends State<_NoteTab> {
         maxLines: 10,
         onChanged: (v) => store.setNote(widget.ayah.surah, widget.ayah.n, v),
         decoration: InputDecoration(
-          hintText: 'Write what this verse means to you…',
+          hintText: uiText(context, 'Write what this verse means to you…', 'برداشت خود از این آیه را بنویسید…', 'اكتب ما تعنيه لك هذه الآية…'),
           filled: true,
           fillColor: c.surface,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
         ),
       ),
       const SizedBox(height: 8),
-      Text('Saved on this device as you type.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+      Text(uiText(context, 'Saved on this device as you type.', 'هم‌زمان با نوشتن، روی این دستگاه ذخیره می‌شود.', 'يُحفظ على هذا الجهاز أثناء الكتابة.'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
     ]);
   }
 }
@@ -367,9 +368,9 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
         final c = ctx.c;
         return AlertDialog(
           backgroundColor: c.bg,
-          title: Text('Loop ${Quran.I.surah(s).en} from verse $a'),
+          title: Text(uiText(context, 'Loop ${Quran.I.surah(s).en} from verse $a', 'تکرار ${Quran.I.surah(s).en} از آیه $a', 'تكرار ${Quran.I.surah(s).en} من الآية $a')),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Up to verse', style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(uiText(context, 'Up to verse', 'تا آیه', 'حتى الآية'), style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(
               isExpanded: true,
               value: to,
@@ -377,22 +378,22 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
               onChanged: (v) => setState(() => to = v ?? to),
             ),
             const SizedBox(height: 12),
-            const Text('Repeat', style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(uiText(context, 'Repeat', 'تکرار', 'تكرار'), style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(
               isExpanded: true,
               value: times,
-              items: [for (final t in const [2, 3, 5, 7, 10, 20, 0]) DropdownMenuItem(value: t, child: Text(t == 0 ? 'Until I stop it' : '$t times'))],
+              items: [for (final t in const [2, 3, 5, 7, 10, 20, 0]) DropdownMenuItem(value: t, child: Text(t == 0 ? uiText(context, 'Until I stop it', 'تا زمان توقف', 'حتى أوقفه') : uiText(context, '$t times', '$t بار', '$t مرات')))],
               onChanged: (v) => setState(() => times = v ?? times),
             ),
           ]),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(uiText(context, 'Cancel', 'انصراف', 'إلغاء'))),
             FilledButton(
               onPressed: () {
                 Navigator.pop(ctx);
                 audio.playRange(s, a, to, repeats: times);
               },
-              child: const Text('Start'),
+              child: Text(uiText(context, 'Start', 'شروع', 'ابدأ')),
             ),
           ],
         );

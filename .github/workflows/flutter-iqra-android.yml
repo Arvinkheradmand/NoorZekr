@@ -39,6 +39,24 @@ jobs:
           test -f vendor/IQRA/NOTICE.md
           python3 scripts/brand_iqra.py
 
+      - name: Verify Android manifest component classes
+        run: |
+          set -euo pipefail
+          MANIFEST="vendor/IQRA/iqra_app/android/app/src/main/AndroidManifest.xml"
+          KOTLIN="vendor/IQRA/iqra_app/android/app/src/main/kotlin/com/samaommy/iqra"
+          grep -Fq 'android:name="com.samaommy.iqra.MainActivity"' "$MANIFEST"
+          grep -Fq 'android:name="com.samaommy.iqra.AdhanService"' "$MANIFEST"
+          grep -Fq 'android:name="com.samaommy.iqra.AdhanReceiver"' "$MANIFEST"
+          grep -Fq 'android:name="com.samaommy.iqra.AdhanBootReceiver"' "$MANIFEST"
+          grep -Fq 'android:name="com.samaommy.iqra.DownloadClickReceiver"' "$MANIFEST"
+          grep -Fq 'package com.samaommy.iqra' "$KOTLIN/MainActivity.kt"
+          grep -Fq 'class MainActivity' "$KOTLIN/MainActivity.kt"
+          if grep -Eq 'android:name="\\.(MainActivity|AdhanService|AdhanReceiver|AdhanBootReceiver|DownloadClickReceiver)"' "$MANIFEST"; then
+            echo "Manifest contains an applicationId-relative custom component name."
+            exit 1
+          fi
+          echo "All custom Android components match the Kotlin namespace."
+ 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -79,6 +97,7 @@ jobs:
             KEY_PASS="$(sed -n 's/^Key password: //p' "$META_FILE")"
             KEY_ALIAS="$(sed -n 's/^Alias: //p' "$META_FILE")"
             echo "Restored the signing identity from successful run $PREVIOUS_RUN."
+            echo "persistent=true" >> "$GITHUB_OUTPUT"
           else
             KEY_FILE="$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
             STORE_PASS="$(openssl rand -hex 24)"
@@ -95,6 +114,7 @@ jobs:
               echo "IMPORTANT: Keep this exact key and metadata for every future update."
             } > "$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt"
             echo "::warning::Created the first persistent release key. It will be retained as a workflow artifact."
+            echo "persistent=false" >> "$GITHUB_OUTPUT"
           fi
           echo "::add-mask::$STORE_PASS"
           echo "::add-mask::$KEY_PASS"
@@ -106,8 +126,7 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASS"
           } >> "$GITHUB_ENV"
-          echo "persistent=true" >> "$GITHUB_OUTPUT"
-
+ 
       - name: Build optimized signed release APK
         working-directory: vendor/IQRA/iqra_app
         run: flutter build apk --release --obfuscate --split-debug-info="$RUNNER_TEMP/symbols"
@@ -122,10 +141,14 @@ jobs:
           unzip -t "$APK" >/dev/null
           echo "Verified release APK: $(du -h "$APK" | cut -f1)"
 
-      - name: Prepare signing backup
+      - name: Verify newly generated signing backup
         if: steps.signing.outputs.persistent == 'false'
         run: |
-          cp "$RUNNER_TEMP/noorzekr-signing/release.jks" "$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
+          test -s "$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
+          test -s "$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt"
+          keytool -list -keystore "$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks" \
+            -storepass "$(sed -n 's/^Keystore password: //p' "$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt")" \
+            -alias "$(sed -n 's/^Alias: //p' "$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt")" >/dev/null
 
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4

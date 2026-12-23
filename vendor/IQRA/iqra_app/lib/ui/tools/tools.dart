@@ -516,7 +516,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             ),
           ),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('Occasions')),
+        SliverToBoxAdapter(child: SectionHeader(_toolText(context, 'Occasions', 'مناسبت‌ها', 'المناسبات'))),
         SliverList.builder(
           itemCount: occasions.length,
           itemBuilder: (_, i) => Padding(

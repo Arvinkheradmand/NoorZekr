@@ -45,11 +45,15 @@ String greeting(String language) {
   return 'Peaceful evening';
 }
 
-String hijriToday() {
+String hijriToday(String language) {
   try {
-    HijriCalendar.setLocal('en');
     final h = hijriOf(DateTime.now());
-    return '${h.hDay} ${h.longMonthName} ${h.hYear} AH';
+    const en = ['Muharram', 'Safar', 'Rabi‘ I', 'Rabi‘ II', 'Jumada I', 'Jumada II', 'Rajab', 'Sha‘ban', 'Ramadan', 'Shawwal', 'Dhul-Qa‘dah', 'Dhul-Hijjah'];
+    const fa = ['محرم', 'صفر', 'ربیع‌الاول', 'ربیع‌الثانی', 'جمادی‌الاول', 'جمادی‌الثانی', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذی‌القعده', 'ذی‌الحجه'];
+    const ar = ['محرّم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوّال', 'ذو القعدة', 'ذو الحجة'];
+    final months = language == 'fa' ? fa : language == 'ar' ? ar : en;
+    final suffix = language == 'fa' ? 'هجری قمری' : language == 'ar' ? 'هـ' : 'AH';
+    return '${h.hDay} ${months[h.hMonth - 1]} ${h.hYear} $suffix';
   } catch (_) {
     return '';
   }
@@ -84,7 +88,7 @@ class TodayScreen extends StatelessWidget {
 
     return LargePage(
       title: greeting(store.languageCode),
-      subtitle: '${gregorianToday(store.languageCode)} · ${hijriToday()}',
+      subtitle: '${gregorianToday(store.languageCode)} · ${hijriToday(store.languageCode)}',
       slivers: [
         const SliverToBoxAdapter(child: _UpdateBanner()),
         SliverToBoxAdapter(

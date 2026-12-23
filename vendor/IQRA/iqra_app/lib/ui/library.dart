@@ -82,7 +82,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       const SizedBox(width: 14),
                       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(uiText(context, 'Review what you know', 'مرور آموخته‌ها', 'راجع ما تعلمته'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                        Text('${s.dueReviews().length} due today · spaced over days and weeks', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+                        Text(uiText(context, '${s.dueReviews().length} due today · spaced over days and weeks', '${s.dueReviews().length} مورد برای مرور امروز · با فاصله‌های چندروزه و چند‌هفته‌ای', '${s.dueReviews().length} للمراجعة اليوم · على فترات تمتد لأيام وأسابيع'), style: TextStyle(color: c.textSecondary, fontSize: 13)),
                       ])),
                       Icon(Icons.chevron_right_rounded, color: c.textSecondary),
                     ]),
@@ -108,7 +108,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   child: Row(children: [
                     Icon(Icons.favorite_rounded, color: c.accent),
                     const SizedBox(width: 12),
-                    Expanded(child: Text('${s.favs.length} saved stories, hadith and verses', style: const TextStyle(fontWeight: FontWeight.w700))),
+                    Expanded(child: Text(uiText(context, '${s.favs.length} saved stories, hadith and verses', '${s.favs.length} داستان، حدیث و آیه ذخیره‌شده', '${s.favs.length} من القصص والأحاديث والآيات المحفوظة'), style: const TextStyle(fontWeight: FontWeight.w700))),
                     Icon(Icons.chevron_right_rounded, color: c.textSecondary),
                   ]),
                 ),
@@ -181,8 +181,8 @@ class _Progress extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(uiText(context, 'Current khatam', 'ختم فعلی قرآن', 'الختمة الحالية'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
                 const SizedBox(height: 4),
-                Text('$read of 604 pages read', style: TextStyle(color: c.textSecondary)),
-                Text('${store.khatams} completed', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+                Text(uiText(context, '$read of 604 pages read', 'مطالعه $read صفحه از ۶۰۴ صفحه', 'تمت قراءة $read صفحة من أصل ٦٠٤'), style: TextStyle(color: c.textSecondary)),
+                Text(uiText(context, '${store.khatams} completed', '${store.khatams} ختم کامل‌شده', '${store.khatams} ختمات مكتملة'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
               ]),
             ),
           ]),
@@ -196,7 +196,7 @@ class _Progress extends StatelessWidget {
               Expanded(child: Text(uiText(context, 'This week', 'این هفته', 'هذا الأسبوع'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
               Icon(Icons.local_fire_department_rounded, color: c.accent),
               const SizedBox(width: 4),
-              Text('${store.streak} day streak', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+              Text(uiText(context, '${store.streak} day streak', '${store.streak} روز پیوستگی', 'مواظبة لمدة ${store.streak} يومًا'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
             ]),
             const SizedBox(height: 16),
             SizedBox(

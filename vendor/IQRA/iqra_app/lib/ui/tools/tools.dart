@@ -239,7 +239,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
   }
 
   Future<void> _customTarget(AppStore store) async {
-    final controller = TextEditingController(text: store.tasbihTarget > 0 ? 'undefined' : '');
+    final controller = TextEditingController(text: store.tasbihTarget > 0 ? store.tasbihTarget.toString() : '');
     final value = await showDialog<int>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -906,20 +906,20 @@ class _ZakatScreenState extends State<ZakatScreen> {
 
     return LargePage(
       title: _toolText(context, 'Zakat', 'زکات', 'الزكاة'),
-      subtitle: '2.5% of wealth held for a year, above the nisab',
+      subtitle: _toolText(context, '2.5% of wealth held for a year, above the nisab', '۲٫۵ درصد از داراییِ مازاد بر نصاب که یک سال نزد شما مانده است', '٢٫٥٪ من المال الذي بلغ النصاب ومضى عليه عام كامل'),
       maxWidth: 640,
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             child: Column(children: [
-              field('goldPrice', 'Gold price per gram', hint: 'Needed for the nisab (85 g of gold)'),
-              field('cash', 'Cash and savings'),
-              field('gold', 'Gold you own (grams)'),
-              field('silver', 'Silver (value)'),
-              field('invest', 'Investments and shares'),
-              field('business', 'Business goods and money owed'),
-              field('debts', 'Debts you owe now'),
+              field('goldPrice', _toolText(context, 'Gold price per gram', 'قیمت هر گرم طلا', 'سعر غرام الذهب'), hint: _toolText(context, 'Needed for the nisab (85 g of gold)', 'برای محاسبه نصاب ۸۵ گرم طلا لازم است', 'يلزم لحساب النصاب (٨٥ غرامًا من الذهب)')),
+              field('cash', _toolText(context, 'Cash and savings', 'وجه نقد و پس‌انداز', 'النقد والمدخرات')),
+              field('gold', _toolText(context, 'Gold you own (grams)', 'طلای شما (گرم)', 'الذهب الذي تملكه (غرامًا)')),
+              field('silver', _toolText(context, 'Silver (value)', 'ارزش نقره', 'قيمة الفضة')),
+              field('invest', _toolText(context, 'Investments and shares', 'سرمایه‌گذاری‌ها و سهام', 'الاستثمارات والأسهم')),
+              field('business', _toolText(context, 'Business goods and money owed', 'کالاهای تجاری و مطالبات', 'البضائع التجارية والأموال المستحقة لك')),
+              field('debts', _toolText(context, 'Debts you owe now', 'بدهی‌های فعلی شما', 'الديون المستحقة عليك')),
               const SizedBox(height: 12),
               AnimatedContainer(
                 duration: const Duration(milliseconds: 300),

@@ -365,7 +365,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         icon: Icon(_mushaf ? Icons.view_agenda_outlined : Icons.menu_book_rounded),
                       )
                     else
-                      Segmented(items: const ['Mushaf', 'Verses'], index: _mushaf ? 0 : 1, onChanged: (i) => _switchMode(i == 0)),
+                      Segmented(items: [uiText(context, 'Mushaf', 'مصحف', 'المصحف'), uiText(context, 'Verses', 'آیه‌ها', 'الآيات')], index: _mushaf ? 0 : 1, onChanged: (i) => _switchMode(i == 0)),
                     const SizedBox(width: 6),
                     IconButton(
                       onPressed: () {
@@ -448,7 +448,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
               Navigator.pop(ctx);
               if (p != null && p >= 1 && p <= 604) _goToPage(p, animate: false);
             },
-            child: const Text('Go'),
+            child: Text(uiText(context, 'Go', 'برو', 'انتقال')), 
           ),
         ],
       ),
@@ -566,7 +566,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   const SizedBox(height: 16),
                   Text(sr.en, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
                   const SizedBox(height: 2),
-                  Text('${sr.meaning} · ${sr.meccan ? 'Meccan' : 'Medinan'} · ${sr.ayahs.length} verses', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
+                  Text('${sr.meaning} · ${uiText(context, sr.meccan ? 'Meccan' : 'Medinan', sr.meccan ? 'مکی' : 'مدنی', sr.meccan ? 'مكية' : 'مدنية')} · ${uiText(context, '${sr.ayahs.length} verses', '${sr.ayahs.length} آیه', '${sr.ayahs.length} آية')}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
                   if (intro.isNotEmpty) ...[
                     const SizedBox(height: 14),
                     Text(intro, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14.5, height: 1.5)),
@@ -643,7 +643,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       Text(uiText(context, 'Page size', 'اندازه صفحه', 'حجم الصفحة'), style: TextStyle(color: c.textSecondary)),
                       const SizedBox(height: 6),
                       Segmented(
-                        items: const ['Fit', 'Large', 'Extra large'],
+                        items: [uiText(context, 'Fit', 'متناسب', 'ملاءمة'), uiText(context, 'Large', 'بزرگ', 'كبير'), uiText(context, 'Extra large', 'خیلی بزرگ', 'كبير جدًا')],
                         index: store.mushafZoom >= 1.4 ? 2 : (store.mushafZoom > 1.05 ? 1 : 0),
                         onChanged: (i) => store.mushafZoom = const [1.0, 1.25, 1.5][i],
                       ),

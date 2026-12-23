@@ -59,7 +59,7 @@ class _ListenScreenState extends State<ListenScreen> {
     final recent = store.recentSurahs;
     final reciter = store.reciter;
     return LargePage(
-      title: 'Listen',
+      title: uiText(context, 'Listen', 'شنیدن', 'الاستماع'),
       subtitle: reciterName(reciter),
       slivers: [
         if (audio.active)
@@ -69,7 +69,7 @@ class _ListenScreenState extends State<ListenScreen> {
               child: _NowCard(audio: audio),
             ),
           ),
-        const SliverToBoxAdapter(child: SectionHeader('Playlists')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Playlists', 'فهرست‌های پخش', 'قوائم التشغيل'))),
         SliverToBoxAdapter(
           child: Shelf(height: 176, gap: 14, children: [
             for (final p in _playlists)
@@ -99,7 +99,7 @@ class _ListenScreenState extends State<ListenScreen> {
                       const Spacer(),
                       Text(p.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.15)),
                       const SizedBox(height: 3),
-                      Text('${p.surahs.length} surah${p.surahs.length == 1 ? '' : 's'}', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
+                      Text(uiText(context, '${p.surahs.length} surah${p.surahs.length == 1 ? '' : 's'}', '${p.surahs.length} سوره', '${p.surahs.length} سورة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
                     ]),
                   ),
                 ),
@@ -107,7 +107,7 @@ class _ListenScreenState extends State<ListenScreen> {
           ]),
         ),
         if (recent.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: SectionHeader('Recently played')),
+          SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Recently played', 'پخش‌شده‌های اخیر', 'استُمعت مؤخرًا'))),
           SliverToBoxAdapter(
             child: Shelf(height: 196, gap: 14, children: [
               for (final n in recent)
@@ -122,7 +122,7 @@ class _ListenScreenState extends State<ListenScreen> {
             ]),
           ),
         ],
-        const SliverToBoxAdapter(child: SectionHeader('Reciters')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Reciters', 'قاریان', 'القرّاء'))),
         SliverToBoxAdapter(
           child: Shelf(height: 138, gap: 16, children: [
             for (var i = 0; i < kReciters.length; i++)
@@ -139,7 +139,7 @@ class _ListenScreenState extends State<ListenScreen> {
               ),
           ]),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('All surahs')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'All surahs', 'همه سوره‌ها', 'جميع السور'))),
         SliverList.builder(
           itemCount: 114,
           itemBuilder: (context, i) {
@@ -196,7 +196,7 @@ class _NowCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle}' : 'NOW PLAYING', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
             Text(s.en, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-            Text('Verse ${v.a} of ${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+            Text(uiText(context, 'Verse ${v.a} of ${s.ayahs.length}', 'آیه ${v.a} از ${s.ayahs.length}', 'الآية ${v.a} من ${s.ayahs.length}'), style: TextStyle(color: c.textSecondary, fontSize: 13)),
           ]),
         ),
         IconButton(onPressed: audio.previousSurah, icon: const Icon(Icons.skip_previous_rounded, size: 28)),

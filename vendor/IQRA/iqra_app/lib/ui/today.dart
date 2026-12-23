@@ -97,7 +97,7 @@ class TodayScreen extends StatelessWidget {
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 0), child: _PlanCard(store: store)))),
         SliverToBoxAdapter(child: Reveal(index: 1, child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 0), child: _ProgressRow(store: store)))),
         if (store.recentSurahs.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: SectionHeader('Continue listening')),
+          SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Continue listening', 'ادامه شنیدن', 'متابعة الاستماع'))),
           SliverToBoxAdapter(
             child: Shelf(height: 208, gap: 14, children: [
               for (final n in store.recentSurahs.take(8))
@@ -114,15 +114,15 @@ class TodayScreen extends StatelessWidget {
         ],
         SliverToBoxAdapter(child: const SectionHeader('Verse of the day')),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DailyVerse(ref: dv)))),
-        const SliverToBoxAdapter(child: SectionHeader('Stories for today')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Stories for today', 'داستان‌های امروز', 'قصص اليوم'))),
         SliverToBoxAdapter(
           child: Shelf(height: 214, children: [
             for (final st in storyPick) StoryTile(story: st, width: 168),
           ]),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('Quick tools')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Quick tools', 'ابزارهای سریع', 'أدوات سريعة'))),
         SliverToBoxAdapter(child: Reveal(child: _QuickTools())),
-        const SliverToBoxAdapter(child: SectionHeader('Dua of the day')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Dua of the day', 'دعای امروز', 'دعاء اليوم'))),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DuaOfDay()))),
         SliverToBoxAdapter(child: const SectionHeader('Hadith of the day')),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: HadithCard(h: hadith)))),
@@ -467,7 +467,7 @@ class _ComingUp extends StatelessWidget {
         icon = Icons.nights_stay_rounded;
         seed = 3;
         title = toRamadan == 0 ? uiText(context, 'Ramadan begins today', 'رمضان از امروز آغاز می‌شود', 'يبدأ رمضان اليوم') : uiText(context, 'Ramadan in $toRamadan day${toRamadan == 1 ? '' : 's'}', '$toRamadan روز تا رمضان', 'باقي $toRamadan يومًا على رمضان');
-        sub = 'Start a khatam plan to finish the Qur’an this Ramadan.';
+        sub = uiText(context, 'Start a khatam plan to finish the Qur’an this Ramadan.', 'برای ختم قرآن در این ماه رمضان برنامه‌ای آغاز کنید.', 'ابدأ خطة ختم القرآن خلال شهر رمضان هذا.');
       } else if (events.isNotEmpty) {
         final e = events.first;
         icon = Icons.event_rounded;

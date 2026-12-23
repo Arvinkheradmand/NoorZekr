@@ -146,7 +146,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
     }
 
     return LargePage(
-      title: 'Qibla',
+      title: uiText(context, 'Qibla', 'قبله‌نما', 'القبلة'),
       subtitle: '${place.name}${place.country.isEmpty ? '' : ', ${place.country}'}',
       maxWidth: 640,
       actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: uiText(context, 'Change city', 'تغییر شهر', 'تغيير المدينة'))],
@@ -174,7 +174,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
                 child: Text(status, key: ValueKey(status), textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: aligned ? good : c.text)),
               ),
               const SizedBox(height: 6),
-              Text('Qibla ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} km to the Ka‘bah', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
+              Text(uiText(context, 'Qibla ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} km to the Ka‘bah', 'جهت قبله ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} کیلومتر تا کعبه', 'اتجاه القبلة ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} كم إلى الكعبة'), textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
             ]),
           ),
         ),

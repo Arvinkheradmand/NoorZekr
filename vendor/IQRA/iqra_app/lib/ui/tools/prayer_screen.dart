@@ -67,7 +67,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
     final dist = distanceToKaabaKm(place.lat, place.lon);
     final method = kPrayerMethods.firstWhere((m) => m.id == store.prayerMethod, orElse: () => kPrayerMethods.first);
     return LargePage(
-      title: 'Prayer times',
+      title: uiText(context, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة'),
       subtitle: '${place.name}${place.country.isEmpty ? '' : ', ${place.country}'}',
       maxWidth: 760,
       actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: uiText(context, 'Change city', 'تغییر شهر', 'تغيير المدينة'))],
@@ -82,7 +82,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(22),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('NEXT · ${kPrayerNames[next.key]!.toUpperCase()}', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontWeight: FontWeight.w800, letterSpacing: 1.3, fontSize: 12)),
+                  Text(uiText(context, 'NEXT · ${kPrayerNames[next.key]!.toUpperCase()}', 'نماز بعدی · ${kPrayerNames[next.key]}', 'الصلاة التالية · ${kPrayerNames[next.key]}'), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontWeight: FontWeight.w800, letterSpacing: 1.3, fontSize: 12)),
                   const Spacer(),
                   FittedBox(
                     fit: BoxFit.scaleDown,
@@ -92,7 +92,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                       style: const TextStyle(color: Colors.white, fontSize: 44, fontWeight: FontWeight.w800, fontFeatures: [FontFeature.tabularFigures()]),
                     ),
                   ),
-                  Text('at ${clockText(next.at, place, h24: store.clock24)}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15)),
+                  Text(uiText(context, 'at ${clockText(next.at, place, h24: store.clock24)}', 'در ساعت ${clockText(next.at, place, h24: store.clock24)}', 'في الساعة ${clockText(next.at, place, h24: store.clock24)}'), style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15)),
                 ]),
               ),
             ),
@@ -143,7 +143,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                       Text(uiText(context, 'Qibla', 'قبله', 'القبلة'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 4),
                       Text('${bearing.toStringAsFixed(1)}° ${compassName(bearing)}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 15.5)),
-                      Text('${dist.round()} km to the Ka‘bah', style: TextStyle(color: c.textSecondary)),
+                      Text(uiText(context, '${dist.round()} km to the Ka‘bah', '${dist.round()} کیلومتر تا کعبه', '${dist.round()} كم إلى الكعبة'), style: TextStyle(color: c.textSecondary)),
                       const SizedBox(height: 6),
                       Text(uiText(context, 'Open the compass', 'بازکردن قطب‌نما', 'فتح البوصلة'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
                     ]),
@@ -180,7 +180,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                   ),
                 ]),
                 SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(uiText(context, 'Hanafi Asr (later)', 'عصر حنفی (دیرتر)', 'العصر الحنفي (متأخر)')), value: store.hanafi, onChanged: (v) => store.hanafi = v),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('24-hour clock'), value: store.clock24, onChanged: (v) => store.clock24 = v),
+                SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(uiText(context, '24-hour clock', 'ساعت ۲۴ ساعته', 'ساعة بنظام ٢٤ ساعة')), value: store.clock24, onChanged: (v) => store.clock24 = v),
                 const Divider1(),
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,

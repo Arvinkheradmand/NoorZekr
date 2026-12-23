@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' show FontFeature, ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
@@ -159,7 +160,7 @@ class DesktopNowPlaying extends StatelessWidget {
                       ]),
                     ),
                     Padding(padding: const EdgeInsets.only(right: 12), child: ValueListenableBuilder<int>(valueListenable: audio.tick, builder: (_, __, ___) => Text(_fmt(audio.position), style: TextStyle(color: c.textSecondary, fontSize: 12, fontFeatures: const [FontFeature.tabularFigures()])))),
-                    IconButton(onPressed: audio.stop, tooltip: 'Close the player', visualDensity: VisualDensity.compact, icon: Icon(Icons.close_rounded, size: 17, color: c.textSecondary)),
+                    IconButton(onPressed: audio.stop, tooltip: uiText(context, 'Close the player', 'بستن پخش‌کننده', 'إغلاق المشغّل'), visualDensity: VisualDensity.compact, icon: Icon(Icons.close_rounded, size: 17, color: c.textSecondary)),
                   ]),
                   Positioned(left: 0, right: 0, bottom: 0, child: ValueListenableBuilder<int>(valueListenable: audio.tick, builder: (_, __, ___) => LinearProgressIndicator(value: audio.progress, minHeight: 2.5, backgroundColor: Colors.transparent, color: c.accent))),
                 ]),
@@ -224,7 +225,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
       if (list[i] != list[i - 1] + 1) consecutive = false;
     }
     final ref = list.length == 1 ? '${sr.en} $surah:${list.first}' : (consecutive ? '${sr.en} $surah:${list.first}–${list.last}' : '${sr.en} $surah:${list.join(', ')}');
-    showShareCard(context, arabic: ayahs.map((a) => a.ar).join(' '), translation: ayahs.map((a) => tr.text(a)).join(' '), reference: ref, surah: surah, subtitle: 'Recited by ${reciterName(context.read<AppStore>().reciter)}');
+    showShareCard(context, arabic: ayahs.map((a) => a.ar).join(' '), translation: ayahs.map((a) => tr.text(a)).join(' '), reference: ref, surah: surah, subtitle: uiText(context, 'Recited by ${reciterName(context.read<AppStore>().reciter)}', 'با صدای ${reciterName(context.read<AppStore>().reciter)}', 'بصوت ${reciterName(context.read<AppStore>().reciter)}'));
   }
 
   KeyEventResult _key(FocusNode n, KeyEvent e, AudioController audio) {
@@ -370,7 +371,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                       }
                     }),
                     icon: Icon(showLyrics ? Icons.lyrics_rounded : Icons.lyrics_outlined, color: Colors.white),
-                    tooltip: showLyrics ? 'Hide the verses' : 'Follow the verses',
+                    tooltip: showLyrics ? uiText(context, 'Hide the verses', 'پنهان‌کردن آیه‌ها', 'إخفاء الآيات') : uiText(context, 'Follow the verses', 'همراهی با آیه‌ها', 'متابعة الآيات'),
                   ),
                   IconButton(
                     onPressed: () => setState(() {
@@ -386,10 +387,10 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                       }
                     }),
                     icon: Icon(_selecting ? Icons.close_rounded : Icons.ios_share_rounded, color: Colors.white),
-                    tooltip: _selecting ? 'Cancel' : 'Share verses as a picture',
+                    tooltip: _selecting ? uiText(context, 'Cancel', 'انصراف', 'إلغاء') : uiText(context, 'Share verses as a picture', 'اشتراک‌گذاری آیه‌ها به‌صورت تصویر', 'مشاركة الآيات كصورة'),
                   ),
                   if (!Platform.isAndroid)
-                    IconButton(onPressed: _toggleFull, icon: Icon(_full ? Icons.fullscreen_exit_rounded : Icons.fullscreen_rounded, color: Colors.white), tooltip: _full ? 'Leave full screen (F)' : 'Full screen (F)'),
+                    IconButton(onPressed: _toggleFull, icon: Icon(_full ? Icons.fullscreen_exit_rounded : Icons.fullscreen_rounded, color: Colors.white), tooltip: _full ? uiText(context, 'Leave full screen (F)', 'خروج از تمام‌صفحه (F)', 'الخروج من ملء الشاشة (F)') : uiText(context, 'Full screen (F)', 'تمام‌صفحه (F)', 'ملء الشاشة (F)')),
                   if (Platform.isWindows && !_full) const WindowButtons(color: Colors.white),
                 ]),
               ),
@@ -660,7 +661,7 @@ class _ControlsState extends State<_Controls> {
         ),
       ),
       Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-        IconButton(onPressed: audio.previousSurah, tooltip: 'Previous surah', icon: const Icon(Icons.fast_rewind_rounded, size: 30, color: white)),
+        IconButton(onPressed: audio.previousSurah, tooltip: uiText(context, 'Previous surah', 'سوره قبلی', 'السورة السابقة'), icon: const Icon(Icons.fast_rewind_rounded, size: 30, color: white)),
         IconButton(onPressed: audio.previous, icon: const Icon(Icons.skip_previous_rounded, size: 42, color: white)),
         Container(
           width: 74,
@@ -671,7 +672,7 @@ class _ControlsState extends State<_Controls> {
               : IconButton(onPressed: audio.toggle, icon: Icon(audio.playing ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 42, color: Colors.black87)),
         ),
         IconButton(onPressed: audio.next, icon: const Icon(Icons.skip_next_rounded, size: 42, color: white)),
-        IconButton(onPressed: audio.nextSurah, tooltip: 'Next surah', icon: const Icon(Icons.fast_forward_rounded, size: 30, color: white)),
+        IconButton(onPressed: audio.nextSurah, tooltip: uiText(context, 'Next surah', 'سوره بعدی', 'السورة التالية'), icon: const Icon(Icons.fast_forward_rounded, size: 30, color: white)),
       ]),
       const SizedBox(height: 4),
       Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [

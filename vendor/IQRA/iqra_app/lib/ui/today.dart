@@ -34,8 +34,10 @@ int dayIndex([DateTime? d]) {
   return DateTime.utc(t.year, t.month, t.day).millisecondsSinceEpoch ~/ 86400000;
 }
 
-String greeting() {
+String greeting(String language) {
   final h = DateTime.now().hour;
+  if (language == 'fa') return h < 5 ? 'شب آرامی داشته باشید' : h < 12 ? 'صبح بخیر' : h < 17 ? 'روز بخیر' : h < 20 ? 'عصر بخیر' : 'شب بخیر';
+  if (language == 'ar') return h < 5 ? 'ليلة هادئة' : h < 12 ? 'صباح الخير' : h < 17 ? 'نهارك سعيد' : h < 20 ? 'مساء الخير' : 'مساء هادئ';
   if (h < 5) return 'Peaceful night';
   if (h < 12) return 'Good morning';
   if (h < 17) return 'Good afternoon';
@@ -53,11 +55,17 @@ String hijriToday() {
   }
 }
 
-String gregorianToday() {
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+String gregorianToday(String language) {
+  const enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const enDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const faMonths = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];
+  const faDays = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'];
+  const arMonths = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const arDays = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
   final n = DateTime.now();
-  return '${days[n.weekday - 1]}, ${n.day} ${months[n.month - 1]}';
+  final months = language == 'fa' ? faMonths : language == 'ar' ? arMonths : enMonths;
+  final days = language == 'fa' ? faDays : language == 'ar' ? arDays : enDays;
+  return '${days[n.weekday - 1]}، ${n.day} ${months[n.month - 1]}';
 }
 
 class TodayScreen extends StatelessWidget {
@@ -75,8 +83,8 @@ class TodayScreen extends StatelessWidget {
     final name = content.names[dayIndex() % content.names.length];
 
     return LargePage(
-      title: greeting(),
-      subtitle: '${gregorianToday()} · ${hijriToday()}',
+      title: greeting(store.languageCode),
+      subtitle: '${gregorianToday(store.languageCode)} · ${hijriToday()}',
       slivers: [
         const SliverToBoxAdapter(child: _UpdateBanner()),
         SliverToBoxAdapter(

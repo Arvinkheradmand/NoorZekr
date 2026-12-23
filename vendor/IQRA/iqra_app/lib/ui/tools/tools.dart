@@ -937,7 +937,7 @@ class _ZakatScreenState extends State<ZakatScreen> {
                 ]),
               ),
               const SizedBox(height: 10),
-              Text('A simple estimate only. For gold, silver and special cases, ask a scholar.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+              Text(_toolText(context, 'A simple estimate only. For gold, silver and special cases, ask a scholar.', 'این محاسبه تقریبی است. برای طلا، نقره و موارد خاص با کارشناس دینی مشورت کنید.', 'هذا تقدير تقريبي فقط. في مسائل الذهب والفضة والحالات الخاصة، استشر عالمًا.'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
             ]),
           ),
         ),

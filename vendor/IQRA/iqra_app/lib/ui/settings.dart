@@ -576,7 +576,7 @@ class _PhoneControlsTileState extends State<_PhoneControlsTile> with WidgetsBind
           final failed = st.startsWith('Could not');
           return ListTile(
             leading: Icon(off || failed ? Icons.notifications_off_rounded : Icons.lock_clock_rounded, color: off || failed ? Colors.orange : c.accent),
-            title: const Text('Lock-screen and notification controls'),
+            title: Text(_settingsText(context.read<AppStore>(), 'Lock-screen and notification controls', 'کنترل‌های صفحه قفل و اعلان‌ها', 'عناصر التحكم في شاشة القفل والإشعارات')),
             subtitle: Text(
               failed
                   ? 'Not available: ${st.replaceFirst('Could not start: ', '')}'
@@ -591,8 +591,8 @@ class _PhoneControlsTileState extends State<_PhoneControlsTile> with WidgetsBind
       ),
       ListTile(
         leading: Icon(Icons.battery_saver_rounded, color: c.accent),
-        title: const Text('Keep playing in the background'),
-        subtitle: const Text('If your phone stops the recitation, or misses the adhan, when the screen is off: open this page and set IQRA to Unrestricted (or Do not optimise).'),
+        title: Text(_settingsText(context.read<AppStore>(), 'Keep playing in the background', 'ادامه پخش در پس‌زمینه', 'متابعة التشغيل في الخلفية')),
+        subtitle: Text(_settingsText(context.read<AppStore>(), 'If your phone stops the recitation, or misses the adhan, when the screen is off: open this page and set NoorZekr to Unrestricted (or Do not optimise).', 'اگر با خاموش شدن صفحه، پخش تلاوت متوقف می‌شود یا اذان پخش نمی‌شود، در تنظیمات باتری این برنامه را روی «بدون محدودیت» یا «بهینه‌سازی نشود» قرار دهید.', 'إذا توقف الهاتف عن التلاوة أو فاتك الأذان عند إطفاء الشاشة، فافتح هذه الصفحة واضبط نورذكر على «بلا قيود» أو «عدم التحسين».')),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: PhoneSetup.openBatterySettings,
       ),

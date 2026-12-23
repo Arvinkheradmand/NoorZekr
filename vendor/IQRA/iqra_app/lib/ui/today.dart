@@ -452,11 +452,11 @@ class _ComingUp extends StatelessWidget {
     if (rd != null) {
       icon = Icons.nights_stay_rounded;
       seed = 3;
-      title = 'Ramadan · day $rd';
+      title = uiText(context, 'Ramadan · day $rd', 'رمضان · روز $rd', 'رمضان · اليوم $rd');
       final place = store.place;
       if (place != null) {
         final t = store.prayersOn();
-        sub = 'Suhoor ends ${clockText(t['fajr']!, place, h24: store.clock24)} · Iftar ${clockText(t['maghrib']!, place, h24: store.clock24)}';
+        sub = uiText(context, 'Suhoor ends ${clockText(t['fajr']!, place, h24: store.clock24)} · Iftar ${clockText(t['maghrib']!, place, h24: store.clock24)}', 'پایان سحری ${clockText(t['fajr']!, place, h24: store.clock24)} · افطار ${clockText(t['maghrib']!, place, h24: store.clock24)}', 'نهاية السحور ${clockText(t['fajr']!, place, h24: store.clock24)} · الإفطار ${clockText(t['maghrib']!, place, h24: store.clock24)}');
       } else {
         sub = 'Juz $rd of the Qur’an is today’s portion for a khatam this month.';
       }
@@ -466,7 +466,7 @@ class _ComingUp extends StatelessWidget {
       if (toRamadan <= 45 && (events.isEmpty || toRamadan <= events.first.daysAway)) {
         icon = Icons.nights_stay_rounded;
         seed = 3;
-        title = toRamadan == 0 ? 'Ramadan begins today' : 'Ramadan in $toRamadan day${toRamadan == 1 ? '' : 's'}';
+        title = toRamadan == 0 ? uiText(context, 'Ramadan begins today', 'رمضان از امروز آغاز می‌شود', 'يبدأ رمضان اليوم') : uiText(context, 'Ramadan in $toRamadan day${toRamadan == 1 ? '' : 's'}', '$toRamadan روز تا رمضان', 'باقي $toRamadan يومًا على رمضان');
         sub = 'Start a khatam plan to finish the Qur’an this Ramadan.';
       } else if (events.isNotEmpty) {
         final e = events.first;
@@ -567,7 +567,7 @@ class _PlanCard extends StatelessWidget {
           ),
           const SizedBox(width: 14),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Today: ${from == to ? 'page $from' : 'pages $from–$to'}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+            Text(uiText(context, 'Today: ${from == to ? 'page $from' : 'pages $from–$to'}', 'امروز: ${from == to ? 'صفحه $from' : 'صفحات $from–$to'}', 'اليوم: ${from == to ? 'صفحة $from' : 'صفحات $from–$to'}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
             Text('$done of $total read · day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
           ])),
           Icon(Icons.chevron_right_rounded, color: c.textSecondary),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/content.dart';
@@ -23,7 +24,7 @@ class DiscoverScreen extends StatelessWidget {
     final shelves = content.shelves;
     final saved = store.favs;
     return LargePage(
-      title: 'Discover',
+      title: uiText(context, 'Discover', 'کشف و آشنایی', 'اكتشف'),
       subtitle: '${content.stories.length} stories · ${content.hadith.length} hadith · guides, duas and more',
       slivers: [
         SliverToBoxAdapter(
@@ -39,7 +40,7 @@ class DiscoverScreen extends StatelessWidget {
                 child: Row(children: [
                   Icon(Icons.search_rounded, color: c.textSecondary),
                   const SizedBox(width: 10),
-                  Expanded(child: Text('Stories, hadith, duas, names…', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 15))),
+                  Expanded(child: Text(uiText(context, 'Stories, hadith, duas, names…', 'داستان‌ها، حدیث‌ها، دعاها و نام‌ها…', 'قصص وأحاديث وأدعية وأسماء…'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 15))),
                 ]),
               ),
             ),

@@ -70,7 +70,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               trailing: DropdownButton<String>(
                 value: s.languageCode,
                 items: const [
-                  DropdownMenuItem(value: 'en', child: Text('English')),
+                  DropdownMenuItem(value: 'en', child: Text(_settingsText(s, 'English', 'انگلیسی', 'الإنجليزية'))),
                   DropdownMenuItem(value: 'fa', child: Text('فارسی')),
                   DropdownMenuItem(value: 'ar', child: Text('العربية')),
                 ],
@@ -97,7 +97,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               padding: const EdgeInsets.all(14),
               child: Wrap(spacing: 12, runSpacing: 12, children: [
                 _ThemeChip(id: 'auto', name: _settingsText(s, 'Auto', 'خودکار', 'تلقائي'), colors: resolveTheme('auto', MediaQuery.platformBrightnessOf(context)).colors, selected: s.theme == 'auto', onTap: () => s.theme = 'auto'),
-                for (final t in kThemes) _ThemeChip(id: t.id, name: t.name, colors: t.colors, selected: s.theme == t.id, onTap: () => s.theme = t.id),
+                for (final t in kThemes) _ThemeChip(id: t.id, name: _settingsText(s, t.name, t.name == 'Light' ? 'روشن' : t.name == 'Dark' ? 'تاریک' : t.name, t.name == 'Light' ? 'فاتح' : t.name == 'Dark' ? 'داكن' : t.name), colors: t.colors, selected: s.theme == t.id, onTap: () => s.theme = t.id),
               ]),
             ),
             const Divider1(indent: 16),
@@ -271,7 +271,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             ListTile(
               title: Text(_settingsText(s, 'Verse of the day reminder', 'یادآوری آیه روز', 'تذكير بآية اليوم')),
-              subtitle: Text(s.dailyVerseAt < 0 ? _settingsText(s, 'Off', 'خاموش', 'متوقف') : '${(s.dailyVerseAt ~/ 60).toString().padLeft(2, '0')}:${(s.dailyVerseAt % 60).toString().padLeft(2, '0')} every day'),
+              subtitle: Text(s.dailyVerseAt < 0 ? _settingsText(s, 'Off', 'خاموش', 'متوقف') : '${(s.dailyVerseAt ~/ 60).toString().padLeft(2, '0')}:${(s.dailyVerseAt % 60).toString().padLeft(2, '0')} ${_settingsText(s, 'every day', 'هر روز', 'يوميًا')}'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => _pickVerseTime(context),
             ),
@@ -368,7 +368,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: Text(_settingsText(store, 'Restore a backup', 'بازیابی نسخه پشتیبان', 'استعادة نسخة احتياطية')),
         content: SizedBox(
           width: 420,
-          child: TextField(controller: ctl, minLines: 4, maxLines: 8, decoration: const InputDecoration(hintText: _settingsText(store, 'Paste the backup text here', 'متن نسخه پشتیبان را اینجا جای‌گذاری کنید', 'ألصق نص النسخة الاحتياطية هنا'))),
+          child: TextField(controller: ctl, minLines: 4, maxLines: 8, decoration: InputDecoration(hintText: _settingsText(store, 'Paste the backup text here', 'متن نسخه پشتیبان را اینجا جای‌گذاری کنید', 'ألصق نص النسخة الاحتياطية هنا'))),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: Text(_settingsText(store, 'Cancel', 'انصراف', 'إلغاء'))),
@@ -408,7 +408,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: c.bg,
             radius: const BorderRadius.vertical(top: Radius.circular(22)),
             child: Column(children: [
-              const Padding(padding: EdgeInsets.fromLTRB(22, 20, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text(_settingsText(s, 'Translation', 'ترجمه', 'الترجمة'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)))),
+              Padding(padding: const EdgeInsets.fromLTRB(22, 20, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text(_settingsText(s, 'Translation', 'ترجمه', 'الترجمة'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)))),
               Padding(padding: const EdgeInsets.fromLTRB(22, 0, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text(_settingsText(s, 'Other languages download once, then work offline.', 'زبان‌های دیگر یک‌بار دریافت می‌شوند و سپس بدون اینترنت در دسترس هستند.', 'تُنزّل اللغات الأخرى مرة واحدة ثم تعمل دون اتصال بالإنترنت.'), style: TextStyle(color: c.textSecondary, fontSize: 13)))),
               Expanded(
                 child: ListView(children: [

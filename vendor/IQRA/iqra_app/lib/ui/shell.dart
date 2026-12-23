@@ -32,12 +32,13 @@ import 'widgets.dart';
 /// How many readers are open: while the Qur'an is on screen on a phone, the tab bar and mini player slide away so the last lines are never covered.
 final ValueNotifier<int> readerOpen = ValueNotifier(0);
 
-enum Section { today, read, listen, discover, tools, library, search, settings }
+enum Section { today, read, listen, tasbih, discover, tools, library, search, settings }
 
 const _meta = <Section, (String, IconData, IconData)>{
   Section.today: ('Today', Icons.wb_sunny_outlined, Icons.wb_sunny_rounded),
   Section.read: ('Read', Icons.auto_stories_outlined, Icons.auto_stories_rounded),
   Section.listen: ('Listen', Icons.headphones_outlined, Icons.headphones_rounded),
+  Section.tasbih: ('Tasbih', Icons.fingerprint_rounded, Icons.fingerprint_rounded),
   Section.discover: ('Discover', Icons.explore_outlined, Icons.explore_rounded),
   Section.tools: ('Tools', Icons.apps_outlined, Icons.apps_rounded),
   Section.library: ('Library', Icons.bookmarks_outlined, Icons.bookmarks_rounded),
@@ -50,6 +51,7 @@ String _sectionLabel(Section section, String language) {
     Section.today: 'امروز',
     Section.read: 'قرآن',
     Section.listen: 'تلاوت',
+    Section.tasbih: 'ذکرشمار',
     Section.discover: 'معارف',
     Section.tools: 'ابزارها',
     Section.library: 'کتابخانه',
@@ -60,6 +62,7 @@ String _sectionLabel(Section section, String language) {
     Section.today: 'اليوم',
     Section.read: 'القرآن',
     Section.listen: 'التلاوة',
+    Section.tasbih: 'المسبحة',
     Section.discover: 'اكتشف',
     Section.tools: 'الأدوات',
     Section.library: 'المكتبة',
@@ -92,7 +95,7 @@ class AppShellState extends State<AppShell> with WindowListener, SingleTickerPro
     _store = context.read<AppStore>();
     // reopen the section that was open last time
     final savedSection = _store.uiStr('section');
-    for (final sec in const [Section.read, Section.listen, Section.discover, Section.tools, Section.library]) {
+    for (final sec in const [Section.read, Section.listen, Section.tasbih, Section.discover, Section.tools, Section.library]) {
       if (sec.name == savedSection) {
         _section = sec;
         _visited.add(sec);
@@ -177,7 +180,7 @@ class AppShellState extends State<AppShell> with WindowListener, SingleTickerPro
   /// Builds the other sections one at a time while the app is idle, so opening one later does not have to build it while it
   /// animates in (that first build is what made opening a page stutter).
   void _warm() {
-    const order = [Section.read, Section.listen, Section.discover, Section.library, Section.tools, Section.search, Section.settings];
+    const order = [Section.read, Section.listen, Section.tasbih, Section.discover, Section.library, Section.tools, Section.search, Section.settings];
     var i = 0;
     _warmTimer = Timer.periodic(const Duration(milliseconds: 900), (t) {
       if (!mounted || i >= order.length) {
@@ -206,6 +209,7 @@ class AppShellState extends State<AppShell> with WindowListener, SingleTickerPro
         Section.today => const TodayScreen(),
         Section.read => const ReadScreen(),
         Section.listen => const ListenScreen(),
+        Section.tasbih => const TasbihScreen(),
         Section.discover => const DiscoverScreen(),
         Section.tools => const ToolsScreen(),
         Section.library => const LibraryScreen(),
@@ -369,7 +373,7 @@ class AppShellState extends State<AppShell> with WindowListener, SingleTickerPro
 class _FloatingTabs extends StatelessWidget {
   const _FloatingTabs({required this.current, required this.onSelect, required this.animate});
 
-  static const _tabs = [Section.today, Section.read, Section.listen, Section.discover, Section.library];
+  static const _tabs = [Section.today, Section.read, Section.listen, Section.tasbih, Section.library];
 
   final Section current;
   final ValueChanged<Section> onSelect;

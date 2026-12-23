@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -58,7 +59,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 _done = 0;
                 _correct = 0;
               }),
-              child: Text('Review all ${all.length} anyway'),
+              child: Text(uiText(context, 'Review all ${all.length} anyway', 'با این حال همه ${all.length} مورد را مرور کن', 'راجع جميع العناصر وعددها ${all.length} على أي حال')),
             ),
           ),
       ]);
@@ -68,11 +69,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Icon(Icons.celebration_rounded, size: 60, color: c.accent),
           const SizedBox(height: 14),
-          const Text('Review complete', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+          Text(uiText(context, 'Review complete', 'مرور کامل شد', 'اكتملت المراجعة'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
           const SizedBox(height: 6),
           Text('$_correct of ${_queue.length} remembered', style: TextStyle(color: c.textSecondary, fontSize: 16)),
           const SizedBox(height: 20),
-          FilledButton(onPressed: () => Navigator.of(context).maybePop(), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent), child: const Text('Done')),
+          FilledButton(onPressed: () => Navigator.of(context).maybePop(), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent), child: Text(uiText(context, 'Done', 'تمام', 'تم'))),
         ]),
       );
     } else {
@@ -99,7 +100,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   AnimatedCrossFade(
                     duration: const Duration(milliseconds: 250),
                     crossFadeState: _revealed ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-                    firstChild: Center(child: Text('Recite it, then reveal to check.', style: TextStyle(color: c.textSecondary))),
+                    firstChild: Center(child: Text(uiText(context, 'Recite it, then reveal to check.', 'آن را بخوانید و سپس برای بررسی آشکار کنید.', 'اقرأها ثم اكشفها للتحقق.'), style: TextStyle(color: c.textSecondary))),
                     secondChild: Directionality(textDirection: TextDirection.rtl, child: Text(a.ar, textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 32, height: 1.9, color: c.text))),
                   ),
                 ]),
@@ -115,7 +116,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 child: FilledButton(
                   onPressed: () => setState(() => _revealed = true),
                   style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, padding: const EdgeInsets.symmetric(vertical: 16)),
-                  child: const Text('Reveal', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                  child: Text(uiText(context, 'Reveal', 'نمایش', 'كشف'), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                 ),
               ),
             ])
@@ -125,7 +126,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 child: OutlinedButton(
                   onPressed: () => _answer(false),
                   style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-                  child: const Text('Forgot'),
+                  child: Text(uiText(context, 'Forgot', 'فراموش کردم', 'نسيت')),
                 ),
               ),
               const SizedBox(width: 12),
@@ -133,7 +134,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 child: FilledButton(
                   onPressed: () => _answer(true),
                   style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, padding: const EdgeInsets.symmetric(vertical: 16)),
-                  child: const Text('Remembered', style: TextStyle(fontWeight: FontWeight.w700)),
+                  child: Text(uiText(context, 'Remembered', 'به یاد داشتم', 'تذكّرت'), style: TextStyle(fontWeight: FontWeight.w700)),
                 ),
               ),
             ]),
@@ -148,7 +149,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
             padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
             child: Row(children: [
               IconButton(onPressed: () => Navigator.of(context).maybePop(), icon: Icon(Icons.close_rounded, color: c.text)),
-              const Expanded(child: Text('Review', textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
+              Expanded(child: Text(uiText(context, 'Review', 'مرور', 'مراجعة'), textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
               const SizedBox(width: 48),
             ]),
           ),

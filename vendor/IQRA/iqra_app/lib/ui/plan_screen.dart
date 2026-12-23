@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../core/plan.dart';
@@ -18,8 +19,8 @@ class PlanScreen extends StatelessWidget {
     final store = context.watch<AppStore>();
     final plan = KhatamPlan.from(store);
     return LargePage(
-      title: 'Khatam plan',
-      subtitle: plan == null ? 'Finish the Qur’an in a time you choose' : 'Day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}',
+      title: uiText(context, 'Khatam plan', 'برنامه ختم قرآن', 'خطة ختم القرآن'),
+      subtitle: plan == null ? uiText(context, 'Finish the Qur’an in a time you choose', 'قرآن را در مدت دلخواه خود ختم کنید', 'اختم القرآن خلال المدة التي تختارها') : 'Day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}',
       maxWidth: 760,
       slivers: [
         if (plan == null) ...[
@@ -95,16 +96,16 @@ class _Active extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(22),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(complete ? 'KHATAM COMPLETE' : 'TODAY', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
+              Text(complete ? uiText(context, 'KHATAM COMPLETE', 'ختم قرآن کامل شد', 'اكتملت الختمة') : uiText(context, 'TODAY', 'امروز', 'اليوم'), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
               const SizedBox(height: 6),
-              Text(complete ? 'MashaAllah' : (from == to ? 'Page $from' : 'Pages $from – $to'), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
+              Text(complete ? uiText(context, 'MashaAllah', 'ماشاءالله', 'ما شاء الله') : (from == to ? 'Page $from' : 'Pages $from – $to'), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
               Text(complete ? 'You finished the Qur’an on this plan.' : '${Quran.I.surah(first.surah).en} · $todayDone of $todayTotal pages read today', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
               const Spacer(),
               if (!complete)
                 FilledButton.icon(
                   onPressed: () => openReader(context, surah: first.surah, ayah: first.ayah, page: _nextUnread(read, from, to), mushaf: true),
                   icon: const Icon(Icons.menu_book_rounded),
-                  label: const Text('Read now'),
+                  label: Text(uiText(context, 'Read now', 'اکنون بخوانید', 'اقرأ الآن')),
                   style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black87, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 13)),
                 ),
             ]),
@@ -145,22 +146,22 @@ class _Active extends StatelessWidget {
               onPressed: () => showDialog<void>(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  title: const Text('Stop this plan?'),
-                  content: const Text('Your reading history stays; only the plan and its progress bar are removed.'),
+                  title: Text(uiText(context, 'Stop this plan?', 'این برنامه متوقف شود؟', 'هل تريد إيقاف هذه الخطة؟')),
+                  content: Text(uiText(context, 'Your reading history stays; only the plan and its progress bar are removed.', 'تاریخچه مطالعه شما باقی می‌ماند؛ فقط برنامه و نوار پیشرفت آن حذف می‌شود.', 'سيبقى سجل قراءتك؛ ستُحذف الخطة وشريط تقدمها فقط.')),
                   actions: [
-                    TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Keep it')),
+                    TextButton(onPressed: () => Navigator.pop(ctx), child: Text(uiText(context, 'Keep it', 'ادامه برنامه', 'الاحتفاظ بها'))),
                     TextButton(
                       onPressed: () {
                         store.clearPlan();
                         Navigator.pop(ctx);
                       },
-                      child: const Text('Stop plan'),
+                      child: Text(uiText(context, 'Stop plan', 'توقف برنامه', 'إيقاف الخطة')),
                     ),
                   ],
                 ),
               ),
               icon: const Icon(Icons.stop_circle_outlined),
-              label: const Text('Stop plan'),
+              label: Text(uiText(context, 'Stop plan', 'توقف برنامه', 'إيقاف الخطة')),
             ),
           ),
         ]),

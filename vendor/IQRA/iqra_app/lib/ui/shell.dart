@@ -483,7 +483,7 @@ class _Sidebar extends StatelessWidget {
               : Row(children: [
                   icon,
                   const SizedBox(width: 12),
-                  Expanded(child: Text(_sectionLabel(s, language), maxLines: 1, overflow: TextOverflow.clip, style: TextStyle(fontSize: 14.5, fontWeight: sel ? FontWeight.w700 : FontWeight.w500, color: sel ? c.accent : c.text))),
+                  Expanded(child: Text(_sectionLabel(s, language), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.5, fontWeight: sel ? FontWeight.w700 : FontWeight.w500, color: sel ? c.accent : c.text))),
                 ]),
         ),
       );

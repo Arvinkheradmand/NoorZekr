@@ -189,8 +189,8 @@ class _ContinueCard extends StatelessWidget {
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(started ? uiText(context, 'CONTINUE READING', 'ادامه مطالعه', 'متابعة القراءة') : uiText(context, 'START READING', 'شروع مطالعه', 'ابدأ القراءة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
             const SizedBox(height: 6),
-            Text(sr.en, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
-            Text(started ? 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}' : sr.meaning, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)),
+            Text(sr.en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)), 
+            Text(started ? 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}' : sr.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)), 
             const Spacer(),
             Row(children: [
               FilledButton.icon(
@@ -200,7 +200,7 @@ class _ContinueCard extends StatelessWidget {
                 style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black87, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12)),
               ),
               const SizedBox(width: 10),
-              Text('or tap to read', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13.5)),
+              Expanded(child: Text(uiText(context, 'or tap to read', 'یا برای خواندن لمس کنید', 'أو اضغط للقراءة'), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13.5))),
             ]),
           ]),
           ])),

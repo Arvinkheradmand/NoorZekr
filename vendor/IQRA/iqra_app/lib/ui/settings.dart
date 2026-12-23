@@ -104,7 +104,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Padding(
               padding: const EdgeInsets.all(14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Accent colour', style: TextStyle(fontWeight: FontWeight.w600)),
+                Text(_settingsText(s, 'Accent colour', 'رنگ تأکیدی', 'اللون المميز'), style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 12),
                 Wrap(spacing: 10, runSpacing: 10, children: [
                   for (final a in kAccents)
@@ -282,7 +282,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         SliverToBoxAdapter(
           child: group(_settingsText(s, 'Your data', 'اطلاعات شما', 'بياناتك'), [
             ListTile(
-              title: const Text('Copy a backup'),
+              title: Text(_settingsText(s, 'Copy a backup', 'کپی نسخه پشتیبان', 'نسخ نسخة احتياطية')),
               subtitle: const Text('Bookmarks, notes, progress and settings, as text you can keep'),
               trailing: const Icon(Icons.copy_all_rounded),
               onTap: () async {
@@ -291,7 +291,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
             ),
             ListTile(
-              title: const Text('Restore from a backup'),
+              title: Text(_settingsText(s, 'Restore from a backup', 'بازیابی از نسخه پشتیبان', 'استعادة نسخة احتياطية')),
               subtitle: const Text('Paste a backup you copied before'),
               trailing: const Icon(Icons.restore_rounded),
               onTap: () => _restoreDialog(context),
@@ -300,7 +300,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         SliverToBoxAdapter(
           child: group(_settingsText(s, 'About', 'درباره برنامه', 'حول التطبيق'), [
-            ListTile(title: const Text('NoorZekr'), subtitle: Text('Version ${up.current.isEmpty ? '…' : up.current} · free and open source (MIT)')),
+            ListTile(title: const Text('NoorZekr'), subtitle: Text(_settingsText(s, 'Version ${up.current.isEmpty ? '…' : up.current} · free and open source (MIT)', 'نسخه ${up.current.isEmpty ? '…' : up.current} · رایگان و متن‌باز (MIT)', 'الإصدار ${up.current.isEmpty ? '…' : up.current} · مجاني ومفتوح المصدر (MIT)'))),
+            ListTile(
+              leading: const Icon(Icons.person_outline_rounded),
+              title: Text(_settingsText(s, 'Creator and developer', 'سازنده و توسعه‌دهنده', 'المُنشئ والمطوّر')),
+              subtitle: const Text('آروین خردمند', textDirection: TextDirection.rtl),
+            ),
             ListTile(
               title: Text(up.available ? 'Update to ${up.latest}' : 'Check for updates'),
               subtitle: Text(up.downloading ? (up.installMessage ?? 'Downloading…') : (up.checking ? 'Checking…' : (up.installMessage ?? up.message ?? 'See if a newer version is available'))),

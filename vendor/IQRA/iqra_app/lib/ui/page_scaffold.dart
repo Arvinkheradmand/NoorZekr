@@ -156,6 +156,9 @@ class _TitleDelegate extends SliverPersistentHeaderDelegate {
                     child: Text(
                       title,
                       textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
                       style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700),
                     ),
                   ),

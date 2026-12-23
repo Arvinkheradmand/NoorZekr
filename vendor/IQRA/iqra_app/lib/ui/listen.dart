@@ -136,7 +136,7 @@ class _ListenScreenState extends State<ListenScreen> {
                 onTap: () {
                   store.reciter = kReciters[i].$1;
                   _refresh();
-                  showToast(context, '${kReciters[i].$2} selected');
+                  showToast(context, uiText(context, '${kReciters[i].$2} selected', '${kReciters[i].$2} انتخاب شد', 'تم اختيار ${kReciters[i].$2}'));
                 },
               ),
           ]),
@@ -162,7 +162,7 @@ class _ListenScreenState extends State<ListenScreen> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(s.en, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: playing ? c.accent : c.text)),
-                        Text('${s.meaning} · ${s.ayahs.length} verses', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+                        Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
                       ]),
                     ),
                     if (full) Icon(Icons.download_done_rounded, size: 19, color: c.textSecondary) else if (cached > 0) Text('$cached/${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 12)),

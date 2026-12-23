@@ -502,7 +502,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     Text(_toolText(context, 'Date converter', 'تبدیل تاریخ', 'تحويل التاريخ'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                     const SizedBox(height: 6),
                     Text('${_convert.day} ${_months[_convert.month - 1]} ${_convert.year}', style: TextStyle(color: c.textSecondary)),
-                    Text('${conv.hDay} ${conv.longMonthName} ${conv.hYear} AH', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 18)),
+                    Text(uiText(context, '${conv.hDay} ${conv.longMonthName} ${conv.hYear} AH', '${conv.hDay} ${conv.longMonthName} ${conv.hYear} هجری قمری', '${conv.hDay} ${conv.longMonthName} ${conv.hYear} هـ'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 18)),
                   ]),
                 ),
                 FilledButton.tonal(
@@ -570,7 +570,7 @@ class SalahScreen extends StatelessWidget {
     }
     return LargePage(
       title: _toolText(context, 'Salah tracker', 'پیگیری نمازها', 'متابعة الصلاة'),
-      subtitle: '${doneToday.length} of 5 today · $streak day streak',
+      subtitle: uiText(context, '${doneToday.length} of 5 today · $streak day streak', 'امروز ${doneToday.length} از ۵ نماز · $streak روز پیوستگی', 'اليوم ${doneToday.length} من ٥ صلوات · $streak يومًا متتاليًا'),
       maxWidth: 640,
       slivers: [
         SliverToBoxAdapter(

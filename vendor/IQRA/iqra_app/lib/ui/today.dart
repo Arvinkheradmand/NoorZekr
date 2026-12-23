@@ -124,7 +124,7 @@ class TodayScreen extends StatelessWidget {
             ]),
           ),
         ],
-        SliverToBoxAdapter(child: const SectionHeader('Verse of the day')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Verse of the day', 'آیه امروز', 'آية اليوم'))),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DailyVerse(ref: dv)))),
         SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Stories for today', 'داستان‌های امروز', 'قصص اليوم'))),
         SliverToBoxAdapter(
@@ -136,9 +136,9 @@ class TodayScreen extends StatelessWidget {
         SliverToBoxAdapter(child: Reveal(child: _QuickTools())),
         SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Dua of the day', 'دعای امروز', 'دعاء اليوم'))),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DuaOfDay()))),
-        SliverToBoxAdapter(child: const SectionHeader('Hadith of the day')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Hadith of the day', 'حدیث امروز', 'حديث اليوم'))),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: HadithCard(h: hadith)))),
-        SliverToBoxAdapter(child: const SectionHeader('Name of Allah')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Name of Allah', 'نام خداوند', 'اسم الله'))),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -202,7 +202,7 @@ class _ContinueCard extends StatelessWidget {
             Text(started ? uiText(context, 'CONTINUE READING', 'ادامه مطالعه', 'متابعة القراءة') : uiText(context, 'START READING', 'شروع مطالعه', 'ابدأ القراءة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
             const SizedBox(height: 6),
             Text(sr.en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)), 
-            Text(started ? 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}' : sr.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)), 
+            Text(started ? uiText(context, 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}', 'آیه $a از ${sr.ayahs.length} · صفحه ${Quran.I.ayah(s, a).page}', 'الآية $a من ${sr.ayahs.length} · الصفحة ${Quran.I.ayah(s, a).page}') : sr.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)), 
             const Spacer(),
             Row(children: [
               FilledButton.icon(
@@ -322,9 +322,9 @@ class _ProgressRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
       decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
       child: Row(children: [
-        stat(Icons.local_fire_department_rounded, '${store.streak}', 'day streak'),
+        stat(Icons.local_fire_department_rounded, '${store.streak}', uiText(context, 'day streak', 'روز پیوستگی', 'يومًا متتاليًا')),
         bar(),
-        stat(Icons.menu_book_rounded, '$today / $goal', 'pages today'),
+        stat(Icons.menu_book_rounded, '$today / $goal', uiText(context, 'pages today', 'صفحه امروز', 'صفحات اليوم')),
         bar(),
         stat(Icons.flag_rounded, '${store.pagesRead.length}', 'of 604 pages'),
       ]),
@@ -580,7 +580,7 @@ class _PlanCard extends StatelessWidget {
           const SizedBox(width: 14),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(uiText(context, 'Today: ${from == to ? 'page $from' : 'pages $from–$to'}', 'امروز: ${from == to ? 'صفحه $from' : 'صفحات $from–$to'}', 'اليوم: ${from == to ? 'صفحة $from' : 'صفحات $from–$to'}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
-            Text('$done of $total read · day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
+            Text(uiText(context, '$done of $total read · day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}', 'مطالعه $done از $total · روز ${plan.dayIndex().clamp(0, plan.days - 1) + 1} از ${plan.days}', 'قُرئ $done من $total · اليوم ${plan.dayIndex().clamp(0, plan.days - 1) + 1} من ${plan.days}'), style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
           ])),
           Icon(Icons.chevron_right_rounded, color: c.textSecondary),
         ]),
@@ -654,7 +654,7 @@ class _ReviewDue extends StatelessWidget {
             Icon(Icons.psychology_rounded, color: c.accent, size: 30),
             const SizedBox(width: 14),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('$due verse${due == 1 ? '' : 's'} to review', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+              Text(uiText(context, '$due verse${due == 1 ? '' : 's'} to review', '$due آیه برای مرور', '$due آية للمراجعة'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
               Text(uiText(context, 'A few minutes keeps what you have memorised', 'چند دقیقه تمرین به حفظیات شما کمک می‌کند', 'بضع دقائق تساعدك على تثبيت ما حفظته'), style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
             ])),
             Icon(Icons.chevron_right_rounded, color: c.textSecondary),

@@ -70,7 +70,7 @@ class MiniPlayer extends StatelessWidget {
                         Expanded(
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(Quran.I.surah(v.s).en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                            Text(audio.error ?? 'Verse ${v.a} · ${reciterName(context.read<AppStore>().reciter)}',
+                            Text(audio.error ?? uiText(context, 'Verse ${v.a} · ${reciterName(context.read<AppStore>().reciter)}', 'آیه ${v.a} · ${reciterName(context.read<AppStore>().reciter)}', 'الآية ${v.a} · ${reciterName(context.read<AppStore>().reciter)}'),
                                 maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 12.5)),
                           ]),
                         ),
@@ -153,7 +153,7 @@ class DesktopNowPlaying extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('${Quran.I.surah(v.s).en} · verse ${v.a}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+                        Text(uiText(context, '${Quran.I.surah(v.s).en} · verse ${v.a}', '${Quran.I.surah(v.s).fa} · آیه ${v.a}', '${Quran.I.surah(v.s).ar} · الآية ${v.a}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
                         Text(audio.error ?? (ay == null ? '' : ay.ar), maxLines: 1, overflow: TextOverflow.ellipsis,
                             textDirection: audio.error != null ? TextDirection.ltr : TextDirection.rtl,
                             style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 13, fontFamily: audio.error != null ? null : kArabicFont)),
@@ -308,7 +308,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                 const SizedBox(height: 20),
                 Text(sr.en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.4)),
                 const SizedBox(height: 2),
-                Text('${sr.meaning} · verse ${v.a} of ${sr.ayahs.length}', style: TextStyle(color: Colors.white.withValues(alpha: 0.72), fontSize: 14)),
+                Text(uiText(context, '${sr.meaning} · verse ${v.a} of ${sr.ayahs.length}', '${sr.meaning} · آیه ${v.a} از ${sr.ayahs.length}', '${sr.meaning} · الآية ${v.a} من ${sr.ayahs.length}'), style: TextStyle(color: Colors.white.withValues(alpha: 0.72), fontSize: 14)),
                 const SizedBox(height: 14),
                 controls,
               ]),

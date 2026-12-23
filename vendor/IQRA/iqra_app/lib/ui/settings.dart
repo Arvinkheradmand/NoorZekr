@@ -69,7 +69,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               subtitle: Text(s.languageCode == 'fa' ? 'فارسی' : s.languageCode == 'ar' ? 'العربية' : 'English'),
               trailing: DropdownButton<String>(
                 value: s.languageCode,
-                items: const [
+                items: [
                   DropdownMenuItem(value: 'en', child: Text(_settingsText(s, 'English', 'انگلیسی', 'الإنجليزية'))),
                   DropdownMenuItem(value: 'fa', child: Text('فارسی')),
                   DropdownMenuItem(value: 'ar', child: Text('العربية')),

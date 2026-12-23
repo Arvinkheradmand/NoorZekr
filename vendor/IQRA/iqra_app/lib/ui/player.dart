@@ -153,7 +153,7 @@ class DesktopNowPlaying extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(uiText(context, '${Quran.I.surah(v.s).en} · verse ${v.a}', '${Quran.I.surah(v.s).fa} · آیه ${v.a}', '${Quran.I.surah(v.s).ar} · الآية ${v.a}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+                        Text(uiText(context, '${Quran.I.surah(v.s).en} · verse ${v.a}', 'سوره ${v.s} · آیه ${v.a}', 'سورة ${v.s} · الآية ${v.a}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
                         Text(audio.error ?? (ay == null ? '' : ay.ar), maxLines: 1, overflow: TextOverflow.ellipsis,
                             textDirection: audio.error != null ? TextDirection.ltr : TextDirection.rtl,
                             style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 13, fontFamily: audio.error != null ? null : kArabicFont)),

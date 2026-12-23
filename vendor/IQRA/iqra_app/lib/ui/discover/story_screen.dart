@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../l10n.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -24,7 +25,7 @@ class StoryScreen extends StatelessWidget {
     final c = context.c;
     final store = context.watch<AppStore>();
     final story = Content.I.story(id);
-    if (story == null) return const LargePage(title: 'Story', slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, 'Not found', 'This story could not be found.'))]);
+    if (story == null) return LargePage(title: uiText(context, 'Story', 'داستان', 'قصة'), slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, uiText(context, 'Not found', 'پیدا نشد', 'غير موجود'), uiText(context, 'This story could not be found.', 'این داستان پیدا نشد.', 'تعذّر العثور على هذه القصة.')))]);
     final deep = Content.I.deep(id);
     final paras = (story['p'] as List).cast<String>();
     final lessons = ((story['l'] as List?) ?? const []).cast<String>();
@@ -181,7 +182,7 @@ class StoryScreen extends StatelessWidget {
           ),
         ],
         if (story['src'] != null)
-          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text('Source: ${story['src']}', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
+          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text(uiText(context, 'Source: ${story['src']}', 'منبع: ${story['src']}', 'المصدر: ${story['src']}'), style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),

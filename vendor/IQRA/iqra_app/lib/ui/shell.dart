@@ -553,7 +553,7 @@ class _Sidebar extends StatelessWidget {
                   child: Row(children: [
                     Icon(Icons.search_rounded, size: 19, color: c.textSecondary),
                     const SizedBox(width: 8),
-                    Text(_store.languageCode == 'fa' ? 'جستجو' : _store.languageCode == 'ar' ? 'بحث' : 'Search', style: TextStyle(color: c.textSecondary, fontSize: 14)),
+                    Text(language == 'fa' ? 'جستجو' : language == 'ar' ? 'بحث' : 'Search', style: TextStyle(color: c.textSecondary, fontSize: 14)),
                   ]),
                 ),
               ),

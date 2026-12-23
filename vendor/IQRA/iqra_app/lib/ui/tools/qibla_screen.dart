@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:provider/provider.dart';
@@ -102,7 +103,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
     final c = context.c;
     final place = context.watch<AppStore>().place;
     if (place == null) {
-      return LargePage(title: 'Qibla', slivers: [
+      return LargePage(title: uiText(context, 'Qibla', 'قبله‌نما', 'القبلة'), slivers: [
         SliverFillRemaining(
           hasScrollBody: false,
           child: Center(
@@ -111,11 +112,11 @@ class _QiblaScreenState extends State<QiblaScreen> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.explore_rounded, size: 56, color: c.accent),
                 const SizedBox(height: 14),
-                const Text('Choose your city', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                Text(uiText(context, 'Choose your city', 'شهر خود را انتخاب کنید', 'اختر مدينتك'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
-                Text('The qibla direction is worked out from where you are.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, height: 1.45)),
+                Text(uiText(context, 'The qibla direction is worked out from where you are.', 'جهت قبله بر اساس موقعیت شما محاسبه می‌شود.', 'يُحسب اتجاه القبلة بناءً على موقعك.'), textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, height: 1.45)),
                 const SizedBox(height: 18),
-                FilledButton(onPressed: () => pickCity(context), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14)), child: const Text('Choose city')),
+                FilledButton(onPressed: () => pickCity(context), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14)), child: Text(uiText(context, 'Choose city', 'انتخاب شهر', 'اختر المدينة'))),
               ]),
             ),
           ),
@@ -148,7 +149,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
       title: 'Qibla',
       subtitle: '${place.name}${place.country.isEmpty ? '' : ', ${place.country}'}',
       maxWidth: 640,
-      actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: 'Change city')],
+      actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: uiText(context, 'Change city', 'تغییر شهر', 'تغيير المدينة'))],
       slivers: [
         SliverToBoxAdapter(
           child: Padding(

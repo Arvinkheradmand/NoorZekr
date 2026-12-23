@@ -190,7 +190,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                   FilledButton(
                     onPressed: _next,
                     style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 15)),
-                    child: Text(_step == 2 ? uiText(context, 'Start reading', 'شروع مطالعه', 'ابدأ القراءة') : uiText(context, 'Continue', 'ادامه', 'متابعة')), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                    child: Text(_step == 2 ? uiText(context, 'Start reading', 'شروع مطالعه', 'ابدأ القراءة') : uiText(context, 'Continue', 'ادامه', 'متابعة'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)), 
                   ),
                 ]),
               ]),

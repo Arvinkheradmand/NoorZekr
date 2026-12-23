@@ -406,7 +406,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final conv = _h(_convert);
 
     return LargePage(
-      title: 'Hijri calendar',
+      title: _toolText(context, 'Hijri calendar', 'تقویم هجری', 'التقويم الهجري'),
       subtitle: hjr,
       maxWidth: 760,
       slivers: [
@@ -461,7 +461,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Date converter', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+                    Text(_toolText(context, 'Date converter', 'تبدیل تاریخ', 'تحويل التاريخ'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                     const SizedBox(height: 6),
                     Text('${_convert.day} ${_months[_convert.month - 1]} ${_convert.year}', style: TextStyle(color: c.textSecondary)),
                     Text('${conv.hDay} ${conv.longMonthName} ${conv.hYear} AH', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 18)),
@@ -472,7 +472,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     final d = await showDatePicker(context: context, initialDate: _convert, firstDate: DateTime(1900), lastDate: DateTime(2100));
                     if (d != null) setState(() => _convert = d);
                   },
-                  child: const Text('Pick date'),
+                  child: Text(_toolText(context, 'Pick date', 'انتخاب تاریخ', 'اختر التاريخ')),
                 ),
               ]),
             ),
@@ -499,7 +499,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   child: Column(children: [Text('${occasions[i]['d']}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 17)), FittedBox(fit: BoxFit.scaleDown, child: Text(_hijriShort[(occasions[i]['m'] as int) - 1], style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w700)))]),
                 ),
                 const SizedBox(width: 14),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(occasions[i]['name'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)), const SizedBox(height: 2), Text(occasions[i]['note'] as String, style: TextStyle(color: c.textSecondary, height: 1.4, fontSize: 14)), if (occasions[i]['story'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Read the story  ›', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13)))])),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(occasions[i]['name'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)), const SizedBox(height: 2), Text(occasions[i]['note'] as String, style: TextStyle(color: c.textSecondary, height: 1.4, fontSize: 14)), if (occasions[i]['story'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(_toolText(context, 'Read the story  ›', 'خواندن داستان  ›', 'اقرأ القصة  ›'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13)))])),
               ]),
             ),
             ),
@@ -531,7 +531,7 @@ class SalahScreen extends StatelessWidget {
       d = d.subtract(const Duration(days: 1));
     }
     return LargePage(
-      title: 'Salah tracker',
+      title: _toolText(context, 'Salah tracker', 'پیگیری نمازها', 'متابعة الصلاة'),
       subtitle: '${doneToday.length} of 5 today · $streak day streak',
       maxWidth: 640,
       slivers: [
@@ -568,7 +568,7 @@ class SalahScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('This week', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+                  Text(_toolText(context, 'This week', 'این هفته', 'هذا الأسبوع'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                   const SizedBox(height: 14),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     for (final day in week)
@@ -717,8 +717,8 @@ class _QuizScreenState extends State<QuizScreen> {
     final store = context.watch<AppStore>();
     final done = _qs.isNotEmpty && _i >= _qs.length;
     return LargePage(
-      title: 'Quiz',
-      subtitle: 'Ten questions at a time',
+      title: _toolText(context, 'Quiz', 'آزمون', 'اختبار'),
+      subtitle: _toolText(context, 'Ten questions at a time', 'هر بار ده پرسش', 'عشرة أسئلة في كل مرة'),
       maxWidth: 680,
       slivers: [
         SliverToBoxAdapter(
@@ -737,18 +737,18 @@ class _QuizScreenState extends State<QuizScreen> {
               duration: const Duration(milliseconds: 280),
               child: _qs.isEmpty
                   ? _card(c, key: 'intro', children: [
-                      const Text('Ready?', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                      Text(_toolText(context, 'Ready?', 'آماده‌اید؟', 'هل أنت مستعد؟'), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 8),
-                      Text('Pick a topic above to begin. The questions come from the Names of Allah, the surahs, the stories and the basics of the faith.', style: TextStyle(color: c.textSecondary, height: 1.45)),
-                      if (store.quizBest > 0) Padding(padding: const EdgeInsets.only(top: 10), child: Text('Best score: ${store.quizBest}/10', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700))),
+                      Text(_toolText(context, 'Pick a topic above to begin. The questions come from the Names of Allah, the surahs, the stories and the basics of the faith.', 'برای شروع، یکی از موضوع‌های بالا را انتخاب کنید. پرسش‌ها درباره نام‌های خداوند، سوره‌ها، داستان‌ها و مبانی دین هستند.', 'اختر موضوعًا أعلاه للبدء. الأسئلة من أسماء الله والسور والقصص وأساسيات الدين.'), style: TextStyle(color: c.textSecondary, height: 1.45)),
+                      if (store.quizBest > 0) Padding(padding: const EdgeInsets.only(top: 10), child: Text(_toolText(context, 'Best score: ${store.quizBest}/10', 'بهترین امتیاز: ${store.quizBest} از ۱۰', 'أفضل نتيجة: ${store.quizBest} من ١٠'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700))),
                     ])
                   : done
                       ? _card(c, key: 'done', children: [
                           Text('$_score / ${_qs.length}', style: TextStyle(fontSize: 48, fontWeight: FontWeight.w800, color: c.accent)),
                           const SizedBox(height: 6),
-                          Text(_score >= 9 ? 'Excellent, mashaAllah.' : _score >= 6 ? 'Good work. Keep learning.' : 'Every question teaches something. Try again.', style: const TextStyle(fontSize: 17)),
+                          Text(_toolText(context, _score >= 9 ? 'Excellent, mashaAllah.' : _score >= 6 ? 'Good work. Keep learning.' : 'Every question teaches something. Try again.', _score >= 9 ? 'آفرین، ماشاءالله.' : _score >= 6 ? 'خوب بود؛ به یادگیری ادامه دهید.' : 'هر پرسش فرصتی برای یادگیری است. دوباره تلاش کنید.', _score >= 9 ? 'ممتاز، ما شاء الله.' : _score >= 6 ? 'عمل جيد، واصل التعلم.' : 'كل سؤال فرصة للتعلم. حاول مرة أخرى.'), style: const TextStyle(fontSize: 17)), 
                           const SizedBox(height: 14),
-                          FilledButton(onPressed: () => _start(_mode), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent), child: const Text('Play again')),
+                          FilledButton(onPressed: () => _start(_mode), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent), child: Text(_toolText(context, 'Play again', 'دوباره بازی کنید', 'العب مرة أخرى'))),
                         ])
                       : _question(c),
             ),
@@ -768,7 +768,7 @@ class _QuizScreenState extends State<QuizScreen> {
   Widget _question(IqraColors c) {
     final q = _qs[_i];
     return _card(c, key: 'q$_i', children: [
-      Text('Question ${_i + 1} of ${_qs.length}', style: TextStyle(color: c.textSecondary, fontSize: 13, fontWeight: FontWeight.w700)),
+      Text(_toolText(context, 'Question ${_i + 1} of ${_qs.length}', 'پرسش ${_i + 1} از ${_qs.length}', 'السؤال ${_i + 1} من ${_qs.length}'), style: TextStyle(color: c.textSecondary, fontSize: 13, fontWeight: FontWeight.w700)), 
       const SizedBox(height: 8),
       Text(q.q, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.3)),
       if (q.ar != null) Padding(padding: const EdgeInsets.only(top: 10), child: Directionality(textDirection: TextDirection.rtl, child: Text(q.ar!, style: TextStyle(fontFamily: kArabicFont, fontSize: 34, color: c.text)))),
@@ -820,7 +820,7 @@ class _QuizScreenState extends State<QuizScreen> {
             if (_i >= _qs.length && _score > store.quizBest) store.quizBest = _score;
           },
           style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent),
-          child: Text(_i + 1 >= _qs.length ? 'See score' : 'Next'),
+          child: Text(_i + 1 >= _qs.length ? _toolText(context, 'See score', 'مشاهده نتیجه', 'عرض النتيجة') : _toolText(context, 'Next', 'بعدی', 'التالي')),
         ),
       ],
     ]);
@@ -867,7 +867,7 @@ class _ZakatScreenState extends State<ZakatScreen> {
         );
 
     return LargePage(
-      title: 'Zakat',
+      title: _toolText(context, 'Zakat', 'زکات', 'الزكاة'),
       subtitle: '2.5% of wealth held for a year, above the nisab',
       maxWidth: 640,
       slivers: [
@@ -889,13 +889,13 @@ class _ZakatScreenState extends State<ZakatScreen> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(22)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Net wealth: ${total.toStringAsFixed(2)}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
-                  Text('Nisab (85 g gold): ${nisab.toStringAsFixed(2)}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
+                  Text(_toolText(context, 'Net wealth: ${total.toStringAsFixed(2)}', 'خالص دارایی: ${total.toStringAsFixed(2)}', 'صافي الثروة: ${total.toStringAsFixed(2)}'), style: TextStyle(color: c.textSecondary, fontSize: 14.5)), 
+                  Text(_toolText(context, 'Nisab (85 g gold): ${nisab.toStringAsFixed(2)}', 'نصاب (۸۵ گرم طلا): ${nisab.toStringAsFixed(2)}', 'النصاب (٨٥ غرامًا من الذهب): ${nisab.toStringAsFixed(2)}'), style: TextStyle(color: c.textSecondary, fontSize: 14.5)), 
                   const SizedBox(height: 10),
-                  Text('Zakat due', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800)),
+                  Text(_toolText(context, 'Zakat due', 'زکات واجب', 'الزكاة المستحقة'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w800)), 
                   Text(due.toStringAsFixed(2), style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 6),
-                  Text(_v('goldPrice') == 0 ? 'Enter the gold price to compare with the nisab.' : (due == 0 ? 'Your wealth is below the nisab, so zakat is not due.' : 'Pay this to those who deserve it (9:60).'), style: TextStyle(color: c.textSecondary, height: 1.4)),
+                  Text(_toolText(context, _v('goldPrice') == 0 ? 'Enter the gold price to compare with the nisab.' : (due == 0 ? 'Your wealth is below the nisab, so zakat is not due.' : 'Pay this to those who deserve it (9:60).'), _v('goldPrice') == 0 ? 'برای مقایسه با نصاب، قیمت طلا را وارد کنید.' : (due == 0 ? 'دارایی شما به حد نصاب نرسیده است؛ بنابراین زکات واجب نیست.' : 'این مبلغ را به افراد واجد شرایط بپردازید (توبه، ۶۰).'), _v('goldPrice') == 0 ? 'أدخل سعر الذهب للمقارنة بالنصاب.' : (due == 0 ? 'ثروتك أقل من النصاب، لذلك لا تجب الزكاة.' : 'ادفع هذا للمستحقين (التوبة، ٦٠).')), style: TextStyle(color: c.textSecondary, height: 1.4)), 
                 ]),
               ),
               const SizedBox(height: 10),

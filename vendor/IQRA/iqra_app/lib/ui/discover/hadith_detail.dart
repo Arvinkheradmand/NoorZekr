@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -56,7 +57,7 @@ class HadithDetailScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 Container(height: 0.8, color: c.separator),
                 const SizedBox(height: 16),
-                Text('TRANSLATION', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: c.accent)),
+                Text(uiText(context, 'TRANSLATION', 'ترجمه', 'الترجمة'), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: c.accent)),
                 const SizedBox(height: 6),
                 selectableText(summary, style: const TextStyle(fontSize: 17, height: 1.6)),
                 if (source != null) ...[
@@ -72,7 +73,7 @@ class HadithDetailScreen extends StatelessWidget {
                       showToast(context, 'Copied');
                     },
                     icon: const Icon(Icons.copy_rounded, size: 18),
-                    label: const Text('Copy'),
+                    label: Text(uiText(context, 'Copy', 'کپی', 'نسخ')),
                   ),
                 ),
               ]),
@@ -113,13 +114,13 @@ class HadithDetailScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-              child: Text('A fuller explanation of this hadith is being written.', style: TextStyle(color: c.textSecondary)),
+              child: Text(uiText(context, 'A fuller explanation of this hadith is being written.', 'شرح کامل‌تری برای این حدیث در حال نگارش است.', 'تجري كتابة شرح أكثر تفصيلًا لهذا الحديث.'), style: TextStyle(color: c.textSecondary)),
             ),
           ),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 22, 24, 0),
-            child: Text('Written for IQRA from the classical commentaries. Please review it with a scholar before relying on it for rulings.', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)),
+            child: Text(uiText(context, 'Written for NoorZekr from the classical commentaries. Please review it with a scholar before relying on it for rulings.', 'این متن با بهره‌گیری از شرح‌های کلاسیک برای نورذکر تهیه شده است. پیش از استناد فقهی، آن را با عالم دینی بررسی کنید.', 'أُعدّ هذا النص لنورذكر بالاستفادة من الشروح الكلاسيكية. راجعه مع عالم قبل الاعتماد عليه في الأحكام.'), style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)),
           ),
         ),
       ],

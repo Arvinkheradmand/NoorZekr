@@ -336,11 +336,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _pickVerseTime(BuildContext context) {
     final s = context.read<AppStore>();
-    const options = <(String, int)>[('Off', -1), ('6:00 AM', 360), ('7:00 AM', 420), ('8:00 AM', 480), ('12:30 PM', 750), ('6:00 PM', 1080), ('9:00 PM', 1260)];
+    final options = <(String, int)>[(_settingsText(s, 'Off', 'خاموش', 'متوقف'), -1), ('6:00 AM', 360), ('7:00 AM', 420), ('8:00 AM', 480), ('12:30 PM', 750), ('6:00 PM', 1080), ('9:00 PM', 1260)];
     showDialog<void>(
       context: context,
       builder: (ctx) => SimpleDialog(
-        title: const Text('Verse of the day'),
+        title: Text(_settingsText(s, 'Verse of the day', 'آیه روز', 'آية اليوم')),
         children: [
           for (final o in options)
             SimpleDialogOption(
@@ -365,24 +365,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Restore a backup'),
+        title: Text(_settingsText(store, 'Restore a backup', 'بازیابی نسخه پشتیبان', 'استعادة نسخة احتياطية')),
         content: SizedBox(
           width: 420,
-          child: TextField(controller: ctl, minLines: 4, maxLines: 8, decoration: const InputDecoration(hintText: 'Paste the backup text here')),
+          child: TextField(controller: ctl, minLines: 4, maxLines: 8, decoration: const InputDecoration(hintText: _settingsText(store, 'Paste the backup text here', 'متن نسخه پشتیبان را اینجا جای‌گذاری کنید', 'ألصق نص النسخة الاحتياطية هنا'))),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(_settingsText(store, 'Cancel', 'انصراف', 'إلغاء'))),
           FilledButton(
             onPressed: () {
               try {
                 final n = store.importBackup(ctl.text.trim());
                 Navigator.pop(ctx);
-                showToast(context, 'Restored $n settings');
+                showToast(context, _settingsText(store, 'Restored $n settings', '$n تنظیم بازیابی شد', 'تمت استعادة $n من الإعدادات'));
               } catch (_) {
-                showToast(ctx, 'That is not an IQRA backup');
+                showToast(ctx, _settingsText(store, 'That is not a NoorZekr backup', 'این نسخه پشتیبان نورذکر معتبر نیست', 'هذه ليست نسخة احتياطية صالحة لنورذكر'));
               }
             },
-            child: const Text('Restore'),
+            child: Text(_settingsText(store, 'Restore', 'بازیابی', 'استعادة')),
           ),
         ],
       ),
@@ -408,8 +408,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: c.bg,
             radius: const BorderRadius.vertical(top: Radius.circular(22)),
             child: Column(children: [
-              const Padding(padding: EdgeInsets.fromLTRB(22, 20, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text('Translation', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)))),
-              Padding(padding: const EdgeInsets.fromLTRB(22, 0, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text('Other languages download once, then work offline.', style: TextStyle(color: c.textSecondary, fontSize: 13)))),
+              const Padding(padding: EdgeInsets.fromLTRB(22, 20, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text(_settingsText(s, 'Translation', 'ترجمه', 'الترجمة'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)))),
+              Padding(padding: const EdgeInsets.fromLTRB(22, 0, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text(_settingsText(s, 'Other languages download once, then work offline.', 'زبان‌های دیگر یک‌بار دریافت می‌شوند و سپس بدون اینترنت در دسترس هستند.', 'تُنزّل اللغات الأخرى مرة واحدة ثم تعمل دون اتصال بالإنترنت.'), style: TextStyle(color: c.textSecondary, fontSize: 13)))),
               Expanded(
                 child: ListView(children: [
                   for (final t in Quran.I.translations)
@@ -520,7 +520,7 @@ Future<void> _pickOwnAdhan(BuildContext context, AppStore s) async {
     PrayerNotifier.setSound(0, path: dest.path);
     AdhanPlayer.play(sound: 0, file: dest.path);
   } catch (e) {
-    if (context.mounted) showToast(context, 'Could not use that file ($e)');
+    if (context.mounted) showToast(context, _settingsText(s, 'Could not use that file ($e)', 'استفاده از این فایل ممکن نشد ($e)', 'تعذّر استخدام هذا الملف ($e)'));
   }
 }
 

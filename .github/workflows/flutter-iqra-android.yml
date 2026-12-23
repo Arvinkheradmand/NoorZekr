@@ -99,15 +99,6 @@ jobs:
             echo "Restored the signing identity from run $RESTORED_RUN."
             echo "persistent=true" >> "$GITHUB_OUTPUT"
           else
-
-            KEY_FILE="$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
-            META_FILE="$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt"
-            STORE_PASS="$(sed -n 's/^Keystore password: //p' "$META_FILE")"
-            KEY_PASS="$(sed -n 's/^Key password: //p' "$META_FILE")"
-            KEY_ALIAS="$(sed -n 's/^Alias: //p' "$META_FILE")"
-            echo "Restored the signing identity from run $RESTORED_RUN."
-            echo "persistent=true" >> "$GITHUB_OUTPUT"
-          else
             KEY_FILE="$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
             STORE_PASS="$(openssl rand -hex 24)"
             KEY_PASS="$STORE_PASS"

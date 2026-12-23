@@ -52,7 +52,7 @@ class StoryScreen extends StatelessWidget {
     return LargePage(
       key: ValueKey('story-$id'),
       title: story['title'] as String,
-      subtitle: '${shelf['title'] ?? ''} · $mins min read',
+      subtitle: uiText(context, '${shelf['title'] ?? ''} · $mins min read', '${shelf['title'] ?? ''} · $mins دقیقه مطالعه', '${shelf['title'] ?? ''} · $mins دقيقة قراءة'),
       maxWidth: 820,
       actions: [
         IconButton(onPressed: () => store.toggleFav(key), icon: Icon(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: c.accent)),

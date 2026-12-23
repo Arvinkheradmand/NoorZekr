@@ -92,7 +92,7 @@ class _HadithScreenState extends State<HadithScreen> {
     final title = _theme == null ? uiText(context, 'Hadith', 'حدیث', 'حديث') : kHadithThemes.firstWhere((t) => t.$1 == _theme).$2;
     return LargePage(
       title: title,
-      subtitle: '${list.length} hadith · Arabic, translation and explanation',
+      subtitle: uiText(context, '${list.length} hadith · Arabic, translation and explanation', '${list.length} حدیث · متن عربی، ترجمه و شرح', '${list.length} حديث · النص العربي والترجمة والشرح'),
       maxWidth: 860,
       slivers: [
         SliverToBoxAdapter(
@@ -123,7 +123,7 @@ class NawawiScreen extends StatelessWidget {
     final notes = Content.I.nawawiNotes;
     return LargePage(
       title: uiText(context, 'The Forty Hadith', 'چهل حدیث', 'الأحاديث الأربعون'),
-      subtitle: 'Imam an-Nawawi · ${ar.length} hadith',
+      subtitle: uiText(context, 'Imam an-Nawawi · ${ar.length} hadith', 'امام نووی · ${ar.length} حدیث', 'الإمام النووي · ${ar.length} حديث'),
       maxWidth: 860,
       slivers: [
         SliverList.builder(
@@ -153,7 +153,7 @@ class NawawiScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('Hadith ${h['n']}${note != null ? ' · ${note['t']}' : ''}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                  Text(uiText(context, 'Hadith ${h['n']}${note != null ? ' · ${note['t']}' : ''}', 'حدیث ${h['n']}${note != null ? ' · ${note['t']}' : ''}', 'الحديث ${h['n']}${note != null ? ' · ${note['t']}' : ''}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 10),
                   Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, maxLines: 4, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: 24, height: 1.9, color: c.text))),
                   if (h['en'] != null || note != null) ...[
@@ -186,7 +186,7 @@ class CollectionsScreen extends StatelessWidget {
     final cols = Content.I.collections;
     return LargePage(
       title: uiText(context, 'Collections', 'مجموعه‌ها', 'المجموعات'),
-      subtitle: '${cols.length} collections of verses and duas',
+      subtitle: uiText(context, '${cols.length} collections of verses and duas', '${cols.length} مجموعه از آیات و دعاها', '${cols.length} مجموعة من الآيات والأدعية'),
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -272,7 +272,7 @@ class CollectionScreen extends StatelessWidget {
                   child: Row(children: [
                     SurahArt(surah: sn, size: 56, showName: false, radius: 12),
                     const SizedBox(width: 14),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, 'Surah ${s.en}', 'سوره ${s.en}', 'سورة ${s.en}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: context.c.textSecondary, fontSize: 13))])),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, 'Surah ${s.en}', 'سوره ${s.n}', 'سورة ${s.ar}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: context.c.textSecondary, fontSize: 13))])),
                     IconButton(onPressed: () => context.read<AudioController>().playVerse(sn, 1, scope: PlayScope.surah), icon: Icon(Icons.play_circle_fill_rounded, color: context.c.accent, size: 32)),
                   ]),
                 ),
@@ -422,7 +422,7 @@ class NamesScreen extends StatelessWidget {
     final c = context.c;
     final names = Content.I.names;
     return LargePage(
-      title: '99 Names',
+      title: uiText(context, '99 Names', '۹۹ نام خداوند', 'أسماء الله الحسنى'),
       subtitle: uiText(context, 'Asma’ Allah al-Husna', 'اسماء الحسنی', 'أسماء الله الحسنى'),
       slivers: [
         SliverPadding(
@@ -513,7 +513,7 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Row(children: [
-                          Expanded(child: Text(s.en, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
+                          Expanded(child: Text(uiText(context, s.en, 'سوره ${s.n}', s.ar), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
                           Text(s.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17)),
                         ]),
                         Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses · ${s.meccan ? 'Makkan' : 'Madinan'}', '${s.meaning} · ${s.ayahs.length} آیه · ${s.meccan ? 'مکی' : 'مدنی'}', '${s.meaning} · ${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}'), style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
@@ -627,7 +627,7 @@ class SavedScreen extends StatelessWidget {
     }
     return LargePage(
       title: uiText(context, 'Saved', 'ذخیره‌شده‌ها', 'المحفوظات'),
-      subtitle: '${favs.length} items',
+      subtitle: uiText(context, '${favs.length} items', '${favs.length} مورد', '${favs.length} عناصر'),
       maxWidth: 860,
       slivers: [
         if (children.isEmpty)
@@ -690,7 +690,7 @@ class _HisnScreenState extends State<HisnScreen> {
     final idx = [for (var i = 0; i < all.length; i++) if (q.isEmpty || (all[i] as Map)['en'].toString().toLowerCase().contains(q)) i];
     return LargePage(
       title: uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'),
-      subtitle: '${all.length} chapters of duas',
+      subtitle: uiText(context, '${all.length} chapters of duas', '${all.length} فصل دعا', '${all.length} باب من الأدعية'),
       maxWidth: 860,
       slivers: [
         SliverToBoxAdapter(

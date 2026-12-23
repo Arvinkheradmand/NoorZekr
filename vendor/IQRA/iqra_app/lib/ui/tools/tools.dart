@@ -85,8 +85,8 @@ class ToolsScreen extends StatelessWidget {
 // ---------------------------------------------------------------- Tasbih and dhikr library
 class _Dhikr {
   const _Dhikr(this.id, this.arabic, this.fa, this.en, this.meaningFa, this.meaningEn,
-      {this.meaningAr = '', this.sequence = const []});
-  final String id, arabic, fa, en, meaningFa, meaningEn, meaningAr;
+      {this.meaningAr = '', this.ar = '', this.sequence = const []});
+  final String id, arabic, fa, en, meaningFa, meaningEn, meaningAr, ar;
   final List<(String, int)> sequence;
 
   static const defaults = <_Dhikr>[
@@ -137,7 +137,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     for (final item in _custom)
       _Dhikr(item['id'] as String, item['arabic'] as String, item['fa'] as String,
         item['en'] as String, item['meaningFa'] as String? ?? '',
-        item['meaningEn'] as String? ?? '', meaningAr: item['meaningAr'] as String? ?? ''),
+        item['meaningEn'] as String? ?? '', meaningAr: item['meaningAr'] as String? ?? '', ar: item['ar'] as String? ?? ''),
   ];
 
   void _select(AppStore store, _Dhikr dhikr) {
@@ -169,6 +169,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
   Future<void> _edit(AppStore store, {Map<String, dynamic>? existing}) async {
     final fields = <String, TextEditingController>{
       'fa': TextEditingController(text: existing?['fa'] as String? ?? ''),
+      'ar': TextEditingController(text: existing?['ar'] as String? ?? ''),
       'en': TextEditingController(text: existing?['en'] as String? ?? ''),
       'arabic': TextEditingController(text: existing?['arabic'] as String? ?? ''),
       'meaningFa': TextEditingController(text: existing?['meaningFa'] as String? ?? ''),
@@ -178,6 +179,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final formKey = GlobalKey<FormState>();
     final labels = <String, String>{
       'fa': _t('Persian name', 'نام فارسی', 'الاسم الفارسي'),
+      'ar': _t('Arabic name', 'نام عربی', 'الاسم العربي'),
       'en': _t('English name', 'نام انگلیسی', 'الاسم بالإنجليزية'),
       'arabic': _t('Arabic text', 'متن عربی', 'النص العربي'),
       'meaningFa': _t('Persian meaning', 'معنی فارسی', 'المعنى الفارسي'),
@@ -202,7 +204,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                       child: TextFormField(
                         controller: entry.value,
                         maxLines: entry.key == 'arabic' || entry.key.startsWith('meaning') ? 3 : 1,
-                        textDirection: entry.key == 'arabic' || entry.key == 'meaningAr' ? TextDirection.rtl : null,
+                        textDirection: entry.key == 'arabic' || entry.key == 'meaningAr' || entry.key == 'ar' ? TextDirection.rtl : null,
                         decoration: InputDecoration(labelText: labels[entry.key], border: const OutlineInputBorder()),
                         validator: (value) => value == null || value.trim().isEmpty ? _t('Required', 'تکمیل این بخش ضروری است', 'هذا الحقل مطلوب') : null,
                       ),
@@ -229,10 +231,45 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
         if (index >= 0) all[index] = data;
       }
       store.customDhikr = all;
-      if (existing == null) _select(store, _Dhikr(id, data['arabic'] as String, data['fa'] as String, data['en'] as String, data['meaningFa'] as String, data['meaningEn'] as String, meaningAr: data['meaningAr'] as String));
+      if (existing == null) _select(store, _Dhikr(id, data['arabic'] as String, data['fa'] as String, data['en'] as String, data['meaningFa'] as String, data['meaningEn'] as String, meaningAr: data['meaningAr'] as String, ar: data['ar'] as String));
     }
     for (final controller in fields.values) {
       controller.dispose();
+    }
+  }
+
+  Future<void> _customTarget(AppStore store) async {
+    final controller = TextEditingController(text: store.tasbihTarget > 0 ? 'undefined' : '');
+    final value = await showDialog<int>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(_t('Custom goal', 'هدف دلخواه', 'هدف مخصص')),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          decoration: InputDecoration(
+            labelText: _t('Number of repetitions', 'تعداد تکرار', 'عدد التكرارات'),
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(_t('Cancel', 'انصراف', 'إلغاء'))),
+          FilledButton(
+            onPressed: () {
+              final parsed = int.tryParse(controller.text.trim());
+              if (parsed != null && parsed > 0) Navigator.pop(dialogContext, parsed);
+            },
+            child: Text(_t('Apply', 'اعمال', 'تطبيق')),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (value != null) {
+      store.tasbihTarget = value;
+      store.tasbihCount = 0;
     }
   }
 
@@ -280,7 +317,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                       for (final item in items)
                         Padding(
                           padding: const EdgeInsetsDirectional.only(end: 8),
-                          child: Pill(store.languageCode == 'fa' ? item.fa : store.languageCode == 'ar' ? _arabicDhikrName(item.id, item.fa) : item.en, selected: item.id == selected.id, onTap: () => _select(store, item)),
+                          child: Pill(store.languageCode == 'fa' ? item.fa : store.languageCode == 'ar' ? _arabicDhikrName(item.id, item.ar.isNotEmpty ? item.ar : item.fa) : item.en, selected: item.id == selected.id, onTap: () => _select(store, item)),
                         ),
                     ],
                   ),
@@ -342,6 +379,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                     children: [
                       for (final value in const [33, 100, 500, 0])
                         Pill(value == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '$value', selected: store.tasbihTarget == value, onTap: () { store.tasbihTarget = value; store.tasbihCount = 0; }),
+                      OutlinedButton.icon(onPressed: () => _customTarget(store), icon: const Icon(Icons.tune_rounded, size: 17), label: Text(_t('Custom goal', 'هدف دلخواه', 'هدف مخصص'))),
                     ],
                   ),
                 Wrap(

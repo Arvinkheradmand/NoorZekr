@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/prayer.dart';
@@ -39,7 +40,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
     final store = context.watch<AppStore>();
     final place = store.place;
     if (place == null) {
-      return LargePage(title: 'Prayer times', slivers: [
+      return LargePage(title: uiText(context, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة'), slivers: [
         SliverFillRemaining(
           hasScrollBody: false,
           child: Center(
@@ -48,11 +49,11 @@ class _PrayerScreenState extends State<PrayerScreen> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.location_city_rounded, size: 56, color: c.accent),
                 const SizedBox(height: 14),
-                const Text('Choose your city', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                Text(uiText(context, 'Choose your city', 'شهر خود را انتخاب کنید', 'اختر مدينتك'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
-                Text('Prayer times and the qibla are worked out on your device from your city. Nothing is sent anywhere.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, height: 1.45)),
+                Text(uiText(context, 'Prayer times and the qibla are worked out on your device from your city. Nothing is sent anywhere.', 'اوقات نماز و جهت قبله بر اساس شهر شما روی دستگاه محاسبه می‌شوند و هیچ اطلاعاتی ارسال نمی‌شود.', 'تُحسب مواقيت الصلاة واتجاه القبلة على جهازك اعتمادًا على مدينتك، ولا تُرسل أي بيانات إلى أي جهة.'), textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, height: 1.45)),
                 const SizedBox(height: 18),
-                FilledButton(onPressed: () => pickCity(context), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14)), child: const Text('Choose city')),
+                FilledButton(onPressed: () => pickCity(context), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14)), child: Text(uiText(context, 'Choose city', 'انتخاب شهر', 'اختر المدينة'))),
               ]),
             ),
           ),
@@ -69,7 +70,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
       title: 'Prayer times',
       subtitle: '${place.name}${place.country.isEmpty ? '' : ', ${place.country}'}',
       maxWidth: 760,
-      actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: 'Change city')],
+      actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: uiText(context, 'Change city', 'تغییر شهر', 'تغيير المدينة'))],
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -139,12 +140,12 @@ class _PrayerScreenState extends State<PrayerScreen> {
                   const SizedBox(width: 18),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('Qibla', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                      Text(uiText(context, 'Qibla', 'قبله', 'القبلة'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 4),
                       Text('${bearing.toStringAsFixed(1)}° ${compassName(bearing)}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 15.5)),
                       Text('${dist.round()} km to the Ka‘bah', style: TextStyle(color: c.textSecondary)),
                       const SizedBox(height: 6),
-                      Text('Open the compass', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
+                      Text(uiText(context, 'Open the compass', 'بازکردن قطب‌نما', 'فتح البوصلة'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
                     ]),
                   ),
                   Icon(Icons.chevron_right_rounded, color: c.textSecondary),
@@ -163,7 +164,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                 type: MaterialType.transparency,
                 child: Column(children: [
                 Row(children: [
-                  const Text('Method', style: TextStyle(fontWeight: FontWeight.w600)),
+                  Text(uiText(context, 'Method', 'روش محاسبه', 'طريقة الحساب'), style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: DropdownButtonHideUnderline(
@@ -178,15 +179,15 @@ class _PrayerScreenState extends State<PrayerScreen> {
                     ),
                   ),
                 ]),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Hanafi Asr (later)'), value: store.hanafi, onChanged: (v) => store.hanafi = v),
+                SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(uiText(context, 'Hanafi Asr (later)', 'عصر حنفی (دیرتر)', 'العصر الحنفي (متأخر)')), value: store.hanafi, onChanged: (v) => store.hanafi = v),
                 SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('24-hour clock'), value: store.clock24, onChanged: (v) => store.clock24 = v),
                 const Divider1(),
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
                   shape: const Border(),
                   collapsedShape: const Border(),
-                  title: const Text('Adjust minutes', style: TextStyle(fontWeight: FontWeight.w600)),
-                  subtitle: Text('Match your local mosque timetable. Hold a button for 5 minutes, tap the number to type it.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+                  title: Text(uiText(context, 'Adjust minutes', 'تنظیم دقیقه‌ها', 'ضبط الدقائق'), style: TextStyle(fontWeight: FontWeight.w600)),
+                  subtitle: Text(uiText(context, 'Match your local mosque timetable. Hold a button for 5 minutes, tap the number to type it.', 'با جدول اوقات مسجد محل هماهنگ کنید. برای تغییر پنج‌دقیقه‌ای دکمه را نگه دارید یا روی عدد بزنید و مقدار را وارد کنید.', 'طابق جدول مسجد المحلي. اضغط مطولًا لتغيير خمس دقائق، أو اضغط الرقم لإدخال القيمة.'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
                   children: [
                     for (final k in kPrayerKeys) _AdjustRow(k: k, store: store),
                     const SizedBox(height: 6),
@@ -244,18 +245,18 @@ class _AdjustRow extends StatelessWidget {
       builder: (ctx) {
         void done() => Navigator.pop(ctx, int.tryParse(ctl.text.trim().replaceFirst('+', '')));
         return AlertDialog(
-          title: Text('Move ${kPrayerNames[k]!}'),
+          title: Text(uiText(context, 'Move ${kPrayerNames[k]!}', 'تنظیم ${kPrayerNames[k]!}', 'تعديل ${kPrayerNames[k]!}')),
           content: TextField(
             controller: ctl,
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(signed: true),
-            decoration: InputDecoration(labelText: 'Minutes (−$kMaxPrayerAdjust to +$kMaxPrayerAdjust)', helperText: 'Negative is earlier, positive is later'),
+            decoration: InputDecoration(labelText: uiText(context, 'Minutes (−$kMaxPrayerAdjust to +$kMaxPrayerAdjust)', 'دقیقه (از −$kMaxPrayerAdjust تا +$kMaxPrayerAdjust)', 'الدقائق (من −$kMaxPrayerAdjust إلى +$kMaxPrayerAdjust)'), helperText: uiText(context, 'Negative is earlier, positive is later', 'عدد منفی یعنی زودتر و عدد مثبت یعنی دیرتر', 'السالب يعني وقتًا أبكر والموجب يعني وقتًا متأخرًا')),
             onSubmitted: (_) => done(),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-            TextButton(onPressed: () => Navigator.pop(ctx, 0), child: const Text('Reset')),
-            FilledButton(onPressed: done, child: const Text('Set')),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(uiText(context, 'Cancel', 'انصراف', 'إلغاء'))),
+            TextButton(onPressed: () => Navigator.pop(ctx, 0), child: Text(uiText(context, 'Reset', 'بازنشانی', 'إعادة ضبط'))),
+            FilledButton(onPressed: done, child: Text(uiText(context, 'Set', 'ثبت', 'تعيين'))),
           ],
         );
       },

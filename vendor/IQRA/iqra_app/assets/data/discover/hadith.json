@@ -3920,7 +3920,12 @@
         "Speak less and with purpose; avoid showing off in speech.",
         "Judge your religion also by how people find you."
       ]
-    }
+    },
+    "faTitle": "محبوب‌ترین افراد نزد پیامبر ﷺ",
+    "arTitle": "أحب الناس إلى النبي وأقربهم مجلساً",
+    "faEn": "محبوب‌ترین افراد نزد من و نزدیک‌ترینشان به من در جایگاه روز قیامت، کسانی هستند که اخلاقشان نیکوتر است؛ و منفورترین و دورترین افراد از من، پرحرفان متکبر و خودنمایند.",
+    "faSrc": "سنن ترمذی، از جابر بن عبدالله، حسن",
+    "arSrc": "سنن الترمذي، عن جابر بن عبد الله، حسن"
   },
   {
     "id": "heaviest-scale",
@@ -3942,7 +3947,12 @@
         "Do not think that prayer and fasting are enough while your behaviour with people stays harsh.",
         "Ask Allah to make your character beautiful, as the Prophet ﷺ did."
       ]
-    }
+    },
+    "faTitle": "هیچ‌چیز در ترازوی مؤمن سنگین‌تر از اخلاق نیک نیست",
+    "arTitle": "لا شيء أثقل في ميزان المؤمن من حسن الخلق",
+    "faEn": "در ترازوی اعمال مؤمن در روز قیامت، چیزی سنگین‌تر از اخلاق نیک نیست؛ و خداوند شخص بدزبان و زشت‌گفتار را دوست ندارد.",
+    "faSrc": "سنن ترمذی، از ابودرداء، حسن صحیح",
+    "arSrc": "سنن الترمذي، عن أبي الدرداء، حسن صحيح"
   },
   {
     "id": "be-humble",
@@ -3964,7 +3974,12 @@
         "Do small acts of service that feel beneath you.",
         "Remember that rank among people is not a ground for boasting, but a trial."
       ]
-    }
+    },
+    "faTitle": "فروتنی",
+    "arTitle": "التواضع",
+    "faEn": "خداوند به من وحی کرده است که فروتن باشید؛ تا هیچ‌کس به دیگری ستم نکند و هیچ‌کس بر دیگری فخر نفروشد.",
+    "faSrc": "صحیح مسلم و سنن ابوداوود، از عیاض بن حمار",
+    "arSrc": "صحيح مسلم وسنن أبي داود، عن عياض بن حمار"
   },
   {
     "id": "sit-when-angry",
@@ -3986,7 +4001,12 @@
         "Say the words of seeking refuge, and keep silent until you have calmed.",
         "Perform wudu if the anger stays."
       ]
-    }
+    },
+    "faTitle": "هنگام خشم آرام بگیر",
+    "arTitle": "إذا غضب أحدكم فليجلس",
+    "faEn": "هرگاه یکی از شما در حالت ایستاده خشمگین شد، بنشیند؛ اگر خشمش برطرف شد چه بهتر، وگرنه دراز بکشد.",
+    "faSrc": "سنن ابوداوود، از ابوذَر، صحیح",
+    "arSrc": "سنن أبي داود، عن أبي ذر، صحيح"
   },
   {
     "id": "the-bankrupt",
@@ -4008,7 +4028,12 @@
         "Do not insult or slander, even if you pray and fast a lot.",
         "Repay what you owe in money and in honour."
       ]
-    }
+    },
+    "faTitle": "مفلس واقعی کیست؟",
+    "arTitle": "من المفلس حقاً؟",
+    "faEn": "پیامبر ﷺ پرسید: «می‌دانید مفلس کیست؟» گفتند: «مفلس در میان ما کسی است که پول و دارایی ندارد.» فرمود: «مفلس امت من کسی است که روز قیامت با نماز، روزه و زکات می‌آید، اما به این شخص ناسزا گفته، به آن یکی تهمت زده، مال دیگری را خورده، به دیگری آسیب رسانده و حق کسی را پایمال کرده است. پس از نیکی‌های او به هر یک از آنان داده می‌شود؛ و اگر نیکی‌هایش پیش از پرداخت حقوق تمام شود، از گناهان آنان برداشته و بر او نهاده می‌شود، سپس به دوزخ می‌رود.»",
+    "faSrc": "صحیح مسلم و سنن ترمذی، از ابوهریره",
+    "arSrc": "صحيح مسلم وسنن الترمذي، عن أبي هريرة"
   },
   {
     "id": "settle-wrongs",
@@ -4030,7 +4055,12 @@
         "If asking forgiveness would cause worse trouble, pray for the person and speak well of him.",
         "Forgive those who ask you, and remember how much you hope that Allah will forgive you."
       ]
-    }
+    },
+    "faTitle": "امروز حق دیگران را ادا کن",
+    "arTitle": "أدِّ الحقوق اليوم",
+    "faEn": "هرکس به دیگری در آبرو یا هر چیز دیگری ستم کرده است، امروز از او حلالیت بخواهد؛ پیش از آنکه روزی برسد که نه دیناری باشد و نه درهمی. اگر نیکی داشته باشد، به اندازهٔ ستمش از آن برداشته می‌شود؛ و اگر نیکی نداشته باشد، از بدی‌های صاحب حق برداشته و بر او گذاشته می‌شود.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "all-shepherds",
@@ -4052,7 +4082,12 @@
         "Treat those under your care as a trust, not a possession.",
         "Remember that even the smallest area of responsibility will be asked about."
       ]
-    }
+    },
+    "faTitle": "هرکس مسئولیتی دارد",
+    "arTitle": "كلكم راع وكلكم مسؤول",
+    "faEn": "هر یک از شما سرپرست و مسئول است: حاکم سرپرست مردم و مسئول آنان است؛ مرد سرپرست خانوادهٔ خود و مسئول آن است؛ زن سرپرست خانهٔ همسرش و مسئول آن است؛ و خدمتگزار نگهبان دارایی صاحب خود و مسئول آن است. آگاه باشید که هر یک از شما سرپرست و مسئول است.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از عبدالله بن عمر",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن عبد الله بن عمر"
   },
   {
     "id": "mirror-of-believer",
@@ -4074,7 +4109,12 @@
         "Defend your brother’s honour when he is not there.",
         "Be loyal in absence: this is the true test of friendship."
       ]
-    }
+    },
+    "faTitle": "مؤمن آینهٔ برادر مؤمن است",
+    "arTitle": "المؤمن مرآة أخيه",
+    "faEn": "مؤمن آینهٔ برادر مؤمن است و برادر اوست؛ از زیان و تباهی حفظش می‌کند و در غیابش مراقب اوست.",
+    "faSrc": "سنن ابوداوود، از ابوهریره، حسن",
+    "arSrc": "سنن أبي داود، عن أبي هريرة، حسن"
   },
   {
     "id": "souls-armies",
@@ -4096,7 +4136,12 @@
         "Do not be disturbed by natural difference with someone: not every soul fits with every other.",
         "Be kind to those with whom you feel no immediate connection, since faith unites hearts."
       ]
-    }
+    },
+    "faTitle": "جان‌ها مانند سپاهیان گردآمده‌اند",
+    "arTitle": "الأرواح جنود مجندة",
+    "faEn": "جان‌ها مانند سپاهیان گردآمده‌اند؛ کسانی که با یکدیگر آشنایی و سازگاری دارند، به هم نزدیک می‌شوند و کسانی که با هم ناسازگارند، از یکدیگر دور می‌مانند.",
+    "faSrc": "صحیح بخاری، از عایشه؛ صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن عائشة؛ وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "real-kinship",
@@ -4118,7 +4163,12 @@
         "Do not keep score of who called or visited last.",
         "Leave the reward and the justice to Allah, and keep doing what is right."
       ]
-    }
+    },
+    "faTitle": "پیوند خویشاوندی را حتی در برابر گسستن حفظ کن",
+    "arTitle": "واصل الرحم من قطعك",
+    "faEn": "کسی که پیوند خویشاوندی را به‌درستی حفظ می‌کند، تنها کسی نیست که نیکی دیگران را جبران کند؛ بلکه کسی است که وقتی خویشاوندانش پیوند را قطع می‌کنند، او آن را دوباره برقرار می‌سازد.",
+    "faSrc": "صحیح بخاری، از عبدالله بن عمرو",
+    "arSrc": "صحيح البخاري، عن عبد الله بن عمرو"
   },
   {
     "id": "removed-branch",
@@ -4140,7 +4190,12 @@
         "Do not belittle a good deed because it seems small.",
         "Think about the effect of your actions on the people who come after you on the same road."
       ]
-    }
+    },
+    "faTitle": "برداشتن مانع از راه، پاداش دارد",
+    "arTitle": "إماطة الأذى عن الطريق",
+    "faEn": "مردی را دیدم که در بهشت از نعمت برخوردار بود؛ زیرا درختی را از میان راهی برداشته بود که مردم را آزار می‌داد.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "best-of-world",
@@ -4162,7 +4217,12 @@
         "Show gratitude to your spouse for what he or she gives.",
         "Ask Allah for a righteous spouse and righteous children, as the believers in Surah al-Furqan do."
       ]
-    }
+    },
+    "faTitle": "بهترین بهرهٔ دنیا",
+    "arTitle": "خير متاع الدنيا",
+    "faEn": "دنیا محل بهره‌مندی است و بهترین بهرهٔ آن، همسری شایسته و نیک‌رفتار است.",
+    "faSrc": "صحیح مسلم، از عبدالله بن عمرو",
+    "arSrc": "صحيح مسلم، عن عبد الله بن عمرو"
   },
   {
     "id": "marry-religion",

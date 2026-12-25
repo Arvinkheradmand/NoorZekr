@@ -293,113 +293,108 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final progress = target <= 0 ? 0.0 : (store.tasbihCount / target).clamp(0.0, 1.0).toDouble();
     final counterSize = tasbihCounterDiameter(MediaQuery.sizeOf(context).width);
 
-    return LargePage(
-      title: _t('Tasbih', 'ذکرشمار', 'المسبحة'),
-      subtitle: '${store.tasbihTotal} ${_t('total counted', 'ذکر ثبت‌شده', 'إجمالي الأذكار')}',
-      maxWidth: 680,
-      slivers: [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+    return Scaffold(
+      backgroundColor: colors.bg,
+      body: SafeArea(
+        child: LayoutBuilder(builder: (context, constraints) {
+          final compact = constraints.maxHeight < 700;
+          final diameter = math.min(
+            math.min(constraints.maxWidth - 48, constraints.maxHeight * (compact ? 0.30 : 0.34)),
+            230.0,
+          ).clamp(112.0, 230.0).toDouble();
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Expanded(child: Text(_t('Dhikr library', 'کتابخانه اذکار', 'مكتبة الأذكار'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
-                    IconButton(tooltip: _t('Add custom dhikr', 'افزودن ذکر دلخواه', 'إضافة ذكر مخصص'), onPressed: () => _edit(store), icon: const Icon(Icons.add_circle_outline_rounded)),
-                  ],
-                ),
+                Row(children: [
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(_t('Tasbih', 'ذکرشمار', 'المسبحة'), style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800, color: colors.text)),
+                    Text('${store.tasbihTotal} ${_t('total counted', 'ذکر ثبت‌شده', 'إجمالي الأذكار')}', style: TextStyle(color: colors.textSecondary, fontSize: 12)),
+                  ])),
+                  IconButton(tooltip: _t('Add custom dhikr', 'افزودن ذکر دلخواه', 'إضافة ذكر مخصص'), onPressed: () => _edit(store), icon: const Icon(Icons.add_circle_outline_rounded)),
+                ]),
+                const SizedBox(height: 4),
+                Align(alignment: AlignmentDirectional.centerStart, child: Text(_t('Dhikr library', 'کتابخانه اذکار', 'مكتبة الأذكار'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
                 SizedBox(
-                  height: 48,
+                  height: 44,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(),
                     children: [
                       for (final item in items)
                         Padding(
-                          padding: const EdgeInsetsDirectional.only(end: 8),
-                          child: Pill(store.languageCode == 'fa' ? item.fa : store.languageCode == 'ar' ? _arabicDhikrName(item.id, item.ar.isNotEmpty ? item.ar : item.fa) : item.en, selected: item.id == selected.id, onTap: () => _select(store, item)),
+                          padding: const EdgeInsetsDirectional.only(end: 7),
+                          child: Pill(
+                            store.languageCode == 'fa' ? item.fa : store.languageCode == 'ar' ? _arabicDhikrName(item.id, item.ar.isNotEmpty ? item.ar : item.fa) : item.en,
+                            selected: item.id == selected.id,
+                            onTap: () => _select(store, item),
+                          ),
                         ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 6),
                 Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(18)),
-                  child: Column(
-                    children: [
-                      Directionality(textDirection: TextDirection.rtl, child: Text(arabic, textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 29, color: colors.text, height: 1.7))),
-                      const SizedBox(height: 8),
-                      Text(store.languageCode == 'fa' ? selected.meaningFa : store.languageCode == 'ar' ? selected.meaningAr : selected.meaningEn, textAlign: TextAlign.center, style: TextStyle(color: colors.textSecondary, height: 1.5)),
-                      if (sequence.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text('${_t('Step', 'مرحله', 'المرحلة')} ${stage + 1} / ${sequence.length}', style: TextStyle(color: colors.accent, fontWeight: FontWeight.w700))),
-                    ],
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: compact ? 7 : 10),
+                  decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(16)),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Directionality(textDirection: TextDirection.rtl, child: Text(arabic, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: compact ? 23 : 26, color: colors.text, height: 1.45))),
+                    const SizedBox(height: 3),
+                    Text(store.languageCode == 'fa' ? selected.meaningFa : store.languageCode == 'ar' ? (selected.meaningAr.isNotEmpty ? selected.meaningAr : _arabicDhikrName(selected.id, selected.ar)) : selected.meaningEn,
+                      textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: colors.textSecondary, height: 1.3, fontSize: 12.5)),
+                    if (sequence.isNotEmpty) Text('${_t('Step', 'مرحله', 'المرحلة')} ${stage + 1} / ${sequence.length}', style: TextStyle(color: colors.accent, fontWeight: FontWeight.w700, fontSize: 12)),
+                  ]),
                 ),
-                const SizedBox(height: 22),
-                Center(
-                  child: GestureDetector(
-                    onTap: () => _increment(store, selected),
-                    child: AnimatedBuilder(
-                      animation: _pulse,
-                      builder: (context, child) => Transform.scale(
-                        scale: 1 - 0.025 * math.sin(_pulse.value * math.pi),
-                        child: SizedBox(
-                          width: counterSize,
-                          height: counterSize,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 12, strokeCap: StrokeCap.round, backgroundColor: colors.surface, color: colors.accent)),
+                Expanded(
+                  child: Center(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _increment(store, selected),
+                      child: AnimatedBuilder(
+                        animation: _pulse,
+                        builder: (context, child) => Transform.scale(
+                          scale: 1 - 0.025 * math.sin(_pulse.value * math.pi),
+                          child: SizedBox(
+                            width: diameter, height: diameter,
+                            child: Stack(alignment: Alignment.center, children: [
+                              SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 10, strokeCap: StrokeCap.round, backgroundColor: colors.surface, color: colors.accent)),
                               Container(
-                                width: counterSize * 0.82,
-                                height: counterSize * 0.82,
-                                decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface, boxShadow: [BoxShadow(color: colors.accent.withValues(alpha: 0.18), blurRadius: 24, offset: const Offset(0, 8))]),
+                                width: diameter * 0.82, height: diameter * 0.82,
+                                decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface, boxShadow: [BoxShadow(color: colors.accent.withValues(alpha: 0.16), blurRadius: 18, offset: const Offset(0, 6))]),
                                 alignment: Alignment.center,
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text('${store.tasbihCount}', style: TextStyle(fontSize: counterSize * 0.28, fontWeight: FontWeight.w800)),
-                                    Text(target == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '${_t('of', 'از', 'من')} $target', style: TextStyle(color: colors.textSecondary)),
-                                  ],
-                                ),
+                                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                                  Text('${store.tasbihCount}', style: TextStyle(fontSize: diameter * 0.27, fontWeight: FontWeight.w800)),
+                                  Text(target == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '${_t('of', 'از', 'من')} $target', style: TextStyle(color: colors.textSecondary, fontSize: 12)),
+                                ]),
                               ),
-                            ],
+                            ]),
                           ),
                         ),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 18),
                 if (sequence.isEmpty)
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final value in const [33, 100, 500, 0])
-                        Pill(value == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '$value', selected: store.tasbihTarget == value, onTap: () { store.tasbihTarget = value; store.tasbihCount = 0; }),
-                      OutlinedButton.icon(onPressed: () => _customTarget(store), icon: const Icon(Icons.tune_rounded, size: 17), label: Text(_t('Custom goal', 'هدف دلخواه', 'هدف مخصص'))),
-                    ],
-                  ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  children: [
-                    TextButton.icon(onPressed: () { store.tasbihCount = 0; store.dhikrStage = 0; }, icon: const Icon(Icons.restart_alt_rounded), label: Text(_t('Reset', 'بازنشانی', 'إعادة ضبط'))),
-                    if (selected.id.startsWith('custom_'))
-                      TextButton.icon(onPressed: () => _edit(store, existing: _custom.firstWhere((item) => item['id'] == selected.id)), icon: const Icon(Icons.edit_outlined), label: Text(_t('Edit', 'ویرایش', 'تعديل'))),
-                    if (selected.id.startsWith('custom_'))
-                      IconButton(tooltip: _t('Delete', 'حذف', 'حذف'), onPressed: () { final all = store.customDhikr..removeWhere((item) => item['id'] == selected.id); store.customDhikr = all; _select(store, _Dhikr.defaults[2]); }, icon: const Icon(Icons.delete_outline_rounded)),
-                  ],
-                ),
+                  Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 4, children: [
+                    for (final value in const [33, 100, 500, 0])
+                      Pill(value == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '$value', selected: store.tasbihTarget == value, onTap: () { store.tasbihTarget = value; store.tasbihCount = 0; }),
+                    OutlinedButton.icon(onPressed: () => _customTarget(store), icon: const Icon(Icons.tune_rounded, size: 16), label: Text(_t('Custom goal', 'هدف دلخواه', 'هدف مخصص'))),
+                  ]),
+                Wrap(alignment: WrapAlignment.center, spacing: 4, children: [
+                  TextButton.icon(onPressed: () { store.tasbihCount = 0; store.dhikrStage = 0; }, icon: const Icon(Icons.restart_alt_rounded, size: 18), label: Text(_t('Reset', 'بازنشانی', 'إعادة ضبط'))),
+                  if (selected.id.startsWith('custom_'))
+                    TextButton.icon(onPressed: () => _edit(store, existing: _custom.firstWhere((item) => item['id'] == selected.id)), icon: const Icon(Icons.edit_outlined, size: 18), label: Text(_t('Edit', 'ویرایش', 'تعديل'))),
+                  if (selected.id.startsWith('custom_'))
+                    IconButton(tooltip: _t('Delete', 'حذف', 'حذف'), onPressed: () { final all = store.customDhikr..removeWhere((item) => item['id'] == selected.id); store.customDhikr = all; _select(store, _Dhikr.defaults[2]); }, icon: const Icon(Icons.delete_outline_rounded)),
+                ]),
                 if (selected.id == 'tasbihat_ali')
-                  Text(_t('After each obligatory prayer · 4 phrases × 10 = 40', 'پس از هر نماز واجب · چهار ذکر، هرکدام ۱۰ مرتبه، در مجموع ۴۰ مرتبه', 'بعد كل صلاة واجبة · أربعة أذكار × ١٠ = ٤٠'), textAlign: TextAlign.center, style: TextStyle(color: colors.textSecondary, fontSize: 12.5)),
+                  Text(_t('After each obligatory prayer · 4 phrases × 10 = 40', 'پس از هر نماز واجب · چهار ذکر، هرکدام ۱۰ مرتبه، در مجموع ۴۰ مرتبه', 'بعد كل صلاة واجبة · أربعة أذكار × ١٠ = ٤٠'), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: colors.textSecondary, fontSize: 10.5)),
               ],
             ),
-          ),
-        ),
-      ],
+          );
+        }),
+      ),
     );
   }
 }

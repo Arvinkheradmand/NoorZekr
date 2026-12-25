@@ -78,8 +78,16 @@ def main() -> int:
             deep_sections[language] += list_coverage(sections, translated_sections)
             deep_facts[language] += list_coverage(facts, translated_facts)
         if (
-            (sections and (len(detail.get("faS", [])) != len(sections) or len(detail.get("arS", [])) != len(sections)))
-            or (facts and (len(detail.get("faFacts", [])) != len(facts) or len(detail.get("arFacts", [])) != len(facts)))
+            (sections and any(
+                len(detail.get(f"{language}S", [])) != len(sections)
+                or not all(present(item) for item in detail.get(f"{language}S", []))
+                for language in ("fa", "ar")
+            ))
+            or (facts and any(
+                len(detail.get(f"{language}Facts", [])) != len(facts)
+                or not all(present(item) for item in detail.get(f"{language}Facts", []))
+                for language in ("fa", "ar")
+            ))
         ):
             deep_story_gaps += 1
 

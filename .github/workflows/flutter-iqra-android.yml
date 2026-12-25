@@ -1,6 +1,11 @@
 name: NoorZekr Flutter migration (IQRA foundation)
 
 on:
+  push:
+    branches:
+      - feature/flutter-iqra-foundation
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 permissions:
@@ -9,7 +14,7 @@ permissions:
 
 concurrency:
   group: noorzekr-flutter-migration
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   android:

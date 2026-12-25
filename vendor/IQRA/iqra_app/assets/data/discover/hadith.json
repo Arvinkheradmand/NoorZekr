@@ -1322,7 +1322,12 @@
         "Make the fast a complete thing: eyes, ears, tongue, and the stomach.",
         "Fast sincerely for Allah, and let it remain between you and Him."
       ]
-    }
+    },
+    "faTitle": "روزه سپر است",
+    "arTitle": "الصيام جنة",
+    "faEn": "روزه سپر است؛ پس روزه‌دار سخن زشت نگوید و رفتار نادانانه نداشته باشد. اگر کسی با او درگیر شد یا به او ناسزا گفت، دو بار بگوید: «من روزه‌ام.» سوگند به کسی که جانم در دست اوست، بوی دهان روزه‌دار نزد خداوند از بوی مشک خوش‌تر است. روزه‌دار خوراک و نوشیدنی و خواستهٔ خود را برای من ترک می‌کند. روزه برای من است و من پاداش آن را می‌دهم؛ و هر کار نیک ده برابر پاداش دارد.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "fasting-speech",
@@ -1344,7 +1349,12 @@
         "Look at what your fast has changed in your behaviour, and keep that change after Ramadan.",
         "Remember that the fast is a training, not just a hunger."
       ]
-    }
+    },
+    "faTitle": "روزه تنها گرسنگی و تشنگی نیست",
+    "arTitle": "الصيام ليس مجرد ترك الطعام",
+    "faEn": "هرکس سخن دروغ و عمل به آن را ترک نکند، خداوند نیازی به ترک خوردن و نوشیدن او ندارد.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "suhoor",
@@ -1367,7 +1377,12 @@
         "Use that early hour for du‘a and istighfar before the dawn prayer.",
         "Wake your household for it. It is a small meal with a large blessing."
       ]
-    }
+    },
+    "faTitle": "برکت در سحری است",
+    "arTitle": "البركة في السحور",
+    "faEn": "سحری بخورید؛ زیرا در سحری برکت است.",
+    "faSrc": "صحیح بخاری، از انس",
+    "arSrc": "صحيح البخاري، عن أنس"
   },
   {
     "id": "most-common-dua",
@@ -1389,7 +1404,12 @@
         "Learn its meaning, and ask for the good of both worlds with the same seriousness.",
         "When you do not know what to ask for, ask for this."
       ]
-    }
+    },
+    "faTitle": "دعای پرتکرار پیامبر ﷺ",
+    "arTitle": "أكثر دعاء النبي ﷺ",
+    "faEn": "بیشترین دعایی که پیامبر ﷺ می‌خواند این بود: «پروردگارا، در دنیا به ما نیکی عطا کن و در آخرت نیز نیکی عطا کن و ما را از عذاب آتش حفظ کن.» (بقره، ۲۰۱)",
+    "faSrc": "صحیح بخاری، از انس",
+    "arSrc": "صحيح البخاري، عن أنس"
   },
   {
     "id": "master-of-istighfar",
@@ -1411,7 +1431,12 @@
         "Say it morning and evening, with understanding and certainty.",
         "Teach it to your family so that it becomes a household habit."
       ]
-    }
+    },
+    "faTitle": "سرور دعاهای آمرزش‌خواهی",
+    "arTitle": "سيد الاستغفار",
+    "faEn": "سرور دعاهای آمرزش‌خواهی این است: «خدایا، تو پروردگار منی و معبودی جز تو نیست. مرا آفریدی و من بندهٔ توام و تا آنجا که توان دارم بر پیمان و وعده‌ات پایبندم. از شرّ آنچه انجام داده‌ام به تو پناه می‌برم. به نعمتت بر خود اعتراف می‌کنم و به گناهم نیز اقرار دارم؛ پس مرا بیامرز، زیرا جز تو کسی گناهان را نمی‌آمرزد.» پیامبر ﷺ فرمود هرکس این دعا را با یقین در روز بخواند و پیش از شام از دنیا برود، از اهل بهشت است؛ و هرکس آن را با یقین در شب بخواند و پیش از صبح بمیرد، از اهل بهشت خواهد بود.",
+    "faSrc": "صحیح بخاری، از شداد بن اوس",
+    "arSrc": "صحيح البخاري، عن شداد بن أوس"
   },
   {
     "id": "protection-formula",
@@ -1433,7 +1458,12 @@
         "Recite it with awareness that the only protector is Allah.",
         "Do not neglect the daily adhkar: they are a daily shield."
       ]
-    }
+    },
+    "faTitle": "ذکرهای حفاظت صبح و شام",
+    "arTitle": "أذكار الحفظ صباحاً ومساءً",
+    "faEn": "هرکس سه بار بگوید: «به نام خداوندی که با نام او هیچ چیز در زمین و آسمان زیان نمی‌رساند و او شنوای داناست»، اگر شب بگوید تا صبح و اگر صبح بگوید تا شب، گرفتار حادثه‌ای ناگهانی نخواهد شد.",
+    "faSrc": "سنن ابوداوود، از عثمان؛ سنن ترمذی، حدیث حسن",
+    "arSrc": "سنن أبي داود، عن عثمان؛ وسنن الترمذي، حسن"
   },
   {
     "id": "dua-for-absent",
@@ -1455,7 +1485,12 @@
         "Pray for the one you find difficult. It softens the heart on both sides.",
         "Ask for others what you most want for yourself."
       ]
-    }
+    },
+    "faTitle": "دعای پنهانی برای برادر مؤمن",
+    "arTitle": "الدعاء للأخ بظهر الغيب",
+    "faEn": "دعای مسلمان برای برادرش در غیاب او پذیرفته می‌شود. فرشته‌ای در کنار او گمارده شده است که هرگاه برای برادرش دعای خیر کند، فرشته می‌گوید: «آمین؛ و برای تو نیز همانند آن باشد.»",
+    "faSrc": "صحیح مسلم، از ابودرداء",
+    "arSrc": "صحيح مسلم، عن أبي الدرداء"
   },
   {
     "id": "guidance-piety",
@@ -1477,7 +1512,12 @@
         "Look at where you are weakest among the four and ask for that.",
         "Aim for self-sufficiency of the heart, not the wallet."
       ]
-    }
+    },
+    "faTitle": "چهار خواستهٔ ارزشمند",
+    "arTitle": "أربع خصال تُسأل من الله",
+    "faEn": "خدایا، از تو هدایت، پرهیزگاری، پاکدامنی و بی‌نیازی می‌خواهم.",
+    "faSrc": "صحیح مسلم، از عبدالله بن مسعود",
+    "arSrc": "صحيح مسلم، عن عبد الله بن مسعود"
   },
   {
     "id": "three-answered-duas",
@@ -1499,7 +1539,12 @@
         "When you travel, make it a time of du‘a.",
         "Never wrong another person, because their prayer against you has no barrier."
       ]
-    }
+    },
+    "faTitle": "سه دعای پذیرفته‌شده",
+    "arTitle": "ثلاث دعوات مستجابة",
+    "faEn": "سه دعا به‌طور حتم پذیرفته می‌شوند و در آن‌ها تردیدی نیست: دعای پدر و مادر، دعای مسافر و دعای ستمدیده.",
+    "faSrc": "سنن ابوداوود، از ابوهریره، حدیث حسن",
+    "arSrc": "سنن أبي داود، عن أبي هريرة، حسن"
   },
   {
     "id": "best-to-family",
@@ -1521,7 +1566,12 @@
         "Let your family see your best manners, not the leftover of them.",
         "Remember that the Prophet ﷺ chose this as the measure."
       ]
-    }
+    },
+    "faTitle": "بهترین شما در رفتار با خانواده",
+    "arTitle": "خيركم لأهله",
+    "faEn": "بهترین شما کسانی هستند که با خانوادهٔ خود بهترین رفتار را دارند و من از همهٔ شما با خانواده‌ام بهتر رفتار می‌کنم. و هنگامی که همراهتان از دنیا رفت، از او بدگویی نکنید.",
+    "faSrc": "سنن ترمذی، از عایشه",
+    "arSrc": "سنن الترمذي، عن عائشة"
   },
   {
     "id": "parents-pleasure",
@@ -1544,7 +1594,12 @@
         "Do not say a word of impatience to them: the Qur’an specifically forbids “uff” (17:23).",
         "Treat their friends well too, as the Prophet ﷺ taught."
       ]
-    }
+    },
+    "faTitle": "خشنودی خدا در خشنودی پدر و مادر",
+    "arTitle": "رضا الله في رضا الوالد",
+    "faEn": "خشنودی پروردگار در خشنودی پدر و مادر است و ناخشنودی او در ناخشنودی آنان.",
+    "faSrc": "سنن ترمذی، از عبدالله بن عمرو",
+    "arSrc": "سنن الترمذي، عن عبد الله بن عمرو"
   },
   {
     "id": "like-a-building",
@@ -1566,7 +1621,12 @@
         "Do not be a brick that leans away. Show up, help, volunteer.",
         "Teach children that the community is built from their small kindnesses."
       ]
-    }
+    },
+    "faTitle": "مؤمنان مانند بنایی استوارند",
+    "arTitle": "المؤمنون كالبنيان",
+    "faEn": "مؤمن نسبت به مؤمن مانند بنایی است که بخش‌های آن یکدیگر را استوار می‌کنند.",
+    "faSrc": "صحیح بخاری، از ابوموسی",
+    "arSrc": "صحيح البخاري، عن أبي موسى"
   },
   {
     "id": "one-body",

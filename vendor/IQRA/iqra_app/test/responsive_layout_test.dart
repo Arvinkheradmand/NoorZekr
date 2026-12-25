@@ -213,7 +213,7 @@ void main() {
     });
     testWidgets('Hadith detail', (tester) async {
       await _checkPageInAllLocalesAndWidths(tester, () => Builder(builder: (context) {
-        final hadith = Content.I.hadith.first as Map;
+        final hadith = Content.I.hadith.first as Map<String, dynamic>;
         return HadithDetailScreen(
           title: localizedField(context, hadith, 'title'),
           arabic: hadith['ar'] as String,

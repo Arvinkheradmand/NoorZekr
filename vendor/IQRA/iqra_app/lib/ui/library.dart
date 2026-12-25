@@ -215,7 +215,7 @@ class _Progress extends StatelessWidget {
                         decoration: BoxDecoration(color: (days[todayKey(d)] ?? 0) >= store.dailyGoalPages ? c.accent : c.accent.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(6)),
                       ),
                       const SizedBox(height: 6),
-                      Text((s.languageCode == 'fa' ? const ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] : s.languageCode == 'ar' ? const ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'] : const ['M', 'T', 'W', 'T', 'F', 'S', 'S'])[d.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
+                      Text((store.languageCode == 'fa' ? const ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] : store.languageCode == 'ar' ? const ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'] : const ['M', 'T', 'W', 'T', 'F', 'S', 'S'])[d.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
                     ]),
                   ),
               ]),

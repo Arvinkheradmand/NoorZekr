@@ -39,7 +39,6 @@ class StoryScreen extends StatelessWidget {
     final title = localizedStoryTitle(context, story);
     final paras = ((language == 'en' ? story['p'] : story['${language}P']) as List).cast<String>();
     final lessons = (language == 'en' ? ((story['l'] as List?) ?? const []) : ((story['${language}L'] as List?) ?? const [])).cast<String>();
-    final localized = language == 'en' || (story['${language}P'] is List && story['${language}L'] is List && story['${language}Title'] is String);
     final verses = ((story['v'] as List?) ?? const []).map((e) => (e as List).cast<int>()).toList();
     final facts = deep == null ? const [] : (language == 'en' ? (deep['facts'] as List? ?? const []) : (deep['${language}Facts'] as List? ?? const []));
     final sections = deep == null ? const [] : (language == 'en' ? (deep['s'] as List? ?? const []) : (deep['${language}S'] as List? ?? const []));

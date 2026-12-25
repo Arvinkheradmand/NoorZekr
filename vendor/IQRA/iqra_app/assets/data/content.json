@@ -23357,46 +23357,118 @@
             "To bear witness that there is no god but Allah and that Muhammad is the Messenger of Allah. A person enters Islam by saying it with understanding and sincerity."
           ],
           "ar": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
-          "tl": "Ashhadu an la ilaha illa Allah, wa ashhadu anna Muhammadan rasulu Allah."
+          "tl": "Ashhadu an la ilaha illa Allah, wa ashhadu anna Muhammadan rasulu Allah.",
+          "faH": "گواهی می‌دهم که معبودی جز خداوند نیست و محمد فرستادهٔ خداست. انسان با گفتن این شهادت از روی آگاهی و اخلاص وارد اسلام می‌شود.",
+          "arH": "شهادة أن لا معبود بحق إلا الله وأن محمداً رسول الله. يدخل الإنسان في الإسلام بالنطق بها عن علم وإخلاص.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ]
         },
         {
           "h": "The prayer (salah)",
           "t": [
             "Five prayers each day at their times: Fajr, Dhuhr, Asr, Maghrib and Isha. It is the daily link between the servant and Allah."
+          ],
+          "faH": "پنج نماز در هر روز و در وقت‌های مقرر: فجر، ظهر، عصر، مغرب و عشا. نماز پیوند روزانهٔ بنده با خداوند است.",
+          "arH": "الصلوات الخمس في أوقاتها: الفجر والظهر والعصر والمغرب والعشاء. وهي الصلة اليومية بين العبد وربه.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Zakat",
           "t": [
             "The obligatory charity paid by those whose savings reach the nisab and have been held for a lunar year, generally 2.5% of the wealth. It purifies wealth and supports those in need (9:60)."
+          ],
+          "faH": "زکات، صدقهٔ واجبی است که کسانی می‌پردازند که دارایی‌شان به نصاب برسد و یک سال قمری بر آن بگذرد؛ مقدار معمول آن دو و نیم درصد دارایی مشمول زکات است. زکات مال را پاک می‌کند و به نیازمندان یاری می‌رساند (توبه، ۶۰).",
+          "arH": "الزكاة صدقة واجبة على من بلغ ماله النصاب ومضى عليه عام قمري، ومقدارها المعتاد اثنان ونصف في المئة من المال الزكوي. وهي تطهر المال وتعين المحتاجين (التوبة: 60).",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Fasting in Ramadan (sawm)",
           "t": [
             "Fasting from dawn to sunset in the month of Ramadan, for those who are able, with understanding that the fast is also from wrongdoing in speech and action."
+          ],
+          "faH": "روزه گرفتن از سپیده‌دم تا غروب آفتاب در ماه رمضان برای کسانی که توانایی دارند؛ همراه با این آگاهی که روزه فقط ترک خوردن و آشامیدن نیست، بلکه پرهیز از گفتار و رفتار نادرست را نیز در بر می‌گیرد.",
+          "arH": "الإمساك عن الطعام والشراب من طلوع الفجر إلى غروب الشمس في رمضان لمن استطاع، مع العلم بأن الصيام يشمل أيضاً اجتناب القول والفعل السيئ.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "The pilgrimage (Hajj)",
           "t": [
             "Visiting the Sacred House in Makkah once in a lifetime for those who are able to make the journey (3:97)."
+          ],
+          "faH": "زیارت خانهٔ خدا در مکه، یک‌بار در طول عمر برای کسانی که توانایی سفر دارند (آل‌عمران، ۹۷).",
+          "arH": "قصد البيت الحرام في مكة مرة في العمر لمن استطاع إليه سبيلاً (آل عمران: 97).",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "The six articles of faith (Iman)",
           "t": [
             "Belief in Allah, His angels, His books, His messengers, the Last Day, and the divine decree, its good and its bad. The Prophet ﷺ explained these to Jibril in the well-known hadith (Sahih Muslim)."
+          ],
+          "faH": "ایمان به خداوند، فرشتگان، کتاب‌ها، پیامبران، روز واپسین و تقدیر الهی، چه خیر و چه آنچه برای انسان ناخوشایند است. پیامبر ﷺ این اصول را در حدیث مشهور جبرئیل توضیح داد (صحیح مسلم).",
+          "arH": "الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره. وقد شرح النبي ﷺ هذه الأصول لجبريل في الحديث المعروف (صحيح مسلم).",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Excellence (Ihsan)",
           "t": [
             "In the same hadith, ihsan is to worship Allah as though you see Him, for even if you do not see Him, He sees you."
+          ],
+          "faH": "در همان حدیث، احسان آن است که خداوند را چنان عبادت کنی که گویی او را می‌بینی؛ و اگر تو او را نمی‌بینی، او تو را می‌بیند.",
+          "arH": "في الحديث نفسه، الإحسان أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         }
       ],
-      "src": "Sahih al-Bukhari 8 (the five pillars, Ibn ‘Umar) and Sahih Muslim 8 (the hadith of Jibril, ‘Umar)."
+      "src": "Sahih al-Bukhari 8 (the five pillars, Ibn ‘Umar) and Sahih Muslim 8 (the hadith of Jibril, ‘Umar).",
+      "faTitle": "پایه‌های اسلام و ایمان",
+      "arTitle": "أركان الإسلام والإيمان",
+      "faBlurb": "پنج رکن اسلام و شش اصل ایمان، بر پایهٔ حدیث جبرئیل.",
+      "arBlurb": "أركان الإسلام الخمسة وأصول الإيمان الستة، من حديث جبريل.",
+      "faNotes": [
+        "در سورهٔ مائده، آیهٔ ۶، فرمان وضو آمده است: شستن صورت و دست‌ها تا آرنج، مسح سر و شستن پاها تا قوزک.",
+        "وضو با خروج ادرار یا مدفوع و دیگر موارد مقرر، خواب عمیق و از دست دادن هوشیاری باطل می‌شود. مذاهب فقهی دربارهٔ برخی موارد دیگر، مانند لمس یا خوردن گوشت شتر، اختلاف نظر دارند.",
+        "در مصرف آب زیاده‌روی نکنید؛ پیامبر ﷺ برای وضو از آب اندکی استفاده می‌کرد."
+      ],
+      "arNotes": [
+        "ورد الأمر بالوضوء في سورة المائدة (6): غسل الوجه واليدين إلى المرفقين، ومسح الرأس، وغسل الرجلين إلى الكعبين.",
+        "ينتقض الوضوء بخروج ما يخرج من السبيلين، وبالنوم العميق وفقدان الوعي. وتختلف المذاهب في بعض المسائل الأخرى، مثل اللمس أو أكل لحم الإبل.",
+        "لا تسرف في الماء؛ فقد كان النبي ﷺ يتوضأ بقدر قليل من الماء."
+      ],
+      "faSrc": "صحیح بخاری، حدیث ۸ (پنج رکن از ابن‌عمر) و صحیح مسلم، حدیث ۸ (حدیث جبرئیل از عمر).",
+      "arSrc": "صحيح البخاري، الحديث 8 (أركان الإسلام عن ابن عمر)، وصحيح مسلم، الحديث 8 (حديث جبريل عن عمر)."
     },
     {
       "id": "wudu",
@@ -23408,42 +23480,98 @@
           "h": "Intention and Bismillah",
           "t": [
             "Intend in your heart to make wudu for the sake of Allah, and say Bismillah. Use clean water."
+          ],
+          "faH": "در دل نیت کن که برای رضای خدا وضو می‌گیری و بسم‌الله بگو. از آب پاک استفاده کن.",
+          "arH": "انوِ بقلبك الوضوء طاعة لله، وقل بسم الله، واستعمل ماءً طهوراً.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Wash your hands",
           "t": [
             "Wash both hands up to the wrists, three times, right hand first."
+          ],
+          "faH": "هر دو دست را تا مچ، سه بار بشوی؛ ابتدا دست راست.",
+          "arH": "اغسل يديك إلى الرسغين ثلاث مرات، وابدأ باليمنى.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Rinse your mouth and nose",
           "t": [
             "Rinse the mouth and sniff water into the nose and blow it out, three times each."
+          ],
+          "faH": "دهان را با آب بشوی و آب را به بینی وارد کن و بیرون بده؛ هرکدام سه بار.",
+          "arH": "تمضمض بالماء واستنشق ثم استنثر، ثلاث مرات لكل منهما.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Wash your face",
           "t": [
             "Wash the whole face from the hairline to the chin and from ear to ear, three times. Run wet fingers through a beard."
+          ],
+          "faH": "تمام صورت را از محل رویش مو تا چانه و از گوش تا گوش بشوی؛ سه بار. اگر ریش داری، انگشتان خیس را میان موهای آن بگذران.",
+          "arH": "اغسل وجهك كله من منابت الشعر إلى الذقن ومن الأذن إلى الأذن ثلاث مرات. وخلل أصابعك المبللة في لحيتك.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Wash your arms",
           "t": [
             "Wash the right arm up to and including the elbow, three times, then the left arm."
+          ],
+          "faH": "دست راست را تا آرنج، همراه با آرنج، سه بار بشوی؛ سپس همین کار را برای دست چپ انجام بده.",
+          "arH": "اغسل يدك اليمنى مع المرفق ثلاث مرات، ثم افعل ذلك باليسرى.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Wipe your head and ears",
           "t": [
             "Wipe over the head once with wet hands, then wipe the ears, inside with the forefingers and outside with the thumbs."
+          ],
+          "faH": "با دست‌های خیس یک بار بر سر مسح بکش؛ سپس داخل گوش‌ها را با انگشت اشاره و پشت آن‌ها را با شست مسح کن.",
+          "arH": "امسح رأسك مرة بيدين مبللتين، ثم امسح الأذنين؛ باطنهما بالسبابتين وظاهرهما بالإبهامين.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
           "h": "Wash your feet",
           "t": [
             "Wash the right foot up to and including the ankle, three times, then the left foot, passing the fingers between the toes."
+          ],
+          "faH": "پای راست را تا قوزک، همراه با قوزک، سه بار بشوی؛ سپس پای چپ را بشوی و میان انگشتان پا را نیز تمیز کن.",
+          "arH": "اغسل قدمك اليمنى مع الكعب ثلاث مرات، ثم اليسرى، وخلل أصابع قدميك.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
@@ -23452,7 +23580,15 @@
             "The Prophet ﷺ said that whoever makes wudu well and then says this, the eight gates of Paradise are opened for him to enter by any he wishes (Sahih Muslim)."
           ],
           "ar": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
-          "tl": "Ashhadu an la ilaha illa Allah wahdahu la sharika lah, wa ashhadu anna Muhammadan ‘abduhu wa rasuluh."
+          "tl": "Ashhadu an la ilaha illa Allah wahdahu la sharika lah, wa ashhadu anna Muhammadan ‘abduhu wa rasuluh.",
+          "faH": "پیامبر ﷺ فرمود هرکس وضو را نیکو انجام دهد و سپس این شهادت را بگوید، هشت درِ بهشت برای او گشوده می‌شود تا از هرکدام که بخواهد وارد شود (صحیح مسلم).",
+          "arH": "قال النبي ﷺ إن من أحسن الوضوء ثم قال هذا الذكر فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء (صحيح مسلم).",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ]
         }
       ],
       "notes": [
@@ -23460,7 +23596,23 @@
         "Wudu is broken by anything that comes out of the private parts, by deep sleep, and by loss of consciousness. The schools differ on some other matters, such as touching, or eating camel meat.",
         "Do not waste water: the Prophet ﷺ used little water for wudu."
       ],
-      "src": "Sahih al-Bukhari 159 and Sahih Muslim 226 (the wudu of ‘Uthman, describing the Prophet ﷺ), and Surah al-Ma’idah 5:6."
+      "src": "Sahih al-Bukhari 159 and Sahih Muslim 226 (the wudu of ‘Uthman, describing the Prophet ﷺ), and Surah al-Ma’idah 5:6.",
+      "faTitle": "چگونه وضو بگیریم",
+      "arTitle": "كيفية الوضوء",
+      "faBlurb": "شست‌وشویی که انسان را برای نماز آماده می‌کند، گام‌به‌گام.",
+      "arBlurb": "الطهارة التي تهيئ المسلم للصلاة، خطوة بخطوة.",
+      "faNotes": [
+        "فرمان وضو در سورهٔ مائده، آیهٔ ۶ آمده است: شستن صورت و دست‌ها تا آرنج، مسح سر و شستن پاها تا قوزک.",
+        "وضو با مواردی مانند خروج ادرار یا مدفوع، خواب عمیق و از دست دادن هوشیاری باطل می‌شود. دربارهٔ برخی مسائل دیگر، مانند لمس یا خوردن گوشت شتر، میان مذاهب اختلاف وجود دارد.",
+        "آب را هدر نده؛ پیامبر ﷺ برای وضو از آب اندکی استفاده می‌کرد."
+      ],
+      "arNotes": [
+        "ورد الأمر بالوضوء في سورة المائدة، الآية 6: غسل الوجه واليدين إلى المرفقين ومسح الرأس وغسل الرجلين إلى الكعبين.",
+        "ينتقض الوضوء بأمور منها خروج البول أو الغائط والنوم العميق وفقدان الوعي. وفي مسائل أخرى، كاللمس وأكل لحم الإبل، خلاف بين المذاهب.",
+        "لا تهدر الماء؛ فقد كان النبي ﷺ يتوضأ بقدر يسير منه."
+      ],
+      "faSrc": "صحیح بخاری، حدیث ۱۵۹ و صحیح مسلم، حدیث ۲۲۶ (گزارش وضوی عثمان از وضوی پیامبر ﷺ)؛ سورهٔ مائده، آیهٔ ۶.",
+      "arSrc": "صحيح البخاري 159 وصحيح مسلم 226 (صفة وضوء النبي ﷺ من رواية عثمان)، وسورة المائدة: 6."
     },
     {
       "id": "salah",
@@ -23472,6 +23624,14 @@
           "h": "Prepare",
           "t": [
             "Be in wudu, wear clean clothes that cover the awrah, and stand facing the qibla, the direction of the Ka’bah. The prayer time must have started."
+          ],
+          "faH": "وضو داشته باش، لباس پاکی بپوش که عورت را بپوشاند و رو به قبله، یعنی جهت کعبه، بایست. وقت نماز نیز باید فرا رسیده باشد.",
+          "arH": "كن على وضوء، والبس ثياباً طاهرة تستر العورة، واستقبل القبلة، أي جهة الكعبة. ويجب أن يكون وقت الصلاة قد دخل.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
@@ -23481,7 +23641,17 @@
           ],
           "ar": "اللَّهُ أَكْبَرُ",
           "tl": "Allahu akbar.",
-          "en": "Place the right hand over the left on the chest (or below the navel, in the Hanafi view)."
+          "en": "Place the right hand over the left on the chest (or below the navel, in the Hanafi view).",
+          "faH": "در دل نیت کن کدام نماز را می‌خوانی. دست‌ها را تا شانه‌ها یا گوش‌ها بالا ببر و بگو:",
+          "arH": "انوِ بقلبك الصلاة التي تريد أداءها. ارفع يديك إلى مستوى الكتفين أو الأذنين وقل:",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ],
+          "faEn": "دست راست را روی دست چپ، روی سینه یا بنا بر دیدگاه حنفی پایین‌تر از ناف، قرار بده.",
+          "arEn": "ضع اليد اليمنى فوق اليسرى على الصدر، أو تحت السرة عند الحنفية."
         },
         {
           "h": "Opening supplication (optional)",
@@ -23489,7 +23659,15 @@
             "Many pray this quietly before the recitation:"
           ],
           "ar": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَٰهَ غَيْرُكَ",
-          "tl": "Subhanaka Allahumma wa bihamdika wa tabarakasmuka wa ta’ala jadduka wa la ilaha ghayruk."
+          "tl": "Subhanaka Allahumma wa bihamdika wa tabarakasmuka wa ta’ala jadduka wa la ilaha ghayruk.",
+          "faH": "بسیاری از مسلمانان پیش از قرائت، این دعا را آهسته می‌خوانند:",
+          "arH": "يقرأ كثير من المصلين هذا الدعاء سراً قبل التلاوة:",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ]
         },
         {
           "h": "Seek refuge and recite al-Fatihah",
@@ -23501,7 +23679,17 @@
             1,
             7
           ],
-          "en": "After al-Fatihah, say “Amin”."
+          "en": "After al-Fatihah, say “Amin”.",
+          "faH": "بگو: «أعوذ بالله من الشيطان الرجيم»، سپس بسم‌الله و بعد سورهٔ حمد را بخوان. در بیشتر مذاهب، قرائت حمد در هر رکعت از ارکان نماز است.",
+          "arH": "قل: «أعوذ بالله من الشيطان الرجيم»، ثم البسملة، ثم اقرأ سورة الفاتحة. وقراءتها ركن في كل ركعة عند أكثر المذاهب.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ],
+          "faEn": "پس از پایان سورهٔ حمد، «آمین» بگو.",
+          "arEn": "بعد الفاتحة قل: آمين."
         },
         {
           "h": "Recite another surah",
@@ -23512,6 +23700,14 @@
             112,
             1,
             4
+          ],
+          "faH": "در دو رکعت نخست هر نماز، پس از سورهٔ حمد یک سوره یا چند آیه بخوان؛ برای نمونه سورهٔ اخلاص.",
+          "arH": "في الركعتين الأوليين من كل صلاة، اقرأ سورة أو آيات بعد الفاتحة، مثل سورة الإخلاص.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
           ]
         },
         {
@@ -23521,7 +23717,17 @@
           ],
           "ar": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
           "tl": "Subhana rabbiyal-‘azim.",
-          "en": "Glory be to my Lord, the Most Great."
+          "en": "Glory be to my Lord, the Most Great.",
+          "faH": "با گفتن «الله‌اکبر» به رکوع برو؛ پشت را صاف نگه دار و دست‌ها را روی زانوها قرار بده. سپس سه بار بگو:",
+          "arH": "قل «الله أكبر» واركع مع استواء الظهر ووضع اليدين على الركبتين، ثم قل ثلاث مرات:",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ],
+          "faEn": "پاک و منزه است پروردگار بزرگ من.",
+          "arEn": "سبحان ربي العظيم."
         },
         {
           "h": "Rise from the bow",
@@ -23529,7 +23735,15 @@
             "Rise saying “Sami’a Allahu liman hamidah” and, standing, say:"
           ],
           "ar": "رَبَّنَا وَلَكَ الْحَمْدُ",
-          "tl": "Rabbana wa lakal-hamd."
+          "tl": "Rabbana wa lakal-hamd.",
+          "faH": "درحالی‌که می‌گویی «سمع الله لمن حمده» از رکوع برخیز و در حالت ایستاده بگو:",
+          "arH": "ارفع من الركوع قائلاً «سمع الله لمن حمده»، ثم قل وأنت قائم:",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ]
         },
         {
           "h": "Prostrate (sujud)",
@@ -23538,7 +23752,17 @@
           ],
           "ar": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
           "tl": "Subhana rabbiyal-a’la.",
-          "en": "Glory be to my Lord, the Most High. The Prophet ﷺ said the servant is closest to his Lord in prostration, so make dua there (Sahih Muslim)."
+          "en": "Glory be to my Lord, the Most High. The Prophet ﷺ said the servant is closest to his Lord in prostration, so make dua there (Sahih Muslim).",
+          "faH": "با گفتن «الله‌اکبر» به سجده برو؛ پیشانی و بینی، دو کف دست، دو زانو و انگشتان پا روی زمین قرار گیرند. سه بار بگو:",
+          "arH": "قل «الله أكبر» واسجد بحيث تلامس الجبهة والأنف والكفان والركبتان وأطراف أصابع القدمين الأرض، وقل ثلاث مرات:",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ],
+          "faEn": "پروردگارا، ستایش از آنِ توست.",
+          "arEn": "ربنا ولك الحمد."
         },
         {
           "h": "Sit between the two prostrations",
@@ -23547,14 +23771,34 @@
           ],
           "ar": "رَبِّ اغْفِرْ لِي",
           "tl": "Rabbighfir li.",
-          "en": "My Lord, forgive me. Then prostrate a second time as before."
+          "en": "My Lord, forgive me. Then prostrate a second time as before.",
+          "faH": "با گفتن «الله‌اکبر» بنشین و بگو: «رب اغفر لي». سپس بار دوم مانند قبل سجده کن.",
+          "arH": "اجلس قائلاً «الله أكبر»، ثم قل: «رب اغفر لي»، وبعد ذلك اسجد السجدة الثانية كما فعلت.",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ],
+          "faEn": "پاک و منزه است پروردگار والای من. پیامبر ﷺ فرمود بنده در سجده به پروردگارش نزدیک‌تر است؛ پس در آنجا دعا کنید (صحیح مسلم).",
+          "arEn": "سبحان ربي الأعلى. وقال النبي ﷺ إن أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء (صحيح مسلم)."
         },
         {
           "h": "The second rak’ah and the first tashahhud",
           "t": [
             "Stand for the second rak’ah and repeat it from al-Fatihah (without the opening supplication). In a prayer of three or four rak’ahs, sit after the second rak’ah and recite the tashahhud:"
           ],
-          "ar": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"
+          "ar": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+          "faH": "برای رکعت دوم برخیز و از سورهٔ حمد ادامه بده؛ دعای آغاز نماز را دوباره نمی‌خوانی. در نماز سه یا چهار رکعتی، پس از رکعت دوم بنشین و تشهد را بخوان:",
+          "arH": "قم للركعة الثانية وكررها ابتداءً من الفاتحة من غير دعاء الاستفتاح. وفي الصلاة الثلاثية أو الرباعية اجلس بعد الركعة الثانية واقرأ التشهد:",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ],
+          "faEn": "پروردگارا، مرا بیامرز. سپس مانند قبل بار دیگر سجده کن.",
+          "arEn": "رب اغفر لي، ثم اسجد مرة ثانية كما سبق."
         },
         {
           "h": "The final sitting: blessings on the Prophet",
@@ -23562,7 +23806,17 @@
             "In the last rak’ah, after the tashahhud, send blessings on the Prophet ﷺ:"
           ],
           "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
-          "en": "You may then make any dua you wish before ending the prayer."
+          "en": "You may then make any dua you wish before ending the prayer.",
+          "faH": "در آخرین رکعت، پس از تشهد، بر پیامبر ﷺ درود بفرست:",
+          "arH": "في الجلسة الأخيرة، بعد التشهد، صلِّ على النبي ﷺ:",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ],
+          "faEn": "پیش از پایان نماز می‌توانی هر دعایی را که می‌خواهی بخوانی.",
+          "arEn": "يمكنك أن تدعو بما شئت قبل التسليم."
         },
         {
           "h": "End the prayer (taslim)",
@@ -23570,7 +23824,15 @@
             "Turn your face to the right, then to the left, saying each time:"
           ],
           "ar": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
-          "tl": "As-salamu ‘alaykum wa rahmatullah."
+          "tl": "As-salamu ‘alaykum wa rahmatullah.",
+          "faH": "صورت را ابتدا به سمت راست و سپس به سمت چپ برگردان و هر بار بگو:",
+          "arH": "التفت بوجهك إلى اليمين ثم إلى اليسار، وقل في كل مرة:",
+          "faT": [
+            null
+          ],
+          "arT": [
+            null
+          ]
         }
       ],
       "notes": [
@@ -23578,7 +23840,23 @@
         "The regular sunnah prayers are two before Fajr, four before and two after Dhuhr, two after Maghrib and two after Isha. The Prophet ﷺ said whoever prays twelve rak’ahs in a day, Allah builds him a house in Paradise (Sahih Muslim).",
         "If you are learning, it is fine to start with the shortest recitations. It is better to pray imperfectly than not to pray; ask a teacher to correct you."
       ],
-      "src": "Sahih al-Bukhari 757 (the hadith of the man who prayed badly), 6251 and Sahih Muslim (tashahhud, sujud, rak’ahs)."
+      "src": "Sahih al-Bukhari 757 (the hadith of the man who prayed badly), 6251 and Sahih Muslim (tashahhud, sujud, rak’ahs).",
+      "faTitle": "چگونه نماز بخوانیم",
+      "arTitle": "كيفية الصلاة",
+      "faBlurb": "آموزش یک رکعت، گام‌به‌گام و همراه با متن عربی اذکار؛ تفاوت‌های جزئی مذاهب نیز یادآوری شده است.",
+      "arBlurb": "شرح الركعة خطوة بخطوة مع ألفاظ الذكر بالعربية، مع الإشارة إلى بعض اختلافات المذاهب.",
+      "faNotes": [
+        "رکعت‌های واجب: فجر ۲، ظهر ۴، عصر ۴، مغرب ۳ و عشا ۴. قرائت دو رکعت نخست مغرب و عشا و نماز فجر با صدای بلند است؛ ظهر و عصر آهسته خوانده می‌شوند.",
+        "نمازهای سنت راتبه عبارت‌اند از دو رکعت پیش از فجر، چهار رکعت پیش و دو رکعت پس از ظهر، دو رکعت پس از مغرب و دو رکعت پس از عشا. پیامبر ﷺ فرمود هرکس در شبانه‌روز دوازده رکعت نماز سنت بخواند، خداوند خانه‌ای در بهشت برایش می‌سازد (صحیح مسلم).",
+        "اگر در حال یادگیری هستی، می‌توانی با کوتاه‌ترین قرائت‌ها آغاز کنی. نماز خواندن با وجود نقص بهتر از ترک نماز است؛ از آموزگار آگاه بخواه تا شیوه‌ات را اصلاح کند."
+      ],
+      "arNotes": [
+        "الركعات المفروضة: الفجر ركعتان، والظهر أربع، والعصر أربع، والمغرب ثلاث، والعشاء أربع. ويُجهر في أول ركعتين من المغرب والعشاء وفي الفجر، وتكون القراءة سراً في الظهر والعصر.",
+        "السنن الرواتب: ركعتان قبل الفجر، وأربع قبل الظهر وركعتان بعده، وركعتان بعد المغرب وركعتان بعد العشاء. قال النبي ﷺ: من صلى في يوم وليلة اثنتي عشرة ركعة تطوعاً بنى الله له بيتاً في الجنة (صحيح مسلم).",
+        "إذا كنت تتعلم الصلاة فابدأ بالقراءة القصيرة. الصلاة مع وجود بعض النقص خير من تركها، واطلب من معلم موثوق أن يصحح لك."
+      ],
+      "faSrc": "صحیح بخاری، حدیث ۷۵۷ (حدیث مردی که نمازش را درست نخواند)، و صحیح بخاری و مسلم (تشهد، سجده و تعداد رکعت‌ها).",
+      "arSrc": "صحيح البخاري 757 (حديث المسيء صلاته)، وصحيح البخاري ومسلم (التشهد والسجود وعدد الركعات)."
     },
     {
       "id": "jumuah",
@@ -23622,7 +23900,11 @@
           ]
         }
       ],
-      "src": "Sahih al-Bukhari 881, 929 and Sahih Muslim 852; Sunan Abi Dawud 1047."
+      "src": "Sahih al-Bukhari 881, 929 and Sahih Muslim 852; Sunan Abi Dawud 1047.",
+      "faTitle": "روز جمعه",
+      "arTitle": "يوم الجمعة",
+      "faBlurb": "چگونه از بهترین روز هفته بهره ببریم.",
+      "arBlurb": "كيف نغتنم خير أيام الأسبوع."
     },
     {
       "id": "fasting",
@@ -23684,7 +23966,11 @@
           ]
         }
       ],
-      "src": "Surah al-Baqarah 2:183–187; Sahih al-Bukhari 1903, 1923; Sunan Abi Dawud 2357; Sunan at-Tirmidhi 3513."
+      "src": "Surah al-Baqarah 2:183–187; Sahih al-Bukhari 1903, 1923; Sunan Abi Dawud 2357; Sunan at-Tirmidhi 3513.",
+      "faTitle": "روزه‌داری در ماه رمضان",
+      "arTitle": "الصيام في رمضان",
+      "faBlurb": "معنای روزه، کسانی که روزه بر آنان واجب است و راه بهره‌مندی بهتر از این ماه.",
+      "arBlurb": "معنى الصيام ومن يجب عليه وكيفية اغتنام هذا الشهر."
     },
     {
       "id": "eid",
@@ -23725,7 +24011,11 @@
           ]
         }
       ],
-      "src": "Sahih al-Bukhari 953, 986, 5545 and Sahih Muslim 889."
+      "src": "Sahih al-Bukhari 953, 986, 5545 and Sahih Muslim 889.",
+      "faTitle": "نماز عید و سنت‌های آن",
+      "arTitle": "صلاة العيد وسننها",
+      "faBlurb": "آداب عید فطر و عید قربان و کارهایی که در این روزها انجام می‌شود.",
+      "arBlurb": "آداب عيد الفطر وعيد الأضحى وما يستحب فعله فيهما."
     },
     {
       "id": "umrah",
@@ -23788,7 +24078,11 @@
         "Tawaf and sa’i can be tiring. Allow time, drink water, and be gentle with others in the crowds.",
         "Details such as the exact placement of the miqat or what is done if a mistake is made differ in fiqh. Follow your group leader or a scholar."
       ],
-      "src": "Sahih al-Bukhari and Sahih Muslim, chapters on Hajj and Umrah; Surah al-Baqarah 2:158."
+      "src": "Sahih al-Bukhari and Sahih Muslim, chapters on Hajj and Umrah; Surah al-Baqarah 2:158.",
+      "faTitle": "چگونه عمره انجام دهیم",
+      "arTitle": "كيفية أداء العمرة",
+      "faBlurb": "عمره، زیارتی که می‌توان در هر زمان از سال انجام داد.",
+      "arBlurb": "العمرة، وهي النسك الذي يمكن أداؤه في أي وقت من السنة."
     },
     {
       "id": "hajj",
@@ -23845,7 +24139,11 @@
         "Hajj is a big topic with many details. Learn from a qualified guide before you go, and rely on your group’s scholar for rulings during the journey.",
         "The Prophet ﷺ said whoever performs Hajj and does not commit obscenity or transgression returns as on the day his mother bore him (Sahih al-Bukhari and Muslim)."
       ],
-      "src": "Sahih Muslim 1218 (the hadith of Jabir on the Prophet’s Hajj), and Sahih al-Bukhari, chapters on Hajj."
+      "src": "Sahih Muslim 1218 (the hadith of Jabir on the Prophet’s Hajj), and Sahih al-Bukhari, chapters on Hajj.",
+      "faTitle": "روزهای حج",
+      "arTitle": "أيام الحج",
+      "faBlurb": "مروری بر مناسک حج، روزبه‌روز؛ حج برای افراد توانمند یک‌بار در عمر واجب است.",
+      "arBlurb": "عرض لمناسك الحج يوماً بيوم؛ والحج واجب مرة في العمر على المستطيع."
     },
     {
       "id": "janazah",
@@ -23890,7 +24188,11 @@
           ]
         }
       ],
-      "src": "Sahih Muslim 963 and Sahih al-Bukhari, chapters on funerals; Surah al-Baqarah 2:156 and 2:234."
+      "src": "Sahih Muslim 963 and Sahih al-Bukhari, chapters on funerals; Surah al-Baqarah 2:156 and 2:234.",
+      "faTitle": "نماز میت",
+      "arTitle": "صلاة الجنازة",
+      "faBlurb": "وظایف مسلمانان هنگام درگذشت یک مسلمان؛ مسئولیتی همگانی.",
+      "arBlurb": "ما ينبغي فعله عند وفاة مسلم، وهو واجب على جماعة المسلمين."
     }
   ],
   "surahIntros": {

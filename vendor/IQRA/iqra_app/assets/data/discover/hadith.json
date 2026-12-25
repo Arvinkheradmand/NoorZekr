@@ -3272,7 +3272,12 @@
         "Seek the night in all the odd nights, and do not stake it on a single one.",
         "Say it often in the year: it is always accepted as a du‘a."
       ]
-    }
+    },
+    "faTitle": "دعای شب قدر",
+    "arTitle": "دعاء ليلة القدر",
+    "faEn": "عایشه از پیامبر ﷺ پرسید اگر شب قدر را دریابد چه بگوید. ایشان فرمود: «بگو: خدایا، تو بسیار عفوکننده‌ای و عفو را دوست داری؛ پس از من درگذر.»",
+    "faSrc": "سنن ترمذی و ابن‌ماجه، از عایشه، حدیث حسن",
+    "arSrc": "سنن الترمذي وابن ماجه، عن عائشة، حسن"
   },
   {
     "id": "laylat-qadr-stand",
@@ -3294,7 +3299,12 @@
         "Pray, recite, make du‘a and ask forgiveness, and keep the night as quiet as you can.",
         "Wake your family, as he did."
       ]
-    }
+    },
+    "faTitle": "قیام در شب قدر",
+    "arTitle": "قيام ليلة القدر",
+    "faEn": "هرکس شب قدر را از روی ایمان و برای به‌دست آوردن پاداش الهی به عبادت و نماز بگذراند، گناهان گذشته‌اش آمرزیده می‌شود.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "fast-seventy",
@@ -3316,7 +3326,12 @@
         "Fast sincerely, without showing it.",
         "Remember its reward when the day is long."
       ]
-    }
+    },
+    "faTitle": "روزه در راه خدا",
+    "arTitle": "صيام يوم في سبيل الله",
+    "faEn": "هرکس یک روز در راه خدا روزه بگیرد، خداوند چهرهٔ او را به اندازهٔ هفتاد سال از آتش دور می‌کند.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوسعید خدری",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي سعيد الخدري"
   },
   {
     "id": "six-shawwal",
@@ -3338,7 +3353,12 @@
         "Use them to keep what Ramadan taught you.",
         "Make up any missed fasts of Ramadan first."
       ]
-    }
+    },
+    "faTitle": "شش روز ماه شوال",
+    "arTitle": "صيام ستة أيام من شوال",
+    "faEn": "هرکس ماه رمضان را روزه بگیرد و سپس شش روز از شوال را به آن بیفزاید، مانند کسی است که تمام سال را روزه گرفته باشد.",
+    "faSrc": "صحیح مسلم، از ابوأیوب انصاری",
+    "arSrc": "صحيح مسلم، عن أبي أيوب الأنصاري"
   },
   {
     "id": "arafah-ashura",
@@ -3360,7 +3380,12 @@
         "Fast Ashura with the ninth.",
         "Use these days to remember Allah’s help to His prophets."
       ]
-    }
+    },
+    "faTitle": "روزهٔ روز عرفه",
+    "arTitle": "صيام يوم عرفة",
+    "faEn": "روزهٔ روز عرفه را از خداوند امید دارم که گناهان سال پیش و سال پس از آن را بزداید. و دربارهٔ روزهٔ عاشورا نیز امید دارم که گناهان سال پیش از آن را پاک کند.",
+    "faSrc": "صحیح مسلم، از ابوقتاده",
+    "arSrc": "صحيح مسلم، عن أبي قتادة"
   },
   {
     "id": "one-third-quran",
@@ -3382,7 +3407,12 @@
         "Love Allah’s names and attributes and learn them.",
         "Do not be careless with the short surahs. Their meanings are vast."
       ]
-    }
+    },
+    "faTitle": "سورهٔ اخلاص برابر با یک‌سوم قرآن",
+    "arTitle": "سورة الإخلاص تعدل ثلث القرآن",
+    "faEn": "مردی شنید که شخص دیگری سورهٔ «بگو او خداوند یگانه است» را بارها می‌خواند. صبح این موضوع را به پیامبر ﷺ گفت، گویی آن را اندک می‌شمرد. پیامبر فرمود: «سوگند به کسی که جانم در دست اوست، این سوره برابر با یک‌سوم قرآن است.»",
+    "faSrc": "صحیح بخاری، از ابوسعید خدری",
+    "arSrc": "صحيح البخاري، عن أبي سعيد الخدري"
   },
   {
     "id": "last-baqarah",
@@ -3404,7 +3434,12 @@
         "Treat the du‘as in them as an appeal made with the Prophet’s own community.",
         "Teach them to your children as a bedtime practice."
       ]
-    }
+    },
+    "faTitle": "دو آیهٔ پایانی سورهٔ بقره",
+    "arTitle": "آخر آيتين من سورة البقرة",
+    "faEn": "هرکس دو آیهٔ پایانی سورهٔ بقره را در شب بخواند، برای او کفایت می‌کند.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابومسعود بدری",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي مسعود البدري"
   },
   {
     "id": "ten-kahf",
@@ -3426,7 +3461,12 @@
         "Seek refuge from the trial of the Dajjal at the end of every prayer, as taught.",
         "Anchor yourself in tawhid; it is the protection against every false claim."
       ]
-    }
+    },
+    "faTitle": "حفاظت با ده آیهٔ نخست کهف",
+    "arTitle": "الحفظ بأول عشر آيات من الكهف",
+    "faEn": "هرکس ده آیهٔ نخست سورهٔ کهف را حفظ کند، از فتنهٔ دجال در امان خواهد بود.",
+    "faSrc": "صحیح مسلم، از ابودرداء",
+    "arSrc": "صحيح مسلم، عن أبي الدرداء"
   },
   {
     "id": "guide-to-good",
@@ -3448,7 +3488,12 @@
         "Share good, reliable knowledge and the names of good teachers.",
         "Do not feel that you have nothing to give. You can point the way."
       ]
-    }
+    },
+    "faTitle": "راهنمایی به کار نیک",
+    "arTitle": "الدال على الخير كفاعله",
+    "faEn": "هرکس کسی را به کار نیکی راهنمایی کند، پاداشی مانند پاداش انجام‌دهندهٔ آن کار دارد.",
+    "faSrc": "صحیح مسلم، از ابومسعود انصاری",
+    "arSrc": "صحيح مسلم، عن أبي مسعود الأنصاري"
   },
   {
     "id": "call-to-guidance",
@@ -3470,7 +3515,12 @@
         "Begin a good practice, however small, that others can follow.",
         "Before posting or forwarding, ask: if this spreads, what will it bring?"
       ]
-    }
+    },
+    "faTitle": "پاداش راهنمایان",
+    "arTitle": "أجر الداعي إلى الهدى",
+    "faEn": "هرکس به هدایت دعوت کند، پاداشی مانند پاداش کسانی خواهد داشت که از او پیروی می‌کنند، بی‌آنکه چیزی از پاداش آنان کم شود؛ و هرکس به گمراهی دعوت کند، گناهی مانند گناه پیروانش بر عهدهٔ او خواهد بود، بی‌آنکه چیزی از گناه آنان کم شود.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "give-in-health",
@@ -3492,7 +3542,12 @@
         "Make a regular standing charity while you are healthy.",
         "Write your will with care, and do not leave your obligations to the last."
       ]
-    }
+    },
+    "faTitle": "بزرگ‌ترین صدقه",
+    "arTitle": "أفضل الصدقة",
+    "faEn": "مردی پرسید کدام صدقه پاداش بیشتری دارد. پیامبر ﷺ فرمود: «اینکه در حالی صدقه بدهی که سالم و بخیل هستی، از فقر می‌ترسی و به ثروت امید داری؛ و آن را به تأخیر نیندازی تا زمانی که جان به گلو برسد و بگویی این مقدار برای فلانی و آن مقدار برای دیگری باشد، درحالی‌که مال از پیش متعلق به وارثان شده است.»",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "weak-bring-victory",
@@ -3514,7 +3569,12 @@
         "If you are strong, do not think it is your strength that brought your success.",
         "Care for the weak in your community as a duty and a source of blessing."
       ]
-    }
+    },
+    "faTitle": "روزی و یاری به برکت ضعیفان",
+    "arTitle": "الرزق والنصر بسبب الضعفاء",
+    "faEn": "سعد بن ابی‌وقاص گمان کرد به‌خاطر برتری‌هایش از افراد ضعیف‌تر جایگاه بالاتری دارد. پیامبر ﷺ فرمود: «آیا جز به‌سبب افراد ناتوانتان یاری و روزی داده نمی‌شوید؟»",
+    "faSrc": "صحیح بخاری، از مصعب بن سعد، از پدرش",
+    "arSrc": "صحيح البخاري، عن مصعب بن سعد، عن أبيه"
   },
   {
     "id": "with-those-you-love",

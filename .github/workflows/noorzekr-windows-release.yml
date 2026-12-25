@@ -81,8 +81,13 @@ jobs:
           $out = Join-Path $dist 'NoorZekr-Windows-Setup.exe'
           $nsis = Join-Path ${env:ProgramFiles(x86)} 'NSIS/makensis.exe'
           if (!(Test-Path $nsis)) { $nsis = (Get-Command makensis.exe -ErrorAction Stop).Source }
-          & $nsis "/DSRC=$release" "/DVERSION=$version" "/DOUT=$out" 'vendor/IQRA/scripts/installer.nsi'
-          if ($LASTEXITCODE -ne 0) { throw 'NSIS installer creation failed.' }
+          Push-Location 'vendor/IQRA/scripts'
+          try {
+            & $nsis "/DSRC=$release" "/DVERSION=$version" "/DOUT=$out" 'installer.nsi'
+            if ($LASTEXITCODE -ne 0) { throw 'NSIS installer creation failed.' }
+          } finally {
+            Pop-Location
+          }
           if (!(Test-Path $out) -or (Get-Item $out).Length -lt 10000000) { throw 'Installer is missing or unexpectedly small.' }
           Get-FileHash $out -Algorithm SHA256 | Format-List
 

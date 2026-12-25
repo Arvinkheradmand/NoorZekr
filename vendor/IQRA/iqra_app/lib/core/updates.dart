@@ -11,7 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'quran.dart';
 
-const kRepo = 'SamaOmmy/IQRA';
+const kRepo = 'Arvinkheradmand/NoorZekr';
 const _geo = MethodChannel('iqra/geo');
 const _dl = MethodChannel('iqra/download');
 

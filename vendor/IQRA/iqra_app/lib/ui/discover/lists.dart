@@ -633,7 +633,7 @@ class SavedScreen extends StatelessWidget {
       maxWidth: 860,
       slivers: [
         if (children.isEmpty)
-          SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.favorite_border_rounded, 'Nothing saved yet', 'Tap the heart on a story, hadith or verse to keep it here.'))
+          SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.favorite_border_rounded, uiText(context, 'Nothing saved yet', 'هنوز چیزی ذخیره نشده است', 'لا توجد عناصر محفوظة بعد'), uiText(context, 'Tap the heart on a story, hadith or verse to keep it here.', 'برای ذخیره داستان، حدیث یا آیه، نشان قلب را لمس کنید.', 'اضغط على رمز القلب لحفظ قصة أو حديث أو آية هنا.')))
         else
           SliverList.builder(itemCount: children.length, itemBuilder: (_, i) => children[i]),
       ],

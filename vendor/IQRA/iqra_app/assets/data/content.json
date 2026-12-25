@@ -2318,212 +2318,296 @@
       {
         "t": "Actions are judged by intentions",
         "s": "Deeds are only as good as the intention behind them, and each person gets what they intended. Emigrating for Allah and His Messenger is rewarded as such; emigrating for worldly gain or marriage counts only for that.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "اعمال به نیت‌ها سنجیده می‌شوند",
+        "arT": "الأعمال بالنيات"
       },
       {
         "t": "The Hadith of Jibril",
         "s": "Jibril, appearing as a stranger, asks the Prophet ﷺ about Islam, faith (iman), excellence (ihsan), the Hour and its signs. Islam is the five pillars; iman is the six articles of belief; ihsan is to worship Allah as though you see Him, for even if you do not see Him, He sees you.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "حدیث جبرئیل",
+        "arT": "حديث جبريل"
       },
       {
         "t": "The five pillars of Islam",
         "s": "Islam is built on five: the testimony of faith, establishing prayer, giving zakat, pilgrimage to the House, and fasting Ramadan.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "پنج رکن اسلام",
+        "arT": "أركان الإسلام الخمسة"
       },
       {
         "t": "Creation and the decree",
         "s": "A human being is formed in the womb in stages, then an angel is sent to breathe in the soul and to record four things: provision, lifespan, deeds, and whether they will be wretched or blessed. Deeds are judged by how they end.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "آفرینش و تقدیر",
+        "arT": "الخلق والقدر"
       },
       {
         "t": "Rejecting innovation",
         "s": "Whoever introduces into this matter of ours something that is not part of it will have it rejected.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "ردّ بدعت",
+        "arT": "ردّ البدعة"
       },
       {
         "t": "The lawful and the unlawful are clear",
         "s": "What is lawful is clear and what is unlawful is clear, and between them are doubtful matters. Whoever avoids doubtful matters protects his religion and honour. In the body is a piece of flesh: if it is sound, the whole body is sound; it is the heart.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "حلال و حرام روشن‌اند",
+        "arT": "الحلال والحرام بيّنان"
       },
       {
         "t": "Religion is sincere advice",
         "s": "The religion is naseehah (sincerity and sincere advice): to Allah, to His Book, to His Messenger, to the leaders of the Muslims and to their common people.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "دین خیرخواهی است",
+        "arT": "الدين النصيحة"
       },
       {
         "t": "The sanctity of life and property",
         "s": "Those who testify to the faith, establish prayer and give zakat have their lives and property protected, except by the right of Islam, and their reckoning is with Allah.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "حرمت جان و مال",
+        "arT": "حرمة الدم والمال"
       },
       {
         "t": "Do what you are able to",
         "s": "Avoid what the Prophet ﷺ forbade; do what he commanded as much as you can. Earlier nations were destroyed by their excessive questioning and their disputes with their prophets.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "آنچه را می‌توانید انجام دهید",
+        "arT": "افعلوا ما استطعتم"
       },
       {
         "t": "Allah accepts only what is pure",
         "s": "Allah is pure and accepts only what is pure. He commanded the believers as He commanded the messengers: eat of the good things and do righteous deeds. A traveller who raises his hands in dua while his food, drink and clothing are unlawful, how can he be answered?",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "خداوند جز پاکیزه را نمی‌پذیرد",
+        "arT": "إن الله طيب لا يقبل إلا طيبًا"
       },
       {
         "t": "Leave what makes you doubt",
         "s": "Leave what makes you doubt for what does not make you doubt.",
-        "src": "at-Tirmidhi and an-Nasa’i"
+        "src": "at-Tirmidhi and an-Nasa’i",
+        "faT": "آنچه تو را به تردید می‌اندازد رها کن",
+        "arT": "دع ما يريبك"
       },
       {
         "t": "Leave what does not concern you",
         "s": "Part of the excellence of a person’s Islam is leaving what does not concern him.",
-        "src": "at-Tirmidhi and Ibn Majah"
+        "src": "at-Tirmidhi and Ibn Majah",
+        "faT": "آنچه به تو مربوط نیست رها کن",
+        "arT": "ترك ما لا يعني المرء"
       },
       {
         "t": "Love for your brother what you love for yourself",
         "s": "None of you truly believes until he loves for his brother what he loves for himself.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "برای برادرت آنچه را برای خود می‌پسندی بخواه",
+        "arT": "أحب لأخيك ما تحب لنفسك"
       },
       {
         "t": "The sanctity of a Muslim’s blood",
         "s": "A Muslim’s blood may not be shed except in three cases: a married person who commits adultery, a life for a life, and one who abandons his religion and leaves the community. Such penalties belong only to the lawful authority and the courts.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "حرمت خون مسلمان",
+        "arT": "حرمة دم المسلم"
       },
       {
         "t": "Speak good or keep silent",
         "s": "Whoever believes in Allah and the Last Day should speak good or keep silent; should honour his neighbour; and should honour his guest.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "سخن نیک بگو یا سکوت کن",
+        "arT": "قل خيرًا أو اصمت"
       },
       {
         "t": "Do not become angry",
         "s": "A man asked for advice and the Prophet ﷺ told him, repeatedly: \"Do not become angry.\"",
-        "src": "Bukhari"
+        "src": "Bukhari",
+        "faT": "خشمگین نشو",
+        "arT": "لا تغضب"
       },
       {
         "t": "Excellence in everything",
         "s": "Allah has prescribed excellence (ihsan) in everything. Even when slaughtering, do it well: sharpen the blade and spare the animal suffering.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "نیکویی در هر کار",
+        "arT": "الإحسان في كل شيء"
       },
       {
         "t": "Fear Allah wherever you are",
         "s": "Be mindful of Allah wherever you are; follow a bad deed with a good one and it will erase it; and treat people with good character.",
-        "src": "at-Tirmidhi"
+        "src": "at-Tirmidhi",
+        "faT": "هر جا هستی تقوای الهی پیشه کن",
+        "arT": "اتق الله حيثما كنت"
       },
       {
         "t": "Allah will protect those who protect His rights",
         "s": "Guard Allah and He will guard you. When you ask, ask Allah; when you seek help, seek help from Allah. Even if the whole nation gathered to benefit you, they could only do so by what Allah has written for you. The pens are lifted and the pages are dry.",
-        "src": "at-Tirmidhi"
+        "src": "at-Tirmidhi",
+        "faT": "خداوند نگهبان کسی است که حقوق او را پاس می‌دارد",
+        "arT": "احفظ الله يحفظك"
       },
       {
         "t": "Modesty",
         "s": "Among what people inherited from the words of earlier prophets: \"If you feel no shame, do as you wish.\" Modesty is a guard against doing wrong.",
-        "src": "Bukhari"
+        "src": "Bukhari",
+        "faT": "حیا",
+        "arT": "الحياء"
       },
       {
         "t": "Faith and steadfastness",
         "s": "A man asked for a statement about Islam he need ask no one else about. The Prophet ﷺ said: \"Say, I believe in Allah, then be steadfast.\"",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "ایمان و پایداری",
+        "arT": "الإيمان والاستقامة"
       },
       {
         "t": "The path to Paradise",
         "s": "A man asked whether he would enter Paradise if he prayed the obligatory prayers, fasted Ramadan, treated the lawful as lawful and the unlawful as unlawful, and did nothing more. The Prophet ﷺ said yes.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "راه بهشت",
+        "arT": "طريق الجنة"
       },
       {
         "t": "Purity is half of faith",
         "s": "Purity is half of faith. \"Alhamdulillah\" fills the scale. Prayer is light, charity is proof, patience is illumination, and the Qur’an is a proof for you or against you. Every person starts the day either freeing himself or ruining himself.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "پاکیزگی نیمی از ایمان است",
+        "arT": "الطهور شطر الإيمان"
       },
       {
         "t": "Allah has forbidden oppression (Hadith Qudsi)",
         "s": "Allah says: \"O My servants, I have forbidden oppression for Myself and made it forbidden among you, so do not oppress one another.\" All guidance, food and clothing come from Him, so ask Him. Only deeds are recorded and returned; whoever finds good should praise Allah, and whoever finds otherwise should blame only himself.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "خداوند ستم را حرام کرده است (حدیث قدسی)",
+        "arT": "تحريم الظلم (حديث قدسي)"
       },
       {
         "t": "Every good deed is charity",
         "s": "The Companions said the wealthy take the rewards by giving charity. The Prophet ﷺ replied that every tasbih, takbir, tahmid and tahlil is charity, as are enjoining good and forbidding evil.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "هر کار نیکی صدقه است",
+        "arT": "كل معروف صدقة"
       },
       {
         "t": "Charity every day",
         "s": "Every joint of a person owes charity each day: judging justly between two people, helping someone onto their mount, a good word, every step towards prayer, and removing harm from the road.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "صدقه هر روز",
+        "arT": "صدقة كل يوم"
       },
       {
         "t": "Righteousness is good character",
         "s": "Righteousness is good character, and sin is what stirs in your heart and what you dislike people finding out about.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "نیکی، خوش‌اخلاقی است",
+        "arT": "البر حسن الخلق"
       },
       {
         "t": "Hold fast to the Sunnah",
         "s": "The Prophet ﷺ gave a moving sermon: fear Allah, listen and obey, and hold fast to his Sunnah and that of the rightly guided caliphs. Beware of newly invented matters in religion.",
-        "src": "Abu Dawud and at-Tirmidhi"
+        "src": "Abu Dawud and at-Tirmidhi",
+        "faT": "به سنت چنگ بزن",
+        "arT": "التمسك بالسنة"
       },
       {
         "t": "The doors of goodness",
         "s": "Mu’adh asked for a deed that enters him into Paradise. The Prophet ﷺ named the pillars of Islam, then the doors of goodness (fasting, charity, night prayer), and told him to guard his tongue.",
-        "src": "at-Tirmidhi"
+        "src": "at-Tirmidhi",
+        "faT": "درهای نیکی",
+        "arT": "أبواب الخير"
       },
       {
         "t": "Respect the limits Allah has set",
         "s": "Allah has set obligations, so do not neglect them; set limits, so do not transgress them; forbidden things, so do not violate them; and has been silent about some things out of mercy, so do not go searching for them.",
-        "src": "ad-Daraqutni"
+        "src": "ad-Daraqutni",
+        "faT": "حدود الهی را رعایت کن",
+        "arT": "احترام حدود الله"
       },
       {
         "t": "Detachment from the world",
         "s": "A man asked for a deed that would make Allah and people love him. The Prophet ﷺ said: \"Be detached from the world and Allah will love you; be detached from what people have and people will love you.\"",
-        "src": "Ibn Majah"
+        "src": "Ibn Majah",
+        "faT": "دل نبستن به دنیا",
+        "arT": "الزهد في الدنيا"
       },
       {
         "t": "No harm and no reciprocating harm",
         "s": "There is to be no harming and no reciprocating harm: a foundation of Islamic ethics and law.",
-        "src": "Ibn Majah and ad-Daraqutni"
+        "src": "Ibn Majah and ad-Daraqutni",
+        "faT": "نه زیان رساندن و نه زیان متقابل",
+        "arT": "لا ضرر ولا ضرار"
       },
       {
         "t": "The burden of proof",
         "s": "If people were given whatever they claimed, some would claim the wealth and blood of others. The burden of proof is on the claimant, and the oath is on the one who denies.",
-        "src": "al-Bayhaqi"
+        "src": "al-Bayhaqi",
+        "faT": "بار اثبات ادعا",
+        "arT": "البينة على المدعي"
       },
       {
         "t": "Changing what is wrong",
         "s": "Whoever sees something wrong should change it with his hand; if he cannot, then with his tongue; if he cannot, then with his heart, and that is the weakest of faith.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "تغییر دادن نادرستی",
+        "arT": "تغيير المنكر"
       },
       {
         "t": "Brotherhood in Islam",
         "s": "Do not envy, deceive, hate or turn away from one another. A Muslim is the brother of a Muslim: he does not wrong him, abandon him, lie to him or look down on him. Piety is here (the chest). The blood, wealth and honour of a Muslim are sacred.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "برادری در اسلام",
+        "arT": "الأخوة في الإسلام"
       },
       {
         "t": "Relieving others’ hardship",
         "s": "Whoever relieves a believer of a worldly hardship, Allah relieves him of a hardship on the Day of Resurrection. Whoever eases the burden of a debtor, conceals a Muslim’s fault, or seeks knowledge, Allah will ease, conceal and ease the path to Paradise for him. Allah helps His servant while he helps his brother.",
-        "src": "Muslim"
+        "src": "Muslim",
+        "faT": "گشودن گرفتاری دیگران",
+        "arT": "تفريج كرب الآخرين"
       },
       {
         "t": "Allah multiplies good deeds",
         "s": "Whoever intends a good deed but does not do it, Allah records one full good deed; if he does it, ten up to seven hundred times or more. Whoever intends a bad deed and does not do it, Allah records a full good deed; if he does it, one bad deed.",
-        "src": "Bukhari and Muslim"
+        "src": "Bukhari and Muslim",
+        "faT": "خداوند پاداش نیکی‌ها را چند برابر می‌کند",
+        "arT": "مضاعفة الحسنات"
       },
       {
         "t": "Drawing near to Allah",
         "s": "Allah says: nothing brings My servant closer to Me than what I made obligatory for him, and My servant keeps drawing nearer to Me with voluntary deeds until I love him. When I love him, I am his hearing, sight, hand and foot; if he asks Me, I give him, and if he seeks refuge in Me, I protect him.",
-        "src": "Bukhari"
+        "src": "Bukhari",
+        "faT": "نزدیک شدن به خداوند",
+        "arT": "التقرب إلى الله"
       },
       {
         "t": "Allah overlooks mistakes",
         "s": "Allah has pardoned for my nation mistakes, forgetfulness and what they are forced to do.",
-        "src": "Ibn Majah and al-Bayhaqi"
+        "src": "Ibn Majah and al-Bayhaqi",
+        "faT": "خداوند از خطاها درمی‌گذرد",
+        "arT": "التجاوز عن الخطأ"
       },
       {
         "t": "Be like a stranger in this world",
         "s": "Be in this world as though you were a stranger or a traveller. Ibn Umar added: when evening comes do not wait for morning, and when morning comes do not wait for evening; take from your health for your illness and from your life for your death.",
-        "src": "Bukhari"
+        "src": "Bukhari",
+        "faT": "در دنیا همچون غریبه یا رهگذر باش",
+        "arT": "كن في الدنيا كأنك غريب أو عابر سبيل"
       },
       {
         "t": "Desires follow what the Prophet brought",
         "s": "None of you truly believes until his desires follow what the Prophet ﷺ brought.",
-        "src": "Related by an-Nawawi in al-Hujjah with a sound chain"
+        "src": "Related by an-Nawawi in al-Hujjah with a sound chain",
+        "faT": "خواسته‌ها باید پیرو آن چیزی باشند که پیامبر آورده است",
+        "arT": "اتباع الهوى لما جاء به النبي"
       },
       {
         "t": "The vastness of Allah’s forgiveness (Hadith Qudsi)",
         "s": "Allah says: \"O son of Adam, as long as you call on Me and hope in Me, I will forgive you whatever you have done. If your sins reached the clouds of the sky and you asked My forgiveness, I would forgive you. If you came to Me with an earth-full of sins but met Me not associating anything with Me, I would bring you an earth-full of forgiveness.\"",
-        "src": "at-Tirmidhi"
+        "src": "at-Tirmidhi",
+        "faT": "گستردگی آمرزش خداوند (حدیث قدسی)",
+        "arT": "سعة مغفرة الله (حديث قدسي)"
       }
     ],
     "names": [

@@ -40,6 +40,8 @@ class _LargePageState extends State<LargePage> {
   Widget build(BuildContext context) {
     final title = widget.title, subtitle = widget.subtitle, actions = widget.actions, leading = widget.leading;
     final slivers = widget.slivers, bottomPadding = widget.bottomPadding, maxWidth = widget.maxWidth;
+    final viewportWidth = MediaQuery.sizeOf(context).width;
+    final adaptiveMaxWidth = maxWidth != 1100 ? maxWidth : viewportWidth >= 7680 ? 2048.0 : viewportWidth >= 5120 ? 1920.0 : viewportWidth >= 3840 ? 1720.0 : viewportWidth >= 3440 ? 1600.0 : viewportWidth >= 2560 ? 1480.0 : viewportWidth >= 1920 ? 1360.0 : viewportWidth >= 1600 ? 1240.0 : maxWidth;
     final c = context.c;
     final canPop = Navigator.of(context).canPop();
     final compactShell = AppShell.of(context) != null && MediaQuery.sizeOf(context).width < 860;
@@ -49,7 +51,7 @@ class _LargePageState extends State<LargePage> {
       backgroundColor: c.bg,
       body: Center(
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: maxWidth),
+          constraints: BoxConstraints(maxWidth: adaptiveMaxWidth),
           child: CustomScrollView(
             controller: _controller,
             physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),

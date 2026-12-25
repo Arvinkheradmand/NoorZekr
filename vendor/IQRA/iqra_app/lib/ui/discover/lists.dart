@@ -46,8 +46,8 @@ class ShelfScreen extends StatelessWidget {
         return c != 0 ? c : position[a]!.compareTo(position[b]!);
       });
     return LargePage(
-      title: shelf['title'] as String,
-      subtitle: shelf['blurb'] as String?,
+      title: localizedShelfTitle(context, shelf),
+      subtitle: localizedShelfBlurb(context, shelf),
       maxWidth: 900,
       slivers: [
         SliverToBoxAdapter(

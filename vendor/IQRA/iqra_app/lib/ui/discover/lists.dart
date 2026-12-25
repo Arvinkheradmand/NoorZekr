@@ -121,6 +121,7 @@ class NawawiScreen extends StatelessWidget {
     final c = context.c;
     final ar = Content.I.nawawiArabic;
     final notes = Content.I.nawawiNotes;
+    final language = context.watch<AppStore>().languageCode;
     return LargePage(
       title: uiText(context, 'The Forty Hadith', 'چهل حدیث', 'الأحاديث الأربعون'),
       subtitle: uiText(context, 'Imam an-Nawawi · ${ar.length} hadith', 'امام نووی · ${ar.length} حدیث', 'الإمام النووي · ${ar.length} حديث'),
@@ -135,11 +136,11 @@ class NawawiScreen extends StatelessWidget {
             final hasX = h['x'] != null;
             void open() => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => HadithDetailScreen(
-                    title: note != null ? note['t'] as String : 'Hadith ${h['n']}',
+                    title: uiText(context, 'Hadith ${h['n']}', 'حدیث ${h['n']}', 'الحديث ${h['n']}'),
                     arabic: h['ar'] as String,
-                    summary: (h['en'] as String?) ?? (note != null ? note['s'] as String : ''),
-                    source: 'The Forty Hadith of an-Nawawi, hadith ${h['n']}',
-                    explain: (h['x'] as Map?)?.cast<String, dynamic>(),
+                    summary: language == 'en' ? (h['en'] as String? ?? '') : language == 'fa' ? (h['fa'] as String? ?? '') : '',
+                    source: uiText(context, 'The Forty Hadith of an-Nawawi, hadith ${h['n']}', 'چهل حدیث امام نووی، حدیث ${h['n']}', 'الأربعون للنووي، الحديث ${h['n']}'),
+                    explain: language == 'en' ? (h['x'] as Map?)?.cast<String, dynamic>() : null,
                     favKey: 'nawawi:${h['n']}',
                     number: (h['n'] as num).toInt(),
                   ),
@@ -156,11 +157,11 @@ class NawawiScreen extends StatelessWidget {
                   Text(uiText(context, 'Hadith ${h['n']}${note != null ? ' · ${note['t']}' : ''}', 'حدیث ${h['n']}${note != null ? ' · ${note['t']}' : ''}', 'الحديث ${h['n']}${note != null ? ' · ${note['t']}' : ''}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 10),
                   Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, maxLines: 4, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: 24, height: 1.9, color: c.text))),
-                  if (h['en'] != null || note != null) ...[
+                  if (language == 'en' ? h['en'] != null : language == 'fa' && h['fa'] != null) ...[
                     const SizedBox(height: 10),
                     Text(uiText(context, 'TRANSLATION', 'ترجمه', 'الترجمة'), style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
                     const SizedBox(height: 3),
-                    Text((h['en'] as String?) ?? note!['s'] as String, maxLines: 5, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text, fontSize: 15, height: 1.5)),
+                    Text((language == 'en' ? h['en'] : h['fa']) as String, maxLines: 5, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text, fontSize: 15, height: 1.5)),
                   ],
                   const SizedBox(height: 12),
                   Row(children: [

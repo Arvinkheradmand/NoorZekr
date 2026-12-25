@@ -79,6 +79,18 @@ String localizedShelfBlurb(BuildContext context, Map<String, dynamic> shelf) {
   return (shelf['blurb'] ?? '').toString();
 }
 
+Map<String, dynamic>? localizedExplanation(
+  BuildContext context,
+  Map<String, dynamic> data,
+) {
+  final language = Localizations.localeOf(context).languageCode;
+  final key = language == 'fa' ? 'faX' : language == 'ar' ? 'arX' : 'x';
+  final value = data[key];
+  if (value is Map<String, dynamic>) return value;
+  if (value is Map) return value.cast<String, dynamic>();
+  return null;
+}
+
 String localizedField(BuildContext context, Map<String, dynamic> data, String field) {
   final language = context.watch<AppStore>().languageCode;
   if (field.isEmpty) return '';

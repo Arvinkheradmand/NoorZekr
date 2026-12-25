@@ -83,6 +83,10 @@ jobs:
       - name: Report localization coverage
         run: python "$GITHUB_WORKSPACE/scripts/audit_localization.py"
 
+      - name: Require complete localization for tagged releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: python "$GITHUB_WORKSPACE/scripts/audit_localization.py" --strict
+
       - name: Run Flutter tests
         working-directory: vendor/IQRA/iqra_app
         run: flutter test --no-pub

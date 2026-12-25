@@ -50,8 +50,8 @@ object UpdateDownloads {
         }
         file(c, name).delete()
         val req = DownloadManager.Request(Uri.parse(url))
-            .setTitle("IQRA update")
-            .setDescription(name)
+            .setTitle(NativeStrings.text(c, "NoorZekr update", "به‌روزرسانی نورذکر", "تحديث نورذكر"))
+            .setDescription(NativeStrings.text(c, "Downloading the update…", "در حال دریافت به‌روزرسانی…", "جارٍ تنزيل التحديث…"))
             .setMimeType("application/vnd.android.package-archive")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             .setAllowedOverMetered(true)

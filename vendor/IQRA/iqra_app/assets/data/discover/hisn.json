@@ -1578,7 +1578,8 @@
       {
         "ar": "اللَّهُ أَكْبَرُ، اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلاَمَةِ وَالْإِسْلاَمِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ رَبَّنَا وَتَرْضَى، رَبُّنَا وَرَبُّكَ اللَّهُ",
         "en": "Allah is the greatest. O Allah, let the crescent loom above us in safety, faith, peace, and Islam, and in agreement with all that You love and pleases You. Our Lord and your Lord is Allah.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند بزرگ‌تر است. خدایا، این هلال را برای ما با امنیت، ایمان، سلامت و اسلام طلوع ده؛ و ما را در انجام آنچه دوست داری و می‌پسندی موفق بدار. پروردگار ما و پروردگار تو خداوند است."
       }
     ],
     "faTitle": "دعای دیدن هلال ماه",
@@ -1591,12 +1592,14 @@
       {
         "ar": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ العُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
         "en": "The thirst has gone and the veins are quenched, and reward is confirmed, if Allah wills.",
-        "count": 1
+        "count": 1,
+        "fa": "تشنگی برطرف شد، رگ‌ها تر شد و پاداش، اگر خدا بخواهد، ثابت گردید."
       },
       {
         "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي",
         "en": "O Allah, I ask You by Your mercy which envelopes all things, that You forgive me.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، به رحمت فراگیرت از تو می‌خواهم که مرا بیامرزی."
       }
     ],
     "faTitle": "دعای افطار روزه‌دار",
@@ -1609,12 +1612,14 @@
       {
         "ar": "إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
         "en": "When you are about to eat, you should say:(Bismil-lah.)and if you forget to say it before starting, then you should say (when you remember):In the name of Allah in it’s beginning and end.",
-        "count": 1
+        "count": 1,
+        "fa": "هرگاه خواستی غذا بخوری، بگو: «به نام خدا.» اگر در آغاز فراموش کردی، هرگاه به یاد آوردی بگو: «به نام خدا در آغاز و پایان آن.»"
       },
       {
         "ar": "مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ: اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ، وَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
         "en": "Whomever Allah feeds, should say:(O Allah, bless it for us and feed us better than it.) and whomever Allah gives milk to drink should say:(O Allah, bless it for usand give us more of it.)",
-        "count": 1
+        "count": 1,
+        "fa": "هرکس را خداوند غذا داد، بگوید: «خدایا، در آن برای ما برکت قرار ده و غذایی بهتر از آن به ما عطا کن.» و هرکس را خداوند شیر نوشاند، بگوید: «خدایا، در آن برای ما برکت قرار ده و بر آن بیفزا.»"
       }
     ],
     "faTitle": "دعای پیش از غذا",
@@ -1627,12 +1632,14 @@
       {
         "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ",
         "en": "All praise is for Allah who fed me this and provided it for me without any might nor power from myself.",
-        "count": 1
+        "count": 1,
+        "fa": "ستایش از آنِ خداوندی است که این غذا را به من خوراند و بدون نیرو و توان خودم آن را روزی من کرد."
       },
       {
         "ar": "الْحَمْدُ لِلَّهِ حَمْداً كَثِيراً طَيِّباً مُبَارَكاً فِيهِ، غَيْرَ [مَكْفِيٍّ وَلاَ ] مُوَدَّعٍ، وَلاَ مُسْتَغْنَىً عَنْهُ رَبَّنَا",
         "en": "Allah be praised with an abundant beautiful blessed praise, a never-ending praise, a praise which we will never bid farewell to and an indispensable praise, He is our Lord.)(There are other views as regards to the understanding of this supplication, from them: Allah be praised with an abundant beautiful blessed praise. He is The One Who is sufficient, feeds and is not fed. The One Who is longed for, along with that which is with Him and The One Who is needed, He is our Lord.",
-        "count": 1
+        "count": 1,
+        "fa": "ستایش فراوان، پاکیزه و پربرکت از آنِ خداست؛ ستایشی که پایان نمی‌پذیرد، از آن دست نمی‌کشیم و از آن بی‌نیاز نمی‌شویم؛ پروردگار ما چنین شایستهٔ ستایش است."
       }
     ],
     "faTitle": "دعای پس از غذا",
@@ -1645,7 +1652,8 @@
       {
         "ar": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُم، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
         "en": "O Allah, bless for them, that which You have provided them, forgive them and have mercy upon them.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، در آنچه به آنان روزی داده‌ای برکت قرار ده، آنان را بیامرز و بر آنان رحم کن."
       }
     ],
     "faTitle": "دعای مهمان برای میزبان",
@@ -1658,7 +1666,8 @@
       {
         "ar": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي، وَاسْقِ مَنْ سَقَانِي",
         "en": "O Allah, feed him who fed me, and provide with drink him who provided me with drink.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، به کسی که به من غذا داد، غذا عطا کن و به کسی که مرا نوشاند، نوشیدنی عطا کن."
       }
     ],
     "faTitle": "دعای درخواست غذا یا نوشیدنی",
@@ -1671,7 +1680,8 @@
       {
         "ar": "أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ، وَأَكَلَ طَعَامَكُمُ الْأَبْرَارُ، وَصَلَّتْ عَلَيْكُمُ الْمَلاَئِكَةُ",
         "en": "May the fasting break their fast in your home, and may the dutiful and pious eat your food, and may the angles send prayers upon you.",
-        "count": 1
+        "count": 1,
+        "fa": "روزه‌داران نزد شما افطار کنند، نیکان از غذایتان بخورند و فرشتگان برای شما دعا کنند."
       }
     ],
     "faTitle": "دعای مهمان هنگام افطار در خانهٔ میزبان",
@@ -1684,7 +1694,8 @@
       {
         "ar": "((إِذَا دُعِيَ أَحَدُكُمْ فَلْيُجِبْ، فَإِنْ كَانَ صَائِماً فَلْيُصَلِّ، وَإِنْ كَانَ مُفْطِراً فَلْيَطْعَمْ)) ، وَمَعْنَى فَلْيُصَلِّ أَيْ فَلْيَدْعُ.",
         "en": "((إِذَا دُعِيَ أَحَدُكُمْ فَلْيُجِبْ، فَإِنْ كَانَ صَائِماً فَلْيُصَلِّ، وَإِنْ كَانَ مُفْطِراً فَلْيَطْعَمْ)) ، وَمَعْنَى فَلْيُصَلِّ أَيْ فَلْيَدْعُ.",
-        "count": 1
+        "count": 1,
+        "fa": "هرگاه یکی از شما به غذا دعوت شد، دعوت را بپذیرد؛ اگر روزه‌دار بود، برای میزبان دعا کند و اگر روزه‌دار نبود، از غذا بخورد."
       }
     ],
     "faTitle": "دعای روزه‌دار هنگام حاضر شدن غذا و ادامهٔ روزه",
@@ -1697,7 +1708,8 @@
       {
         "ar": "إِنِّي صَائِمٌ، إِنِّي صَائِمٌ",
         "en": "I am fasting, I am fasting.",
-        "count": 1
+        "count": 1,
+        "fa": "بگو: «من روزه‌ام؛ من روزه‌ام.»"
       }
     ],
     "faTitle": "اگر روزه‌داری و کسی با تو بدرفتاری کرد چه بگو",
@@ -1710,7 +1722,8 @@
       {
         "ar": "اللَّهُمَّ بَارِكْ لَنَا فِي ثَمَرِنَا، وَبَارِكْ لَنَا فِي مَدِينَتِنَا، وَبَارِكْ لَنَا فِي صَاعِنَا، وَبَارِكْ لَنَا فِي مُدِّنَا",
         "en": "O Allah, bless our fruit for us, bless our town for us, bless our saAA for us and bless our mudd for us.)(A saAA is equivalent to four mudds and a mudd is equivalent to a dry measure of an average man’s two palms.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، در میوه‌های ما، شهر ما، پیمانهٔ ما و اندازهٔ روزی ما برکت قرار ده."
       }
     ],
     "faTitle": "دعای دیدن نخستین میوهٔ فصل",
@@ -1723,7 +1736,8 @@
       {
         "ar": "إِذَا عَطَسَ أَحَدُكُم فَلْيَقُلِ الْحَمْدُ لِلَّهِ، وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ: يَرْحَمُكَ اللَّهُ، فَإِذَا قَالَ لَهُ: يَرحَمُكَ اللَّهُ، فَلْيَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
         "en": "When one of you sneezes he should say:(All praise if for Allah.) and his brother or companion should say to him: (May Allah have mercy upon you.) and he (i.e. the one who sneezed) replies back to him:(May Allah guide you and rectify your condition.)",
-        "count": 1
+        "count": 1,
+        "fa": "هرگاه یکی از شما عطسه کرد، بگوید: «ستایش از آنِ خداست.» برادر یا همراهش بگوید: «خداوند بر تو رحم کند.» و عطسه‌کننده پاسخ دهد: «خداوند شما را هدایت کند و حالتان را نیکو سازد.»"
       }
     ],
     "faTitle": "دعای عطسه",
@@ -1736,7 +1750,8 @@
       {
         "ar": "يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
         "en": "May Allah guide you and rectify your condition.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند شما را هدایت کند و حالتان را نیکو سازد."
       }
     ],
     "faTitle": "پاسخ به عطسهٔ فرد غیرمسلمان که خدا را حمد می‌کند",
@@ -1749,7 +1764,8 @@
       {
         "ar": "بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
         "en": "May Allah bless for you (your spouse) and bless you, and may He unite both of you in goodness.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند برای شما برکت قرار دهد، بر شما برکت نازل کند و میان شما دو نفر در خیر و نیکی پیوند برقرار سازد."
       }
     ],
     "faTitle": "دعای تبریک ازدواج",
@@ -1762,7 +1778,8 @@
       {
         "ar": "إِذَا تَزَوَّجَ أَحَدُكُمُ امْرَأَةً، أَوْ إِذَا اشْتَرَى خَادِماً فَلْيَقُلْ: ((اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ، وَإِذَا اشْتَرَى بَعِيراً فَلْيَأْخُذْ بِذِرْوَةِ سَنَامِهِ وَلْيَقُلْ مِثْلَ ذَلِكَ)).",
         "en": "when you marry a woman or buy a maidservant, you should say:(O Allah, I ask You for the goodness within her and the goodness that you have made her inclined towards, and I take refuge with You from the evil within her and the evil that you have made her inclined towards.))(and if you buy a camel, then you should take hold of it’s hump and say likewise.",
-        "count": 1
+        "count": 1,
+        "fa": "هرگاه ازدواج کردی، بگو: «خدایا، خیر او و خیر سرشتی را که در او قرار داده‌ای از تو می‌خواهم و از شرّ او و شرّ سرشتی که در او قرار داده‌ای به تو پناه می‌برم.»"
       }
     ],
     "faTitle": "دعای شب زفاف یا هنگام خرید مرکب",
@@ -1775,7 +1792,8 @@
       {
         "ar": "بِسْمِ اللَّهِ، اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ، وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا",
         "en": "In the name of Allah. O Allah, keep the devil away from us and keep the devil away from what you have blessed us with.",
-        "count": 1
+        "count": 1,
+        "fa": "به نام خدا. خدایا، شیطان را از ما و از آنچه به ما روزی می‌دهی دور بدار."
       }
     ],
     "faTitle": "دعای پیش از رابطهٔ زناشویی",
@@ -1788,7 +1806,8 @@
       {
         "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
         "en": "I take refuge with Allah from the accursed devil.",
-        "count": 1
+        "count": 1,
+        "fa": "از شیطان رانده‌شده به خدا پناه می‌برم."
       }
     ],
     "faTitle": "دعای هنگام خشم",
@@ -1801,7 +1820,8 @@
       {
         "ar": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي مِمَّا ابْتَلاَكَ بِهِ، وَفَضَّلَنِي عَلَى كَثِيرٍ مِمَّنْ خَلَقَ تَفْضِيلاً",
         "en": "All praise is for Allah Who saved me from that which He tested you with and Who most certainly favoured me over much of His creation.",
-        "count": 1
+        "count": 1,
+        "fa": "ستایش از آنِ خداوندی است که مرا از آنچه تو را به آن آزموده، سلامت داشته و مرا بر بسیاری از آفریدگانش برتری داده است."
       }
     ],
     "faTitle": "دعای دیدن فرد گرفتار مصیبت",
@@ -1814,7 +1834,8 @@
       {
         "ar": "((عَنِ ابْنِ عُمَرَ رضي الله عنه قَاَلَ: كَانَ يُعَدُّ لِرَسُولِ اللَّهِ صلى الله عليه وسلم فِي الْمَجْلِسِ الوَاحِدِ مِائَةُ مَرَّةٍ مِنْ قَبْلِ أَنْ يَقُومَ: ((رَبِّ اغْفِرْ لِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الغَفُورُ)).",
         "en": "Ibn AAumar said: It would be counted that the Messenger of Allah would say one hundred times at any one sitting before getting up: (O my Lord, forgive me and turn towards me (to accept my repentance). Verily You are The Oft-Returning. The Oft-Forgiving.)",
-        "count": 1
+        "count": 1,
+        "fa": "ابن‌عمر رضی‌الله‌عنهما گفت: پیامبر ﷺ در هر نشستی، پیش از آنکه برخیزد، صد بار می‌فرمود: «پروردگارا، مرا بیامرز و توبه‌ام را بپذیر؛ بی‌گمان تو بسیار توبه‌پذیر و آمرزنده‌ای.»"
       }
     ],
     "faTitle": "ذکرهای مجلس",
@@ -1827,7 +1848,8 @@
       {
         "ar": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
         "en": "How perfect You are O Allah, and I praise You. I bear witness that None has the right to be worshipped except You. I seek Your forgiveness and turn to You in repentance.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، تو پاک و منزهی و ستایش از آنِ توست؛ گواهی می‌دهم معبودی جز تو نیست؛ از تو آمرزش می‌خواهم و به سوی تو توبه می‌کنم."
       }
     ],
     "faTitle": "کفارهٔ مجلس",
@@ -1840,7 +1862,8 @@
       {
         "ar": "جَزَاكَ اللَّهُ خَيْراً",
         "en": "If someone does you a favour and you say: (May Allah reward you with goodness.) then you have indeed excelled in praising him.",
-        "count": 1
+        "count": 1,
+        "fa": "بگو: «خداوند به تو پاداش نیک عطا کند.» با این جمله، نیکی او را به بهترین شکل سپاس گفته‌ای."
       }
     ],
     "faTitle": "دعا برای کسی که می‌گوید خدا تو را بیامرزد",
@@ -1853,7 +1876,8 @@
       {
         "ar": "جَزَاكَ اللَّهُ خَيْراً",
         "en": "If someone does you a favour and you say: (May Allah reward you with goodness.) then you have indeed excelled in praising him.",
-        "count": 1
+        "count": 1,
+        "fa": "بگو: «خداوند به تو پاداش نیک عطا کند.» با این جمله، نیکی او را به بهترین شکل سپاس گفته‌ای."
       }
     ],
     "faTitle": "دعا برای کسی که به تو نیکی کرده است",
@@ -1866,7 +1890,8 @@
       {
         "ar": "((مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ)) ، وَالْاسْتِعَاذَةُ بِاللَّهِ مِنْ فِتْنَتِهِ عَقِبَ التَّشَهُّدِ الْأَخِيرِ مِنْ كُلِّ صَلاَةٍ.",
         "en": "Dajjal: among the great signs of the last hour and the greatest trials to befall mankind, which every Prophet has warned about. Most of mankind will folow him. He will appear from Asbahan, Iran at the time when Muslims will conquer Constantinople. He will be given special powers and will make the truth seem false and vice versa. He will claim to be righteous and then he will claim prophet-hood and finally, divinity. From his features is that he will be blind in his right eye which is a definite proof that contradicts his claim to be Allah as it is a sign of imperfection. The word Kafir will be written between his eyes which every believer, literate or illiterate will recognise.)(Whoever memorises the first ten verses of soorat Al-Kahf will be protected from Dajjal.)(One should also seek refuge with Allah from the tribulations of the Dajjal after the last tashahhud in prayer.(Refer to supplications #55 & #56)",
-        "count": 1
+        "count": 1,
+        "fa": "هرکس ده آیهٔ نخست سورهٔ کهف را حفظ کند، از فتنهٔ دجال در امان خواهد بود. همچنین پس از تشهد پایانی هر نماز، از فتنهٔ او به خدا پناه ببرید. دجال در روایات اسلامی از نشانه‌های بزرگ آخرالزمان و از آزمون‌های دشوار انسان‌ها دانسته شده است."
       }
     ],
     "faTitle": "دعای پناه‌جویی از فتنهٔ دجال",

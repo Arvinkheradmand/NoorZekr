@@ -9,6 +9,7 @@ import 'package:iqra/ui/discover/hadith_detail.dart';
 import 'package:iqra/ui/discover/story_screen.dart';
 import 'package:iqra/ui/discover/lists.dart';
 import 'package:iqra/ui/library.dart';
+import 'package:iqra/ui/l10n.dart';
 import 'package:iqra/ui/mushaf.dart';
 import 'package:iqra/ui/review_screen.dart';
 import 'package:iqra/ui/search.dart';

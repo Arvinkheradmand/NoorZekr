@@ -320,7 +320,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       }
                     },
             ),
-            ListTile(title: Text(_settingsText(s, 'Source code and licences', 'کد منبع و مجوزها', 'الشيفرة المصدرية والتراخيص')), subtitle: const Text('github.com/SamaOmmy/IQRA'), trailing: const Icon(Icons.open_in_new_rounded), onTap: () => launchUrl(Uri.parse('https://github.com/$kRepo'))),
+            ListTile(title: Text(_settingsText(s, 'Source code and licences', 'کد منبع و مجوزها', 'الشيفرة المصدرية والتراخيص')), subtitle: const Text('github.com/Arvinkheradmand/NoorZekr'), trailing: const Icon(Icons.open_in_new_rounded), onTap: () => launchUrl(Uri.parse('https://github.com/$kRepo'))),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
               child: Text(

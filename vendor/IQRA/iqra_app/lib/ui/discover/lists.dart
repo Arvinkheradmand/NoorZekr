@@ -54,7 +54,7 @@ class ShelfScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 6, 24, 6),
             child: Text(
-              'Written for IQRA from the Qur’an, Sahih al-Bukhari, Sahih Muslim and the classical biographies. Where a detail comes from the biographies rather than the two Sahihs, the story says so.',
+              uiText(context, 'Written for IQRA from the Qur’an, Sahih al-Bukhari, Sahih Muslim and the classical biographies. Where a detail comes from the biographies rather than the two Sahihs, the story says so.', 'این مجموعه بر پایه قرآن، صحیح بخاری، صحیح مسلم و زندگی‌نامه‌های کلاسیک تدوین شده است. هرجا جزئیاتی از زندگی‌نامه‌ها و نه دو کتاب صحیح نقل شده، در متن داستان مشخص شده است.', 'أُعدّت هذه المجموعة اعتماداً على القرآن وصحيحي البخاري ومسلم وكتب التراجم الكلاسيكية. ويُشار في القصة إلى التفاصيل المنقولة من كتب السيرة لا من الصحيحين.'),
               style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.45),
             ),
           ),

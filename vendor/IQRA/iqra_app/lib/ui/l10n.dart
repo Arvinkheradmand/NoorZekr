@@ -84,5 +84,13 @@ String localizedField(BuildContext context, Map<String, dynamic> data, String fi
   if (field.isEmpty) return '';
   final suffix = '${field[0].toUpperCase()}${field.substring(1)}';
   final key = language == 'fa' ? 'fa$suffix' : language == 'ar' ? 'ar$suffix' : field;
-  return (data[key] ?? data[field] ?? '').toString();
+  return (language == 'en' ? data[field] : data[key] ?? '').toString();
+}
+
+List<String> localizedListField(BuildContext context, Map<String, dynamic> data, String field) {
+  final language = context.watch<AppStore>().languageCode;
+  final suffix = field.isEmpty ? '' : '${field[0].toUpperCase()}${field.substring(1)}';
+  final key = language == 'fa' ? 'fa$suffix' : language == 'ar' ? 'ar$suffix' : field;
+  final value = language == 'en' ? data[field] : data[key];
+  return value is List ? value.map((item) => item.toString()).toList() : const <String>[];
 }

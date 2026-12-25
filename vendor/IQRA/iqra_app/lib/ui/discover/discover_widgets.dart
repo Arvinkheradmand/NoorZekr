@@ -229,7 +229,7 @@ class VerseBlock extends StatelessWidget {
           const SizedBox(height: 8),
           Text(ayahs.map(tr.text).join(' '), style: TextStyle(fontSize: 15.5, height: 1.5, color: c.textSecondary)),
           const SizedBox(height: 8),
-          Text('${Quran.I.surah(s).en} ${last == a ? '$s:$a' : '$s:$a–$last'}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
+          Text('${uiText(context, Quran.I.surah(s).en, Quran.I.surah(s).ar, Quran.I.surah(s).ar)} ${last == a ? '$s:$a' : '$s:$a–$last'}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
         ]),
       ),
     );
@@ -255,13 +255,16 @@ class _DuaBlockState extends State<DuaBlock> {
     final c = context.c;
     final store = context.watch<AppStore>();
     final fin = _done >= widget.count;
+    final translation = store.languageCode == 'en' ? widget.en : store.languageCode == 'fa' ? widget.fa : widget.arTranslation;
+    final note = store.languageCode == 'en' ? widget.note : store.languageCode == 'fa' ? widget.faNote : widget.arNote;
+    final source = store.languageCode == 'en' ? widget.source : store.languageCode == 'fa' ? widget.faSource : widget.arSource;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: fin ? c.accent.withValues(alpha: 0.12) : c.surface, borderRadius: BorderRadius.circular(18)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Directionality(textDirection: TextDirection.rtl, child: Text(widget.ar, style: TextStyle(fontFamily: kArabicFont, fontSize: 25, height: 1.9, color: c.text))),
-        if (widget.tl != null && widget.tl!.isNotEmpty) ...[
+        if (store.languageCode == 'en' && widget.tl != null && widget.tl!.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(widget.tl!, style: TextStyle(color: c.accent, fontStyle: FontStyle.italic, height: 1.4, fontSize: 14.5)),
         ],

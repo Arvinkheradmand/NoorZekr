@@ -1972,7 +1972,12 @@
         "Choose friendships that are for Allah and keep them clean of grudges.",
         "Ask for the sweetness of faith in your du‘a, not only for faith."
       ]
-    }
+    },
+    "faTitle": "شیرینی ایمان",
+    "arTitle": "حلاوة الإيمان",
+    "faEn": "هرکس سه ویژگی داشته باشد، شیرینی ایمان را می‌چشد: خدا و پیامبرش نزد او از هر چیز دیگری محبوب‌تر باشند؛ انسانی را فقط برای خدا دوست بدارد؛ و بازگشت به کفر را همان‌گونه ناخوش بدارد که از افکنده شدن در آتش ناخشنود است.",
+    "faSrc": "صحیح بخاری، از انس",
+    "arSrc": "صحيح البخاري، عن أنس"
   },
   {
     "id": "quran-intercede",
@@ -1994,7 +1999,12 @@
         "Read Surah al-Baqarah regularly, for its blessing is promised.",
         "Remember that it will either speak for you or against you, and live accordingly."
       ]
-    }
+    },
+    "faTitle": "قرآن برای یارانش شفاعت می‌کند",
+    "arTitle": "القرآن يشفع لأصحابه",
+    "faEn": "قرآن را بخوانید؛ زیرا در روز قیامت برای یاران و همراهان خود شفاعت می‌کند.",
+    "faSrc": "صحیح مسلم، از ابوامامه",
+    "arSrc": "صحيح مسلم، عن أبي أمامة"
   },
   {
     "id": "skilled-quran",
@@ -2016,7 +2026,12 @@
         "If it is easy for you, remember that fluency is a gift, and teach someone who finds it hard.",
         "Never mock someone’s recitation."
       ]
-    }
+    },
+    "faTitle": "پاداش دوگانه برای دشواری در تلاوت",
+    "arTitle": "أجران لمن يشق عليه التلاوة",
+    "faEn": "کسی که قرآن را ماهرانه می‌خواند، همراه فرشتگان بزرگوار و فرمان‌بردار است؛ و کسی که قرآن را با دشواری و مکث می‌خواند، دو پاداش دارد.",
+    "faSrc": "صحیح مسلم، از عایشه",
+    "arSrc": "صحيح مسلم، عن عائشة"
   },
   {
     "id": "seek-knowledge",
@@ -2038,7 +2053,12 @@
         "Choose one area to study more deeply and be a source for others.",
         "Set a fixed time each week for learning."
       ]
-    }
+    },
+    "faTitle": "طلب دانش واجب است",
+    "arTitle": "طلب العلم فريضة",
+    "faEn": "طلب دانش بر هر مسلمان واجب است.",
+    "faSrc": "سنن ابن‌ماجه، از انس، حدیث حسن",
+    "arSrc": "سنن ابن ماجه، عن أنس، حسن"
   },
   {
     "id": "understand-religion",
@@ -2060,7 +2080,12 @@
         "Study the reasons and wisdom behind the rulings, as well as the rulings themselves.",
         "If you are given understanding, stay humble: it is a gift, not an achievement."
       ]
-    }
+    },
+    "faTitle": "خداوند برای هرکس خیر بخواهد",
+    "arTitle": "إذا أراد الله بعبد خيراً",
+    "faEn": "هرگاه خداوند برای کسی خیر بخواهد، به او فهم درست دین عطا می‌کند.",
+    "faSrc": "صحیح بخاری، از معاویه",
+    "arSrc": "صحيح البخاري، عن معاوية"
   },
   {
     "id": "merciful",
@@ -2082,7 +2107,12 @@
         "Be careful of casual cruelty in speech and in action.",
         "Let mercy be your first response, and justice the second."
       ]
-    }
+    },
+    "faTitle": "رحمت به اهل زمین",
+    "arTitle": "ارحموا من في الأرض",
+    "faEn": "مهربانان را خداوند مهربان مورد رحمت قرار می‌دهد. به کسانی که در زمین‌اند رحم کنید تا آن‌که در آسمان است به شما رحم کند.",
+    "faSrc": "سنن ابوداوود و ترمذی، از عبدالله بن عمرو",
+    "arSrc": "سنن أبي داود والترمذي، عن عبد الله بن عمرو"
   },
   {
     "id": "allah-gentle",
@@ -2104,7 +2134,12 @@
         "Do not mistake gentleness for giving in. It is persistence without harshness.",
         "When you feel yourself being harsh, pause and ask what a gentle way would be."
       ]
-    }
+    },
+    "faTitle": "خداوند مهربانی را دوست دارد",
+    "arTitle": "إن الله رفيق يحب الرفق",
+    "faEn": "ای عایشه، خداوند مهربان است و مهربانی را دوست دارد. در برابر مهربانی چیزی می‌بخشد که در برابر تندی و خشونت نمی‌بخشد؛ و چیزی که در برابر هیچ رفتار دیگری عطا نمی‌کند.",
+    "faSrc": "صحیح مسلم، از عایشه",
+    "arSrc": "صحيح مسلم، عن عائشة"
   },
   {
     "id": "belly-vessel",
@@ -2126,7 +2161,12 @@
         "Eat slowly and with gratitude. Begin with Bismillah.",
         "Leave room in the stomach and in the day for worship."
       ]
-    }
+    },
+    "faTitle": "میانه‌روی در خوردن",
+    "arTitle": "الاعتدال في الطعام",
+    "faEn": "هیچ انسانی ظرفی بدتر از شکم خود را پر نمی‌کند. برای فرزند آدم چند لقمه کافی است تا نیروی خود را حفظ کند. اگر ناچار به خوردن بیشتر شد، یک‌سوم را برای غذا، یک‌سوم را برای نوشیدنی و یک‌سوم را برای نفس کشیدن قرار دهد.",
+    "faSrc": "سنن ترمذی و ابن‌ماجه، از مقدام بن معدیکرب",
+    "arSrc": "سنن الترمذي وابن ماجه، عن المقدام بن معد يكرب"
   },
   {
     "id": "bitten-twice",
@@ -2148,7 +2188,12 @@
         "Keep a distance from the places and people which led you into sin before.",
         "Be careful and still be kind: wisdom and mercy go together."
       ]
-    }
+    },
+    "faTitle": "مؤمن از یک سوراخ دوبار گزیده نمی‌شود",
+    "arTitle": "لا يلدغ المؤمن من جحر مرتين",
+    "faEn": "مؤمن از یک سوراخ دوبار گزیده نمی‌شود.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "spread-salam",
@@ -2170,7 +2215,12 @@
         "Greet warmly, with a smile and your whole attention.",
         "Make your home and workplace places of salam."
       ]
-    }
+    },
+    "faTitle": "سلام را گسترش دهید",
+    "arTitle": "أفشوا السلام",
+    "faEn": "تا ایمان نیاورید وارد بهشت نمی‌شوید و تا یکدیگر را دوست نداشته باشید، ایمان کامل ندارید. آیا چیزی به شما بیاموزم که اگر انجام دهید یکدیگر را دوست خواهید داشت؟ سلام را میان خود گسترش دهید.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "your-mother",
@@ -2192,7 +2242,12 @@
         "If she has passed, give charity for her and pray for her.",
         "Do not allow work or travel to push her out of your week."
       ]
-    }
+    },
+    "faTitle": "مادر، سپس مادر، سپس مادر",
+    "arTitle": "أمك ثم أمك ثم أمك",
+    "faEn": "مردی پرسید: «ای رسول خدا، چه کسی بیش از همه سزاوار نیکی و همراهی من است؟» فرمود: «مادرت.» پرسید: «سپس چه کسی؟» فرمود: «مادرت.» باز پرسید: «سپس چه کسی؟» فرمود: «مادرت.» پرسید: «پس از او چه کسی؟» فرمود: «پدرت.»",
+    "faSrc": "صحیح مسلم، از ابوهریره؛ همچنین صحیح بخاری",
+    "arSrc": "صحيح مسلم، عن أبي هريرة؛ وصحيح البخاري"
   },
   {
     "id": "orphan-sponsor",
@@ -2214,7 +2269,12 @@
         "Be gentle with any child who has lost a parent: a kind word is also sponsorship.",
         "Guard the property of the vulnerable as a trust."
       ]
-    }
+    },
+    "faTitle": "همراه پیامبر ﷺ در بهشت",
+    "arTitle": "رفقة النبي في الجنة",
+    "faEn": "من و کسی که سرپرستی یتیمی را بر عهده می‌گیرد، در بهشت مانند این دو انگشت کنار یکدیگر خواهیم بود؛ و پیامبر ﷺ انگشت اشاره و میانی خود را نشان داد و اندکی میان آن دو فاصله گذاشت.",
+    "faSrc": "صحیح بخاری، از سهل بن سعد",
+    "arSrc": "صحيح البخاري، عن سهل بن سعد"
   },
   {
     "id": "good-word",

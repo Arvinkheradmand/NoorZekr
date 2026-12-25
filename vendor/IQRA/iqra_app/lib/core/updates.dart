@@ -75,6 +75,20 @@ class UpdateChecker extends ChangeNotifier {
     return false;
   }
 
+  String statusText(String language) {
+    final fa = language == 'fa', ar = language == 'ar';
+    if (checking) return fa ? 'در حال بررسی نسخه جدید…' : ar ? 'جارٍ التحقق من وجود إصدار جديد…' : 'Checking for updates…';
+    if (downloading) return fa ? 'در حال دریافت ${(progress * 100).round()}٪؛ می‌توانید برنامه را ببندید.' : ar ? 'جارٍ التنزيل ${(progress * 100).round()}٪؛ يمكنك إغلاق التطبيق.' : 'Downloading ${(progress * 100).round()}%. You can close the app.';
+    if (ready) return fa ? 'دریافت کامل شد. برای نصب، لمس کنید.' : ar ? 'اكتمل التنزيل. اضغط للتثبيت.' : 'Downloaded. Tap Install to finish.';
+    final detail = installMessage ?? '';
+    if (detail.contains('permission')) return fa ? 'اجازه نصب برنامه را در تنظیمات فعال کنید و دوباره نصب را بزنید.' : ar ? 'اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط تثبيت مجددًا.' : 'Allow app installation in settings, then tap Install again.';
+    if (detail.toLowerCase().contains('failed') || detail.toLowerCase().contains('could not')) return fa ? 'عملیات به‌روزرسانی ناموفق بود. اتصال را بررسی و دوباره تلاش کنید.' : ar ? 'تعذّر إكمال التحديث. تحقق من الاتصال وحاول مجددًا.' : 'The update could not be completed. Check your connection and try again.';
+    if (available) return fa ? 'نسخه جدید ${latest ?? ''} آماده دریافت است.' : ar ? 'الإصدار الجديد ${latest ?? ''} متاح للتنزيل.' : 'Version ${latest ?? ''} is available.';
+    if (checkedOnce && message?.contains('latest version') == true) return fa ? 'از آخرین نسخه استفاده می‌کنید.' : ar ? 'لديك أحدث إصدار.' : 'You have the latest version.';
+    if (checkedOnce && message?.contains('Could not check') == true) return fa ? 'بررسی نسخه ممکن نشد؛ اتصال اینترنت را بررسی کنید.' : ar ? 'تعذّر التحقق من الإصدار؛ تحقق من اتصال الإنترنت.' : 'Could not check for updates. Check your connection.';
+    return fa ? 'برای بررسی نسخه جدید لمس کنید.' : ar ? 'اضغط للتحقق من وجود إصدار أحدث.' : 'Tap to check for a newer version.';
+  }
+
   DateTime? _lastCheck;
 
   /// Checks again if the last check was more than half an hour ago (a PC app can stay open for days).

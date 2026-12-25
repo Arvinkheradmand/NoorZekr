@@ -308,7 +308,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             ListTile(
               title: Text(up.available ? _settingsText(s, 'Update to ${up.latest}', 'به‌روزرسانی به ${up.latest}', 'التحديث إلى ${up.latest}') : _settingsText(s, 'Check for updates', 'بررسی به‌روزرسانی', 'التحقق من التحديثات')),
-              subtitle: Text(up.downloading ? (up.installMessage ?? _settingsText(s, 'Downloading…', 'در حال دریافت…', 'جارٍ التنزيل…')) : (up.checking ? _settingsText(s, 'Checking…', 'در حال بررسی…', 'جارٍ التحقق…') : (up.installMessage ?? up.message ?? _settingsText(s, 'See if a newer version is available', 'بررسی وجود نسخه جدیدتر', 'تحقق من توفر إصدار أحدث')))),
+              subtitle: Text(up.downloading ? up.statusText(s.languageCode) : up.statusText(s.languageCode)),
               trailing: up.downloading ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, value: up.progress == 0 ? null : up.progress)) : Icon(up.available ? Icons.system_update_alt_rounded : Icons.refresh_rounded),
               onTap: up.checking || up.downloading
                   ? null

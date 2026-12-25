@@ -3,6 +3,7 @@ import 'l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../core/theme.dart';
+import '../core/store.dart';
 import '../core/updates.dart';
 
 /// The "new version" notice that sits above the content on every screen (not just Today), with the Update / Install button, the
@@ -16,7 +17,7 @@ class UpdateBanner extends StatelessWidget {
     final c = context.c;
     final show = u.showBanner;
     final busy = u.downloading;
-    final text = busy || u.ready || (u.installMessage?.isNotEmpty ?? false) ? (u.installMessage ?? '') : 'You have ${u.current}.';
+    final text = u.statusText(context.watch<AppStore>().languageCode);
     return AnimatedSize(
       duration: const Duration(milliseconds: 240),
       curve: Curves.easeOutCubic,

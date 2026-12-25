@@ -75,20 +75,46 @@ def main() -> int:
         for language in ("fa", "ar"):
             translated_sections = detail.get(f"{language}S", [])
             translated_facts = detail.get(f"{language}Facts", [])
-            deep_sections[language] += list_coverage(sections, translated_sections)
-            deep_facts[language] += list_coverage(facts, translated_facts)
-        if (
-            (sections and any(
-                len(detail.get(f"{language}S", [])) != len(sections)
-                or not all(present(item) for item in detail.get(f"{language}S", []))
-                for language in ("fa", "ar")
-            ))
-            or (facts and any(
-                len(detail.get(f"{language}Facts", [])) != len(facts)
-                or not all(present(item) for item in detail.get(f"{language}Facts", []))
-                for language in ("fa", "ar")
-            ))
-        ):
+            valid_sections = [
+                item for source, item in zip(sections, translated_sections)
+                if isinstance(item, dict)
+                and present(item.get("h"))
+                and len(item.get("t", [])) == len(source.get("t", []))
+                and all(present(text) for text in item.get("t", []))
+            ]
+            valid_facts = [
+                item for item in translated_facts
+                if isinstance(item, list) and len(item) >= 2 and all(present(value) for value in item[:2])
+            ]
+            deep_sections[language] += len(valid_sections)
+            deep_facts[language] += len(valid_facts)
+
+        language_has_gap = False
+        for language in ("fa", "ar"):
+            translated_sections = detail.get(f"{language}S", [])
+            translated_facts = detail.get(f"{language}Facts", [])
+            if sections and (
+                len(translated_sections) != len(sections)
+                or any(
+                    not isinstance(item, dict)
+                    or not present(item.get("h"))
+                    or len(item.get("t", [])) != len(source.get("t", []))
+                    or not all(present(text) for text in item.get("t", []))
+                    for source, item in zip(sections, translated_sections)
+                )
+            ):
+                language_has_gap = True
+            if facts and (
+                len(translated_facts) != len(facts)
+                or any(
+                    not isinstance(item, list)
+                    or len(item) < 2
+                    or not all(present(value) for value in item[:2])
+                    for item in translated_facts
+                )
+            ):
+                language_has_gap = True
+        if language_has_gap:
             deep_story_gaps += 1
 
     guides = content.get("guides", [])

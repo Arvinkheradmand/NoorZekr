@@ -7,7 +7,7 @@ import '../core/translation.dart';
 import '../core/theme.dart';
 import 'widgets.dart';
 
-/// A verse word by word: the Arabic with its transliteration and meaning beneath each word.
+/// Shows Arabic word segments. English mode adds glosses; Persian mode shows the selected verse translation.
 class WordGrid extends StatelessWidget {
   const WordGrid({super.key, required this.ayah, required this.fontSize});
   final Ayah ayah;
@@ -32,20 +32,20 @@ class WordGrid extends StatelessWidget {
                 spacing: 14,
                 runSpacing: 12,
                 children: [
-              for (final w in snap.data!)
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minWidth: 44, maxWidth: 120),
-                  child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text(w.ar, textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: fontSize * 0.9, height: 1.6, color: c.text)),
-                    if (language == 'en') Directionality(
-                      textDirection: TextDirection.ltr,
+                  for (final w in snap.data!)
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: 44, maxWidth: 120),
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        Text(w.translit, textAlign: TextAlign.center, style: TextStyle(color: c.accent, fontSize: 11.5, fontWeight: FontWeight.w600)),
-                        Text(w.meaning, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 11.5, height: 1.25)),
+                        Text(w.ar, textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: fontSize * 0.9, height: 1.6, color: c.text)),
+                        if (language == 'en') Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Column(mainAxisSize: MainAxisSize.min, children: [
+                            Text(w.translit, textAlign: TextAlign.center, style: TextStyle(color: c.accent, fontSize: 11.5, fontWeight: FontWeight.w600)),
+                            Text(w.meaning, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 11.5, height: 1.25)),
+                          ]),
+                        ),
                       ]),
                     ),
-                  ]),
-                ),
                 ],
               ),
               if (verseTranslation.isNotEmpty) Padding(

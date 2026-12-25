@@ -110,25 +110,25 @@ class _VerseActions extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('${sr.en} · $s:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-                Text('Juz ${ay.juz} · Page ${ay.page}${ay.sajda ? ' · Sajdah verse' : ''}', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
+                Text(uiText(context, 'Juz ${ay.juz} · Page ${ay.page}${ay.sajda ? ' · Sajdah verse' : ''}', 'جزء ${ay.juz} · صفحه ${ay.page}${ay.sajda ? ' · آیه سجده' : ''}', 'الجزء ${ay.juz} · الصفحة ${ay.page}${ay.sajda ? ' · آية سجدة' : ''}'), style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
               ]),
             ),
           ]),
         ),
         const Divider1(),
-        action(Icons.play_arrow_rounded, 'Play from here', () => audio.playVerse(s, a, scope: PlayScope.continuous)),
-        action(Icons.repeat_one_rounded, 'Play this verse only', () => audio.playVerse(s, a, scope: PlayScope.verse)),
-        action(Icons.loop_rounded, 'Loop a range of verses…', () => showLoopDialog(context, s, a)),
-        action(store.isBookmarked(s, a) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, store.isBookmarked(s, a) ? 'Remove bookmark' : 'Bookmark', () => store.toggleBookmark(s, a), on: store.isBookmarked(s, a)),
-        action(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? 'Remove from favourites' : 'Add to favourites', () => store.toggleFav(key), on: store.isFav(key)),
-        action(Icons.menu_book_rounded, 'Translation, words and tafsir', () => showStudy(context, s, a)),
-        action(Icons.edit_note_rounded, store.noteFor(s, a).isEmpty ? 'Add a note' : 'Edit note', () => showStudy(context, s, a, tab: 3)),
-        action(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, store.memorised.contains(key) ? 'Memorised' : 'Mark as memorised', () => store.toggleMemorised(key), on: store.memorised.contains(key)),
-        action(Icons.copy_rounded, 'Copy verse', () {
+        action(Icons.play_arrow_rounded, uiText(context, 'Play from here', 'پخش از اینجا', 'التشغيل من هنا'), () => audio.playVerse(s, a, scope: PlayScope.continuous)),
+        action(Icons.repeat_one_rounded, uiText(context, 'Play this verse only', 'فقط همین آیه پخش شود', 'تشغيل هذه الآية فقط'), () => audio.playVerse(s, a, scope: PlayScope.verse)),
+        action(Icons.loop_rounded, uiText(context, 'Loop a range of verses…', 'تکرار چند آیه…', 'تكرار مجموعة من الآيات…'), () => showLoopDialog(context, s, a)),
+        action(store.isBookmarked(s, a) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, store.isBookmarked(s, a) ? uiText(context, 'Remove bookmark', 'حذف نشانک', 'إزالة الإشارة المرجعية') : uiText(context, 'Bookmark', 'نشانک‌گذاری', 'إضافة إشارة مرجعية'), () => store.toggleBookmark(s, a), on: store.isBookmarked(s, a)),
+        action(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? uiText(context, 'Remove from favourites', 'حذف از علاقه‌مندی‌ها', 'إزالة من المفضلة') : uiText(context, 'Add to favourites', 'افزودن به علاقه‌مندی‌ها', 'إضافة إلى المفضلة'), () => store.toggleFav(key), on: store.isFav(key)),
+        action(Icons.menu_book_rounded, uiText(context, 'Translation, words and tafsir', 'ترجمه، واژه‌ها و تفسیر', 'الترجمة والكلمات والتفسير'), () => showStudy(context, s, a)),
+        action(Icons.edit_note_rounded, store.noteFor(s, a).isEmpty ? uiText(context, 'Add a note', 'افزودن یادداشت', 'إضافة ملاحظة') : uiText(context, 'Edit note', 'ویرایش یادداشت', 'تعديل الملاحظة'), () => showStudy(context, s, a, tab: 3)),
+        action(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, store.memorised.contains(key) ? uiText(context, 'Memorised', 'حفظ شده', 'تم الحفظ') : uiText(context, 'Mark as memorised', 'علامت‌گذاری به‌عنوان حفظ‌شده', 'وضع علامة تم الحفظ'), () => store.toggleMemorised(key), on: store.memorised.contains(key)),
+        action(Icons.copy_rounded, uiText(context, 'Copy verse', 'کپی آیه', 'نسخ الآية'), () {
           Clipboard.setData(ClipboardData(text: verseShareText(ay, tr.text(ay))));
-          showToast(context, 'Verse copied');
+          showToast(context, uiText(context, 'Verse copied', 'آیه کپی شد', 'تم نسخ الآية'));
         }),
-        action(Icons.image_rounded, 'Share as image', () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${sr.en} $s:$a', surah: s)),
+        action(Icons.image_rounded, uiText(context, 'Share as image', 'اشتراک‌گذاری به‌صورت تصویر', 'مشاركة كصورة'), () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${sr.en} $s:$a', surah: s)),
         action(Icons.ios_share_rounded, uiText(context, 'Share text', 'اشتراک‌گذاری متن', 'مشاركة النص'), () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
       ]),
     );
@@ -162,7 +162,7 @@ class _StudyPanelState extends State<StudyPanel> {
           ),
           Expanded(
             child: Column(children: [
-              Text('${sr.en} · ${widget.s}:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              Text('${uiText(context, sr.en, sr.ar, sr.ar)} · ${widget.s}:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               Text(sr.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 15)),
             ]),
           ),
@@ -172,7 +172,7 @@ class _StudyPanelState extends State<StudyPanel> {
           ),
         ]),
       ),
-      Segmented(items: const ['Translation', 'Words', 'Tafsir', 'Notes'], index: tab, onChanged: (i) {
+      Segmented(items: [uiText(context, 'Translation', 'ترجمه', 'الترجمة'), uiText(context, 'Words', 'واژه‌ها', 'الكلمات'), uiText(context, 'Tafsir', 'تفسیر', 'التفسير'), uiText(context, 'Notes', 'یادداشت‌ها', 'الملاحظات')], index: tab, onChanged: (i) {
         setState(() => tab = i);
         context.read<AppStore>().setUiInt('studyTab', i);
       }),
@@ -374,7 +374,7 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
             DropdownButton<int>(
               isExpanded: true,
               value: to,
-              items: [for (var v = a; v <= math.min(count, a + 29); v++) DropdownMenuItem(value: v, child: Text('Verse $v'))],
+              items: [for (var v = a; v <= math.min(count, a + 29); v++) DropdownMenuItem(value: v, child: Text(uiText(context, 'Verse $v', 'آیه $v', 'الآية $v')))],
               onChanged: (v) => setState(() => to = v ?? to),
             ),
             const SizedBox(height: 12),

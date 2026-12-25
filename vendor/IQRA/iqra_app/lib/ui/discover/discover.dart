@@ -11,6 +11,18 @@ import '../widgets.dart';
 import 'discover_widgets.dart';
 import 'lists.dart';
 
+String _collectionTitle(Map<String, dynamic> collection, String language) {
+  if (language == 'en') return collection['title'] as String;
+  const fa = {
+    'quran-duas':'دعاهای قرآن','protection':'حفاظت و پناه‌جویی','friday':'جمعه','ramadan':'رمضان و شب قدر','eid':'عید','hajj':'حج و خانه خدا','patience':'صبر و دشواری','gratitude':'سپاسگزاری و ستایش','forgiveness':'آمرزش و رحمت','knowledge':'دانش و هدایت','family':'پدر و مادر و خانواده','trust':'توکل بر خدا','night':'نماز شب','mercy':'رحمت خدا','reflection':'اندیشه در آفرینش','character':'اخلاق و رفتار','justice':'عدالت','brotherhood':'برادری و همبستگی','spending':'بخشش در راه خدا','ease':'امید و گشایش','akhirah':'دنیا و آخرت'
+  };
+  const ar = {
+    'quran-duas':'أدعية القرآن','protection':'التحصين والاستعاذة','friday':'يوم الجمعة','ramadan':'رمضان وليلة القدر','eid':'العيد','hajj':'الحج والبيت الحرام','patience':'الصبر والابتلاء','gratitude':'الشكر والحمد','forgiveness':'المغفرة والرحمة','knowledge':'العلم والهداية','family':'الوالدان والأسرة','trust':'التوكل على الله','night':'قيام الليل','mercy':'رحمة الله','reflection':'التفكر في الخلق','character':'مكارم الأخلاق','justice':'العدل','brotherhood':'الأخوة والوحدة','spending':'الإنفاق في سبيل الله','ease':'الأمل والفرج','akhirah':'الدنيا والآخرة'
+  };
+  final id = collection['id'] as String;
+  return (language == 'fa' ? fa : ar)[id] ?? collection['ar'] as String? ?? collection['title'] as String;
+}
+
 String _shelfTitle(Map<String, dynamic> shelf, String language) {
   if (language == 'en') return shelf['title'] as String;
   const fa = {'prophets':'داستان پیامبران','quran':'داستان‌های قرآن','sira':'زندگی پیامبر','companions':'یاران پیامبر','situations':'موقعیت‌های نبوی','told':'داستان‌های روایت‌شده از پیامبر','women':'زنان مؤمن','scholars':'عالمان و دانش‌پژوهان','history':'رویدادهای تاریخ اسلام'};
@@ -59,8 +71,8 @@ class DiscoverScreen extends StatelessWidget {
           child: Shelf(height: 112, gap: 12, children: [
             _Tile(uiText(context, 'Morning adhkar', 'اذکار صبح', 'أذكار الصباح'), 'أذكار الصباح', Icons.wb_twilight_rounded, 1, () => _push(context, const AdhkarScreen(kind: 'morning'))),
             _Tile(uiText(context, 'Evening adhkar', 'اذکار شامگاه', 'أذكار المساء'), 'أذكار المساء', Icons.nights_stay_rounded, 3, () => _push(context, const AdhkarScreen(kind: 'evening'))),
-            _Tile(uiText(context, 'After the prayer', 'پس از نماز', 'بعد الصلاة'), 'بعد الصلاة', Icons.mosque_rounded, 5, () => _push(context, const HisnChapterByTitle(title: 'after completing the prayer', heading: 'After the prayer'))),
-            _Tile(uiText(context, 'Before sleep', 'پیش از خواب', 'أذكار النوم'), 'أذكار النوم', Icons.bedtime_rounded, 7, () => _push(context, const HisnChapterByTitle(title: 'before sleeping', heading: 'Before you sleep'))),
+            _Tile(uiText(context, 'After the prayer', 'پس از نماز', 'بعد الصلاة'), 'بعد الصلاة', Icons.mosque_rounded, 5, () => _push(context, const HisnChapterByTitle(title: 'after completing the prayer', heading: store.languageCode == 'fa' ? 'پس از نماز' : store.languageCode == 'ar' ? 'بعد الصلاة' : 'After the prayer'))),
+            _Tile(uiText(context, 'Before sleep', 'پیش از خواب', 'أذكار النوم'), 'أذكار النوم', Icons.bedtime_rounded, 7, () => _push(context, const HisnChapterByTitle(title: 'before sleeping', heading: store.languageCode == 'fa' ? 'پیش از خواب' : store.languageCode == 'ar' ? 'قبل النوم' : 'Before you sleep'))),
             _Tile(uiText(context, 'All duas', 'همه دعاها', 'حصن المسلم'), 'حصن المسلم', Icons.favorite_rounded, 9, () => _push(context, const HisnScreen())),
           ]),
         ),
@@ -139,7 +151,7 @@ class DiscoverScreen extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Directionality(textDirection: TextDirection.rtl, child: Align(alignment: Alignment.centerRight, child: Text(col['ar'] as String, style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 20)))),
                       const Spacer(),
-                      Text(col['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 15.5, fontWeight: FontWeight.w800, height: 1.2)),
+                      Text(_collectionTitle(col, store.languageCode), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 15.5, fontWeight: FontWeight.w800, height: 1.2)),
                     ]),
                   ),
                 ),

@@ -12,6 +12,20 @@ import '../page_scaffold.dart';
 import '../widgets.dart';
 import 'discover_widgets.dart';
 
+String _storyTitle(Map<String, dynamic> story, String language) {
+  if (language == 'en') return story['title'] as String;
+  if (language == 'fa') return story['faTitle'] as String? ?? story['ar'] as String? ?? story['title'] as String;
+  return story['ar'] as String? ?? story['title'] as String;
+}
+
+String _shelfTitleForStory(Map<String, dynamic> shelf, String language) {
+  if (language == 'en') return shelf['title'] as String? ?? '';
+  const fa = {'prophets':'داستان پیامبران','quran':'داستان‌های قرآن','sira':'زندگی پیامبر','companions':'یاران پیامبر','situations':'موقعیت‌های نبوی','told':'داستان‌های روایت‌شده از پیامبر','women':'زنان مؤمن','scholars':'عالمان و دانش‌پژوهان','history':'رویدادهای تاریخ اسلام'};
+  const ar = {'prophets':'قصص الأنبياء','quran':'قصص القرآن','sira':'السيرة النبوية','companions':'الصحابة','situations':'مواقف نبوية','told':'قصص رواها النبي ﷺ','women':'نساء مؤمنات','scholars':'العلماء وطلاب العلم','history':'محطات من التاريخ الإسلامي'};
+  final id = shelf['id'] as String? ?? '';
+  return (language == 'fa' ? fa : ar)[id] ?? shelf['ar'] as String? ?? '';
+}
+
 Future<void> openStory(BuildContext context, String id) {
   return Navigator.of(context).push(MaterialPageRoute(builder: (_) => StoryScreen(id: id)));
 }
@@ -55,12 +69,12 @@ class StoryScreen extends StatelessWidget {
     return LargePage(
       key: ValueKey('story-$id'),
       title: title,
-      subtitle: uiText(context, '${shelf['title'] ?? ''} · $mins min read', '${shelf['title'] ?? ''} · $mins دقیقه مطالعه', '${shelf['title'] ?? ''} · $mins دقيقة قراءة'),
+      subtitle: uiText(context, '${_shelfTitleForStory(shelf, language)} · $mins min read', '${_shelfTitleForStory(shelf, language)} · $mins دقیقه مطالعه', '${_shelfTitleForStory(shelf, language)} · $mins دقيقة قراءة'),
       maxWidth: 820,
       actions: [
         IconButton(onPressed: () => store.toggleFav(key), icon: Icon(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: c.accent)),
         IconButton(
-          onPressed: () => SharePlus.instance.share(ShareParams(text: '${story['title']}\n\n${paras.join('\n\n')}\n\n${story['src'] ?? ''}')),
+          onPressed: () => SharePlus.instance.share(ShareParams(text: '$title\n\n${paras.join('\n\n')}${language == 'en' && story['src'] != null ? '\n\nSource: ${story['src']}' : ''}')),
           icon: Icon(Icons.ios_share_rounded, color: c.accent),
         ),
       ],
@@ -79,7 +93,7 @@ class StoryScreen extends StatelessWidget {
                   Expanded(
                     flex: 3,
                     child: Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      if (story['era'] != null) Text(story['era'] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13.5, fontWeight: FontWeight.w600)),
+                      if (language == 'en' && story['era'] != null) Text(story['era'] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13.5, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 4),
                       Text(title, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: wide ? 24 : 22, fontWeight: FontWeight.w800, height: 1.15, letterSpacing: -0.5)),
                     ]),
@@ -192,9 +206,9 @@ class StoryScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),
             child: Row(children: [
-              Expanded(child: prev == null ? const SizedBox() : _NavBtn(label: prev['title'] as String, icon: Icons.chevron_left_rounded, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: prev['id'] as String))))),
+              Expanded(child: prev == null ? const SizedBox() : _NavBtn(label: _storyTitle(prev, language), icon: Icons.chevron_left_rounded, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: prev['id'] as String))))),
               const SizedBox(width: 12),
-              Expanded(child: next == null ? const SizedBox() : _NavBtn(label: next['title'] as String, icon: Icons.chevron_right_rounded, right: true, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: next['id'] as String))))),
+              Expanded(child: next == null ? const SizedBox() : _NavBtn(label: _storyTitle(next, language), icon: Icons.chevron_right_rounded, right: true, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: next['id'] as String))))),
             ]),
           ),
         ),

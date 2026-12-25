@@ -92,7 +92,7 @@ class _SearchScreenState extends State<SearchScreen> {
       final guides = content.guides.where((x) => '${x['title']} ${x['blurb']}'.toLowerCase().contains(lower)).take(5).toList();
       final hisn = <int>[
         for (var i = 0; i < content.hisn.length; i++)
-          if ((content.hisn[i] as Map)['en'].toString().toLowerCase().contains(lower)) i,
+          if ((content.hisn[i] as Map).values.whereType<String>().any((value) => value.toLowerCase().contains(lower))) i,
       ].take(6).toList();
       final names = content.names.where((n) => (n[1] as String).toLowerCase().contains(lower) || (n[2] as String).toLowerCase().contains(lower) || normalizeArabic(n[0] as String).contains(normalizeArabic(q))).take(6).toList();
 
@@ -178,7 +178,7 @@ class _SearchScreenState extends State<SearchScreen> {
         row(localizedField(context, g, 'title'), uiText(context, 'Guide', 'راهنما', 'دليل'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
       }
       for (final i in hisn) {
-        row(uiText(context, (content.hisn[i] as Map)['en'] as String, (content.hisn[i] as Map)['fa'] as String, (content.hisn[i] as Map)['ar'] as String), uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
+        row(localizedField(context, content.hisn[i] as Map, 'title'), uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
       }
       if (names.isNotEmpty) {
         results.add(header(uiText(context, 'Names of Allah', 'نام‌های نیکوی خداوند', 'أسماء الله الحسنى')));

@@ -193,8 +193,7 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" dist/NoorZekr-Android-all-phones.apk --repo "$GITHUB_REPOSITORY" --title "NoorZekr $GITHUB_REF_NAME" --generate-notes
 
-      - name: Upload generated release signing key backup
-        if: steps.signing.outputs.persistent == 'false'
+      - name: Refresh persistent release signing key backup
         uses: actions/upload-artifact@v4
         with:
           name: NoorZekr-Release-Signing-Key-BACKUP

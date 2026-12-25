@@ -80,20 +80,38 @@ class AudioCache {
     return total;
   }
 
-  /// Average size of cached verse files, useful only as a clearly labelled estimate.
-  static Future<int?> estimatedSurahBytes(String reciter, int surah) async {
+  /// Per-surah size estimate, calculated from actual cached verse-file sizes in one directory scan.
+  /// A fully cached surah reports its exact byte size; partial caches are extrapolated and labelled approximate in the UI.
+  static Future<Map<int, int?>> estimatedSurahBytesAll(String reciter) async {
     final r = await root();
     final dir = Directory('${r.path}${Platform.pathSeparator}$reciter');
-    if (!await dir.exists()) return null;
-    var bytes = 0, files = 0;
+    if (!await dir.exists()) return {for (final s in Quran.I.surahs) s.n: null};
+    final bytes = <int, int>{}, counts = <int, int>{};
     await for (final entity in dir.list(followLinks: false)) {
-      if (entity is File && entity.path.endsWith('.mp3')) {
-        final size = await entity.length();
-        if (size > 1024) { bytes += size; files++; }
-      }
+      if (entity is! File || !entity.path.endsWith('.mp3')) continue;
+      final name = entity.uri.pathSegments.last;
+      if (name.length < 9) continue;
+      final surah = int.tryParse(name.substring(0, 3));
+      final ayah = int.tryParse(name.substring(3, 6));
+      if (surah == null || ayah == null || surah < 1 || surah > 114) continue;
+      final size = await entity.length();
+      if (size <= 1024) continue;
+      bytes[surah] = (bytes[surah] ?? 0) + size;
+      counts[surah] = (counts[surah] ?? 0) + 1;
     }
-    if (files == 0) return null;
-    return (bytes / files * Quran.I.surah(surah).ayahs.length).round();
+    var allBytes = 0, allCount = 0;
+    for (final entry in bytes.entries) {
+      allBytes += entry.value;
+      allCount += counts[entry.key] ?? 0;
+    }
+    if (allCount == 0) return {for (final s in Quran.I.surahs) s.n: null};
+    final average = allBytes / allCount;
+    return {
+      for (final s in Quran.I.surahs)
+        s.n: (counts[s.n] ?? 0) >= s.ayahs.length
+            ? bytes[s.n]
+            : (bytes[s.n] == null ? (average * s.ayahs.length).round() : (bytes[s.n]! + average * (s.ayahs.length - (counts[s.n] ?? 0))).round()),
+    };
   }
 
   static Future<int> totalBytes() async {

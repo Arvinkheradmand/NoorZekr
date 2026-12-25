@@ -205,7 +205,10 @@ class IqraApp extends StatelessWidget {
             // very large system fonts are capped so that fixed-size cards and rows keep their shape
             textScaler: TextScaler.linear((scale != 1 ? scale : MediaQuery.textScalerOf(context).scale(1.0)).clamp(0.85, 1.25).toDouble()),
           ),
-          child: ThemeWaveHost(child: RepaintBoundary(key: shotKey, child: child)),
+          child: Directionality(
+            textDirection: store.languageCode == 'fa' || store.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+            child: ThemeWaveHost(child: RepaintBoundary(key: shotKey, child: child)),
+          ),
         ),
       ),
       home: const AppShell(),

@@ -36,7 +36,6 @@ class StoryScreen extends StatelessWidget {
     if (story == null) return LargePage(title: uiText(context, 'Story', 'داستان', 'قصة'), slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, uiText(context, 'Not found', 'پیدا نشد', 'غير موجود'), uiText(context, 'This story could not be found.', 'این داستان پیدا نشد.', 'تعذّر العثور على هذه القصة.')))]);
     final deep = Content.I.deep(id);
     final language = store.languageCode;
-    final localized = language == 'en' || story['${language}P'] is List;
     final title = localizedStoryTitle(context, story);
     final paras = ((language == 'en' ? story['p'] : story['${language}P']) as List).cast<String>();
     final lessons = (language == 'en' ? ((story['l'] as List?) ?? const []) : ((story['${language}L'] as List?) ?? const [])).cast<String>();

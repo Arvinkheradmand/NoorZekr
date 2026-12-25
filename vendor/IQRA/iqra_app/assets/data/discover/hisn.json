@@ -2212,7 +2212,8 @@
       {
         "ar": "وَعَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا: أنَّ رَجُلاً سَأَلَ النَّبِيَّ صلى الله عليه وسلم أيُّ الْإِسْلاَمِ خَيْرٌ قَالَ: ((تُطْعِمُ الطَّعَامَ، وَتَقْرأُ السَّلاَمَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ)).",
         "en": "Aabdullah Ibn Aamr reported that a man asked the Prophet : ‘Which Islam is the best?’. He replied: Feed (the poor), and greet those whom you know as well as those whom you do not.",
-        "count": 1
+        "count": 1,
+        "fa": "عبدالله بن عمرو رضی‌الله‌عنهما روایت می‌کند که مردی از پیامبر ﷺ پرسید: «کدام رفتار در اسلام بهتر است؟» فرمود: «به نیازمندان غذا بده و به کسانی که می‌شناسی و کسانی که نمی‌شناسی سلام کن.»"
       }
     ],
     "faTitle": "دعای احساس درد در بدن",
@@ -2225,7 +2226,8 @@
       {
         "ar": "إذَا سَلَّمَ عَلَيْكُمْ أَهْلُ الْكِتَابِ فَقُولُوا: وَعَلَيْكُمْ",
         "en": "When the people of the Book greet you, reply by saying: (And upon you.)",
-        "count": 1
+        "count": 1,
+        "fa": "هرگاه اهل کتاب به شما سلام کردند، در پاسخ بگویید: «و بر شما باد.»"
       }
     ],
     "faTitle": "دعای ترس از چشم‌زخم زدن به چیزی",
@@ -2238,7 +2240,8 @@
       {
         "ar": "إِذَا سَمِعْتُمْ صِيَاحَ الدِّيَكَةِ فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ؛ فَإِنَّهَا رَأَتْ مَلَكاً وَإِذَا سَمِعْتُمْ نَهِيقَ الْحِمَارِ فَتَعَوَّذُوا بِاللَّهِ مِنَ الشَّيطَانِ؛ فَإِنَّهُ رَأَى شَيْطَاناً",
         "en": "If you hear the crow of a rooster, ask Allah for his bounty for it has seen an angel and if you hear the braying of an ass, seek refuge in Allah for it has seen a devil.",
-        "count": 1
+        "count": 1,
+        "fa": "هرگاه بانگ خروس را شنیدید، از فضل خداوند درخواست کنید؛ زیرا فرشته‌ای را دیده است. و هرگاه صدای الاغ را شنیدید، از شیطان به خدا پناه ببرید؛ زیرا شیطانی را دیده است."
       }
     ],
     "faTitle": "دعای هنگام ترس و هراس",
@@ -2251,7 +2254,8 @@
       {
         "ar": "إِذَا سَمِعْتُمْ نُبَاحَ الْكِلاَبِ وَنَهِيقَ الْحَمِيرِ بِاللَّيْلِ فَتَعَوَّذُوا بِاللَّهِ مِنْهُنَّ؛ فَإِنَّهُنَّ يَرَيْنَ مَا لاَ تَرَوْنَ",
         "en": "If you hear the barking of dogs or the braying of asses at night, seek refuge in Allah for they see what you do not.",
-        "count": 1
+        "count": 1,
+        "fa": "هرگاه شب صدای پارس سگ‌ها یا عرعر الاغ‌ها را شنیدید، از شرّ آن‌ها به خدا پناه ببرید؛ زیرا چیزهایی را می‌بینند که شما نمی‌بینید."
       }
     ],
     "faTitle": "ذکر هنگام قربانی کردن",
@@ -2264,7 +2268,8 @@
       {
         "ar": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((اللَّهُمَّ فَأَيُّمَا مُؤْمِنٍ سَبَبْتُهُ فَاجْعَلْ ذَلِكَ لَهُ قُرْبَةً إِلَيْكَ يَوْمَ الْقِيَامَةِ)).",
         "en": "O Allah, to any believer whom I have insulted, let that be cause to draw him near to You on the Day of Resurrection.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، هر مؤمنی را که به او سخن ناخوشایندی گفته‌ام، آن را در روز قیامت سبب نزدیکی و پاداش او به خودت قرار بده."
       }
     ],
     "faTitle": "ذکر برای ناکام گذاشتن نیرنگ شیاطین",
@@ -2277,7 +2282,8 @@
       {
         "ar": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((إِذَا كَانَ أَحَدُكُم مَادِحاً صَاحِبَهُ لاَ مَحَالَةَ فَلْيَقُلْ: أَحْسِبُ فُلاَناً وَاللَّهُ حَسِيبُهُ، وَلاَ أُزَكِّي عَلَى اللَّهِ أَحَداً، أَحْسِبُهُ – إِنْ كَانَ يَعْلَمُ ذَاكَ – كَذَا وَكَذَا)).",
         "en": "He said: ‘If anyone of you is impelled to praise his brother, then he should say: ‘I deem so-and-so to be…and Allah is his reckoner…and I don’t praise anyone, putting it (i.e. my praising) forward, in front of Allah’s commendation, however I assume him so and so’…if he knows that of him.",
-        "count": 1
+        "count": 1,
+        "fa": "اگر ناگزیر شدی کسی را بستایی، بگو: «من فلانی را چنین می‌پندارم و حساب او با خداست؛ و هیچ‌کس را در برابر داوری خداوند پاک و بی‌عیب نمی‌شمارم. اگر او را چنین می‌شناسم، چنین و چنان است.»"
       }
     ],
     "faTitle": "استغفار و توبه",
@@ -2290,7 +2296,8 @@
       {
         "ar": "اللَّهُمَّ لاَ تُؤَاخِذْنِي بِمَا يَقُولُونَ، وَاغْفِرْ لِي مَا لاَ يَعْلَمُونَ، [وَاجْعَلْنِي خَيْراً مِمَّا يَظُّنُّونَ]",
         "en": "O Allah, do not call me to account for what they say and forgive me for what they have no knowledge of [and make me better than they imagine].",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، مرا به‌خاطر آنچه درباره‌ام می‌گویند مؤاخذه مکن؛ آنچه را از من نمی‌دانند بیامرز و مرا بهتر از گمانی قرار بده که درباره‌ام دارند."
       }
     ],
     "faTitle": "فضیلت تسبیح، حمد، تهلیل و تکبیر",
@@ -2303,7 +2310,8 @@
       {
         "ar": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ",
         "en": "Here I am O Allah, (in response to Your call), here I am. Here I am, You have no partner, here I am. Verily all praise, grace and sovereignty belong to You. You have no partner.",
-        "count": 1
+        "count": 1,
+        "fa": "لبیک، خدایا لبیک؛ لبیک، شریکی برای تو نیست، لبیک. همانا ستایش و نعمت و فرمانروایی از آنِ توست؛ شریکی نداری."
       }
     ],
     "faTitle": "چگونگی تسبیح گفتن پیامبر ﷺ",
@@ -2316,7 +2324,8 @@
       {
         "ar": "طَافَ النَّبيُّ صلى الله عليه وسلم بِالْبَيْتِ عَلَى بَعِيرٍ كُلَّمَا أَتَى الرُّكْنَ أَشَارَ إِلَيْهِ بِشَيْءٍ عِنْدَهُ وَكَبَّرَ",
         "en": "The Prophet circled the KaAAbah on a camel, every time he reached the black stone he would point to it with his staff and say: (Allah is the greatest)",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ کعبه را طواف می‌کرد و هرگاه به حجرالاسود می‌رسید، به آن اشاره می‌کرد و تکبیر می‌گفت."
       }
     ],
     "faTitle": "نمونه‌هایی از نیکی و آداب جامع زندگی اجتماعی",
@@ -2329,7 +2338,8 @@
       {
         "ar": "﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾",
         "en": "The Prophet PBUH used to say between the Yemeni corner and the black stone: (O our Lord, grant us the best in this life and the best in the next life, and protect us from the punishment of the Fire.)",
-        "count": 1
+        "count": 1,
+        "fa": "پروردگارا، در دنیا به ما نیکی عطا کن و در آخرت نیز نیکی عطا کن و ما را از عذاب آتش حفظ کن."
       }
     ],
     "arTitle": "الدعاء بين الركن اليماني والحجر الأسود",
@@ -2342,7 +2352,8 @@
       {
         "ar": "لَمَّا دَنَا النَّبِيُّ صلى الله عليه وسلم مِنَ الصَّفَا قَرَأَ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ)) فَبَدَأَ بِالصَّفَا فَرَقِيَ عَلَيْهِ حَتَّى رَأَى الْبَيْتَ، فَاسْتَقْبَلَ الْقِبْلَةَ، فَوَحَّدَ اللَّهَ وَكبَّرَهُ وَقَالَ: ((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ، ثُمَّ دَعَا بَيْنَ ذلكَ. قَالَ مِثْلَ هَذَا ثَلاَثَ مَرَّاتٍ)) الْحَدِيثُ. وَفِيهِ: ((فَفَعَلَ عَلَى الْمَرْوَةِ كَمَا فَعَلَ عَلَى الصَّفَا)).",
         "en": "Jabir said when describing the Prophet’s pilgrimage: ‘…and when he approached mount Safa he recited: (Indeed Safa and Marwah are from the places of worship of Allah…) (I begin with what Allah began with.) so he started with Safa and climed it until he could see the KaAAbah, he then faced it and said: (Allah is the greatest, Allah is the greatest, Allah is the greatest.) and then he would say the following three times making a supplication (one should make a personal supplication) after each time: (None has the right to be worshipped except Allah, alone, without partner.To Him belongs all sovereignty and praise and He is over all things amnipotent. None has the right to be worshipped except Allah alone. He fulfilled His promise, aided His Servant and single-handedly defeated the allies.)) (he would repeat this action at Marwah.",
-        "count": 1
+        "count": 1,
+        "fa": "جابر رضی‌الله‌عنه در شرح حج پیامبر ﷺ روایت می‌کند: هنگامی که پیامبر به صفا نزدیک شد، این آیه را خواند: «صفا و مروه از نشانه‌های خداوندند.» سپس فرمود: «از همان‌جا آغاز می‌کنم که خداوند آغاز کرده است.» خدا را یگانه دانست و تکبیر گفت و این ذکر را سه بار تکرار کرد و میان آن‌ها دعا خواند: «معبودی جز خداوند یگانه نیست و شریکی ندارد؛ فرمانروایی و ستایش از آنِ اوست و او بر هر چیزی تواناست. معبودی جز خداوند یگانه نیست؛ وعده‌اش را محقق کرد، بنده‌اش را یاری رساند و گروه‌های هم‌پیمان را به‌تنهایی پراکنده ساخت.» همین ذکر و دعا را در مروه نیز انجام داد."
       }
     ],
     "arTitle": "دعاء الوقوف على الصفا والمروة",
@@ -2355,7 +2366,8 @@
       {
         "ar": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((خَيْرُ الدُّعَاءِ دُعَاءُ يَوْمِ عَرَفَةَ، وَخَيْرُ مَا قُلْتُ أَنَا وَالنَّبيُّونَ مِنْ قَبْلِي: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).",
         "en": "The best of supplications is the supplication on the day of AAarafah and the best which I and the Prophets before me have said (is): (None has the right to be worshipped except Allah, alone, without partner. To Him belongs all praise and sovereignty and He is over all things omnipotent.)",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «بهترین دعا، دعای روز عرفه است؛ و بهترین سخنی که من و پیامبران پیش از من گفته‌ایم این است: معبودی جز خداوند یگانه نیست و شریکی ندارد؛ فرمانروایی و ستایش از آنِ اوست و او بر هر چیزی تواناست.»"
       }
     ],
     "arTitle": "الدعاء يوم عرفة",
@@ -2368,7 +2380,8 @@
       {
         "ar": "رَكِبَ النَّبِيُّ صلى الله عليه وسلم الْقَصْوَاءَ حَتَّى أَتَى الْمَشْعَرَ الْحَرَامَ فَاسْتَقْبَلَ الْقِبْلَةَ (فَدَعَاهُ، وَكَبَّرَهُ، وَهَللَّهُ، وَوَحَّدَهُ) فَلَمْ يَزَلْ وَاقِفاً حَتَّى أَسْفَرَ جِدَّاً فَدَفَعَ قَبْلَ أَنْ تَطْلُعَ الشَّمسُ.",
         "en": "The Prophet rode his camel, Al-Qaswa, until he reached the sacred area (Al-Mash aril Haraam). Then he faced the Qiblah and invoked Allah, and repeatedly said the words: Allaahu Akbar (Allah is the Most Great), Allaahu Ahad (Allah is One) and Laa ilaaha illallaah (There is none worthy of worship but Allah). He remained stationary until the sky became yellow with the dawn, and then pressed on before sunrise.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ به مشعرالحرام در مزدلفه رسید، رو به قبله ایستاد و خداوند را خواند و به یگانگی و بزرگی او شهادت داد. تا روشن شدن هوا به دعا و ذکر ادامه داد و پیش از طلوع آفتاب حرکت کرد."
       }
     ],
     "arTitle": "الذكر عند المشعر الحرام",
@@ -2381,7 +2394,8 @@
       {
         "ar": "يُكَبِّرُ كُلَّمَا رَمَى بِحَصَاةٍ عِنْدَ الْجِمَارِ الثَّلاَثِ، ثُمَّ يَتَقَدَّمُ، ويَقِفُ يَدْعُو مُسْتَقْبِلَ الْقِبلَةِ، رَافِعاً يَدَيْهِ بَعْدَ الْجَمْرَةِ الْأُولَى وَالثَّانِيَةِ. أَمَّا جَمْرَةُ الْعَقَبَةِ فَيَرْمِيهَا وَيُكَبِّرُ عِنْدَ كُلِّ حَصَاةٍ وَيَنْصَرِفُ وَلاَ يَقِفُ عِنْدَهَا",
         "en": "The Prophet PBUH said Allaahu 'Akbar (Allah is the Most Great) with each pebble he threw at the three pillars. Then he went forward, stood facing the Qiblah and raised his hands and called upon Allah. That was after (stoning) the first and second pillar As for the third, he stoned it and called out Allahu Akbar with every pebble he threw but when he was finished he left without standing at it (for supplications).",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ هنگام انجام رمی جمرات تکبیر می‌گفت و پس از برخی از مراحل، رو به قبله دعا می‌خواند. در پایان، بدون توقف اضافی به راه خود ادامه می‌داد."
       }
     ],
     "arTitle": "التكبير عند رمي الجمار مع كل حصاة",
@@ -2394,12 +2408,14 @@
       {
         "ar": "سُبْحَانَ اللَّهِ!",
         "en": "How perfect Allah is.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند پاک و منزه است!"
       },
       {
         "ar": "اللَّهُ أَكْبَرُ!",
         "en": "Allah is the greatest.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند بزرگ‌تر است!"
       }
     ],
     "arTitle": "دعاء التعجب والأمر السار",
@@ -2412,7 +2428,8 @@
       {
         "ar": "كَانَ النَّبيُّ صلى الله عليه وسلم إِذَا أَتَاهُ أَمْرٌ يَسُرُّهُ أَوْ يُسَرُّ بِهِ خَرَّ سَاجِداً شُكْراً لِلَّهِ تَبَارَكَ وَتَعَالَى",
         "en": "The Prophet PBUH would prostrate in gratitude to Allah upon receiving news which pleased him or which caused pleasure.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ هرگاه خبر خوشی می‌شنید یا اتفاقی شادی‌بخش برایش رخ می‌داد، برای سپاسگزاری در برابر خداوند به سجده می‌افتاد."
       }
     ],
     "arTitle": "ما يفعل من أتاه أمر يسره",
@@ -2425,7 +2442,8 @@
       {
         "ar": "ضَعْ يَدَكَ عَلَى الَّذِي تَألَّمَ مِنْ جَسَدِكَ وَقُلْ: بِسْمِ اللَّهِ، ثَلاَثاً، وَقُلْ سَبْعَ مَرَّاتٍ: أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
         "en": "Place your hand at the site of the pain and say: (In the name of Allah(three times)) the supplicate seven times: (I take refuge in Allah and within His omnipotence from the evil that I feel and am wary of.)",
-        "count": 1
+        "count": 1,
+        "fa": "دستت را بر محل درد بگذار و سه بار بگو: «به نام خدا.» سپس هفت بار بگو: «از شرّ آنچه احساس می‌کنم و از آن بیم دارم، به خداوند و قدرت او پناه می‌برم.»"
       }
     ],
     "arTitle": "ما يقول من أحس وجعا في جسده",
@@ -2438,7 +2456,8 @@
       {
         "ar": "إِذَا رَأَى أَحَدُكُم مِنْ أَخِيهِ، أَوْ مِنْ نَفْسِهِ، أَوْ مِنْ مَالِهِ مَا يُعْجِبُهُ [فَلْيَدْعُ لَهُ بِالْبَرَكَةِ] فَإِنَّ الْعَيْنَ حَقٌّ",
         "en": "If you see anything of your brother that pleases you, or of his person or of his property [then ask Allah to bless him in it] for the envious eye is real.",
-        "count": 1
+        "count": 1,
+        "fa": "هرگاه یکی از شما در برادرش، خودش یا دارایی‌اش چیزی دید که او را خوشحال کرد، برایش دعای برکت کند؛ زیرا چشم‌زخم حقیقت دارد."
       }
     ],
     "arTitle": "دعاء من خشي أن يصيب شيئا بعينه",
@@ -2452,7 +2471,8 @@
         "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ!",
         "en": "None has the right to be worshipped except Allah.",
         "count": 1,
-        "tl": "La ilaha illal-lah."
+        "tl": "La ilaha illal-lah.",
+        "fa": "معبودی جز خدا نیست!"
       }
     ],
     "arTitle": "ما يقال عند الفزع",
@@ -2465,7 +2485,8 @@
       {
         "ar": "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ [اللَّهُمَّ مِنْكَ وَلَكَ] اللَّهُمَّ تَقَبَّلْ مِنِّي",
         "en": "In the name of Allah, and Allah is the greatest. O Allah, (it is) from You and belongs to You, O Allah, accept this from me.",
-        "count": 1
+        "count": 1,
+        "fa": "به نام خدا و خداوند بزرگ‌تر است. خدایا، این از سوی تو و برای توست؛ آن را از من بپذیر. این ذکر هنگام قربانی خوانده می‌شود."
       }
     ],
     "arTitle": "ما يقول عند الذبح أو النحر",
@@ -2478,7 +2499,8 @@
       {
         "ar": "أَعُوذُ بكَلِمَاتِ اللَّهِ التَّامَّاتِ الَّتِي لاَ يُجَاوِزُهُنَّ بَرٌّ وَلاَ فَاجِرٌ: مِنْ شَرِّ مَا خَلَقَ، وَبَرَأَ وَذَرَأَ، وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ، وَمِنْ شَرِّ مَا يَعْرُجُ فيهَا، وَمِنْ شَرِّ مَا ذَرَأَ فِي الْأَرْضِ، وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ، وَمِنْ شَرِّ كُلِّ طَارِقٍ إِلاَّ طَارِقاً يَطْرُقُ بِخَيْرٍ يَا رَحْمَنُ",
         "en": "I take refuge within Allah’s perfect words which no righteous or unrighteous person can transgress, from all the evil that He has created, made and originated. (I take refuge) from the evil that descends from the sky and the evil that rises up to it. (I take refuge) from the evil that is spread on Earth and the evil that springs from her, and I take refuge from the evil of the tribulations of night and day, and the evil of one who visits at night except the one who brings good, O Merciful One.",
-        "count": 1
+        "count": 1,
+        "fa": "به کلمات کامل خداوند پناه می‌برم؛ کلماتی که هیچ نیکوکار و بدکاری از آن‌ها فراتر نمی‌رود. از شرّ هرچه آفریده و پدید آورده است، از شرّ آنچه از آسمان فرود می‌آید و آنچه به سوی آن بالا می‌رود، از شرّ آنچه در زمین آفریده و از آن بیرون می‌آید، از شرّ فتنه‌های شب و روز و از شرّ هر تازه‌واردی، مگر آن‌که با خیر و نیکی آمده باشد، به تو پناه می‌برم؛ ای خدای مهربان."
       }
     ],
     "arTitle": "ما يقول لرد كيد مردة الشياطين",
@@ -2491,17 +2513,20 @@
       {
         "ar": "قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: ((وَاللَّهِ إِنِّي لأَسْتَغفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةٍ)).",
         "en": "The Messenger of Allah said: ‘By Allah, I seek forgiveness and repent to Allah, more than seventy times a day.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «سوگند به خدا، من روزانه بیش از هفتاد بار از خداوند آمرزش می‌خواهم و به سوی او توبه می‌کنم.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ)).",
         "en": "He also said: ‘O People, Repent! Verily I repent to Allah, a hundred times a day.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «ای مردم، به سوی خدا توبه کنید؛ زیرا من روزانه صد بار به سوی او توبه می‌کنم.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((مَنْ قَالَ أَسْتَغْفِرُ اللَّهَ الْعَظيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ القَيّوُمُ وَأَتُوبُ إِلَيهِ، غَفَرَ اللَّهُ لَهُ وَإِنْ كَانَ فَرَّ مِنَ الزَّحْفِ)).",
         "en": "He also said: ‘Whoever says:(I seek Allah’s forgiveness, besides whom, none has the right to be worshipped except He, The Ever Living, The Self-Subsisting and Supporter of all, and I turn to Him in repentance.) Allah would forgive him even if he was one who fled during the advance of an army.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «هرکس بگوید: از خداوند بزرگ آمرزش می‌خواهم؛ معبودی جز او نیست، زنده و پاینده است، و به سوی او توبه می‌کنم، خداوند او را می‌آمرزد، حتی اگر از میدان نبرد گریخته باشد.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((أَقْرَبُ مَا يَكُونُ الرَّبُّ مِنَ الْعَبْدِ فِي جَوْفِ اللَّيْلِ الآخِرِ فَإِنِ اسْتَطَعْتَ أَنْ تَكُونَ مِمَّنْ يَذْكُرُ اللَّهَ فِي تِلْكَ السَّاعَةِ فَكُنْ)).",

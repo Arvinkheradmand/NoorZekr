@@ -172,7 +172,7 @@ class NawawiScreen extends StatelessWidget {
                     arabic: h['ar'] as String,
                     summary: language == 'en' ? (h['en'] as String? ?? '') : language == 'fa' ? (h['fa'] as String? ?? '') : '',
                     source: uiText(context, 'The Forty Hadith of an-Nawawi, hadith ${h['n']}', 'چهل حدیث امام نووی، حدیث ${h['n']}', 'الأربعون للنووي، الحديث ${h['n']}'),
-                    explain: language == 'en' ? (h['x'] as Map?)?.cast<String, dynamic>() : null,
+                    explain: localizedExplanation(context, h),
                     favKey: 'nawawi:${h['n']}',
                     number: (h['n'] as num).toInt(),
                   ),

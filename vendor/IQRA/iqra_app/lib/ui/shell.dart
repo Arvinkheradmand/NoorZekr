@@ -535,7 +535,7 @@ class _Sidebar extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Tooltip(
-                message: 'Search',
+                message: uiText(context, 'Search', 'جستجو', 'بحث'),
                 preferBelow: false,
                 child: IconButton(onPressed: () => onSelect(Section.search), icon: Icon(Icons.search_rounded, color: c.textSecondary)),
               ),

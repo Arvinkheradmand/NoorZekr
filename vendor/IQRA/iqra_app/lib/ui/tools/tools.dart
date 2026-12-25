@@ -36,7 +36,7 @@ class ToolsScreen extends StatelessWidget {
     final items = <(String, String, IconData, Widget Function())>[
       (_toolText(context, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة'), _toolText(context, 'Times and qibla for your city', 'اوقات نماز و قبله شهر شما', 'مواقيت الصلاة والقبلة لمدينتك'), Icons.access_time_filled_rounded, () => const PrayerScreen()),
       (_toolText(context, 'Qibla', 'قبله‌نما', 'القبلة'), _toolText(context, 'A live compass to the Ka‘bah', 'قطب‌نمای زنده به سوی کعبه', 'بوصلة مباشرة نحو الكعبة'), Icons.explore_rounded, () => const QiblaScreen()),
-      (_toolText(context, 'Tasbih', 'ذکرشمار', 'المسبحة'), _toolText(context, 'A counter with haptics', 'شمارش ذکر همراه با بازخورد لمسی', 'عداد للأذكار مع اهتزاز'), Icons.touch_app_rounded, () => const TasbihScreen()),
+      (_toolText(context, 'Tasbih', 'ذکرشمار', 'المسبحة'), _toolText(context, 'A counter with haptics', 'شمارش ذکر همراه با بازخورد لمسی', 'عداد للأذكار مع اهتزاز'), Icons.repeat_rounded, () => const TasbihScreen()),
       (_toolText(context, 'Hijri calendar', 'تقویم هجری', 'التقويم الهجري'), _toolText(context, 'Occasions and a date converter', 'مناسبت‌ها و تبدیل تاریخ', 'المناسبات وتحويل التاريخ'), Icons.calendar_month_rounded, () => const CalendarScreen()),
       (_toolText(context, 'Salah tracker', 'پیگیری نمازها', 'متابعة الصلاة'), _toolText(context, 'Mark your prayers, keep a streak', 'نمازها را ثبت و پیوستگی را دنبال کنید', 'سجّل صلواتك وتابع المواظبة'), Icons.check_circle_rounded, () => const SalahScreen()),
       (_toolText(context, 'Quiz', 'آزمون', 'اختبار'), _toolText(context, 'Names, surahs, stories and basics', 'نام‌ها، سوره‌ها، داستان‌ها و مبانی', 'الأسماء والسور والقصص والأساسيات'), Icons.quiz_rounded, () => const QuizScreen()),

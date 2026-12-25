@@ -346,10 +346,10 @@ class GuideScreen extends StatelessWidget {
     final c = context.c;
     final g = Content.I.guide(id)!;
     final steps = (g['steps'] as List).cast<Map<String, dynamic>>();
-    final notes = ((g['notes'] as List?) ?? const []).cast<String>();
+    final notes = localizedListField(context, g, 'notes');
     return LargePage(
-      title: g['title'] as String,
-      subtitle: g['blurb'] as String?,
+      title: localizedField(context, g, 'title'),
+      subtitle: localizedField(context, g, 'blurb'),
       maxWidth: 820,
       slivers: [
         SliverList.builder(
@@ -373,16 +373,16 @@ class GuideScreen extends StatelessWidget {
                         child: Text('${i + 1}', style: TextStyle(color: c.onAccent, fontWeight: FontWeight.w800)),
                       ),
                       const SizedBox(width: 12),
-                      Expanded(child: Text(s['h'] as String, style: const TextStyle(fontSize: 17.5, fontWeight: FontWeight.w800, height: 1.25))),
+                      Expanded(child: Text(localizedField(context, s, 'h'), style: const TextStyle(fontSize: 17.5, fontWeight: FontWeight.w800, height: 1.25))),
                     ]),
                     const SizedBox(height: 10),
-                    for (final p in (s['t'] as List)) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(p as String, style: const TextStyle(fontSize: 15.5, height: 1.55))),
+                    for (final p in localizedListField(context, s, 't')) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(p, style: const TextStyle(fontSize: 15.5, height: 1.55))),
                     if (s['ar'] != null) ...[
                       const SizedBox(height: 4),
                       Directionality(textDirection: TextDirection.rtl, child: Text(s['ar'] as String, style: TextStyle(fontFamily: kArabicFont, fontSize: 25, height: 1.9, color: c.text))),
                     ],
-                    if (s['tl'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(s['tl'] as String, style: TextStyle(color: c.accent, fontStyle: FontStyle.italic, height: 1.4))),
-                    if (s['en'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(s['en'] as String, style: TextStyle(color: c.textSecondary, height: 1.45))),
+                    if (context.watch<AppStore>().languageCode == 'en' && s['tl'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(s['tl'] as String, style: TextStyle(color: c.accent, fontStyle: FontStyle.italic, height: 1.4))),
+                    if (localizedField(context, s, 'en').isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(localizedField(context, s, 'en'), style: TextStyle(color: c.textSecondary, height: 1.45))),
                     if (v != null) ...[
                       const SizedBox(height: 8),
                       VerseBlock(s: v[0], a: v[1], b: v.length > 2 ? v[2] : null),
@@ -408,7 +408,7 @@ class GuideScreen extends StatelessWidget {
               ),
             ),
           ),
-        if (g['src'] != null) SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 16, 24, 0), child: Text(g['src'] as String, style: TextStyle(color: c.textSecondary, fontSize: 12.5)))),
+        if (localizedField(context, g, 'src').isNotEmpty) SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 16, 24, 0), child: Text(localizedField(context, g, 'src'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)))),
       ],
     );
   }

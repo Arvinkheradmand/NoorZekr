@@ -313,10 +313,10 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                   ])),
                   IconButton(tooltip: _t('Add custom dhikr', 'افزودن ذکر دلخواه', 'إضافة ذكر مخصص'), onPressed: () => _edit(store), icon: const Icon(Icons.add_circle_outline_rounded)),
                 ]),
-                const SizedBox(height: 4),
+                SizedBox(height: compact ? 2 : 4),
                 Align(alignment: AlignmentDirectional.centerStart, child: Text(_t('Dhikr library', 'کتابخانه اذکار', 'مكتبة الأذكار'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
                 SizedBox(
-                  height: 44,
+                  height: compact ? 36 : 44,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
                     physics: const BouncingScrollPhysics(),
@@ -333,7 +333,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                     ],
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: compact ? 3 : 6),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: compact ? 5 : 10),
                   decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(16)),

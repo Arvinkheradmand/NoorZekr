@@ -2296,7 +2296,12 @@
         "Pray two rak‘ahs of duha when you can.",
         "Pick up the small obstacles in people’s way: a thing on the path, a task, a problem."
       ]
-    }
+    },
+    "faTitle": "هر روز هر بند بدن صدقه‌ای می‌طلبد",
+    "arTitle": "على كل مفصل صدقة كل يوم",
+    "faEn": "هر روز که خورشید طلوع می‌کند، بر هر یک از بندهای بدن انسان صدقه‌ای واجب است: میان دو نفر به عدالت داوری کردن صدقه است؛ کمک به کسی برای سوار شدن بر مرکب یا قراردادن بارش بر آن صدقه است؛ سخن نیک صدقه است؛ هر گامی که برای رفتن به نماز برمی‌داری صدقه است؛ و برداشتن چیز آزاردهنده از راه نیز صدقه است.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "half-date",
@@ -2319,7 +2324,12 @@
         "If you have no money, a kind word is still a form of charity.",
         "Teach children to give from what they hold, even a half."
       ]
-    }
+    },
+    "faTitle": "حتی به اندازهٔ نیم خرما",
+    "arTitle": "ولو بنصف تمرة",
+    "faEn": "خود را از آتش حفظ کنید، حتی اگر با صدقه دادن نصف یک خرما باشد؛ و اگر آن را نیافتید، با سخنی نیکو.",
+    "faSrc": "صحیح بخاری، از عدی بن حاتم",
+    "arSrc": "صحيح البخاري، عن عدي بن حاتم"
   },
   {
     "id": "plant-tree",
@@ -2341,7 +2351,12 @@
         "Think of what you are growing for others: a business, a skill, a family.",
         "Do not wait to see the fruit."
       ]
-    }
+    },
+    "faTitle": "کاشت و زراعت صدقه است",
+    "arTitle": "الغرس صدقة",
+    "faEn": "هیچ مسلمانی درختی نمی‌کارد یا بذری نمی‌افشاند که پرنده یا انسان یا حیوانی از آن بخورد، مگر آنکه برای او صدقه به شمار می‌آید.",
+    "faSrc": "صحیح بخاری، از انس",
+    "arSrc": "صحيح البخاري، عن أنس"
   },
   {
     "id": "two-angels",
@@ -2363,7 +2378,12 @@
         "Spend on your family first, with a good heart: it counts as charity.",
         "Do not hold back what is due from your wealth."
       ]
-    }
+    },
+    "faTitle": "دو فرشته در هر صبح",
+    "arTitle": "ملكان كل صباح",
+    "faEn": "هر صبح دو فرشته فرود می‌آیند. یکی می‌گوید: «خدایا، به کسی که انفاق می‌کند، جایگزینی عطا کن.» و دیگری می‌گوید: «خدایا، دارایی کسی را که از بخشش خودداری می‌کند، تباه گردان.»",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "dearest-deeds",
@@ -2385,7 +2405,12 @@
         "Do not abandon what you began; if you miss it, make it up.",
         "Judge your worship by consistency, not by bursts."
       ]
-    }
+    },
+    "faTitle": "محبوب‌ترین عمل نزد خدا",
+    "arTitle": "أحب الأعمال إلى الله",
+    "faEn": "محبوب‌ترین عمل نزد خداوند، عملی است که پیوسته انجام شود، هرچند اندک باشد.",
+    "faSrc": "صحیح مسلم",
+    "arSrc": "صحيح مسلم"
   },
   {
     "id": "purity-half",
@@ -2407,7 +2432,12 @@
         "Let each of these be a goal this week: prayer on time, a hidden charity, patience in one difficulty, a page of Qur’an.",
         "Each morning, ask yourself: what am I selling myself for today?"
       ]
-    }
+    },
+    "faTitle": "پاکیزگی نیمی از ایمان است",
+    "arTitle": "الطهور شطر الإيمان",
+    "faEn": "پاکیزگی نیمی از ایمان است. گفتنِ «الحمدلله» ترازوی اعمال را پر می‌کند و گفتنِ «سبحان‌الله» و «الحمدلله» فضای میان آسمان و زمین را پر می‌کند. نماز نور است، صدقه دلیل، شکیبایی روشنایی و قرآن حجتی به سود یا زیان توست.",
+    "faSrc": "صحیح مسلم، از ابومالک اشعری",
+    "arSrc": "صحيح مسلم، عن أبي مالك الأشعري"
   },
   {
     "id": "feed-fasting",
@@ -2429,7 +2459,12 @@
         "Support a collective iftar in your mosque or community.",
         "Give a date and a drink to a person on the road."
       ]
-    }
+    },
+    "faTitle": "پاداش غذا دادن به روزه‌دار",
+    "arTitle": "ثواب تفطير الصائم",
+    "faEn": "هرکس به روزه‌داری افطار دهد، پاداشی مانند پاداش او خواهد داشت، بی‌آنکه چیزی از پاداش روزه‌دار کم شود.",
+    "faSrc": "سنن ترمذی، از زید بن خالد، حدیث حسن",
+    "arSrc": "سنن الترمذي، عن زيد بن خالد، حسن"
   },
   {
     "id": "five-prayers-river",
@@ -2451,7 +2486,12 @@
         "Do not skip a time, since each one is a wash.",
         "Keep wudu and the prayer clean so that you leave it refreshed."
       ]
-    }
+    },
+    "faTitle": "نمازهای پنج‌گانه مانند رودخانه‌اند",
+    "arTitle": "الصلوات الخمس كنهر جار",
+    "faEn": "اگر کنار در خانهٔ یکی از شما رودی باشد و هر روز پنج بار در آن شست‌وشو کند، آیا چرکی بر بدنش باقی می‌ماند؟ گفتند: نه. فرمود: نمازهای پنج‌گانه نیز چنین‌اند؛ خداوند به‌وسیلهٔ آن‌ها گناهان را پاک می‌کند.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "living-dead",
@@ -2473,7 +2513,12 @@
         "Fill your home with the remembrance of Allah: Qur’an, du‘a, prayer, good words.",
         "If your heart is dead and heavy, begin with a few words and persist."
       ]
-    }
+    },
+    "faTitle": "زنده و مرده",
+    "arTitle": "الحي والميت",
+    "faEn": "نمونهٔ کسی که پروردگارش را یاد می‌کند و کسی که او را یاد نمی‌کند، مانند زنده و مرده است.",
+    "faSrc": "صحیح بخاری، از ابوموسی",
+    "arSrc": "صحيح البخاري، عن أبي موسى"
   },
   {
     "id": "blessing-ten",
@@ -2495,7 +2540,12 @@
         "Make it a habit when you hear his name.",
         "Teach children how to say it, with love."
       ]
-    }
+    },
+    "faTitle": "یک درود، ده رحمت",
+    "arTitle": "صلاة واحدة بعشر",
+    "faEn": "هرکس یک بار بر من درود بفرستد، خداوند ده بار بر او رحمت می‌فرستد.",
+    "faSrc": "صحیح مسلم، از عبدالله بن عمرو",
+    "arSrc": "صحيح مسلم، عن عبد الله بن عمرو"
   },
   {
     "id": "dua-worry",
@@ -2518,7 +2568,12 @@
         "Name what is weighing on you, and bring it to Allah with these words.",
         "Take practical steps too: settle debts, take rest, seek advice."
       ]
-    }
+    },
+    "faTitle": "پناه از نگرانی و بدهی",
+    "arTitle": "الاستعاذة من الهم والدين",
+    "faEn": "خدایا، از نگرانی و اندوه، ناتوانی و تنبلی، بخل و ترس، سنگینی بدهی و چیره شدن دیگران بر من به تو پناه می‌برم.",
+    "faSrc": "صحیح بخاری، از انس",
+    "arSrc": "صحيح البخاري، عن أنس"
   },
   {
     "id": "refuge-words",
@@ -2540,7 +2595,12 @@
         "Say it in the evening with the other adhkar.",
         "Teach it to children before journeys."
       ]
-    }
+    },
+    "faTitle": "هنگام توقف در مکانی",
+    "arTitle": "إذا نزل أحدكم منزلاً",
+    "faEn": "هرکس در مکانی فرود آید و بگوید: «به کلمات کامل خداوند از شرّ آنچه آفریده است پناه می‌برم»، تا زمانی که آن مکان را ترک کند، چیزی به او زیان نمی‌رساند.",
+    "faSrc": "صحیح مسلم، از خوله بنت حکیم",
+    "arSrc": "صحيح مسلم، عن خولة بنت حكيم"
   },
   {
     "id": "help-dhikr",

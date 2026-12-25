@@ -356,7 +356,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                   IconButton(onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 34, color: Colors.white)),
                   Expanded(
                     child: Column(children: [
-                      Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle!.toUpperCase()}' : (audio.scope == PlayScope.range ? 'LOOPING ${audio.rangeFrom}–${audio.rangeTo}' : 'NOW PLAYING'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.6)),
+                      Text(audio.queueTitle != null ? '${uiText(context, 'PLAYLIST', 'فهرست پخش', 'قائمة التشغيل')} · ${audio.queueTitle!.toUpperCase()}' : (audio.scope == PlayScope.range ? '${uiText(context, 'LOOPING', 'تکرار', 'تكرار')} ${audio.rangeFrom}–${audio.rangeTo}' : uiText(context, 'NOW PLAYING', 'در حال پخش', 'قيد التشغيل')), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.6)),
                       Text(reciterName(store.reciter), style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
                     ]),
                   ),
@@ -415,7 +415,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                               child: Row(mainAxisSize: MainAxisSize.min, children: [
                                 Icon(Icons.ios_share_rounded, size: 20, color: _picked.isEmpty ? Colors.black38 : Colors.black87),
                                 const SizedBox(width: 10),
-                                Text(_picked.isEmpty ? 'Tap the verses to share' : 'Share ${_picked.length} verse${_picked.length == 1 ? '' : 's'}', style: TextStyle(color: _picked.isEmpty ? Colors.black45 : Colors.black87, fontWeight: FontWeight.w800, fontSize: 15)),
+                                Text(_picked.isEmpty ? uiText(context, 'Tap the verses to share', 'برای اشتراک‌گذاری، آیه‌ها را لمس کنید', 'اضغط على الآيات لمشاركتها') : uiText(context, 'Share ${_picked.length} verse${_picked.length == 1 ? '' : 's'}', 'اشتراک‌گذاری ${_picked.length} آیه', 'مشاركة ${_picked.length} آية'), style: TextStyle(color: _picked.isEmpty ? Colors.black45 : Colors.black87, fontWeight: FontWeight.w800, fontSize: 15)),
                               ]),
                             ),
                           ),

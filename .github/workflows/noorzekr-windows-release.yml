@@ -56,7 +56,7 @@ jobs:
           $assets = Join-Path $release 'data/flutter_assets/assets'
           if (Test-Path $assets) {
             $licensed = Get-ChildItem $assets -Recurse -File | Where-Object {
-              $_.FullName -match 'fonts\\mushaf\\.*\\.ttf$' -or $_.Name -eq 'qcf.json'
+              ($_.Extension -eq '.ttf' -and $_.FullName -like '*mushaf*') -or $_.Name -eq 'qcf.json'
             }
             if ($licensed) { throw "Licensed mushaf assets leaked into public build: $($licensed.Name -join ', ')" }
           }
@@ -74,8 +74,9 @@ jobs:
           New-Item -ItemType Directory -Force $dist | Out-Null
           $tag = $env:GITHUB_REF_NAME
           $version = $tag -replace '^v', ''
-          if ($version -notmatch '^\\d+\\.\\d+\\.\\d+') {
-            $version = (Select-String -Path 'vendor/IQRA/iqra_app/pubspec.yaml' -Pattern '^version:\\s*([0-9.]+)').Matches[0].Groups[1].Value
+          if (!$tag.StartsWith('v')) {
+            $versionLine = Get-Content 'vendor/IQRA/iqra_app/pubspec.yaml' | Where-Object { $_ -like 'version:*' } | Select-Object -First 1
+            $version = $versionLine.Substring(8).Split('+')[0].Trim()
           }
           $out = Join-Path $dist 'NoorZekr-Windows-Setup.exe'
           $nsis = Join-Path ${env:ProgramFiles(x86)} 'NSIS/makensis.exe'

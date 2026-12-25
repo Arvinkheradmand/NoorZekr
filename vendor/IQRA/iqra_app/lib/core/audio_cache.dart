@@ -67,6 +67,35 @@ class AudioCache {
     return n;
   }
 
+  /// Exact bytes already stored for the selected surah and reciter.
+  static Future<int> surahBytes(String reciter, int surah) async {
+    final r = await root();
+    final dir = Directory('${r.path}${Platform.pathSeparator}$reciter');
+    if (!await dir.exists()) return 0;
+    var total = 0;
+    for (var a = 1; a <= Quran.I.surah(surah).ayahs.length; a++) {
+      final f = File('${dir.path}${Platform.pathSeparator}${fileName(surah, a)}');
+      if (await f.exists()) total += await f.length();
+    }
+    return total;
+  }
+
+  /// Average size of cached verse files, useful only as a clearly labelled estimate.
+  static Future<int?> estimatedSurahBytes(String reciter, int surah) async {
+    final r = await root();
+    final dir = Directory('${r.path}${Platform.pathSeparator}$reciter');
+    if (!await dir.exists()) return null;
+    var bytes = 0, files = 0;
+    await for (final entity in dir.list(followLinks: false)) {
+      if (entity is File && entity.path.endsWith('.mp3')) {
+        final size = await entity.length();
+        if (size > 1024) { bytes += size; files++; }
+      }
+    }
+    if (files == 0) return null;
+    return (bytes / files * Quran.I.surah(surah).ayahs.length).round();
+  }
+
   static Future<int> totalBytes() async {
     final r = await root();
     var total = 0;

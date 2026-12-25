@@ -400,6 +400,17 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
 
 // ---------------------------------------------------------------- Calendar
 // ---------------------------------------------------------------- Calendar
+
+const _monthsFa = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];
+const _monthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const _dowFa = ['د', 'س', 'چ', 'پ', 'ج', 'ش', 'ی'];
+const _dowAr = ['اث', 'ث', 'أر', 'خ', 'ج', 'س', 'ح'];
+const _hijriFa = ['محرم', 'صفر', 'ربیع‌الاول', 'ربیع‌الثانی', 'جمادی‌الاول', 'جمادی‌الثانی', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذی‌القعده', 'ذی‌الحجه'];
+const _hijriAr = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+String _monthName(int month, String language) => (language == 'fa' ? _monthsFa : language == 'ar' ? _monthsAr : _CalendarScreenState._months)[month - 1];
+String _hijriMonthName(int month, String language) => (language == 'fa' ? _hijriFa : language == 'ar' ? _hijriAr : _CalendarScreenState._hijriShort)[month - 1];
+List<String> _weekDayNames(String language) => language == 'fa' ? _dowFa : language == 'ar' ? _dowAr : _CalendarScreenState._dow;
+
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
 
@@ -420,6 +431,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    final language = context.watch<AppStore>().languageCode;
     HijriCalendar.setLocal('en');
     final first = DateTime(_month.year, _month.month);
     final days = DateUtils.getDaysInMonth(_month.year, _month.month);
@@ -429,13 +441,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
     String? occ(DateTime d) {
       final h = _h(d);
       for (final o in occasions) {
-        if (o['m'] == h.hMonth && o['d'] == h.hDay) return o['name'] as String;
+        if (o['m'] == h.hMonth && o['d'] == h.hDay) return localizedField(context, o, 'name');
       }
       return null;
     }
 
     final hStart = _h(first), hEnd = _h(DateTime(_month.year, _month.month, days));
-    final hjr = hStart.hMonth == hEnd.hMonth ? '${hStart.longMonthName} ${hStart.hYear}' : '${hStart.longMonthName} – ${hEnd.longMonthName} ${hEnd.hYear}';
+    final hStartName = _hijriMonthName(hStart.hMonth, language), hEndName = _hijriMonthName(hEnd.hMonth, language);
+    final hjr = hStart.hMonth == hEnd.hMonth ? '$hStartName ${hStart.hYear}' : '$hStartName – $hEndName ${hEnd.hYear}';
     final conv = _h(_convert);
 
     return LargePage(
@@ -452,10 +465,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
               child: Column(children: [
                 Row(children: [
                   IconButton(onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1)), icon: const Icon(Icons.chevron_left_rounded)),
-                  Expanded(child: Text('${_months[_month.month - 1]} ${_month.year}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
+                  Expanded(child: Text('${_monthName(_month.month, language)} ${_month.year}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
                   IconButton(onPressed: () => setState(() => _month = DateTime(_month.year, _month.month + 1)), icon: const Icon(Icons.chevron_right_rounded)),
                 ]),
-                Row(children: [for (final d in _dow) Expanded(child: Center(child: Text(d, style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700))))]),
+                Row(children: [for (final d in _weekDayNames(language)) Expanded(child: Center(child: Text(d, style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700))))]),
                 const SizedBox(height: 6),
                 GridView.count(
                   crossAxisCount: 7,
@@ -496,8 +509,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(_toolText(context, 'Date converter', 'تبدیل تاریخ', 'تحويل التاريخ'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                     const SizedBox(height: 6),
-                    Text('${_convert.day} ${_months[_convert.month - 1]} ${_convert.year}', style: TextStyle(color: c.textSecondary)),
-                    Text(uiText(context, '${conv.hDay} ${conv.longMonthName} ${conv.hYear} AH', '${conv.hDay} ${conv.longMonthName} ${conv.hYear} هجری قمری', '${conv.hDay} ${conv.longMonthName} ${conv.hYear} هـ'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 18)),
+                    Text('${_convert.day} ${_monthName(_convert.month, language)} ${_convert.year}', style: TextStyle(color: c.textSecondary)),
+                    Text(uiText(context, '${conv.hDay} ${_hijriMonthName(conv.hMonth, language)} ${conv.hYear} AH', '${conv.hDay} ${_hijriMonthName(conv.hMonth, language)} ${conv.hYear} هجری قمری', '${conv.hDay} ${_hijriMonthName(conv.hMonth, language)} ${conv.hYear} هـ'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 18)),
                   ]),
                 ),
                 FilledButton.tonal(
@@ -606,7 +619,7 @@ class SalahScreen extends StatelessWidget {
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     for (final day in week)
                       Column(children: [
-                        Text(['M', 'T', 'W', 'T', 'F', 'S', 'S'][day.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
+                        Text(_weekDayNames(store.languageCode)[day.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 8),
                         for (var k = 0; k < 5; k++)
                           Container(

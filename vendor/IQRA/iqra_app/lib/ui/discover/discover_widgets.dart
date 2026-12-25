@@ -130,38 +130,46 @@ class HadithCard extends StatelessWidget {
     final c = context.c;
     final store = context.watch<AppStore>();
     final key = 'hadith:${h['id']}';
-    final text = '${h['ar']}\n\n${h['en']}\n\n— ${h['src']}';
+    final language = store.languageCode;
+    final title = localizedField(context, h, 'title');
+    final summary = localizedField(context, h, 'en');
+    final source = localizedField(context, h, 'src');
+    final text = [h['ar'], if (summary.isNotEmpty) summary, if (source.isNotEmpty) '— $source'].join('\n\n');
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(h['title'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+        Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
         const SizedBox(height: 12),
         Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, style: TextStyle(fontFamily: kArabicFont, fontSize: 26, height: 1.9, color: c.text))),
-        const SizedBox(height: 10),
-        Text('TRANSLATION', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
-        const SizedBox(height: 4),
-        Text(h['en'] as String, style: TextStyle(fontSize: 15.5, height: 1.5, color: c.text)),
-        const SizedBox(height: 8),
-        Text(h['src'] as String, style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+        if (summary.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(uiText(context, 'TRANSLATION', 'ترجمه', 'الترجمة'), style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
+          const SizedBox(height: 4),
+          Text(summary, style: TextStyle(fontSize: 15.5, height: 1.5, color: c.text)),
+        ],
+        if (source.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(source, style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+        ],
         const SizedBox(height: 6),
-        if (h['x'] != null)
+        if (h['x'] != null && language == 'en')
           Padding(
             padding: const EdgeInsets.only(top: 10, bottom: 4),
             child: FilledButton.tonalIcon(
               onPressed: () => openHadith(context, h),
               icon: const Icon(Icons.auto_stories_rounded, size: 18),
-              label: const Text('Read the explanation'),
+              label: Text(uiText(context, 'Read the explanation', 'خواندن شرح', 'قراءة الشرح')),
             ),
           ),
         Wrap(children: [
-          _ActBtn(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? 'Saved' : 'Save', () => store.toggleFav(key), on: store.isFav(key)),
-          _ActBtn(Icons.copy_rounded, 'Copy', () {
+          _ActBtn(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? uiText(context, 'Saved', 'ذخیره‌شده', 'محفوظ') : uiText(context, 'Save', 'ذخیره', 'حفظ'), () => store.toggleFav(key), on: store.isFav(key)),
+          _ActBtn(Icons.copy_rounded, uiText(context, 'Copy', 'کپی', 'نسخ'), () {
             Clipboard.setData(ClipboardData(text: text));
-            showToast(context, 'Copied');
+            showToast(context, uiText(context, 'Copied', 'کپی شد', 'تم النسخ'));
           }),
-          _ActBtn(Icons.image_rounded, 'Image', () => showShareCard(context, arabic: h['ar'] as String, translation: h['en'] as String, reference: h['src'] as String)),
-          _ActBtn(Icons.ios_share_rounded, 'Share', () => SharePlus.instance.share(ShareParams(text: text))),
+          _ActBtn(Icons.image_rounded, uiText(context, 'Image', 'تصویر', 'صورة'), () => showShareCard(context, arabic: h['ar'] as String, translation: summary, reference: source)),
+          _ActBtn(Icons.ios_share_rounded, uiText(context, 'Share', 'اشتراک‌گذاری', 'مشاركة'), () => SharePlus.instance.share(ShareParams(text: text))),
         ]),
       ]),
     );
@@ -230,9 +238,9 @@ class VerseBlock extends StatelessWidget {
 
 /// A dua or dhikr with an optional repeat counter.
 class DuaBlock extends StatefulWidget {
-  const DuaBlock({super.key, required this.ar, this.en, this.tl, this.count = 1, this.note, this.source, this.favKey});
+  const DuaBlock({super.key, required this.ar, this.en, this.fa, this.arTranslation, this.tl, this.count = 1, this.note, this.faNote, this.arNote, this.source, this.faSource, this.arSource, this.favKey});
   final String ar;
-  final String? en, tl, note, source, favKey;
+  final String? en, fa, arTranslation, tl, note, faNote, arNote, source, faSource, arSource, favKey;
   final int count;
 
   @override
@@ -284,17 +292,18 @@ class _DuaBlockState extends State<DuaBlock> {
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(color: fin ? c.accent : c.bg, borderRadius: BorderRadius.circular(100), border: Border.all(color: c.accent)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(fin ? Icons.check_rounded : Icons.touch_app_rounded, size: 18, color: fin ? c.onAccent : c.accent),
+                  Icon(fin ? Icons.check_rounded : Icons.repeat_rounded, size: 18, color: fin ? c.onAccent : c.accent),
                   const SizedBox(width: 8),
-                  Text(fin ? 'Done · tap to reset' : '$_done / ${widget.count}', style: TextStyle(fontWeight: FontWeight.w700, color: fin ? c.onAccent : c.accent)),
+                  Text(fin ? uiText(context, 'Done · tap to reset', 'انجام شد · برای شروع دوباره بزن', 'تم · اضغط لإعادة الضبط') : '$_done / ${widget.count}', style: TextStyle(fontWeight: FontWeight.w700, color: fin ? c.onAccent : c.accent)),
                 ]),
               ),
             ),
           const Spacer(),
           if (widget.favKey != null) _ActBtn(store.isFav(widget.favKey!) ? Icons.favorite_rounded : Icons.favorite_border_rounded, '', () => store.toggleFav(widget.favKey!), on: store.isFav(widget.favKey!)),
           _ActBtn(Icons.copy_rounded, '', () {
-            Clipboard.setData(ClipboardData(text: '${widget.ar}\n\n${widget.en ?? ''}'));
-            showToast(context, 'Copied');
+            final translation = store.languageCode == 'en' ? widget.en : store.languageCode == 'fa' ? widget.fa : widget.arTranslation;
+            Clipboard.setData(ClipboardData(text: '${widget.ar}\n\n${translation ?? ''}'));
+            showToast(context, uiText(context, 'Copied', 'کپی شد', 'تم النسخ'));
           }),
         ]),
       ]),
@@ -306,11 +315,11 @@ class _DuaBlockState extends State<DuaBlock> {
 void openHadith(BuildContext context, Map<String, dynamic> h) {
   Navigator.of(context).push(MaterialPageRoute(
     builder: (_) => HadithDetailScreen(
-      title: h['title'] as String,
+      title: localizedField(context, h, 'title'),
       arabic: h['ar'] as String,
-      summary: h['en'] as String,
-      source: h['src'] as String?,
-      explain: (h['x'] as Map?)?.cast<String, dynamic>(),
+      summary: localizedField(context, h, 'en'),
+      source: localizedField(context, h, 'src'),
+      explain: context.read<AppStore>().languageCode == 'en' ? (h['x'] as Map?)?.cast<String, dynamic>() : null,
       favKey: 'hadith:${h['id']}',
     ),
   ));

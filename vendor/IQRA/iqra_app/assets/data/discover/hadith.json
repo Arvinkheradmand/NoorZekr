@@ -2948,7 +2948,12 @@
         "Show mercy in the one part you have: your home, your work, your speech.",
         "Never say that Allah will not forgive."
       ]
-    }
+    },
+    "faTitle": "رحمت من بر خشمم پیشی گرفته است",
+    "arTitle": "سبقت رحمتي غضبي",
+    "faEn": "خداوند متعال می‌فرماید: رحمت من بر خشمم پیشی گرفته است.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره، حدیث قدسی",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة، حديث قدسي"
   },
   {
     "id": "daughters-shield",
@@ -2970,7 +2975,12 @@
         "Do not treat the birth of a girl as less. It is a gift.",
         "Support a girl in need of a guardian or schooling."
       ]
-    }
+    },
+    "faTitle": "مهربانی با دختران سپری در برابر آتش است",
+    "arTitle": "الإحسان إلى البنات وقاية من النار",
+    "faEn": "هرکس با داشتن دخترانی آزموده شود و با آنان مهربانی کند، آن دختران برای او سپری در برابر آتش خواهند بود.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از عایشه",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن عائشة"
   },
   {
     "id": "parent-door",
@@ -2992,7 +3002,12 @@
         "In family tensions, seek wisdom and mediation, and avoid hasty decisions.",
         "If they are no longer with you, keep the door open through du‘a and charity."
       ]
-    }
+    },
+    "faTitle": "پدر و مادر، درِ میانی بهشت‌اند",
+    "arTitle": "الوالد باب من أبواب الجنة",
+    "faEn": "پدر و مادر، درِ میانی بهشت‌اند؛ پس اگر بخواهی، می‌توانی این در را حفظ کنی یا از دست بدهی.",
+    "faSrc": "سنن ترمذی و ابن‌ماجه، از ابودرداء",
+    "arSrc": "سنن الترمذي وابن ماجه، عن أبي الدرداء"
   },
   {
     "id": "pray-as-i-pray",
@@ -3014,7 +3029,12 @@
         "Teach your family the prayer, and lead them in it.",
         "Check how you pray: is it as he prayed, with calm and presence?"
       ]
-    }
+    },
+    "faTitle": "همان‌گونه نماز بخوانید که از من دیده‌اید",
+    "arTitle": "صلوا كما رأيتموني أصلي",
+    "faEn": "نماز را همان‌گونه بخوانید که دیده‌اید من نماز می‌خوانم.",
+    "faSrc": "صحیح بخاری، از مالک بن حویرث",
+    "arSrc": "صحيح البخاري، عن مالك بن الحويرث"
   },
   {
     "id": "mosque-builder",
@@ -3036,7 +3056,12 @@
         "Keep your local mosque clean and welcoming, and participate in its life.",
         "Intend that your gift be for Allah alone."
       ]
-    }
+    },
+    "faTitle": "خانه‌ای در بهشت",
+    "arTitle": "بيت في الجنة",
+    "faEn": "هرکس برای خدا مسجدی بنا کند، خداوند خانه‌ای مانند آن در بهشت برای او می‌سازد.",
+    "faSrc": "سنن ترمذی، از عثمان بن عفان، حسن صحیح؛ با همین معنا در بخاری و مسلم",
+    "arSrc": "سنن الترمذي، عن عثمان بن عفان، حسن صحيح؛ والمعنى في الصحيحين"
   },
   {
     "id": "siwak",
@@ -3058,7 +3083,12 @@
         "Care for your cleanliness as a courtesy to those you meet and to Allah.",
         "Value the small acts of the Sunnah: they have large rewards."
       ]
-    }
+    },
+    "faTitle": "پاکیزگی دهان",
+    "arTitle": "نظافة الفم",
+    "faEn": "اگر نمی‌ترسیدم که بر امتم سختی وارد شود، به آنان فرمان می‌دادم که پیش از هر نماز از مسواک استفاده کنند.",
+    "faSrc": "سنن ترمذی، از ابوهریره؛ با همین الفاظ در بخاری و مسلم",
+    "arSrc": "سنن الترمذي، عن أبي هريرة؛ واللفظ في الصحيحين"
   },
   {
     "id": "fitrah",

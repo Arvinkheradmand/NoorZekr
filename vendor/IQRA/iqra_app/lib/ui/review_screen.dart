@@ -49,7 +49,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     if (_queue.isEmpty) {
       final all = context.read<AppStore>().memorised.toList();
       body = Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Empty(Icons.verified_rounded, 'Nothing due', 'Everything you have memorised is up to date. Verses come back here for review after a day, then a few days, then weeks.'),
+        Empty(Icons.verified_rounded, uiText(context, 'Nothing due', 'هنوز موردی برای مرور نیست', 'لا توجد عناصر مستحقة للمراجعة'), uiText(context, 'Everything you have memorised is up to date. Verses come back here for review after a day, then a few days, then weeks.', 'همه مواردی که حفظ کرده‌اید به‌روز هستند. آیه‌ها پس از یک روز، چند روز و سپس چند هفته دوباره برای مرور نمایش داده می‌شوند.', 'كل ما حفظته محدّث. ستعود الآيات للمراجعة بعد يوم، ثم بضعة أيام، ثم أسابيع.')),
         if (all.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 30),

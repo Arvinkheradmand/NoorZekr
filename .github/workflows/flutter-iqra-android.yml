@@ -80,6 +80,9 @@ jobs:
         working-directory: vendor/IQRA/iqra_app
         run: flutter analyze --no-pub --no-fatal-infos
 
+      - name: Report localization coverage
+        run: python "$GITHUB_WORKSPACE/scripts/audit_localization.py"
+
       - name: Run Flutter tests
         working-directory: vendor/IQRA/iqra_app
         run: flutter test --no-pub

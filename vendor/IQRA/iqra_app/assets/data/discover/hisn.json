@@ -2531,17 +2531,20 @@
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((أَقْرَبُ مَا يَكُونُ الرَّبُّ مِنَ الْعَبْدِ فِي جَوْفِ اللَّيْلِ الآخِرِ فَإِنِ اسْتَطَعْتَ أَنْ تَكُونَ مِمَّنْ يَذْكُرُ اللَّهَ فِي تِلْكَ السَّاعَةِ فَكُنْ)).",
         "en": "He said: ‘The nearest the Lord comes to His servant is in the middle of the night, so if you are able to be of those who remember Allah at that time, then be so.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «نزدیک‌ترین زمان به پروردگار برای بنده، بخش پایانی شب است؛ پس اگر می‌توانی در آن ساعت از یادکنندگان خدا باشی، چنین کن.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكثِرُوا الدُّعَاءَ)).",
         "en": "He also said: ‘The nearest a servant is to his Lord is when he is prostrating, so supplicate much therein.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «نزدیک‌ترین حالت بنده به پروردگارش هنگامی است که در سجده است؛ پس در سجده بسیار دعا کنید.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((إِنَّهُ لَيُغَانُ عَلَى قَلْبِي وَإِنِّي لأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ)).",
         "en": "He also said: ‘verily my heart becomes preoccupied, and verily I seek Allah’s forgiveness a hundred times a day.)(preoccupied: i.e. in a state of ‘forgetfulness’. The Prophet always used to increase in his remembrance of his Lord, in attaining a nearness to Allah and having consciousness of Allah to the extent that if this intensity lessened in anyway, he would regard it as a sin and would then race to seek forgiveness from Allah.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «گاهی قلبم دچار غفلت می‌شود و من روزانه صد بار از خداوند آمرزش می‌خواهم.» مقصود این است که پیامبر ﷺ پیوسته در حال یاد خدا و توجه به او بود و هرگاه احساس می‌کرد این توجه کاهش یافته، به استغفار روی می‌آورد."
       }
     ],
     "arTitle": "الاستغفار و التوبة",
@@ -2554,62 +2557,74 @@
       {
         "ar": "قَالَ صلى الله عليه وسلم مَنْ قَالَ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ وَلَوْ كَانَتْ مِثْلَ زَبَدِ الْبَحْر)).",
         "en": "Whoever says:(How perfect Allah is and I praise Him.) a hundred times during the day, his sins are wiped away, even if they are like the foam of the sea.",
-        "count": 100
+        "count": 100,
+        "fa": "پیامبر ﷺ فرمود: «هرکس در یک روز صد بار بگوید: سبحان‌الله و بحمده، گناهانش پاک می‌شود، هرچند به اندازهٔ کف دریا باشد.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((مَنْ قَالَ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ عَشْرَ مِرَارٍ، كَانَ كَمَنْ أَعْتَقَ أَرْبَعَةَ أَنْفُسٍ مِنْ وَلَدِ إِسْمَاعِيلَ)).",
         "en": "Abu Hurayrah reported that the Messenger of Allah said: ‘Whoever says: (None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise and He is over all things omnipotent.) a hundred times during the day, has the reward of freeing ten slaves, a hundred good deeds are recorded for him and a hundred bad deeds are wiped away and he has gained refuge from the devil that day until evening and none shall come with anything better except someone who has done more.",
-        "count": 10
+        "count": 10,
+        "fa": "پیامبر ﷺ فرمود: «هرکس صد بار بگوید: معبودی جز خداوند یگانه نیست و شریکی ندارد؛ فرمانروایی و ستایش از آنِ اوست و او بر هر چیزی تواناست، پاداش آزاد کردن ده برده برایش نوشته می‌شود، صد نیکی برایش ثبت و صد بدی از او پاک می‌شود و تا شام از شیطان در امان خواهد بود؛ و کسی بهتر از او عمل نکرده، مگر آنکه بیش از او این ذکر را گفته باشد.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحانَ اللَّهِ الْعَظِيمِ)).",
         "en": "Aboo Hurayrah reported that the Messenger of Allah said:’(There are) Two words, (which are ) light on the tongue, heavy on the Scale and beloved to The Most Gracious: (How perfect Allah is and I praise Him. How perfect Allah is, The Supreme.)",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «دو جمله بر زبان سبک، در ترازوی اعمال سنگین و نزد خداوند رحمان محبوب‌اند: سبحان‌الله و بحمده، سبحان‌الله العظیم.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((لَأَنْ أَقُولَ سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، أَحَبُّ إِلَيَّ مِمَّا طَلَعَتْ عَلَيْهِ الشَّمسُ)).",
         "en": "Aboo Hurayrah reported that the Messenger of Allah said: ‘Saying: (How perfect Allah is, and all praise is for Allah. None has the right to be worshipped except Allah, and Allah is the greatest.) is more beloved to me than everything the sun has risen over.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «گفتنِ سبحان‌الله، الحمدلله، لا إله إلا الله و الله اکبر، نزد من از هر چیزی که خورشید بر آن طلوع می‌کند محبوب‌تر است.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((أَيَعْجِزُ أَحَدُكُم أَنْ يَكْسِبَ كُلَّ يَوْمٍ أَلْفَ حَسَنَةٍ)) فَسَأَلَهُ سَائِلٌ مِنْ جُلَسَائِهِ كَيْفَ يَكْسِبُ أَحَدُنَا أَلْفَ حَسَنَةٍ؟ قَالَ: ((يُسَبِّحُ مِائَةَ تَسْبِيحَةٍ، فَيُكتَبُ لَهُ أَلْفُ حَسَنَةٍ أَوْ يُحَطُّ عَنْهُ أَلْفُ خَطِيئَةٍ)).",
         "en": "Sa’d said: ‘We were sitting with the Messenger of Allah , and he said: ‘Are any of you unable to gain a thousand good deeds each day?’ Somebody then asked him : How does one achieve a thousand good deeds? He replied: ‘He should say: (How perfect Allah is.) one hundred times, for a thousand good deeds are recorded for him or a thousand bad deeds are wiped away.",
-        "count": 100
+        "count": 100,
+        "fa": "سعد رضی‌الله‌عنه گفت: نزد پیامبر ﷺ نشسته بودیم که فرمود: «آیا هیچ‌یک از شما نمی‌تواند هر روز هزار نیکی به دست آورد؟» یکی از حاضران پرسید: «چگونه هزار نیکی به دست می‌آوریم؟» فرمود: «صد بار سبحان‌الله بگوید؛ هزار نیکی برایش نوشته می‌شود یا هزار گناه از او پاک می‌گردد.»"
       },
       {
         "ar": "مَنْ قَالَ: سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ غُرِسَتْ لَهُ نَخْلَةٌ فِي الْجَنَّةِ",
         "en": "Jabbir related that the Prophet said: ‘Whoever says: (How perfect Allah is . The Supreme, and I praise Him.) a palm tree is planted for him in paradise.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «هرکس بگوید: سبحان‌الله العظیم و بحمده، درخت خرمایی در بهشت برای او کاشته می‌شود.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((يَا عَبْدَ اللَّهِ بْنَ قَيْسٍ أَلاَ أَدُلُّكَ عَلَى كَنْزٍ مِنْ كُنُوزِ الْجَنَّةِ))؟ فَقُلْتُ: بَلَى يَا رَسُولَ اللَّهِ، قَالَ: ((قُلْ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ)).",
         "en": "AAabdullah Ibn Qays related that the Prophet said to him: ‘ O ‘AAabdullah Ibn Qays, shall I not inform you of a treasure from the treasures of paradise?’ He then said: ‘Say: (There is no might nor power except with Allah.)",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ به عبدالله بن قیس فرمود: «آیا تو را به گنجی از گنج‌های بهشت راهنمایی نکنم؟» گفت: «چرا، ای رسول خدا.» فرمود: «بگو: لا حول ولا قوة إلا بالله؛ هیچ نیرو و توانی جز به یاری خداوند نیست.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((أَحَبُّ الْكَلاَمِ إِلَى اللَّهِ أَرْبَعٌ: سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، لاَ يَضُرُّكَ بِأَيِّهِنَّ بَدَأتَ)).",
         "en": "the most beloved words to Allah are four: (How perfect Allah is, all praise is for Allah. None has the right to be worshipped except Allah and Allah is the greatest.))(it does not matter which of them you start with.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «محبوب‌ترین سخنان نزد خداوند چهار عبارت‌اند: سبحان‌الله، الحمدلله، لا إله إلا الله و الله اکبر. با هرکدام از آن‌ها آغاز کنی، تفاوتی ندارد.»"
       },
       {
         "ar": "جَاءَ أَعْرَابِيٌّ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَقَالَ: عَلِّمْنِي كَلاماً أَقُولُهُ: قَالَ: ((قُلْ: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، اللَّهُ أَكْبَرُ كَبِيراً، وَالْحَمْدُ لِلَّهِ كَثِيراً، سُبْحَانَ اللَّهِ رَبِّ العَالَمِينَ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَزِيزِ الْحَكِيمِ)) قَالَ: فَهَؤُلاَءِ لِرَبِّي، فَمَا لِي؟ قَالَ: ((قُلْ: اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَارْزُقْنِي)).",
         "en": "SaAAd Ibn Abee Waqqas narrated that a man came to the Messenger of Allah and said to him: ‘Teach me something which I should say?’ He said: ‘Say: (None has the right to be worshipped except Allah, alone without partener. Allah is most great and much praise is for Allah. How perfect Allah is, Lord of the worlds. There is no might nor power except with Allah, The Exalted in might, The Wise.) the man then said: ‘These are for my Lord, and what is for me?’ He replied: ‘Say:(O Allah, forgive me, have mercy upon me, guide me and grant me sustenance.)",
-        "count": 1
+        "count": 1,
+        "fa": "مردی بادیه‌نشین نزد پیامبر ﷺ آمد و گفت: «سخنانی به من بیاموز که بگویم.» فرمود: «بگو: معبودی جز خداوند یگانه نیست و شریکی ندارد؛ خداوند بسیار بزرگ است؛ ستایش فراوان از آنِ خداست؛ خداوند، پروردگار جهانیان، پاک و منزه است؛ و هیچ نیرو و توانی جز به یاری خداوند شکست‌ناپذیر و حکیم نیست.» مرد گفت: «این‌ها برای پروردگار من است؛ برای خودم چه بگویم؟» پیامبر فرمود: «بگو: خدایا، مرا بیامرز، بر من رحم کن، هدایتم کن و روزی‌ام عطا فرما.»"
       },
       {
         "ar": "كَانَ الرَّجُلُ إِذَا أَسْلَمَ عَلَّمَهُ النَّبيُّ صلى الله عليه وسلم الصَّلاَةَ ثُمَّ أَمَرَهُ أَنْ يَدْعُوَ بِهَؤُلاَءِ الْكَلِمَاتِ: ((اللَّهُمَّ اغْفِرِ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي)).",
         "en": "Tariq Al-AshjaAAee said: ‘When someone would embrace Islam, the Prophet would teach him how to perform prayer and then order him to supplicate with the following words: (O Allah, forgive me, have mercy upon me, guide me, give me health and grant me sustenance.)",
-        "count": 1
+        "count": 1,
+        "fa": "طارق اشجعی روایت می‌کند که هرگاه کسی اسلام می‌آورد، پیامبر ﷺ نماز را به او می‌آموخت و سپس سفارش می‌کرد این دعا را بخواند: «خدایا، مرا بیامرز، بر من رحم کن، هدایتم کن، به من عافیت بده و روزی‌ام عطا فرما.»"
       },
       {
         "ar": "إِنَّ أَفْضَلَ الدُّعَاءِ الْحَمْدُ لِلَّهِ، وَأَفْضَلَ الذِّكْرِ لاَ إِلَهَ إِلاَّ اللَّهُ",
         "en": "Jabir Ibn ‘AAabdullah related that the Messenger of Allah said: ‘Verily, the best supplication is: (All praise is for Allah.) and indeed, the best form of remembrance is: (None has the right to be worshipped except Allah.)",
-        "count": 1
+        "count": 1,
+        "fa": "جابر بن عبدالله رضی‌الله‌عنهما روایت می‌کند که پیامبر ﷺ فرمود: «بهترین دعا، الحمدلله است و بهترین ذکر، لا إله إلا الله.»"
       },
       {
         "ar": "الباقيات الصالحات : سبحان الله والحمد لله ، ولا إله إلا الله ،والله أكبر ،و لا حول ولا قوة إلا بالله",
         "en": "The good deeds which endure are 'Glorified is Allah', and 'The praise is for Allah', and 'but There is none worthy of worship Allah', and 'Allah is the Most Great', and 'There is no power and no might except by Allah'",
-        "count": 1
+        "count": 1,
+        "fa": "ذکرهای نیک و ماندگار عبارت‌اند از: سبحان‌الله، الحمدلله، لا إله إلا الله، الله اکبر و لا حول ولا قوة إلا بالله."
       }
     ],
     "arTitle": "فضل التسبيح و التحميد، و التهليل، و التكبير",
@@ -2622,7 +2637,8 @@
       {
         "ar": "عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو رضي الله عنه قَالَ: ((رَأَيْتُ النَّبيَّ صلى الله عليه وسلم يَعْقِدُ التَّسْبِيحَ)) وفي زيادةٍ: ((بِيَمِينِهِ)).",
         "en": "Tasbeeh, it means here, to say: (Subhanal-lah, alhamdu lillah, Allahu akbar.)) (AAabdullah Ibn AAamr said: ’I saw the prophet make tasbeeh with his right hand.",
-        "count": 1
+        "count": 1,
+        "fa": "تسبیح یعنی گفتنِ سبحان‌الله، الحمدلله و الله اکبر. عبدالله بن عمرو رضی‌الله‌عنهما گفت: پیامبر ﷺ را دیدم که ذکرها را با دست راست خود می‌شمرد."
       }
     ],
     "arTitle": "كيف كان النبي يسبح؟",
@@ -2635,7 +2651,8 @@
       {
         "ar": "قَالَ النَّبِيُّ صلى الله عليه وسلم ((إِذَا كَانَ جُنْحُ اللَّيْلِ – أَوْ أَمْسَيْتُم – فَـكُفُّوا صِبْيانَـكُم، فَإِنَّ الشَّيَاطِينَ تَنْتَشِرُ حِينَئِذٍ، فَإِذَا ذَهَبَ سَاعَةٌ مِنَ اللَّيلِ فَخَلُّوهُمْ، وَأَغْلِقُوا الأَبْوَابَ وَاذْكُرُوا اسْمَ اللَّهِ؛ فَإِنَّ الشَّيطَانَ لاَ يَفْتَحُ بَاباً مُغلَقاً، وَأَوْكُوا قِرَبَكُمْ، وَاذْكُرُوا اسْمَ اللَّهِ، وَخَمِّرُوا آنِيَتَكُم، وَاذْكُرُوا اسْمَ اللَّهِ، وَلَوْ أَنْ تَعْرُضُوا عَلَيْهَا شَيْئاً، وَأَطْفِئُوا مَصَابِيحَكُمْ)).",
         "en": "When evening descends, bring your children indoors for the devils scatter out at this hour. Then after the passing of an hour (i.e. the first hour) of the night, (you may) let them (the children) go. Close your doors while mentioning the Name of Allah, for the devil may not open a closed door. Fasten your waterskins mentioning the Name of Allah. Cover your eating vessels mentioning the Name of Allah even if you just put something over it, and extinguish your lamps. Peace and blessing be upon our Prophet, Muhammad, and upon his family and his Companions, all of them.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «هنگامی که شب فرا می‌رسد، کودکان را در خانه نگه دارید؛ زیرا در آن هنگام شیاطین پراکنده می‌شوند. پس از گذشت بخشی از شب، می‌توانید آنان را آزاد بگذارید. درها را هنگام یاد کردن نام خدا ببندید، زیرا شیطان درِ بسته را نمی‌گشاید. ظرف‌های آب را با نام خدا بپوشانید و ظرف‌های غذا را نیز با نام خدا بپوشانید، حتی اگر چیزی روی آن قرار دهید؛ و چراغ‌ها را خاموش کنید.»"
       }
     ],
     "arTitle": "من أنواع الخير والآداب الجامعة",

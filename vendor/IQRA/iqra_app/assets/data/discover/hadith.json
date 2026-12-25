@@ -3110,7 +3110,12 @@
         "Do not neglect the details: they are part of the faith.",
         "Teach children these habits with kindness as they grow."
       ]
-    }
+    },
+    "faTitle": "پنج ویژگی فطرت",
+    "arTitle": "خمس من الفطرة",
+    "faEn": "پنج کار از ویژگی‌های فطرت است: ختنه، زدودن موهای زائد، کوتاه کردن سبیل، گرفتن ناخن‌ها و زدودن موی زیر بغل.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "fajr-isha-heavy",
@@ -3132,7 +3137,12 @@
         "Attend the congregation when you can: it carries a reward of twenty-seven degrees.",
         "Teach the family the value of these two prayers."
       ]
-    }
+    },
+    "faTitle": "نمازهای دشوار برای منافقان",
+    "arTitle": "أثقل الصلاة على المنافقين",
+    "faEn": "سنگین‌ترین نمازها برای منافقان، نماز عشا و فجر است. اگر از پاداش آن‌ها آگاه بودند، حتی با دشواری در نماز حاضر می‌شدند. پیامبر ﷺ بر اهمیت حضور در نماز جماعت بسیار تأکید کرد.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "best-day-friday",
@@ -3154,7 +3164,12 @@
         "Recite Surah al-Kahf and send blessings on the Prophet ﷺ.",
         "Choose a time on Friday for du‘a, and persist in it."
       ]
-    }
+    },
+    "faTitle": "بهترین روز هفته",
+    "arTitle": "أفضل الأيام",
+    "faEn": "بهترین روزی که خورشید بر آن طلوع کرده، جمعه است؛ در آن روز آدم آفریده شد، در آن وارد بهشت شد و در آن از بهشت بیرون آمد.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "health-free-time",
@@ -3176,7 +3191,12 @@
         "Choose one regular good use of both, such as Qur’an, study, helping others.",
         "Do not postpone what you can do while you are well."
       ]
-    }
+    },
+    "faTitle": "دو نعمتی که بسیاری قدرشان را نمی‌دانند",
+    "arTitle": "نعمتان مغبون فيهما كثير من الناس",
+    "faEn": "دو نعمت وجود دارد که بسیاری از مردم در بهره‌برداری از آن‌ها زیان می‌کنند: سلامتی و فراغت.",
+    "faSrc": "صحیح بخاری، از ابن‌عباس",
+    "arSrc": "صحيح البخاري، عن ابن عباس"
   },
   {
     "id": "hasten-deeds",
@@ -3198,7 +3218,12 @@
         "Ask for firmness often, and keep company that helps.",
         "Hold your religion as your most valuable possession."
       ]
-    }
+    },
+    "faTitle": "در انجام کارهای نیک شتاب کنید",
+    "arTitle": "بادروا بالأعمال الصالحة",
+    "faEn": "پیش از آنکه فتنه‌ها مانند پاره‌های تاریک شب فرا رسند، در انجام کارهای نیک شتاب کنید؛ ممکن است انسان صبح مؤمن باشد و شامگاه ایمانش را از دست بدهد، یا شب مؤمن باشد و صبح از آن روی بگرداند و دین خود را در برابر بهره‌ای از دنیا بفروشد.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "sick-traveller",
@@ -3220,7 +3245,12 @@
         "If you are sick or travelling, do what you can, and know the rest is written.",
         "Comfort the sick with this hadith."
       ]
-    }
+    },
+    "faTitle": "پاداش عمل در بیماری و سفر",
+    "arTitle": "يكتب للمريض والمسافر مثل عمله",
+    "faEn": "هرگاه بنده بیمار شود یا به سفر برود، پاداش همان اعمالی برای او نوشته می‌شود که در زمان سلامت و اقامت انجام می‌داد.",
+    "faSrc": "صحیح بخاری، از ابوموسی اشعری",
+    "arSrc": "صحيح البخاري، عن أبي موسى الأشعري"
   },
   {
     "id": "laylat-qadr-dua",

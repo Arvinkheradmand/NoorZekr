@@ -49,7 +49,7 @@ class MainActivity : AudioServiceActivity() {
                     result.success(true)
                 }
                 "test" -> {
-                    AdhanScheduler.start(this, 9, call.argument<String>("title") ?: "IQRA", call.argument<String>("body") ?: "Prayer reminders are working.", call.argument<Boolean>("adhan") ?: true)
+                    AdhanScheduler.start(this, 9, call.argument<String>("title") ?: NativeStrings.text(this, "Prayer time", "وقت نماز", "وقت الصلاة"), call.argument<String>("body") ?: NativeStrings.text(this, "Prayer reminders are working.", "یادآوری‌های نماز فعال هستند.", "تذكيرات الصلاة تعمل."), call.argument<Boolean>("adhan") ?: true)
                     result.success(true)
                 }
                 "setSound" -> {

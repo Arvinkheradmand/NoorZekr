@@ -14,7 +14,7 @@ internal object NativeStrings {
         val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(STORE_KEY, null) ?: return fallback
         return try {
-            val selected = JSONObject(raw).optString("appLanguage", fallback)
+            val selected = JSONObject(raw).optString("language", fallback)
             if (selected == "fa" || selected == "ar" || selected == "en") selected else fallback
         } catch (_: Exception) {
             fallback

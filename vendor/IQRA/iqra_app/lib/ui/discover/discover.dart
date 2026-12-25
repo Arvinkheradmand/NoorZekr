@@ -128,7 +128,7 @@ class DiscoverScreen extends StatelessWidget {
         SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Hadith', 'حدیث', 'الحديث'), onMore: () => _push(context, const HadithScreen()))),
         SliverToBoxAdapter(
           child: Shelf(height: 46, gap: 8, children: [
-            for (final t in kHadithThemes) Pill(t.$2, onTap: () => _push(context, HadithScreen(theme: t.$1))),
+            for (final t in kHadithThemes) Pill(hadithThemeLabel(context, t.$1), onTap: () => _push(context, HadithScreen(theme: t.$1))),
             Pill(uiText(context, 'The Forty Hadith', 'چهل حدیث نووی', 'الأربعون النووية'), onTap: () => _push(context, const NawawiScreen()), icon: Icons.menu_book_rounded),
           ]),
         ),

@@ -78,3 +78,11 @@ String localizedShelfBlurb(BuildContext context, Map<String, dynamic> shelf) {
   if (language == 'ar') return ar[id] ?? (shelf['arBlurb'] ?? shelf['blurb'] ?? '').toString();
   return (shelf['blurb'] ?? '').toString();
 }
+
+String localizedField(BuildContext context, Map<String, dynamic> data, String field) {
+  final language = context.watch<AppStore>().languageCode;
+  if (field.isEmpty) return '';
+  final suffix = '${field[0].toUpperCase()}${field.substring(1)}';
+  final key = language == 'fa' ? 'fa$suffix' : language == 'ar' ? 'ar$suffix' : field;
+  return (data[key] ?? data[field] ?? '').toString();
+}

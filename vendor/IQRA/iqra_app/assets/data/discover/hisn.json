@@ -1904,7 +1904,8 @@
       {
         "ar": "أَحَبَّكَ الَّذِي أَحْبَبْتَنِي لَهُ",
         "en": "May He, for whom you have loved me, love you.",
-        "count": 1
+        "count": 1,
+        "fa": "کسی که به‌خاطر خدا مرا دوست داشته است، خداوند تو را به‌خاطر همان محبت دوست بدارد."
       }
     ],
     "faTitle": "دعا برای کسی که می‌گوید تو را برای خدا دوست دارم",
@@ -1917,7 +1918,8 @@
       {
         "ar": "بَارَكَ اللَّهُ لَكَ فِي أَهْلِكَ وَمَالِكَ",
         "en": "May Allah bless for you, your family and wealth.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند در خانواده و دارایی‌ات برایت برکت قرار دهد."
       }
     ],
     "faTitle": "دعا برای کسی که بخشی از مالش را به تو پیشنهاد می‌کند",
@@ -1930,7 +1932,8 @@
       {
         "ar": "بارَكَ اللَّهُ لَكَ فِي أَهْلِكَ وَمَالِكَ، إِنَّمَا جَزَاءُ السَّلَفِ الْحَمْدُ وَالأَدَاءُ",
         "en": "May Allah bless for you, your family and wealth. Surely commendation and payment are the reward for a loan.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند در خانواده و دارایی‌ات برایت برکت قرار دهد؛ پاداش قرض، سپاسگزاری و بازپرداخت آن است."
       }
     ],
     "faTitle": "دعای بازپرداخت وام برای کسی که به تو قرض داده است",
@@ -1943,7 +1946,8 @@
       {
         "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لاَ أَعْلَمُ",
         "en": "shirk: to associate others with Allah in those things which are specific to Him. This can occur in (1) belief, e.g. to believe that other than Allah has the power to benefit or harm, (2) speech, e.g. to swear by other than Allah and (3) action, e.g. to bow or prostrate to other than Allah.)(O Allah, I take refuge in You lest I should commit shirk with You knowingly and I seek Your forgiveness for what I do unknowingly.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، به تو پناه می‌برم از اینکه آگاهانه چیزی را شریک تو قرار دهم؛ و برای آنچه ناآگاهانه انجام داده‌ام از تو آمرزش می‌خواهم. شرک یعنی شریک قرار دادن برای خداوند در ویژگی‌هایی که مخصوص اوست؛ در باور، گفتار یا کردار."
       }
     ],
     "faTitle": "دعای پناه‌جویی از شرک",
@@ -1956,7 +1960,8 @@
       {
         "ar": "وَفِيكَ بَارَكَ اللَّهُ",
         "en": "Aaishah reported that the Messenger of Allah was given a sheep and he ordered for it’s distribution. When the servant would come back (from distributing it), AAaishah would ask: ‘What did they say?’, he replied: They would supplicate: (May Allah bless you all.) AAaishah would then say: (and may Allah bless them.))(we return their supplication in a similar way and our reward remains with us.",
-        "count": 1
+        "count": 1,
+        "fa": "و خداوند به تو نیز برکت دهد. عایشه رضی‌الله‌عنها روایت می‌کند که پیامبر ﷺ هدیه‌ای را میان مردم تقسیم کرد. هنگامی که از تقسیم بازمی‌گشت، عایشه می‌پرسید: «چه گفتند؟» و چون پاسخ می‌شنید که برای ما دعا کردند، می‌گفت: «خداوند به آنان نیز برکت دهد.» بدین‌گونه دعای آنان را پاسخ می‌داد و پاداش خود را نزد خداوند محفوظ می‌داشت."
       }
     ],
     "faTitle": "دعا برای کسی که می‌گوید خدا به تو برکت دهد",
@@ -1969,7 +1974,8 @@
       {
         "ar": "اللَّهُمَّ لاَ طَيْرَ إِلاَّ طَيْرُكَ، وَلاَ خَيْرَ إِلاَّ خَيْرُكَ، وَلاَ إِلَهَ غَيْرُكَ",
         "en": "This supplication is used whenever one initially thinks a casual event or occurrence to foretell good or evil, using it as a basis to determine which action he should undertake, but he then denounces such a link, relies on Allah and then says this supplication as an expiation for this act, since it falls under the category of shirk.)(O Allah, there is no omen but there is reliance on You, there is no good except Your good and none has the right to be worshipped except You.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، هیچ فال و نشانه‌ای مستقل از ارادهٔ تو وجود ندارد؛ خیر تنها خیر توست و معبودی جز تو نیست. این دعا برای کنار گذاشتن بدبینی و فال بد و توکل بر خداوند خوانده می‌شود."
       }
     ],
     "faTitle": "دعا برای دوری از فال بد",
@@ -1982,7 +1988,8 @@
       {
         "ar": "((بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾، ((الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ)).",
         "en": "In the name of Allah and all praise is for Allah. How perfect He is, the One Who has placed this (transport) at our service and we ourselves would not have been capable of that, and to our Lord is our final destiny. All praise is for Allah, All praise is for Allah, All praise is for Allah, Allah is the greatest, Allah is the greatest, Allah is the greatest. How perfect You are, O Allah, verily I have wronged my soul, so forgive me, for surely none can forgive sins except You.",
-        "count": 1
+        "count": 1,
+        "fa": "به نام خدا و ستایش از آنِ خداست. پاک و منزه است خداوندی که این وسیله را در اختیار ما قرار داد و ما خود توانایی آن را نداشتیم؛ و بازگشت ما به سوی پروردگارمان است. ستایش از آنِ خداست؛ خداوند بزرگ‌تر است. خدایا، من به خود ستم کرده‌ام؛ پس مرا بیامرز که جز تو کسی گناهان را نمی‌آمرزد."
       }
     ],
     "faTitle": "دعای سوار شدن بر وسیله یا مرکب",
@@ -1995,7 +2002,8 @@
       {
         "ar": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ ((اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ))، وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: ((آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ)).",
         "en": "Allah is the greatest, Allah is the greatest, Allah is the greatest, How perfect He is, The One Who has placed this (transport) at our service, and we ourselves would not have been capable of that, and to our Lord is our final destiny. O Allah, we ask You for birr and taqwa in this journey of ours, and we ask You for deeds which please You. O Allah, facilitate our journey and let us cover it’s distance quickly. O Allah, You are The Companion on the journey and The Successor over the family, O Allah, I take refuge with You from the difficulties of travel, from having a change of hearts and being in a bad predicament, and I take refuge in You from an ill fated outcome with wealth and family.)(birr and taqwa: two comprehensive terms which individually, refer to all good actions and obedience i.e. performing the commanded actions and avoiding the prohibited actions. When combined together, birr refers to doing those actions which have been commanded and taqwa refers to avoiding those actions which have been prohibited.)(A successor: one who succeeds another due to the latter’s absence or death. This is the correct meaning of the word khaleefah; thus, it is incorrect to believe that Adam is the khaleefah (vicegerent, as is commonly translated) of Allah on earth because Allah is never absent, and will never die. This supplication proves the correct understanding of this term and shows that Allah succeeds us and guards whom we leave behind when we die or are absent.)(upon returning the same supplication is recited with the following addition: (We return, repent, worship and praise our Lord.)",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند بزرگ‌تر است، خداوند بزرگ‌تر است، خداوند بزرگ‌تر است. پاک و منزه است خداوندی که این وسیله را در اختیار ما قرار داد و ما خود توانایی آن را نداشتیم؛ و بازگشت ما به سوی پروردگارمان است. خدایا، در این سفر نیکی و پرهیزگاری و عملی را که می‌پسندی از تو می‌خواهیم. سفرمان را آسان کن و پیمودن راهش را برایمان کوتاه گردان. خدایا، تو همراه ما در سفر و سرپرست خانوادهٔ ما در غیابمان هستی. از دشواری‌های سفر، منظره‌های اندوه‌بار، دگرگونی ناخوشایند در دارایی و خانواده و پایان بد به تو پناه می‌بریم. هنگام بازگشت بگو: «بازمی‌گردیم، توبه می‌کنیم، عبادت می‌کنیم و پروردگارمان را می‌ستاییم.»"
       }
     ],
     "faTitle": "دعای سفر",
@@ -2008,7 +2016,8 @@
       {
         "ar": "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّياطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ، وَخَيْرَ أَهْلِهَا، وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ أَهْلِهَا، وَشَرِّ مَا فِيهَا",
         "en": "O Allah, Lord of the seven heavens and all that they envelop, Lord of the seven earths and all that they carry, Lord of the devils and all whom they misguide, Lord of the winds and all whom they whisk away. I ask You for the goodness of this village, the goodness of its inhabitants and for all the goodness found within it and I take refuge with You from the evil of this village, the evil of its inhabitants and from all the evil found within it.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، پروردگار هفت آسمان و هرچه بر آن‌ها سایه افکنده، پروردگار هفت زمین و هرچه بر آن‌هاست، پروردگار شیاطین و هرکس را که گمراه می‌کنند و پروردگار بادها و هرچه را می‌پراکنند؛ خیر این شهر، خیر مردمش و خیر هرچه در آن است از تو می‌خواهم و از شرّ این شهر، شرّ مردمش و شرّ هرچه در آن است به تو پناه می‌برم."
       }
     ],
     "faTitle": "دعای ورود به شهر یا روستا",
@@ -2021,7 +2030,8 @@
       {
         "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لاِ يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
         "en": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise. He gives life and causes death, and He is living and does not die. In His hand is all good and He is over all things, omnipotent.",
-        "count": 1
+        "count": 1,
+        "fa": "معبودی جز خداوند یگانه نیست و شریکی ندارد؛ فرمانروایی و ستایش از آنِ اوست؛ زنده می‌کند و می‌میراند، زنده‌ای است که هرگز نمی‌میرد، همهٔ خیر در دست اوست و او بر هر چیزی تواناست."
       }
     ],
     "faTitle": "دعای ورود به بازار",
@@ -2034,7 +2044,8 @@
       {
         "ar": "بِسْمِ اللَّهِ",
         "en": "In the name of Allah.",
-        "count": 1
+        "count": 1,
+        "fa": "به نام خدا."
       }
     ],
     "faTitle": "دعای هنگام دشوار شدن حرکت مرکب",
@@ -2047,7 +2058,8 @@
       {
         "ar": "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ",
         "en": "I place you in the trust of Allah, whose trust is never misplaced.",
-        "count": 1
+        "count": 1,
+        "fa": "شما را به خداوندی می‌سپارم که امانت‌های سپرده‌شده به او هرگز تباه نمی‌شوند."
       }
     ],
     "faTitle": "دعای مسافر برای کسی که در خانه می‌ماند",
@@ -2060,12 +2072,14 @@
       {
         "ar": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",
         "en": "I place your religion, your faithfulness and the ends of your deeds in the trust of Allah.",
-        "count": 1
+        "count": 1,
+        "fa": "دین، امانت و پایان کارهایت را به خداوند می‌سپارم."
       },
       {
         "ar": "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ",
         "en": "May Allah endow you with taqwa, forgive your sins and facilitate all good for you, wherever you be.)(taqwa: a comprehensive term which refers to all good actions and obedience i.e. performing the commanded actions and avoiding the prohibited actions.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند پرهیزگاری را توشهٔ راهت کند، گناهت را بیامرزد و هرجا که باشی کارهای خیر را برایت آسان سازد."
       }
     ],
     "faTitle": "دعای فرد مقیم برای مسافر",
@@ -2078,7 +2092,8 @@
       {
         "ar": "قَالَ جَابِرٌ رضي الله عنه: ((كُنَّا إِذَا صَعَدْنَا كَبَّرْنَا، وَإِذَا نَزَلْنَا سَبَّحْنَا)).",
         "en": "Jabir said: Whenever we went up a hill we would say Allaahu 'Akber (Allah is the Most Great) and when we descended we would say Subhaanallaah (Glory is to Allah)",
-        "count": 1
+        "count": 1,
+        "fa": "جابر رضی‌الله‌عنه گفت: هرگاه از بلندی بالا می‌رفتیم، تکبیر می‌گفتیم و هرگاه پایین می‌آمدیم، تسبیح می‌گفتیم."
       }
     ],
     "faTitle": "تکبیر و تسبیح در مسیر سفر",
@@ -2091,7 +2106,8 @@
       {
         "ar": "سَمَّعَ سَامِعٌ بِحَمْدِ اللَّهِ، وَحُسْنِ بَلاَئِهِ عَلَيْنَا، رَبَّنَا صاحِبْنَا، وَأَفْضِلْ عَلَيْنَا، عَائِذاً بِاللَّهِ مِنَ النَّارِ",
         "en": "May a witness, be witness to our praise of Allah for His favours and bounties upon us. Our Lord, protect us, show favour on us and deliver us from every evil. I take refuge in Allah from the fire.",
-        "count": 1
+        "count": 1,
+        "fa": "شنونده‌ای ستایش ما از خداوند و نیکی نعمت‌هایش بر ما را بشنود. پروردگارا، همراه ما باش، بر ما فضل و احسان کن و ما را از هر بدی حفظ فرما. از آتش به خدا پناه می‌برم."
       }
     ],
     "faTitle": "دعای مسافر هنگام سحر",
@@ -2118,7 +2134,8 @@
       {
         "ar": "يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزابَ وَحْدَهُ",
         "en": "Ibn AAumar reported that the Messenger of Allah on return from a battle or from performing the pilgrimage would say at every high point: (Allah is the greatest, Allah is the greatest, Allah is the greatest.) and then he would say: (None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise, and He is over all things omnipotent. We return, repent, worship and praise our Lord. Allah fulfilled His promise, aided His Servant, and single-handedly defeated the allies.)",
-        "count": 1
+        "count": 1,
+        "fa": "ابن‌عمر رضی‌الله‌عنهما روایت می‌کند که پیامبر ﷺ هنگام بازگشت از سفر، در هر بلندی سه بار تکبیر می‌گفت و سپس می‌فرمود: «معبودی جز خداوند یگانه نیست و شریکی ندارد؛ فرمانروایی و ستایش از آنِ اوست و او بر هر چیزی تواناست. بازمی‌گردیم، توبه می‌کنیم، عبادت می‌کنیم و پروردگارمان را می‌ستاییم. خداوند وعده‌اش را محقق کرد، بنده‌اش را یاری رساند و گروه‌های هم‌پیمان دشمن را پراکنده ساخت.»"
       }
     ],
     "faTitle": "ذکر هنگام بازگشت از سفر",
@@ -2131,7 +2148,8 @@
       {
         "ar": "كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا أَتَاهُ الْأَمْرُ يَسُرُّهُ قَالَ: ((الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ)) وَإِذَا أَتَاهُ الْأَمْرُ يَكْرَهُهُ قَالَ: ((الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ)).",
         "en": "When something happened that pleased him, the Prophet used to say:((Alhamdu lillaahil-lathee bini'matihi tatimmuus-saalihaat)). Praise is to Allah Who by His blessings all good things are perfected. And if something happened that displeased him, he used to say:((Alhamdulillaahi 'alaa kulli haal)).Praise is to Allah in all circumstances.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ هرگاه اتفاق خوشایندی برایش رخ می‌داد، می‌فرمود: «ستایش از آنِ خداوندی است که به نعمت او کارهای نیک کامل می‌شوند.» و هرگاه اتفاق ناخوشایندی رخ می‌داد، می‌فرمود: «در هر حال، ستایش از آنِ خداست.»"
       }
     ],
     "faTitle": "هنگام رخ دادن اتفاق خوشایند یا ناخوشایند چه بگو",
@@ -2144,27 +2162,32 @@
       {
         "ar": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((مَنْ صَلَّى عَلَيَّ صَلاَةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْراً)).",
         "en": "The Prophet (PBUH) said: ‘Whoever sends a prayer upon me, Allah sends ten upon him.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «هرکس یک بار بر من درود بفرستد، خداوند ده بار بر او رحمت می‌فرستد.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((لاَ تَجْعَلُوا قَبْرِي عِيداً وَصَلُّوا عَلَيَّ؛ فَإِنَّ صَلاَتَكُم تَبْلُغُنِي حَيْثُ كُنْتُمْ)).",
         "en": "He (PBUH) also said: ‘Do not take my grave as a place of habitual ceremony. Send prayers upon me, for verily your prayers reach me wherever you are.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «قبر مرا محل گردهمایی و آیین تکراری قرار ندهید؛ بر من درود بفرستید، زیرا درود شما هرجا که باشید به من می‌رسد.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((الْبَخِيلُ مَنْ ذُكِرْتُ عِنْدَهُ فَلَمْ يُصَلِّ عَلَيَّ)).",
         "en": "He (PBUH) also said: ‘A miser is one whom when I am mentioned to him, fails to send prayers upon me.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «بخیل کسی است که نام من نزد او برده شود و بر من درود نفرستد.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم:((إِنَّ لِلَّهِ مَلاَئِكَةً سَيَّاحِينَ فِي الْأَرْضِ يُبَلِّغُونِي مِنْ أُمَّتِي السَّلاَمَ)).",
         "en": "The Prophet [PBUH] said:'Indeed Allah has angels who roam the earth and they convey to me the greetings (or prayers of peace) of my 'Ummah (nation).",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «خداوند فرشتگانی دارد که در زمین گردش می‌کنند و سلام و درود امت مرا به من می‌رسانند.»"
       },
       {
         "ar": "وَقَالَ صلى الله عليه وسلم: ((مَا مِنْ أَحَدٍ يُسَلِّمُ عَلَيَّ إِلاَّ رَدَّ اللَّهُ عَلَيَّ رُوحِيَ حَتَّى أَرُدَّ عَلَيْهِ السَّلاَمَ)).",
         "en": "The Prophet [PBUH] said: 'No one sends greetings (or prayers of peace) upon me but Allah returns my soul to me so that I may return his greetings",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «هرکس بر من سلام بفرستد، خداوند جانم را به من بازمی‌گرداند تا پاسخ سلام او را بدهم.»"
       }
     ],
     "faTitle": "در برابر خبر خوش یا ناخوش چه کن",
@@ -2177,12 +2200,14 @@
       {
         "ar": "قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: ((لاَ تَدْخُلُوا الْجَنَّةَ حَتَّى تُؤْمِنُوا، وَلاَ تُؤْمِنُوا حَتَّى تَحَابُّوا، أَوَلاَ أَدُلُّكُم عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُم، أَفْشُوا السَّلاَمَ بَيْنَكُمْ)).",
         "en": "The Messenger of Allah said: ‘You shall not enter paradise until you believe, and you shall not believe until you love one another. Shall I not inform you of something, if you were to act upon it, you will indeed achieve mutual love for one another? Spread the greeting amongst yourselves.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر خدا ﷺ فرمود: «تا ایمان نیاورید وارد بهشت نمی‌شوید و تا یکدیگر را دوست نداشته باشید، ایمان کامل ندارید. آیا چیزی به شما بیاموزم که اگر انجام دهید یکدیگر را دوست خواهید داشت؟ سلام را میان خود گسترش دهید.»"
       },
       {
         "ar": "ثَلاَثٌ مَنْ جَمَعَهُنَّ فَقَدْ جَمَعَ الْإِيمَانَ: الْإِنْصَافُ مِنْ نَفْسِكَ، وَبَذْلُ السَّلاَمِ لِلْعَالَمِ، وَالْإِنْفَاقُ مِنَ الإِقْتَارِ",
         "en": "Aammar said: ‘Three characteristics, whoever combines them, has completed his faith: to be just, to spread greetings to all people and to spend (charitably) out of the little you have.",
-        "count": 1
+        "count": 1,
+        "fa": "عمار رضی‌الله‌عنه گفت: سه ویژگی است که هرکس آن‌ها را در خود جمع کند، ایمان را کامل کرده است: با انصاف با مردم رفتار کند، به همگان سلام کند و با وجود تنگدستی نیز از دارایی خود ببخشد."
       },
       {
         "ar": "وَعَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا: أنَّ رَجُلاً سَأَلَ النَّبِيَّ صلى الله عليه وسلم أيُّ الْإِسْلاَمِ خَيْرٌ قَالَ: ((تُطْعِمُ الطَّعَامَ، وَتَقْرأُ السَّلاَمَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ)).",

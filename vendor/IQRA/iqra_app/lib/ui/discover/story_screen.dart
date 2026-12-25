@@ -12,12 +12,6 @@ import '../page_scaffold.dart';
 import '../widgets.dart';
 import 'discover_widgets.dart';
 
-String _storyTitle(Map<String, dynamic> story, String language) {
-  if (language == 'en') return story['title'] as String;
-  if (language == 'fa') return story['faTitle'] as String? ?? story['ar'] as String? ?? story['title'] as String;
-  return story['ar'] as String? ?? story['title'] as String;
-}
-
 String _shelfTitleForStory(Map<String, dynamic> shelf, String language) {
   if (language == 'en') return shelf['title'] as String? ?? '';
   const fa = {'prophets':'داستان پیامبران','quran':'داستان‌های قرآن','sira':'زندگی پیامبر','companions':'یاران پیامبر','situations':'موقعیت‌های نبوی','told':'داستان‌های روایت‌شده از پیامبر','women':'زنان مؤمن','scholars':'عالمان و دانش‌پژوهان','history':'رویدادهای تاریخ اسلام'};
@@ -43,8 +37,8 @@ class StoryScreen extends StatelessWidget {
     final deep = Content.I.deep(id);
     final language = store.languageCode;
     final localized = language == 'en' || story['${language}P'] is List;
-    final title = language == 'fa' ? (story['faTitle'] as String? ?? story['ar'] as String? ?? story['title'] as String) : language == 'ar' ? (story['ar'] as String? ?? story['title'] as String) : story['title'] as String;
-    final paras = (language == 'en' ? (story['p'] as List) : (story['${language}P'] as List? ?? const ['ترجمه این داستان هنوز تکمیل نشده است.'])).cast<String>();
+    final title = localizedStoryTitle(context, story);
+    final paras = ((language == 'en' ? story['p'] : story['${language}P']) as List).cast<String>();
     final lessons = (language == 'en' ? ((story['l'] as List?) ?? const []) : ((story['${language}L'] as List?) ?? const [])).cast<String>();
     final verses = ((story['v'] as List?) ?? const []).map((e) => (e as List).cast<int>()).toList();
     final facts = deep == null ? const [] : (deep['facts'] as List);
@@ -104,7 +98,7 @@ class StoryScreen extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerRight,
-                      child: Directionality(textDirection: TextDirection.rtl, child: Text((story['ar'] as String?) ?? '', style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 38))),
+                      child: Directionality(textDirection: TextDirection.rtl, child: Text((language == 'ar' ? story['arTitle'] ?? story['ar'] : story['ar']) as String? ?? '', style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 38))),
                     ),
                   ),
                 ]),

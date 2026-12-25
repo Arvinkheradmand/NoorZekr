@@ -804,12 +804,12 @@ class _SidePanel extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(8, 8, 4, 0),
           child: Row(children: [
-            act(Icons.play_arrow_rounded, 'Play from here', () => audio.playVerse(ref.s, ref.a, scope: PlayScope.continuous)),
-            act(Icons.loop_rounded, 'Loop a range', () => showLoopDialog(context, ref.s, ref.a)),
-            act(store.isBookmarked(ref.s, ref.a) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, 'Bookmark', () => store.toggleBookmark(ref.s, ref.a), on: store.isBookmarked(ref.s, ref.a)),
-            act(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, 'Favourite', () => store.toggleFav(key), on: store.isFav(key)),
-            act(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, 'Memorised', () => store.toggleMemorised(key), on: store.memorised.contains(key)),
-            act(Icons.image_rounded, 'Share as image', () {
+            act(Icons.play_arrow_rounded, uiText(context, 'Play from here', 'پخش از اینجا', 'التشغيل من هنا'), () => audio.playVerse(ref.s, ref.a, scope: PlayScope.continuous)),
+            act(Icons.loop_rounded, uiText(context, 'Loop a range', 'تکرار یک بازه', 'تكرار مقطع'), () => showLoopDialog(context, ref.s, ref.a)),
+            act(store.isBookmarked(ref.s, ref.a) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, uiText(context, 'Bookmark', 'نشانک', 'إشارة مرجعية'), () => store.toggleBookmark(ref.s, ref.a), on: store.isBookmarked(ref.s, ref.a)),
+            act(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, uiText(context, 'Favourite', 'موردعلاقه', 'المفضلة'), () => store.toggleFav(key), on: store.isFav(key)),
+            act(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, uiText(context, 'Memorised', 'حفظ‌شده', 'تم الحفظ'), () => store.toggleMemorised(key), on: store.memorised.contains(key)),
+            act(Icons.image_rounded, uiText(context, 'Share as image', 'اشتراک‌گذاری به‌صورت تصویر', 'مشاركة كصورة'), () {
               final a = Quran.I.ayah(ref.s, ref.a);
               showShareCard(context, arabic: a.ar, translation: store.languageCode == 'ar' || !store.showTranslation ? '' : context.read<TranslationModel>().text(a), reference: '${Quran.I.surah(ref.s).en} $key', surah: ref.s);
             }),

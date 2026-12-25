@@ -305,7 +305,7 @@ class CollectionScreen extends StatelessWidget {
                   child: Row(children: [
                     SurahArt(surah: sn, size: 56, showName: false, radius: 12),
                     const SizedBox(width: 14),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, 'Surah ${s.en}', 'سوره ${s.n}', 'سورة ${s.ar}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: context.c.textSecondary, fontSize: 13))])),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, 'Surah ${s.en}', 'سوره ${s.n}', 'سورة ${s.ar}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.ayahs.length} آیه', '${s.ayahs.length} آية'), style: TextStyle(color: context.c.textSecondary, fontSize: 13))])),
                     IconButton(onPressed: () => context.read<AudioController>().playVerse(sn, 1, scope: PlayScope.surah), icon: Icon(Icons.play_circle_fill_rounded, color: context.c.accent, size: 32)),
                   ]),
                 ),
@@ -505,10 +505,11 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    final language = context.watch<AppStore>().languageCode;
     final q = _q.trim().toLowerCase();
     final list = [
       for (final s in Quran.I.surahs)
-        if (q.isEmpty || '${s.en} ${s.meaning} ${s.n} ${Content.I.surahIntro(s.n)}'.toLowerCase().contains(q)) s,
+        if (q.isEmpty || '${s.en} ${s.meaning} ${s.n} ${s.ar} ${Content.I.surahIntro(s.n, language: language)}'.toLowerCase().contains(q)) s,
     ];
     return LargePage(
       title: uiText(context, 'About each surah', 'درباره هر سوره', 'عن كل سورة'),
@@ -550,9 +551,9 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
                           Expanded(child: Text(uiText(context, s.en, 'سوره ${s.n}', s.ar), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
                           Text(s.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17)),
                         ]),
-                        Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses · ${s.meccan ? 'Makkan' : 'Madinan'}', '${s.meaning} · ${s.ayahs.length} آیه · ${s.meccan ? 'مکی' : 'مدنی'}', '${s.meaning} · ${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}'), style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                        Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses · ${s.meccan ? 'Makkan' : 'Madinan'}', '${s.ayahs.length} آیه · ${s.meccan ? 'مکی' : 'مدنی'}', '${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}'), style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 4),
-                        Text(Content.I.surahIntro(s.n), style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.4)),
+                        Text(Content.I.surahIntro(s.n, language: language), style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.4)),
                       ]),
                     ),
                   ]),

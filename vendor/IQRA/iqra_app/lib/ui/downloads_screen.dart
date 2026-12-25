@@ -35,10 +35,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final reciter = context.read<AppStore>().reciter;
     final m = <int, int>{for (final s in Quran.I.surahs) s.n: AudioCache.cachedCount(reciter, s.n)};
     final b = await AudioCache.totalBytes();
-    final estimates = <int, int?>{};
-    for (final s in Quran.I.surahs) {
-      estimates[s.n] = await AudioCache.estimatedSurahBytes(reciter, s.n);
-    }
+    final estimates = await AudioCache.estimatedSurahBytesAll(reciter);
     if (mounted) {
       setState(() {
         _cached = m;
@@ -139,7 +136,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 SizedBox(width: 34, child: Text('${s.n}', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700))),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(uiText(context, s.en, s.ar, s.ar), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5)),
-                  Text(have > 0 ? _mb(_estimated[s.n] ?? 0) : (_estimated[s.n] == null ? uiText(context, 'Size unavailable until downloaded', 'حجم پس از دریافت مشخص می‌شود', 'يتحدد الحجم بعد التنزيل') : uiText(context, 'Approx. ${_mb(_estimated[s.n]!)}', 'حدود ${_mb(_estimated[s.n]!)}', 'حوالي ${_mb(_estimated[s.n]!)}')), style: TextStyle(color: c.textSecondary, fontSize: 11.5)),
+                  Text(_estimated[s.n] == null ? uiText(context, 'Size unavailable until downloaded', 'حجم پس از دریافت مشخص می‌شود', 'يتحدد الحجم بعد التنزيل') : uiText(context, 'Approx. ${_mb(_estimated[s.n]!)}', 'حدود ${_mb(_estimated[s.n]!)}', 'حوالي ${_mb(_estimated[s.n]!)}'), style: TextStyle(color: c.textSecondary, fontSize: 11.5)),
                 ])),
                 if (prog != null)
                   SizedBox(width: 90, child: LinearProgressIndicator(value: prog, color: c.accent, backgroundColor: c.surface, minHeight: 5, borderRadius: BorderRadius.circular(3)))

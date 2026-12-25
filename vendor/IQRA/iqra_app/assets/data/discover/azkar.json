@@ -302,7 +302,10 @@
     "countText": "Once",
     "fadl": "",
     "source": "Its chain of transmission is sound (Sahih), Al-Hakim 1/545, see Albani, Sahihut-Targhib wat-Tarhib, 1/273.",
-    "type": 0
+    "type": 0,
+    "fa": "ای زنده و پاینده، به رحمتت یاری می‌جویم؛ همهٔ کارهایم را اصلاح کن و مرا حتی به اندازهٔ یک چشم برهم‌زدن به خودم وامگذار.",
+    "faFadl": "",
+    "faSource": "سنن ترمذی، حدیث ۳۵۲۴؛ آلبانی سند آن را صحیح دانسته است."
   },
   {
     "order": 23,
@@ -313,7 +316,10 @@
     "countText": "Once",
     "fadl": "",
     "source": "Abu Dawud 4/322. Its transmission chain is good (Hasan). See also Ibn Al-Qayyim, Zadul- Ma'ad 2/273.",
-    "type": 1
+    "type": 1,
+    "fa": "صبح کردیم و فرمانروایی از آنِ خداوند، پروردگار جهانیان است. خدایا، خیر این روز، گشایش، یاری، روشنایی، برکت و هدایت آن را از تو می‌خواهم و از شرّ آنچه در آن و پس از آن است به تو پناه می‌برم.",
+    "faFadl": "",
+    "faSource": "سنن ابوداوود، حدیث ۵۰۸۴؛ سند آن حسن دانسته شده است."
   },
   {
     "order": 24,
@@ -324,7 +330,10 @@
     "countText": "Once",
     "fadl": "",
     "source": "Abu Dawud 4/322. Its transmission chain is good (Hasan). See also Ibn Al-Qayyim, Zadul- Ma'ad 2/273.",
-    "type": 2
+    "type": 2,
+    "fa": "شام کردیم و فرمانروایی از آنِ خداوند، پروردگار جهانیان است. خدایا، خیر این شب، گشایش، یاری، روشنایی، برکت و هدایت آن را از تو می‌خواهم و از شرّ آنچه در آن و پس از آن است به تو پناه می‌برم.",
+    "faFadl": "",
+    "faSource": "سنن ابوداوود، حدیث ۵۰۸۴؛ سند آن حسن دانسته شده است."
   },
   {
     "order": 25,
@@ -335,7 +344,10 @@
     "countText": "Once",
     "fadl": "",
     "source": "Ahmad, 3/406 and 407, nos. 15360 and 15563, and Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 34. See: Sahih Al-Jami', 4/209.",
-    "type": 1
+    "type": 1,
+    "fa": "صبح کردیم بر فطرت اسلام، بر کلمهٔ اخلاص، بر دین پیامبرمان محمد ﷺ و بر آیین پدرمان ابراهیم؛ که حق‌گرا و مسلمان بود و از مشرکان نبود.",
+    "faFadl": "",
+    "faSource": "مسند احمد، ج ۳، ص ۴۰۶ و ۴۰۷؛ ابن‌سنی، عمل الیوم واللیلة، حدیث ۳۴."
   },
   {
     "order": 26,
@@ -346,7 +358,10 @@
     "countText": "Once",
     "fadl": "",
     "source": "Ahmad, 3/406 and 407, nos. 15360 and 15563, and Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 34. See: Sahih Al-Jami', 4/209.",
-    "type": 2
+    "type": 2,
+    "fa": "شام کردیم بر فطرت اسلام، بر کلمهٔ اخلاص، بر دین پیامبرمان محمد ﷺ و بر آیین پدرمان ابراهیم؛ که حق‌گرا و مسلمان بود و از مشرکان نبود.",
+    "faFadl": "",
+    "faSource": "مسند احمد، ج ۳، ص ۴۰۶ و ۴۰۷؛ ابن‌سنی، عمل الیوم واللیلة، حدیث ۳۴."
   },
   {
     "order": 27,
@@ -357,7 +372,10 @@
     "countText": "Once",
     "fadl": "",
     "source": "It was narrated by Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 54, and by Ibn Majah, No. 925. The chain of transmission was classified as hasan by 'Abd al-Qadir and Shu'ayb al-Arna'ut in their verification of Zad Al-Ma'ad, 2/375.",
-    "type": 1
+    "type": 1,
+    "fa": "خدایا، از تو دانشی سودمند، روزی پاکیزه و عملی پذیرفته‌شده می‌خواهم.",
+    "faFadl": "",
+    "faSource": "ابن‌سنی، عمل الیوم واللیلة، حدیث ۵۴؛ ابن‌ماجه، حدیث ۹۲۵."
   },
   {
     "order": 28,
@@ -368,7 +386,10 @@
     "countText": "Ten times or once when lazy",
     "fadl": "Ten times or once when feeling lazy, and whoever says it ten times, it is as if he has freed four souls from the descendants of Isma'il.",
     "source": "Sahih Al-Bukhari: 6404, Sahih Muslim: 2693, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 24. See: Sahih Al-Targhib wal-Tarhib, 1/272, Tuhfat Al-Akhyar by Ibn Baz, p. 44, and its virtue in: p. 146, hadith No. 255. Once when feeling lazy: Abu Dawood, No. 5077, Ibn Majah, No. 3798, Ahmad, No. 8719. See: Sahih Al-Targhib wal-Tarhib, 1/270, Sahih Abi Dawood, 3/957, Sahih Ibn Majah, 2/331, and Zad Al-Ma'ad, 2/377.",
-    "type": 0
+    "type": 0,
+    "fa": "معبودی جز خداوند یگانه نیست؛ شریکی ندارد. فرمانروایی و ستایش از آنِ اوست و او بر هر چیزی تواناست.",
+    "faFadl": "در روایتی آمده است که گفتن این ذکر ده بار یا هنگام تنبلی یک بار سفارش شده است؛ و برای کسی که آن را ده بار بگوید پاداشی بزرگ ذکر شده است.",
+    "faSource": "صحیح بخاری، حدیث ۶۴۰۴؛ صحیح مسلم، حدیث ۲۶۹۳؛ نسائی، عمل الیوم واللیلة، حدیث ۲۴."
   },
   {
     "order": 29,
@@ -379,7 +400,10 @@
     "countText": "Ten times",
     "fadl": "The Prophet (ﷺ) said: \"Who recites blessings upon me ten times in the morning and ten times in the evening will obtain my intercession on the Day of Resurrection.",
     "source": "It was narrated by Al-Tabarani with two isnads, one of which is good. See: Majma' Al-Zawa'id, 10/120, and Sahih Al-Targhib wal-Tarhib, 1/273 [No. 656], and Da'if Al-Targhib wal-Tarhib, No. 396, and in Al-Silsilah Al-Da'ifah, No. 5788.",
-    "type": 0
+    "type": 0,
+    "fa": "خدایا، بر پیامبرمان محمد درود و سلام بفرست.",
+    "faFadl": "پیامبر ﷺ فرمود هرکس صبح و شام ده بار بر من درود بفرستد، شفاعت من در روز قیامت نصیب او می‌شود؛ این روایت در منابع با درجات مختلف نقل شده است.",
+    "faSource": "طبرانی، معجم کبیر؛ مجمع الزوائد، ج ۱۰، ص ۱۲۰؛ صحیح ترغیب و ترهیب، ج ۱، حدیث ۶۵۶."
   },
   {
     "order": 30,
@@ -390,7 +414,10 @@
     "countText": "Three times",
     "fadl": "Whoever recites this three times in the evening will be protected from insect stings",
     "source": "Ahmad 2/ 290, An-Nasa'i, 'Amalul-Yawm wal-Laylah No. 590, At-Tirmidhi 3/187, Ibn As-Sunni No. 68. According to Al-Albani, Ibn Majah's (2/266) chain of transmission is sound (Sahih), and following Ibn Baz 45, At-Tirmidhi's report is good (Hasan).",
-    "type": 2
+    "type": 2,
+    "fa": "به کلمات کامل خداوند از شرّ آنچه آفریده است پناه می‌برم.",
+    "faFadl": "در روایت آمده است هرکس این ذکر را سه بار در شام بگوید، از نیش حشرات حفظ می‌شود.",
+    "faSource": "مسند احمد، ج ۲، ص ۲۹۰؛ ترمذی، ج ۳، ص ۱۸۷؛ ابن‌سنی، حدیث ۶۸."
   },
   {
     "order": 31,
@@ -401,7 +428,10 @@
     "countText": "Three times",
     "fadl": "",
     "source": "Muslim 4/2090, No. 2726.",
-    "type": 1
+    "type": 1,
+    "fa": "خداوند پاک و منزه است و ستایش او را می‌گویم؛ به شمار آفریدگانش، به اندازهٔ خشنودی‌اش، به وزن عرشش و به شمار مرکب کلماتش.",
+    "faFadl": "",
+    "faSource": "صحیح مسلم، ج ۴، حدیث ۲۷۲۶."
   },
   {
     "order": 32,
@@ -412,7 +442,10 @@
     "countText": "One hundred times",
     "fadl": "Whoever recites this one hundred times a day will have the reward of freeing ten slaves. One hundred Hasanaat (rewards) will be written for him and one hundred misdeeds will be washed away. He will be shielded from Satan until the evening. No one will be able to present anything better than this except for someone who has recited more than this.",
     "source": "Al-Bukhari, 4/95, No. 3293, and Muslim, 4/2071, No. 2691. Ten times: Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 24. See: Sahih Al-Targhib wal-Tarhib, 1/272, and Tuhfat Al-Akhyar by Ibn Baz, p. 44, and its virtue in: p. 146, hadith No. 255. Once when feeling lazy: Abu Dawood, No. 5077, Ibn Majah, No. 3798, Ahmad, No. 8719. See: Sahih Al-Targhib wal-Tarhib, 1/270, Sahih Abi Dawood, 3/957, Sahih Ibn Majah, 2/331, and Zad Al-Ma'ad, 2/377.",
-    "type": 1
+    "type": 1,
+    "fa": "معبودی جز خداوند یگانه نیست؛ شریکی ندارد. فرمانروایی و ستایش از آنِ اوست و او بر هر چیزی تواناست.",
+    "faFadl": "هرکس این ذکر را روزی صد بار بگوید، پاداشی بزرگ برایش نوشته می‌شود، گناهانش پاک می‌گردد و تا شام از وسوسهٔ شیطان در امان خواهد بود؛ مگر کسی که بیش از او این ذکر را گفته باشد.",
+    "faSource": "صحیح بخاری، ج ۴، ص ۹۵، حدیث ۳۲۹۳؛ صحیح مسلم، ج ۴، ص ۲۰۷۱، حدیث ۲۶۹۱."
   },
   {
     "order": 33,
@@ -423,7 +456,10 @@
     "countText": "One hundred times a day",
     "fadl": "",
     "source": "Al-Bukhari with Al-Fath, 11/101 [No. 6307], and Muslim, 4/2075 [No. 2702].",
-    "type": 1
+    "type": 1,
+    "fa": "از خداوند آمرزش می‌خواهم و به سوی او توبه می‌کنم.",
+    "faFadl": "در صحیح بخاری و صحیح مسلم آمده است که پیامبر ﷺ روزانه بیش از هفتاد بار از خداوند آمرزش می‌خواست و به سوی او توبه می‌کرد.",
+    "faSource": "صحیح بخاری، حدیث ۶۳۰۷؛ صحیح مسلم، حدیث ۲۷۰۲."
   },
   {
     "order": 34,
@@ -434,6 +470,9 @@
     "countText": "One hundred times",
     "fadl": "Whoever recites this one hundred times in the morning and in the evening will not be surpassed on the Day of Resurrection by anyone having done better than this except for someone who had recited it more.",
     "source": "Muslim 2692.",
-    "type": 0
+    "type": 0,
+    "fa": "خداوند پاک و منزه است و ستایش او را می‌گویم.",
+    "faFadl": "هرکس این ذکر را صبح و شام صد بار بگوید، در روز قیامت کسی از او پیشی نمی‌گیرد، مگر کسی که بیش از او آن را گفته باشد.",
+    "faSource": "صحیح مسلم، حدیث ۲۶۹۲."
   }
 ]

@@ -347,7 +347,12 @@
         "Be that friend for someone. Mention Allah, encourage the good deed, remind gently.",
         "When making a major decision, pay attention to whose voice you are listening to."
       ]
-    }
+    },
+    "faTitle": "دوست خود را با دقت انتخاب کن",
+    "arTitle": "اختر صديقك بعناية",
+    "faEn": "انسان بر راه و روش دوست نزدیک خود است؛ پس هر یک از شما بنگرد با چه کسی دوستی می‌کند.",
+    "faSrc": "سنن ترمذی و سنن ابوداوود",
+    "arSrc": "سنن الترمذي وأبو داود"
   },
   {
     "id": "the-merciful",
@@ -369,7 +374,12 @@
         "Remember that you will meet Allah with the same measure you used for others.",
         "When tempted to judge harshly, ask whether you would want the same judgement."
       ]
-    }
+    },
+    "faTitle": "مهربانان مشمول رحمت می‌شوند",
+    "arTitle": "الراحمون يرحمهم الرحمن",
+    "faEn": "مهربانان را خداوند مهربان مورد رحمت قرار می‌دهد. به کسانی که در زمین‌اند رحم کنید تا آن‌که در آسمان است به شما رحم کند. پیوند خویشاوندی به رحمان پیوسته است؛ هرکس آن را حفظ کند، خداوند با او پیوند برقرار می‌کند و هرکس آن را قطع کند، خداوند پیوند خود را از او می‌گسلد.",
+    "faSrc": "سنن ترمذی",
+    "arSrc": "سنن الترمذي"
   },
   {
     "id": "no-mercy",
@@ -392,7 +402,12 @@
         "If you find your heart has grown hard, do small acts of mercy until it softens.",
         "Do not be ashamed to be tender. It is the Prophetic way."
       ]
-    }
+    },
+    "faTitle": "کسی که رحم نکند، مورد رحمت قرار نمی‌گیرد",
+    "arTitle": "من لا يرحم لا يُرحم",
+    "faEn": "هرکس رحم نکند، مورد رحمت قرار نمی‌گیرد.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "young-and-old",
@@ -414,7 +429,12 @@
         "With children, remember that patience is mercy and that rushing them is not.",
         "Teach the young in your house these two duties early."
       ]
-    }
+    },
+    "faTitle": "مهربانی با کوچک‌ترها و احترام به بزرگ‌ترها",
+    "arTitle": "رحمة الصغير واحترام الكبير",
+    "faEn": "از ما نیست کسی که به کودکانمان مهربانی نکند و حرمت بزرگ‌ترهایمان را نگه ندارد.",
+    "faSrc": "سنن ترمذی",
+    "arSrc": "سنن الترمذي"
   },
   {
     "id": "kinship-provision",
@@ -436,7 +456,12 @@
         "Be the one who goes first when a family relationship has gone cold.",
         "Treat family time as a part of your work for the Hereafter."
       ]
-    }
+    },
+    "faTitle": "پیوند خویشاوندی",
+    "arTitle": "صلة الرحم",
+    "faEn": "هرکس دوست دارد روزی‌اش گسترده و عمرش پربرکت شود، پیوندهای خویشاوندی را حفظ کند.",
+    "faSrc": "صحیح بخاری، از انس",
+    "arSrc": "صحيح البخاري، عن أنس"
   },
   {
     "id": "cutting-kinship",
@@ -458,7 +483,12 @@
         "If a relative harms you, still protect their rights while keeping a safe distance.",
         "Forgive for the sake of Allah. Of all the places to forgive, family is the first."
       ]
-    }
+    },
+    "faTitle": "گسستن پیوند خویشاوندی",
+    "arTitle": "قاطع الرحم",
+    "faEn": "کسی که پیوند خویشاوندی را قطع کند، وارد بهشت نمی‌شود.",
+    "faSrc": "صحیح بخاری",
+    "arSrc": "صحيح البخاري"
   },
   {
     "id": "wondrous-believer",
@@ -480,7 +510,12 @@
         "Look at your current situation, whatever it is, and ask which of the two responses it is asking for.",
         "Remember that nothing in your life is wasted if it is met with faith."
       ]
-    }
+    },
+    "faTitle": "همهٔ کار مؤمن خیر است",
+    "arTitle": "أمر المؤمن كله خير",
+    "faEn": "حال مؤمن شگفت‌انگیز است؛ همهٔ کارهای او برایش خیر است و این ویژگی جز برای مؤمن نیست. اگر خوشی به او برسد، شکر می‌کند و این برایش خیر است؛ و اگر سختی به او برسد، شکیبایی می‌کند و این نیز برایش خیر است.",
+    "faSrc": "صحیح مسلم، از صهیب",
+    "arSrc": "صحيح مسلم، عن صهيب"
   },
   {
     "id": "strong-believer",
@@ -502,7 +537,12 @@
         "After doing your part, hand over the result to Allah. Do not reopen it with “if only”.",
         "Build your strength, whether in knowledge, health or income, so that it may be used for good."
       ]
-    }
+    },
+    "faTitle": "مؤمن نیرومند",
+    "arTitle": "المؤمن القوي",
+    "faEn": "مؤمن نیرومند نزد خداوند بهتر و محبوب‌تر از مؤمن ضعیف است، هرچند در هر دو خیر وجود دارد. به آنچه برایت سودمند است اهتمام بورز، از خدا یاری بخواه و ناتوان و تسلیم نشو. اگر اتفاقی برایت افتاد، نگو: «کاش چنین و چنان می‌کردم»؛ بلکه بگو: «خداوند چنین مقدر کرد و هرچه بخواهد انجام می‌دهد»، زیرا گفتن «کاش» راه وسوسهٔ شیطان را می‌گشاید.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "hearts-and-deeds",
@@ -524,7 +564,12 @@
         "Do not judge your worth, or anyone else’s, by wealth or appearance.",
         "Treat the heart as a garden: it needs weeding and watering every day."
       ]
-    }
+    },
+    "faTitle": "خداوند به دل‌ها و کردارها می‌نگرد",
+    "arTitle": "الله ينظر إلى القلوب والأعمال",
+    "faEn": "خداوند به چهره‌ها و دارایی‌های شما نمی‌نگرد، بلکه به دل‌ها و اعمال شما می‌نگرد.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "my-servants-thought",
@@ -546,7 +591,12 @@
         "Take one small step toward Allah today, such as a prayer on time, a page of Qur’an, a moment of dhikr, knowing it is met with more.",
         "When despair arrives, return to this hadith and notice who is speaking."
       ]
-    }
+    },
+    "faTitle": "من نزد گمان بنده‌ام به خود هستم",
+    "arTitle": "أنا عند ظن عبدي بي",
+    "faEn": "خداوند متعال می‌فرماید: من نزد گمان بنده‌ام به خود هستم و هنگامی که مرا یاد کند با اویم. اگر مرا در دل خود یاد کند، من نیز او را در نزد خود یاد می‌کنم؛ و اگر مرا در جمعی یاد کند، من او را در جمعی بهتر یاد می‌کنم. اگر به اندازهٔ یک وجب به من نزدیک شود، به اندازهٔ یک ذراع به او نزدیک می‌شوم؛ و اگر پیاده به سوی من بیاید، شتابان به سوی او می‌روم. (حدیث قدسی)",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "sinners-who-repent",
@@ -568,7 +618,12 @@
         "Do not use this hadith as an excuse. Let it be a reason to return quickly after a slip.",
         "Be gentle with others who fall, and remember how often you have been forgiven."
       ]
-    }
+    },
+    "faTitle": "خداوند توبه‌کنندگان را دوست دارد",
+    "arTitle": "الله يحب التوابين",
+    "faEn": "سوگند به کسی که جانم در دست اوست، اگر شما گناه نمی‌کردید، خداوند شما را می‌برد و مردمانی دیگر می‌آورد که گناه می‌کنند، سپس از خدا آمرزش می‌خواهند و خداوند آنان را می‌آمرزد.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "best-of-sinners",
@@ -590,7 +645,12 @@
         "Make tawbah a daily habit, not an emergency measure.",
         "Treat the sins of others with the same hope you want for your own."
       ]
-    }
+    },
+    "faTitle": "بهترین خطاکاران توبه‌کنندگان‌اند",
+    "arTitle": "خير الخطائين التوابون",
+    "faEn": "هر فرزند آدم خطا می‌کند و بهترین خطاکاران کسانی هستند که توبه می‌کنند.",
+    "faSrc": "سنن ترمذی و سنن ابن‌ماجه",
+    "arSrc": "سنن الترمذي وابن ماجه"
   },
   {
     "id": "religion-is-ease",

@@ -120,7 +120,7 @@ class MainActivity : AudioServiceActivity() {
                     val path = call.argument<String>("path")
                     if (path == null) {
                         result.error("no_path", "No file given", null)
-                    } else if (!packageManager.canRequestPackageInstalls()) {
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
                         startActivity(
                             Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         )

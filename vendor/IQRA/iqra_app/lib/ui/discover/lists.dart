@@ -231,8 +231,8 @@ class CollectionScreen extends StatelessWidget {
     final col = Content.I.collection(id)!;
     final items = (col['items'] as List).cast<Map<String, dynamic>>();
     return LargePage(
-      title: col['title'] as String,
-      subtitle: col['blurb'] as String?,
+      title: localizedField(context, col, 'title'),
+      subtitle: localizedField(context, col, 'blurb'),
       maxWidth: 860,
       slivers: [
         SliverList.builder(
@@ -550,11 +550,11 @@ class FastingScreen extends StatelessWidget {
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(18)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(list[i]['t'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+              Text(localizedField(context, list[i], 't'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
               const SizedBox(height: 6),
-              Text(list[i]['n'] as String, style: const TextStyle(fontSize: 15, height: 1.5)),
+              Text(localizedField(context, list[i], 'n'), style: const TextStyle(fontSize: 15, height: 1.5)),
               const SizedBox(height: 6),
-              Text(list[i]['s'] as String, style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+              Text(localizedField(context, list[i], 's'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
             ]),
           )),
         ),
@@ -585,14 +585,14 @@ class MomentsScreen extends StatelessWidget {
               decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(18)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Expanded(child: Text(m['title'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5))),
+                  Expanded(child: Text(localizedField(context, m, 'title'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5))),
                   Text(m['ar'] as String, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17)),
                 ]),
                 const SizedBox(height: 10),
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   for (final ch in chapters)
                     if (ch < Content.I.hisn.length)
-                      Pill((Content.I.hisn[ch] as Map)['en'] as String, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: ch)))),
+                      Pill(uiText(context, (Content.I.hisn[ch] as Map)['en'] as String, (Content.I.hisn[ch] as Map)['ar'] as String, (Content.I.hisn[ch] as Map)['ar'] as String), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: ch)))),
                 ]),
               ]),
             ));

@@ -8,6 +8,7 @@ import '../core/theme.dart';
 import 'page_scaffold.dart';
 import 'reader.dart';
 import 'widgets.dart';
+import 'l10n.dart';
 
 class ReadScreen extends StatefulWidget {
   const ReadScreen({super.key});
@@ -28,27 +29,27 @@ class _ReadScreenState extends State<ReadScreen> {
         if (_filter == 0 || (_filter == 1 && s.meccan) || (_filter == 2 && !s.meccan)) s,
     ];
     return LargePage(
-      title: 'Read',
-      subtitle: '114 surahs · 30 juz · 604 pages',
+      title: uiText(context, 'Read', 'قرآن', 'القرآن'),
+      subtitle: uiText(context, '114 surahs · 30 juz · 604 pages', '۱۱۴ سوره · ۳۰ جزء · ۶۰۴ صفحه', '١١٤ سورة · ٣٠ جزءًا · ٦٠٤ صفحات'),
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             child: Wrap(spacing: 12, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Segmented(items: const ['Surahs', 'Juz', 'Go to'], index: _tab, onChanged: (i) {
+              Segmented(items: [uiText(context, 'Surahs', 'سوره‌ها', 'السور'), uiText(context, 'Juz', 'جزء', 'الأجزاء'), uiText(context, 'Go to', 'رفتن به', 'انتقال إلى')], index: _tab, onChanged: (i) {
                 setState(() => _tab = i);
                 store.setUiInt('readTab', i);
               }),
               if (_tab == 0) ...[
-                Pill('All', selected: _filter == 0, onTap: () {
+                Pill(uiText(context, 'All', 'همه', 'الكل'), selected: _filter == 0, onTap: () {
                   setState(() => _filter = 0);
                   store.setUiInt('readFilter', 0);
                 }),
-                Pill('Meccan', selected: _filter == 1, onTap: () {
+                Pill(uiText(context, 'Meccan', 'مکی', 'مكية'), selected: _filter == 1, onTap: () {
                   setState(() => _filter = 1);
                   store.setUiInt('readFilter', 1);
                 }),
-                Pill('Medinan', selected: _filter == 2, onTap: () {
+                Pill(uiText(context, 'Medinan', 'مدنی', 'مدنية'), selected: _filter == 2, onTap: () {
                   setState(() => _filter = 2);
                   store.setUiInt('readFilter', 2);
                 }),
@@ -92,9 +93,9 @@ class _ReadScreenState extends State<ReadScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(14),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('Juz $juz', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
+                        Text(uiText(context, 'Juz $juz', 'جزء $juz', 'الجزء $juz'), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                         const Spacer(),
-                        Text('${Quran.I.surah(start.surah).en} ${start.surah}:${start.n}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5)),
+                        Text('${Quran.I.surah(start.surah).ar} ${start.surah}:${start.n}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5)),
                       ]),
                     ),
                   ),

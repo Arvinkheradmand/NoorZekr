@@ -87,8 +87,8 @@ object AdhanScheduler {
 class AdhanReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AdhanScheduler.start(
-            context, intent.getIntExtra("id", 1), intent.getStringExtra("title") ?: "Prayer time",
-            intent.getStringExtra("body") ?: "", intent.getBooleanExtra("adhan", true)
+            context, intent.getIntExtra("id", 1), intent.getStringExtra("title") ?: NativeStrings.text(context, "Prayer time", "وقت نماز", "وقت الصلاة"),
+            intent.getStringExtra("body") ?: NativeStrings.text(context, "It is time to pray.", "وقت نماز فرا رسیده است.", "حان وقت الصلاة."), intent.getBooleanExtra("adhan", true)
         )
     }
 }
@@ -112,8 +112,8 @@ class AdhanService : Service() {
             return START_NOT_STICKY
         }
         val id = intent?.getIntExtra("id", 1) ?: 1
-        val title = intent?.getStringExtra("title") ?: "Prayer time"
-        val body = intent?.getStringExtra("body") ?: ""
+        val title = intent?.getStringExtra("title") ?: NativeStrings.text(this, "Prayer time", "وقت نماز", "وقت الصلاة")
+        val body = intent?.getStringExtra("body") ?: NativeStrings.text(this, "It is time to pray.", "وقت نماز فرا رسیده است.", "حان وقت الصلاة.")
         val adhan = intent?.getBooleanExtra("adhan", true) ?: true
         channels()
 
@@ -123,7 +123,7 @@ class AdhanService : Service() {
             .setSmallIcon(resources.getIdentifier("ic_stat_adhan", "drawable", packageName)).setContentTitle(title).setContentText(body)
             .setCategory(NotificationCompat.CATEGORY_ALARM).setPriority(NotificationCompat.PRIORITY_MAX)
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
-            .addAction(0, "Stop", stop).build()
+            .addAction(0, NativeStrings.text(this, "Stop", "توقف", "إيقاف"), stop).build()
         if (Build.VERSION.SDK_INT >= 29) startForeground(7001, live, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK) else startForeground(7001, live)
 
         // the notice that stays in the tray afterwards
@@ -200,7 +200,7 @@ class AdhanService : Service() {
     private fun channels() {
         if (Build.VERSION.SDK_INT < 26) return
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel("adhan_live", "Adhan playing", NotificationManager.IMPORTANCE_HIGH).apply { setSound(null, null); description = "Shown while the call to prayer plays" })
-        nm.createNotificationChannel(NotificationChannel("adhan_note", "Prayer times", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "A note when a prayer time begins" })
+        nm.createNotificationChannel(NotificationChannel("adhan_live", NativeStrings.text(this, "Adhan playing", "پخش اذان", "تشغيل الأذان"), NotificationManager.IMPORTANCE_HIGH).apply { setSound(null, null); description = NativeStrings.text(this, "Shown while the call to prayer plays", "هنگام پخش اذان نمایش داده می‌شود", "يظهر أثناء تشغيل الأذان") })
+        nm.createNotificationChannel(NotificationChannel("adhan_note", NativeStrings.text(this, "Prayer times", "اوقات نماز", "مواقيت الصلاة"), NotificationManager.IMPORTANCE_DEFAULT).apply { description = NativeStrings.text(this, "A note when a prayer time begins", "هنگام فرا رسیدن وقت نماز نمایش داده می‌شود", "إشعار عند دخول وقت الصلاة") })
     }
 }

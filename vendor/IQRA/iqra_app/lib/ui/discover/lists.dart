@@ -28,6 +28,37 @@ const kHadithThemes = <(String, String)>[
   ('quran', 'The Qur’an'),
 ];
 
+String hadithThemeLabel(BuildContext context, String id) {
+  switch (id) {
+    case 'manners':
+      return uiText(context, 'Character and manners', 'اخلاق و آداب', 'الأخلاق والآداب');
+    case 'mercy':
+      return uiText(context, 'Mercy and family', 'مهربانی و خانواده', 'الرحمة والأسرة');
+    case 'faith':
+      return uiText(context, 'Faith and trust in Allah', 'ایمان و توکل بر خدا', 'الإيمان والتوكل على الله');
+    case 'worship':
+      return uiText(context, 'Worship and remembrance', 'عبادت و یاد خدا', 'العبادة والذكر');
+    case 'knowledge':
+      return uiText(context, 'Knowledge and ongoing good', 'دانش و نیکی ماندگار', 'العلم والعمل الصالح المستمر');
+    case 'charity':
+      return uiText(context, 'Charity and generosity', 'صدقه و بخشندگی', 'الصدقة والجود');
+    case 'dua':
+      return uiText(context, 'Dua and dhikr', 'دعا و ذکر', 'الدعاء والذكر');
+    case 'family':
+      return uiText(context, 'Parents and family', 'پدر و مادر و خانواده', 'الوالدان والأسرة');
+    case 'brotherhood':
+      return uiText(context, 'Brotherhood and community', 'برادری و جامعه', 'الأخوة والمجتمع');
+    case 'trade':
+      return uiText(context, 'Work and honest dealing', 'کار و دادوستد درستکارانه', 'العمل والمعاملات الأمينة');
+    case 'hardship':
+      return uiText(context, 'Hardship and the Hereafter', 'سختی‌ها و آخرت', 'الشدائد والآخرة');
+    case 'quran':
+      return uiText(context, 'The Qur’an', 'قرآن', 'القرآن');
+    default:
+      return id;
+  }
+}
+
 Widget _pad(Widget w) => Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6), child: w));
 
 class ShelfScreen extends StatelessWidget {
@@ -89,7 +120,7 @@ class _HadithScreenState extends State<HadithScreen> {
   Widget build(BuildContext context) {
     final all = [for (final h in Content.I.hadith) h as Map<String, dynamic>];
     final list = _theme == null ? all : all.where((h) => h['theme'] == _theme).toList();
-    final title = _theme == null ? uiText(context, 'Hadith', 'حدیث', 'حديث') : kHadithThemes.firstWhere((t) => t.$1 == _theme).$2;
+    final title = _theme == null ? uiText(context, 'Hadith', 'حدیث', 'حديث') : hadithThemeLabel(context, _theme!);
     return LargePage(
       title: title,
       subtitle: uiText(context, '${list.length} hadith · Arabic, translation and explanation', '${list.length} حدیث · متن عربی، ترجمه و شرح', '${list.length} حديث · النص العربي والترجمة والشرح'),
@@ -97,11 +128,11 @@ class _HadithScreenState extends State<HadithScreen> {
       slivers: [
         SliverToBoxAdapter(
           child: Shelf(height: 54, gap: 8, padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8), children: [
-            Pill('All (${all.length})', selected: _theme == null, onTap: () {
+            Pill(uiText(context, 'All (${all.length})', 'همه (${all.length})', 'الكل (${all.length})'), selected: _theme == null, onTap: () {
               setState(() => _theme = null);
               context.read<AppStore>().setUiStr('hadithTheme', null);
             }),
-            for (final t in kHadithThemes) Pill(t.$2, selected: _theme == t.$1, onTap: () {
+            for (final t in kHadithThemes) Pill(hadithThemeLabel(context, t.$1), selected: _theme == t.$1, onTap: () {
               setState(() => _theme = t.$1);
               context.read<AppStore>().setUiStr('hadithTheme', t.$1);
             }),

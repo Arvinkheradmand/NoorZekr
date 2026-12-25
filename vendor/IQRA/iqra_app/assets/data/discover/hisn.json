@@ -1022,7 +1022,8 @@
       {
         "ar": "اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئاً",
         "en": "Allah, Allah is my Lord, I do not associate anything with Him.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند، خداوند پروردگار من است و هیچ‌چیز را شریک او قرار نمی‌دهم."
       }
     ],
     "faTitle": "دعاهای هنگام گرفتاری و اضطراب",
@@ -1035,17 +1036,20 @@
       {
         "ar": "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِم، وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ",
         "en": "O Allah, we place You before them and we take refuge in You from their evil.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، تو را در برابر آنان قرار می‌دهیم و از شرّشان به تو پناه می‌بریم."
       },
       {
         "ar": "اللَّهُمَّ أَنْتَ عَضُدِي، وَأَنْتَ نَصِيرِي، بِكَ أَحُولُ وَبِكَ أَصُولُ، وَبِكَ أُقاتِلُ",
         "en": "O Allah, You are my supporter and You are my helper, by You I move and by You I attack and by You I battle.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، تو پشتیبان و یاور منی؛ به یاری تو در برابر دشواری‌ها ایستادگی می‌کنم و از تو یاری می‌طلبم."
       },
       {
         "ar": "حَسْبُنا اللَّهُ وَنِعْمَ الْوَكِيلُ",
         "en": "Allah is sufficient for us, and how fine a trustee (He is).",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند ما را بس است و او بهترین کارساز است."
       }
     ],
     "faTitle": "دعا هنگام روبه‌رو شدن با دشمن یا صاحب قدرت",
@@ -1058,12 +1062,14 @@
       {
         "ar": "اللَّهُمَّ ربَّ السَّمَوَاتِ السَّبْعِ، وَرَبَّ الْعَرْشِ الْعَظِيمِ، كُنْ لِي جَاراً مِنْ فُلاَنِ بْنِ فُلاَنٍ، وَأَحْزَابِهِ مِنْ خَلاَئِقِكَ، أَنْ يَفْرُطَ عَلَيَّ أَحَدٌ مِنْهُمْ أَوْ يَطْغَى، عَزَّ جَارُكَ، وَجَلَّ ثَنَاؤُكَ، وَلاَ إِلَهَ إِلاَّ أَنْتَ",
         "en": "O Allah, Lord of the seven heavens, Lord of the Magnificent Throne, be for me a support against [such and such a person] and his helpers from among your creatures, lest any of them abuse me or do me wrong. Mighty is your patronage and glorious are your praises. There is none worthy of worship but you.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، پروردگار هفت آسمان و پروردگار عرش بزرگ، در برابر فلان شخص و گروهی از آفریدگانت پناه و پشتیبان من باش، تا هیچ‌یک از آنان بر من ستم نکند یا از حد نگذرد. پناه تو نیرومند و ستایش تو بزرگ است؛ معبودی جز تو نیست."
       },
       {
         "ar": "(اللَّهُ أَكْبَرُ، اللَّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعاً، اللَّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، أَعُوذُ بِاللَّهِ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ، الْمُمْسِكِ السَّمَوَاتِ السَّبْعِ أَنْ يَقَعْنَ عَلَى الْأَرْضِ إِلاَّ بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ فُلاَنٍ، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ، مِنْ الْجِنِّ وَالإِنْسِ، اللَّهُمَّ كُنْ لِي جَاراً مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، وَلاَ إِلَهَ غَيْرُكَ)) (ثلاثَ مرَّاتٍ",
         "en": "Allah is the Most Great, Mightier than all His creation. He is Mightier than what fear and dread. I seek refuge in Allah, Who there is none worthy of worship but Him. He is the One Who holds the seven heavens from falling upon the earth except by His command. [I seek refuge in You Allah] from the evil of Your slave [name of the person], and his helpers, his followers and his supporters from among the jinn and mankind. O Allah, be my support against their evil. Glorious Your praises and mighty is Your patronage. Blessed is Your Name, there is no true God but You. (Recite three times in Arabic)",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند بزرگ‌تر و نیرومندتر از همهٔ آفریدگان است؛ او از هرچه از آن می‌ترسم و بیم دارم نیرومندتر است. به خداوندی پناه می‌برم که معبودی جز او نیست و آسمان‌های هفت‌گانه را نگاه می‌دارد تا جز به فرمان او بر زمین فرو نیفتند. از شرّ فلان بنده و یاران و پیروان او، از جن و انسان، به تو پناه می‌برم. خدایا، در برابر شرّ آنان پناه و یاور من باش؛ ستایش تو بزرگ و پناه تو نیرومند است؛ نامت پربرکت و معبودی جز تو نیست. این دعا سه بار خوانده می‌شود."
       }
     ],
     "faTitle": "دعا برای رهایی از ستم حاکمان",
@@ -1076,7 +1082,8 @@
       {
         "ar": "اللَّهُمَّ مُنْزِلَ الْكِتَابِ، سَرِيعَ الْحِسَابِ، اهْزِمِ الأَحْزَابَ، اللَّهُمَّ اهزِمْهُمْ وَزَلْزِلْهُمْ",
         "en": "O Allah, Revealer of the Book, Swift at reckoning, defeat the confederates. O Allah, defeat them and convulse them.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، ای نازل‌کنندهٔ کتاب و سریع‌الحساب، گروه‌های دشمن را پراکنده و نیرنگشان را بی‌اثر کن. خدایا، آنان را از آزار رساندن بازدار و آرامش را برقرار ساز."
       }
     ],
     "faTitle": "دعا علیه دشمن",
@@ -1089,7 +1096,8 @@
       {
         "ar": "اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ",
         "en": "O Allah, protect me from them with what You choose.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، مرا به هر شیوه‌ای که خود می‌خواهی از شرّ آنان حفظ کن."
       }
     ],
     "faTitle": "ذکر هنگام ترس از آسیب مردم",
@@ -1102,17 +1110,20 @@
       {
         "ar": "يَسْتَعِيذُ بِاللَّهِ و يَنْتَهِي عَمَّا شك فِيهِ",
         "en": "يَسْتَعِيذُ بِاللَّهِ و يَنْتَهِي عَمَّا شك فِيهِ",
-        "count": 1
+        "count": 1,
+        "fa": "از شرّ وسوسه به خدا پناه ببر و به آن اعتنا نکن."
       },
       {
         "ar": "((يَقُولُ: ((آمَنْتُ بِاللَّهِ وَرُسُلِهِ)).",
         "en": "He should say: (I have believed in Allah and His Messenger.)",
-        "count": 1
+        "count": 1,
+        "fa": "بگو: «به خدا و پیامبرانش ایمان آوردم.»"
       },
       {
         "ar": "يَقْرَأُ قَوْلَهُ تَعَالَى: ﴿هُوَ الْأوَّلُ وَالْآخِرُ وَالظّاهِرُ وَالْباطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ﴾",
         "en": "He should also recite the following verse: (He is The First and The Last, Aththahir and Al-Batin and He knows well all things.)(ththahir: Indicates the greatness of His attributes and the insignificance of every single creation in respect to His greatness and Highness, for He is above all of His creation as regards His essence and attributes.)(Al-Batin: Indicates His awareness and knowledge of all secrets, of that which is in the hearts and the most intimate of things just as it indicates His closeness and nearness to all in a manner which befits His majesty.)",
-        "count": 1
+        "count": 1,
+        "fa": "این آیه را بخوان: «اوست آغاز و پایان، آشکار و نهان؛ و او به هر چیزی داناست.» توضیح: خداوند از هر نقصی برتر است و به همهٔ آشکارها و نهان‌ها آگاهی دارد."
       }
     ],
     "faTitle": "دعای وسوسه در ایمان",
@@ -1125,12 +1136,14 @@
       {
         "ar": "اللَّهُمَّ اكْفِنِي بِحَلاَلِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكِ عَمَّنْ سِوَاكَ",
         "en": "O Allah, make what is lawful enough for me, as opposed to what is unlawful, and spare me by Your grace, of need of others.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، با روزی حلالت مرا از حرام بی‌نیاز کن و با فضل خودت از نیاز به دیگران رهایم ساز."
       },
       {
         "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
         "en": "O Allah, I take refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debts and from being over powered by men.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، از نگرانی و اندوه، ناتوانی و تنبلی، بخل و ترس، سنگینی بدهی و چیره شدن دیگران بر من به تو پناه می‌برم."
       }
     ],
     "faTitle": "دعای پرداخت بدهی",
@@ -1143,7 +1156,8 @@
       {
         "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ، وَاتْفُلْ عَلَى يَسَارِكَ (ثلاثاً)",
         "en": "othman Ibn Al-AAas narrated: I said ‘O Messenger of Allah, verily the devil comes between me and my prayer and recitation making me confused’ The Messenger of Allah replied ‘That is a devil called Khanzab, so if you sense his presence then seek refuge in Allah from him and spit (A form of spitting comprising mainly of air with little spittle) on your left side three times.",
-        "count": 1
+        "count": 1,
+        "fa": "از شیطان رانده‌شده به خدا پناه ببر و سه بار به سمت چپ نفث کن؛ یعنی به‌آرامی فوت کن."
       }
     ],
     "faTitle": "دعای وسوسهٔ شیطان در نماز و قرائت قرآن",
@@ -1156,7 +1170,8 @@
       {
         "ar": "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً",
         "en": "O Allah, there is no ease except in that which You have made easy, and You make the difficulty, if You wish, easy.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، هیچ آسانی‌ای نیست مگر آنچه تو آسان کرده‌ای؛ و تو اگر بخواهی دشواری را نیز آسان می‌گردانی."
       }
     ],
     "faTitle": "دعا هنگام دشوار شدن کاری",
@@ -1169,7 +1184,8 @@
       {
         "ar": "مَا مِنْ عَبْدٍ يُذنِبُ ذَنْباً فَيُحْسِنُ الطُّهُورَ، ثُمَّ يَقُومُ فَيُصَلِّي رَكْعَتَيْنِ، ثُمَّ يَسْتَغْفِرُ اللَّهَ إِلاَّ غَفَرَ اللَّهُ لَهُ",
         "en": "Any servant who commits a sin and as a result, performs ablution, prays two units of prayer (i.e. two rakAAas) and then seeks Allah’s forgiveness, Allah would forgive him.",
-        "count": 1
+        "count": 1,
+        "fa": "هر بنده‌ای که گناهی انجام دهد، سپس وضو را نیکو به‌جا آورد، دو رکعت نماز بخواند و از خداوند آمرزش بخواهد، خداوند او را می‌آمرزد."
       }
     ],
     "faTitle": "پس از گناه چه بگو و چه کن",
@@ -1182,17 +1198,20 @@
       {
         "ar": "الْاسْتِعَاذَةُ بِاللَّهِ مِنْهُ",
         "en": "Seeking refuge from him.",
-        "count": 1
+        "count": 1,
+        "fa": "از شیطان به خدا پناه ببر."
       },
       {
         "ar": "الْأَذَانُ",
         "en": "The Adhaan [call to prayer].",
-        "count": 1
+        "count": 1,
+        "fa": "اذان را برپا کن؛ زیرا شیطان با شنیدن اذان دور می‌شود."
       },
       {
         "ar": "الْأَذْكَارُ وَقِرَاءَةُ الْقُرْآنِ",
         "en": "Recitation of the Quran and the authentic texts of remembrance and supplications.)(e.g. ‘Do not make your homes like the graveyards, indeed the devils flee from the house in which soorat Al-Baqarah has been read’ related by Muslim 1/539, also supplication and remembrance for the morning & evening, before sleep, when getting up, entering and leaving the toilet, entering and leaving the mosque, the recitation of ayat Al-kursiyy and the last two verses of soorat Al-Baqarah before sleeping, the athan…etc.",
-        "count": 1
+        "count": 1,
+        "fa": "ذکرهای خداوند را بخوان و قرآن تلاوت کن. پیامبر ﷺ فرمود خانه‌هایتان را مانند قبرستان نکنید؛ شیطان از خانه‌ای که سورهٔ بقره در آن خوانده شود می‌گریزد. اذکار صبح و شام، پیش از خواب، هنگام بیدار شدن و هنگام ورود و خروج از خانه، دستشویی و مسجد را نیز به‌جا آورید."
       }
     ],
     "faTitle": "دعا برای دور کردن شیطان و وسوسه‌هایش",
@@ -1205,7 +1224,8 @@
       {
         "ar": "قَدَرُ اللَّهُ وَمَا شَاءَ فَعَلَ",
         "en": "Allah has decreed and what He wills, He does.)(for verily ‘If’ lets in the work of the devil.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند چنین مقدر کرده است و هرچه بخواهد انجام می‌دهد. گفتنِ «اگر چنین می‌کردم...» راه وسوسه را باز می‌کند."
       }
     ],
     "faTitle": "دعا هنگام رخ دادن امر ناخوشایند یا ناکامی",
@@ -1218,7 +1238,8 @@
       {
         "ar": "بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ)). وَيَرُدُّ عَلَيْهِ الْمُهَــــــنَّأُ فَيَقُولُ: ((بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ",
         "en": "May Allah bless you with His gift to you and may you (the new parent) give thanks, may the child reach the maturity of years, and may you be granted its righteousness. The reply of the person being congratulated is to say: May Allah bless you, and shower His blessings upon you, and may Allah reward you well and bestow upon you its like and reward you abundantly",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند هدیه‌اش را برایت پربرکت کند؛ تو را بر سپاسگزاری از بخشنده توفیق دهد؛ فرزندت را به رشد و کمال برساند و نیکی او را روزی‌ات کند. پاسخ تبریک: خداوند تو را نیز پربرکت کند، به تو خیر عطا فرماید، همانند آن را روزی‌ات کند و پاداش تو را فراوان گرداند."
       }
     ],
     "faTitle": "تبریک تولد فرزند و پاسخ آن",
@@ -1231,7 +1252,8 @@
       {
         "ar": "كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُعَوِّذُ الحَسَنَ وَالحُسَينَ رضي الله عنهما ((أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ)).",
         "en": "Ibn AAabbas related that the Messenger of Allah used to commend Al-Hasan and Al-Husayn to Allah’s protection, saying:(I commend you two to the protection of Allah’s perfect words from every devil, vermin, and every evil eye.)",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ برای حسن و حسین رضی‌الله‌عنهما این دعا را می‌خواند: «شما دو نفر را به کلمات کامل خداوند می‌سپارم تا از هر شیطان، هر موجود زیان‌رسان و هر چشم بدی حفظ شوید.»"
       }
     ],
     "faTitle": "دعایی برای پناه دادن فرزندان به خدا",
@@ -1244,12 +1266,14 @@
       {
         "ar": "لاَ بأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
         "en": "Never mind, may it (the sickness) be a purification, if Allah wills.",
-        "count": 1
+        "count": 1,
+        "fa": "نگران نباش؛ اگر خدا بخواهد، این بیماری سبب پاکی و آمرزش تو خواهد بود."
       },
       {
         "ar": "(أَسْأَلُ اللَّهَ الْعَظيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفيَكَ)) (سبع مرات",
         "en": "I ask Allah The Supreme, Lord of the magnificent throne to cure you’.(7times) (he (the sick person) will be cured.)",
-        "count": 1
+        "count": 1,
+        "fa": "از خداوند بزرگ، پروردگار عرش بزرگ، می‌خواهم که تو را شفا دهد. این دعا هفت بار گفته می‌شود."
       }
     ],
     "faTitle": "دعا هنگام عیادت بیمار",
@@ -1262,7 +1286,8 @@
       {
         "ar": "قَالَ النَّبِيُّ صلى الله عليه وسلم: ((إِذَا عَادَ الرَّجُلُ أَخَاهُ الْمُسْلِمَ مَشَى فِي خِرَافَةِ الْجَنَّةِ حَتَّى يَجْلِسَ، فَإِذَا جَلَسَ غَمَرَتْهُ الرَّحْمَةُ، فَإِنْ كَانَ غُدْوَةً صَلَّى عَلَيْهِ سَبْعُونَ أَلْفَ مَلَكٍ حَتَّى يُمْسِيَ، وَإِنْ كَانَ مَسَاءً صَلَّى عَلَيْهِ سَبْعُونَ أَلْفَ مَلَكٍ حَتَّى يُصْبِحَ)).",
         "en": "Ali Ibn Abee Talib related that he heard the Messenger of Allah say: ‘If a man calls on his sick Muslim brother, it is as if he walks reaping the fruits of Paradise until he sits, and when he sits he is showered in mercy, and if this was in the morning, seventy thousand angles send prayers upon him until the evening, and if this was in the evening, seventy thousand angles send prayers upon him until the morning.",
-        "count": 1
+        "count": 1,
+        "fa": "پیامبر ﷺ فرمود: «هرگاه کسی برای عیادت برادر مسلمان بیمار خود برود، تا زمانی که بنشیند در باغ‌های بهشت گام برمی‌دارد؛ و هنگامی که بنشیند، رحمت او را فرا می‌گیرد. اگر صبح به عیادت رفته باشد، هفتاد هزار فرشته تا شام برایش دعا می‌کنند؛ و اگر شام رفته باشد، هفتاد هزار فرشته تا صبح برایش دعا خواهند کرد.»"
       }
     ],
     "faTitle": "فضیلت عیادت بیمار",

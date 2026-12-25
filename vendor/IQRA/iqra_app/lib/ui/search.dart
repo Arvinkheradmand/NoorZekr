@@ -98,7 +98,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
       Widget header(String t) => SectionHeader(t, padding: const EdgeInsets.fromLTRB(24, 22, 24, 6));
       if (surahs.isNotEmpty) {
-        results.add(header('Surahs'));
+        results.add(header(uiText(context, 'Surahs', 'سوره‌ها', 'السور')));
         for (final s in surahs) {
           results.add(Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -110,7 +110,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Row(children: [
                   SurahArt(surah: s.n, size: 48, showName: false, radius: 10),
                   const SizedBox(width: 12),
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, s.en, 'سوره ${s.n}', s.ar), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: c.textSecondary, fontSize: 13))])),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, s.en, 'سوره ${s.n}', s.ar), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.ayahs.length} آیه', '${s.ayahs.length} آية'), style: TextStyle(color: c.textSecondary, fontSize: 13))])),
                   Text(s.ar, style: TextStyle(fontFamily: kArabicFont, fontSize: 19, color: c.textSecondary)),
                 ]),
               ),
@@ -119,7 +119,7 @@ class _SearchScreenState extends State<SearchScreen> {
         }
       }
       if (verses.isNotEmpty) {
-        results.add(header('Verses'));
+        results.add(header(uiText(context, 'Verses', 'آیه‌ها', 'الآيات')));
         for (final a in verses) {
           results.add(Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
@@ -145,13 +145,13 @@ class _SearchScreenState extends State<SearchScreen> {
         }
       }
       if (stories.isNotEmpty) {
-        results.add(header('Stories'));
+        results.add(header(uiText(context, 'Stories', 'داستان‌ها', 'القصص')));
         for (final s in stories) {
           results.add(Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: StoryRow(story: s)));
         }
       }
       if (hadith.isNotEmpty) {
-        results.add(header('Hadith'));
+        results.add(header(uiText(context, 'Hadith', 'حدیث‌ها', 'الأحاديث')));
         for (final h in hadith) {
           results.add(Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5), child: HadithCard(h: h)));
         }
@@ -170,24 +170,24 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ));
-      if (collections.isNotEmpty || guides.isNotEmpty || hisn.isNotEmpty) results.add(header('More'));
+      if (collections.isNotEmpty || guides.isNotEmpty || hisn.isNotEmpty) results.add(header(uiText(context, 'More', 'موارد بیشتر', 'المزيد')));
       for (final x in collections) {
-        row(x['title'] as String, uiText(context, 'Collection', 'مجموعه', 'مجموعة'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
+        row(localizedField(context, x, 'title'), uiText(context, 'Collection', 'مجموعه', 'مجموعة'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
       }
       for (final g in guides) {
-        row(g['title'] as String, uiText(context, 'Guide', 'راهنما', 'دليل'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
+        row(localizedField(context, g, 'title'), uiText(context, 'Guide', 'راهنما', 'دليل'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
       }
       for (final i in hisn) {
-        row((content.hisn[i] as Map)['en'] as String, uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
+        row(uiText(context, (content.hisn[i] as Map)['en'] as String, (content.hisn[i] as Map)['fa'] as String, (content.hisn[i] as Map)['ar'] as String), uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
       }
       if (names.isNotEmpty) {
-        results.add(header('Names of Allah'));
+        results.add(header(uiText(context, 'Names of Allah', 'نام‌های نیکوی خداوند', 'أسماء الله الحسنى')));
         for (final n in names) {
-          row('${n[1]}  ·  ${n[0]}', n[2] as String, () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NamesScreen())));
+          row(uiText(context, n[1] as String, n[0] as String, n[0] as String), uiText(context, n[2] as String, n[3] as String, n[4] as String), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NamesScreen())));
         }
       }
       if (results.isEmpty) {
-        results = [const Padding(padding: EdgeInsets.only(top: 80), child: Empty(Icons.search_off_rounded, 'No results', 'Try another word, an Arabic word, or a verse like 2:255.'))];
+        results = [Padding(padding: const EdgeInsets.only(top: 80), child: Empty(Icons.search_off_rounded, uiText(context, 'No results', 'نتیجه‌ای پیدا نشد', 'لا توجد نتائج'), uiText(context, 'Try another word, an Arabic word, or a verse like 2:255.', 'واژه دیگری، عبارتی عربی یا نشانی آیه‌ای مانند ۲:۲۵۵ را امتحان کنید.', 'جرّب كلمة أخرى أو كلمة عربية أو مرجع آية مثل 2:255.')))];
       }
     }
 

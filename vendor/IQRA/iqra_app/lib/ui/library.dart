@@ -41,7 +41,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Segmented(items: const ['Bookmarks', 'Notes', 'Memorised', 'Progress'], index: _tab, onChanged: (i) {
+              child: Segmented(items: [uiText(context, 'Bookmarks', 'نشانک‌ها', 'الإشارات المرجعية'), uiText(context, 'Notes', 'یادداشت‌ها', 'الملاحظات'), uiText(context, 'Memorised', 'حفظ‌شده‌ها', 'المحفوظات'), uiText(context, 'Progress', 'پیشرفت', 'التقدم')], index: _tab, onChanged: (i) {
                 setState(() => _tab = i);
                 s.setUiInt('libraryTab', i);
               }),
@@ -50,14 +50,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ),
         if (_tab == 0)
           bookmarks.isEmpty
-              ? const SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.bookmark_border_rounded, 'No bookmarks yet', 'Tap a verse and choose Bookmark to keep your place.'))
+              ? SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.bookmark_border_rounded, uiText(context, 'No bookmarks yet', 'هنوز نشانکی ندارید', 'لا توجد إشارات مرجعية بعد'), uiText(context, 'Tap a verse and choose Bookmark to keep your place.', 'برای ذخیره جای مطالعه، روی یک آیه بزنید و «نشانک» را انتخاب کنید.', 'اضغط على آية واختر «إشارة مرجعية» لحفظ موضعك.')))
               : SliverList.builder(
                   itemCount: bookmarks.length,
                   itemBuilder: (context, i) => _verseRow(context, bookmarks[i], trailing: Icons.bookmark_rounded, onTrailing: () => s.toggleBookmark(bookmarks[i].s, bookmarks[i].a)),
                 ),
         if (_tab == 1)
           notes.isEmpty
-              ? const SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.edit_note_rounded, 'No notes yet', 'Open a verse’s study panel and write what it means to you.'))
+              ? SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.edit_note_rounded, uiText(context, 'No notes yet', 'هنوز یادداشتی ندارید', 'لا توجد ملاحظات بعد'), uiText(context, 'Open a verse’s study panel and write what it means to you.', 'بخش مطالعه یک آیه را باز کنید و برداشت خود را بنویسید.', 'افتح لوحة دراسة الآية واكتب ما تعنيه لك.')))
               : SliverList.builder(
                   itemCount: notes.length,
                   itemBuilder: (context, i) {
@@ -91,7 +91,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ),
             ),
           memorised.isEmpty
-              ? const SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.check_circle_outline_rounded, 'Nothing marked yet', 'Mark verses you have memorised from the verse menu. They come back here for review at growing intervals.'))
+              ? SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.check_circle_outline_rounded, uiText(context, 'Nothing marked yet', 'هنوز آیه‌ای علامت‌گذاری نشده است', 'لم يتم تحديد أي آية بعد'), uiText(context, 'Mark verses you have memorised from the verse menu. They come back here for review at growing intervals.', 'آیه‌هایی را که حفظ کرده‌اید از منوی آیه علامت بزنید تا برای مرور زمان‌بندی‌شده اینجا نمایش داده شوند.', 'حدّد الآيات التي حفظتها من قائمة الآية لتظهر هنا للمراجعة على فترات متباعدة.')))
               : SliverList.builder(itemCount: memorised.length, itemBuilder: (context, i) => _verseRow(context, VerseRef.parse(memorised[i]))),
         ],
         if (_tab == 3) SliverToBoxAdapter(child: _Progress(store: s)),
@@ -215,7 +215,7 @@ class _Progress extends StatelessWidget {
                         decoration: BoxDecoration(color: (days[todayKey(d)] ?? 0) >= store.dailyGoalPages ? c.accent : c.accent.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(6)),
                       ),
                       const SizedBox(height: 6),
-                      Text(['M', 'T', 'W', 'T', 'F', 'S', 'S'][d.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
+                      Text((s.languageCode == 'fa' ? const ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] : s.languageCode == 'ar' ? const ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'] : const ['M', 'T', 'W', 'T', 'F', 'S', 'S'])[d.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
                     ]),
                   ),
               ]),

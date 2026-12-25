@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Audit Persian and Arabic translation coverage for NoorZekr's bundled content.
+
+Run with --strict in the final release gate. Without --strict it prints the
+coverage report and exits successfully so incomplete translation work can be
+tracked without breaking intermediate development builds.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+APP = ROOT / "vendor" / "IQRA" / "iqra_app"
+DATA = APP / "assets" / "data"
+
+
+def read_json(path: Path) -> Any:
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def present(value: Any) -> bool:
+    if value is None or value == "":
+        return False
+    if isinstance(value, list):
+        return bool(value) and all(present(item) for item in value)
+    return True
+
+
+def list_coverage(source: list[Any], translated: list[Any]) -> int:
+    return sum(1 for item in translated if present(item)) if len(source) == len(translated) else sum(
+        1 for index, item in enumerate(translated[: len(source)]) if present(item)
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--strict", action="store_true", help="exit non-zero when any required translation is missing")
+    args = parser.parse_args()
+
+    content = read_json(DATA / "content.json")
+    discover = content.get("discover", {})
+    stories = discover.get("stories", [])
+    deep = discover.get("deep", {})
+
+    core_missing = {"fa": 0, "ar": 0}
+    deep_sections = {"source": 0, "fa": 0, "ar": 0}
+    deep_facts = {"source": 0, "fa": 0, "ar": 0}
+    deep_story_gaps = 0
+
+    for story in stories:
+        paragraphs = story.get("p", [])
+        lessons = story.get("l", [])
+        for language in ("fa", "ar"):
+            if not present(story.get(f"{language}Title")):
+                core_missing[language] += 1
+            if len(story.get(f"{language}P", [])) != len(paragraphs) or not all(
+                present(item) for item in story.get(f"{language}P", [])
+            ):
+                core_missing[language] += 1
+            if lessons and (
+                len(story.get(f"{language}L", [])) != len(lessons)
+                or not all(present(item) for item in story.get(f"{language}L", []))
+            ):
+                core_missing[language] += 1
+
+        detail = deep.get(story.get("id"), {})
+        sections = detail.get("s", [])
+        facts = detail.get("facts", [])
+        deep_sections["source"] += len(sections)
+        deep_facts["source"] += len(facts)
+        for language in ("fa", "ar"):
+            translated_sections = detail.get(f"{language}S", [])
+            translated_facts = detail.get(f"{language}Facts", [])
+            deep_sections[language] += list_coverage(sections, translated_sections)
+            deep_facts[language] += list_coverage(facts, translated_facts)
+        if (
+            (sections and (len(detail.get("faS", [])) != len(sections) or len(detail.get("arS", [])) != len(sections)))
+            or (facts and (len(detail.get("faFacts", [])) != len(facts) or len(detail.get("arFacts", [])) != len(facts)))
+        ):
+            deep_story_gaps += 1
+
+    guides = content.get("guides", [])
+    guide_gaps = {"fa": 0, "ar": 0}
+    for guide in guides:
+        for language in ("fa", "ar"):
+            if not present(guide.get(f"{language}Title")):
+                guide_gaps[language] += 1
+            if guide.get("blurb") and not present(guide.get(f"{language}Blurb")):
+                guide_gaps[language] += 1
+        for step in guide.get("steps", []):
+            source_text = step.get("t", [])
+            for language in ("fa", "ar"):
+                if not present(step.get(f"{language}H")):
+                    guide_gaps[language] += 1
+                translated = step.get(f"{language}T", [])
+                if len(translated) != len(source_text) or not all(present(item) for item in translated):
+                    guide_gaps[language] += 1
+
+    hadith = read_json(DATA / "discover" / "hadith.json")
+    hadith_gaps = {
+        "fa": sum(not present(item.get("faTitle")) or not present(item.get("faEn")) for item in hadith),
+        "ar": sum(not present(item.get("arTitle")) or not present(item.get("ar")) for item in hadith),
+    }
+
+    hisn = read_json(DATA / "discover" / "hisn.json")
+    hisn_gaps = {
+        "fa": sum(not present(chapter.get("fa")) for chapter in hisn)
+        + sum(not present(item.get("fa")) for chapter in hisn for item in chapter.get("items", [])),
+        "ar": sum(not present(chapter.get("ar")) for chapter in hisn)
+        + sum(not present(item.get("ar")) for chapter in hisn for item in chapter.get("items", [])),
+    }
+
+    azkar = read_json(DATA / "discover" / "azkar.json")
+    nawawi = read_json(DATA / "discover" / "nawawi.json")
+    azkar_gaps = {
+        "fa": sum(not present(item.get("fa")) for item in azkar),
+        "ar": sum(not present(item.get("ar")) for item in azkar),
+    }
+    nawawi_gaps = {
+        "fa": sum(not present(item.get("fa")) for item in nawawi),
+        "ar": sum(not present(item.get("ar")) for item in nawawi),
+    }
+
+    report = {
+        "stories": {
+            "count": len(stories),
+            "core_missing": core_missing,
+            "deep_stories_with_gaps": deep_story_gaps,
+            "deep_sections": deep_sections,
+            "deep_facts": deep_facts,
+        },
+        "guides": {"count": len(guides), "missing": guide_gaps},
+        "hadith": {"count": len(hadith), "missing": hadith_gaps},
+        "hisn": {"chapters": len(hisn), "missing": hisn_gaps},
+        "azkar": {"count": len(azkar), "missing": azkar_gaps},
+        "nawawi": {"count": len(nawawi), "missing": nawawi_gaps},
+        "surah_introductions": {
+            "fa": len(content.get("surahIntrosFa", {})),
+            "ar": len(content.get("surahIntrosAr", {})),
+        },
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+    has_gaps = (
+        any(core_missing.values())
+        or deep_story_gaps > 0
+        or any(guide_gaps.values())
+        or any(hadith_gaps.values())
+        or any(hisn_gaps.values())
+        or any(azkar_gaps.values())
+        or any(nawawi_gaps.values())
+        or len(content.get("surahIntrosFa", {})) < 114
+        or len(content.get("surahIntrosAr", {})) < 114
+    )
+    return 1 if args.strict and has_gaps else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

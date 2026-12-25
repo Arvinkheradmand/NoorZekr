@@ -5,6 +5,8 @@ import 'package:iqra/core/quran.dart';
 import 'package:iqra/core/translation.dart';
 import 'package:iqra/core/updates.dart';
 import 'package:iqra/ui/discover/discover.dart';
+import 'package:iqra/ui/discover/hadith_detail.dart';
+import 'package:iqra/ui/discover/story_screen.dart';
 import 'package:iqra/ui/discover/lists.dart';
 import 'package:iqra/ui/library.dart';
 import 'package:iqra/ui/mushaf.dart';
@@ -195,6 +197,44 @@ void main() {
     });
     testWidgets('Mushaf page', (tester) async {
       await _checkPageInAllLocalesAndWidths(tester, () => const MushafPage(page: 50));
+    });
+    testWidgets('Story detail and translated deep sections', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const StoryScreen(id: 'adam'));
+    });
+    testWidgets('Guide detail and translated steps', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const GuideScreen(id: 'wudu'));
+    });
+    testWidgets('Collection detail', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const CollectionScreen(id: 'quran-duas'));
+    });
+    testWidgets('Hisn chapter detail', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const HisnChapterScreen(index: 0));
+    });
+    testWidgets('Hadith detail', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => Builder(builder: (context) {
+        final hadith = Content.I.hadith.first as Map;
+        return HadithDetailScreen(
+          title: localizedField(context, hadith, 'title'),
+          arabic: hadith['ar'] as String,
+          summary: localizedField(context, hadith, 'en'),
+          source: localizedField(context, hadith, 'src'),
+        );
+      }));
+    });
+    testWidgets('Names of Allah', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const NamesScreen());
+    });
+    testWidgets('Fasting guide', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const FastingScreen());
+    });
+    testWidgets('Moments library', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const MomentsScreen());
+    });
+    testWidgets('Saved items', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const SavedScreen());
+    });
+    testWidgets('Story shelf', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const ShelfScreen(id: 'sira'));
     });
   });
 

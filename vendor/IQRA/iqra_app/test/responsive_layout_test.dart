@@ -51,6 +51,8 @@ Future<void> _checkPageInAllLocalesAndWidths(
   Widget Function() page, {
   bool withUpdates = false,
 }) async {
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
   await _loadResponsiveData(tester);
   SharedPreferences.setMockInitialValues({});
   final store = await AppStore.open();

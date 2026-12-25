@@ -88,16 +88,16 @@ jobs:
         id: signing
         env:
           GH_TOKEN: ${{ github.token }}
-          NOORZEKKER_RELEASE_KEYSTORE_BASE64: ${{ secrets.NOORZEKKER_RELEASE_KEYSTORE_BASE64 }}
-          NOORZEKKER_RELEASE_STORE_PASSWORD: ${{ secrets.NOORZEKKER_RELEASE_STORE_PASSWORD }}
-          NOORZEKKER_RELEASE_KEY_ALIAS: ${{ secrets.NOORZEKKER_RELEASE_KEY_ALIAS }}
-          NOORZEKKER_RELEASE_KEY_PASSWORD: ${{ secrets.NOORZEKKER_RELEASE_KEY_PASSWORD }}
+          NOORZEKR_RELEASE_KEYSTORE_BASE64: ${{ secrets.NOORZEKR_RELEASE_KEYSTORE_BASE64 }}
+          NOORZEKR_RELEASE_STORE_PASSWORD: ${{ secrets.NOORZEKR_RELEASE_STORE_PASSWORD }}
+          NOORZEKR_RELEASE_KEY_ALIAS: ${{ secrets.NOORZEKR_RELEASE_KEY_ALIAS }}
+          NOORZEKR_RELEASE_KEY_PASSWORD: ${{ secrets.NOORZEKR_RELEASE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/noorzekr-signing"
           KEY_FILE="$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
           SECRET_COUNT=0
-          for value in "$NOORZEKKER_RELEASE_KEYSTORE_BASE64" "$NOORZEKKER_RELEASE_STORE_PASSWORD" "$NOORZEKKER_RELEASE_KEY_ALIAS" "$NOORZEKKER_RELEASE_KEY_PASSWORD"; do
+          for value in "$NOORZEKR_RELEASE_KEYSTORE_BASE64" "$NOORZEKR_RELEASE_STORE_PASSWORD" "$NOORZEKR_RELEASE_KEY_ALIAS" "$NOORZEKR_RELEASE_KEY_PASSWORD"; do
             if [ -n "$value" ]; then SECRET_COUNT=$((SECRET_COUNT + 1)); fi
           done
 
@@ -107,10 +107,10 @@ jobs:
           fi
 
           if [ "$SECRET_COUNT" -eq 4 ]; then
-            printf '%s' "$NOORZEKKER_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$KEY_FILE"
-            STORE_PASS="$NOORZEKKER_RELEASE_STORE_PASSWORD"
-            KEY_ALIAS="$NOORZEKKER_RELEASE_KEY_ALIAS"
-            KEY_PASS="$NOORZEKKER_RELEASE_KEY_PASSWORD"
+            printf '%s' "$NOORZEKR_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$KEY_FILE"
+            STORE_PASS="$NOORZEKR_RELEASE_STORE_PASSWORD"
+            KEY_ALIAS="$NOORZEKR_RELEASE_KEY_ALIAS"
+            KEY_PASS="$NOORZEKR_RELEASE_KEY_PASSWORD"
             echo "Using protected repository signing secrets."
             echo "source=secrets" >> "$GITHUB_OUTPUT"
           else
@@ -289,16 +289,16 @@ jobs:
         id: signing
         env:
           GH_TOKEN: ${{ github.token }}
-          NOORZEKKER_RELEASE_KEYSTORE_BASE64: ${{ secrets.NOORZEKKER_RELEASE_KEYSTORE_BASE64 }}
-          NOORZEKKER_RELEASE_STORE_PASSWORD: ${{ secrets.NOORZEKKER_RELEASE_STORE_PASSWORD }}
-          NOORZEKKER_RELEASE_KEY_ALIAS: ${{ secrets.NOORZEKKER_RELEASE_KEY_ALIAS }}
-          NOORZEKKER_RELEASE_KEY_PASSWORD: ${{ secrets.NOORZEKKER_RELEASE_KEY_PASSWORD }}
+          NOORZEKR_RELEASE_KEYSTORE_BASE64: ${{ secrets.NOORZEKR_RELEASE_KEYSTORE_BASE64 }}
+          NOORZEKR_RELEASE_STORE_PASSWORD: ${{ secrets.NOORZEKR_RELEASE_STORE_PASSWORD }}
+          NOORZEKR_RELEASE_KEY_ALIAS: ${{ secrets.NOORZEKR_RELEASE_KEY_ALIAS }}
+          NOORZEKR_RELEASE_KEY_PASSWORD: ${{ secrets.NOORZEKR_RELEASE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/noorzekr-signing"
           KEY_FILE="$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
           SECRET_COUNT=0
-          for value in "$NOORZEKKER_RELEASE_KEYSTORE_BASE64" "$NOORZEKKER_RELEASE_STORE_PASSWORD" "$NOORZEKKER_RELEASE_KEY_ALIAS" "$NOORZEKKER_RELEASE_KEY_PASSWORD"; do
+          for value in "$NOORZEKR_RELEASE_KEYSTORE_BASE64" "$NOORZEKR_RELEASE_STORE_PASSWORD" "$NOORZEKR_RELEASE_KEY_ALIAS" "$NOORZEKR_RELEASE_KEY_PASSWORD"; do
             if [ -n "$value" ]; then SECRET_COUNT=$((SECRET_COUNT + 1)); fi
           done
 
@@ -308,10 +308,10 @@ jobs:
           fi
 
           if [ "$SECRET_COUNT" -eq 4 ]; then
-            printf '%s' "$NOORZEKKER_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$KEY_FILE"
-            STORE_PASS="$NOORZEKKER_RELEASE_STORE_PASSWORD"
-            KEY_ALIAS="$NOORZEKKER_RELEASE_KEY_ALIAS"
-            KEY_PASS="$NOORZEKKER_RELEASE_KEY_PASSWORD"
+            printf '%s' "$NOORZEKR_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$KEY_FILE"
+            STORE_PASS="$NOORZEKR_RELEASE_STORE_PASSWORD"
+            KEY_ALIAS="$NOORZEKR_RELEASE_KEY_ALIAS"
+            KEY_PASS="$NOORZEKR_RELEASE_KEY_PASSWORD"
             echo "Using protected repository signing secrets."
             echo "source=secrets" >> "$GITHUB_OUTPUT"
           else

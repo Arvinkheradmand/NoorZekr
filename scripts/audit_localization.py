@@ -169,6 +169,25 @@ def main() -> int:
         "fa": sum(not present(item.get("faTitle")) for item in moments),
         "ar": sum(not present(item.get("arTitle")) for item in moments),
     }
+    fasting = discover.get("fasting", [])
+    fasting_gaps = {
+        language: sum(
+            not present(item.get(f"{language}T"))
+            or not present(item.get(f"{language}N"))
+            or not present(item.get(f"{language}S"))
+            for item in fasting
+        )
+        for language in ("fa", "ar")
+    }
+    occasions = discover.get("occasions", [])
+    occasion_gaps = {
+        language: sum(
+            not present(item.get(f"{language}Name"))
+            or not present(item.get(f"{language}Note"))
+            for item in occasions
+        )
+        for language in ("fa", "ar")
+    }
     collections = discover.get("collections", [])
     collection_gaps = {
         "fa": sum(not present(item.get("faTitle")) or not present(item.get("faBlurb")) for item in collections),
@@ -211,6 +230,8 @@ def main() -> int:
         "hadith": {"count": len(hadith), "missing": hadith_gaps, "explanation_gaps": hadith_explanation_gaps},
         "nawawi_notes": {"count": sum(isinstance(item, dict) for item in nawawi_notes), "missing": nawawi_note_gaps},
         "moments": {"count": len(moments), "missing": moment_gaps},
+        "fasting": {"count": len(fasting), "missing": fasting_gaps},
+        "occasions": {"count": len(occasions), "missing": occasion_gaps},
         "collections": {"count": len(collections), "missing": collection_gaps},
         "names": {"count": len(names), "missing": name_gaps},
         "hisn": {"chapters": len(hisn), "missing": hisn_gaps},
@@ -231,6 +252,8 @@ def main() -> int:
         or any(hadith_explanation_gaps.values())
         or any(nawawi_note_gaps.values())
         or any(moment_gaps.values())
+        or any(fasting_gaps.values())
+        or any(occasion_gaps.values())
         or any(collection_gaps.values())
         or any(name_gaps.values())
         or any(hisn_gaps.values())

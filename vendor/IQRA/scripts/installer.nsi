@@ -1,19 +1,19 @@
-; Windows installer for the Flutter build of IQRA (per-user, no admin needed).
+; Windows installer for NoorZekr (per-user, no admin needed).
 ;   makensis /DSRC=<release folder> /DVERSION=3.0.0 /DOUT=<installer path> scripts\installer.nsi
 !include "MUI2.nsh"
 
-Name "IQRA"
+Name "NoorZekr"
 OutFile "${OUT}"
 InstallDir "$LOCALAPPDATA\Programs\IQRA"
 InstallDirRegKey HKCU "Software\IQRA" "InstallDir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-BrandingText "IQRA ${VERSION}"
+BrandingText "NoorZekr ${VERSION}"
 
 !define MUI_ICON "..\iqra_app\windows\runner\resources\app_icon.ico"
 !define MUI_UNICON "..\iqra_app\windows\runner\resources\app_icon.ico"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\iqra.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "Open IQRA"
+!define MUI_FINISHPAGE_RUN_TEXT "Open NoorZekr"
 
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -22,24 +22,24 @@ BrandingText "IQRA ${VERSION}"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
 
-Section "IQRA"
+Section "NoorZekr"
   SetOutPath "$INSTDIR"
   File /r "${SRC}\*.*"
-  WriteUninstaller "$INSTDIR\Uninstall IQRA.exe"
-  CreateShortcut "$SMPROGRAMS\IQRA.lnk" "$INSTDIR\iqra.exe"
-  CreateShortcut "$DESKTOP\IQRA.lnk" "$INSTDIR\iqra.exe"
+  WriteUninstaller "$INSTDIR\Uninstall NoorZekr.exe"
+  CreateShortcut "$SMPROGRAMS\NoorZekr.lnk" "$INSTDIR\iqra.exe"
+  CreateShortcut "$DESKTOP\NoorZekr.lnk" "$INSTDIR\iqra.exe"
   WriteRegStr HKCU "Software\IQRA" "InstallDir" "$INSTDIR"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\IQRA" "DisplayName" "IQRA"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\IQRA" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\IQRA" "Publisher" "Sama Ommy"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\IQRA" "DisplayIcon" "$INSTDIR\iqra.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\IQRA" "UninstallString" "$INSTDIR\Uninstall IQRA.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NoorZekr" "DisplayName" "NoorZekr"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NoorZekr" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NoorZekr" "Publisher" "NoorZekr contributors"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NoorZekr" "DisplayIcon" "$INSTDIR\iqra.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NoorZekr" "UninstallString" "$INSTDIR\Uninstall NoorZekr.exe"
 SectionEnd
 
 Section "Uninstall"
-  Delete "$SMPROGRAMS\IQRA.lnk"
-  Delete "$DESKTOP\IQRA.lnk"
+  Delete "$SMPROGRAMS\NoorZekr.lnk"
+  Delete "$DESKTOP\NoorZekr.lnk"
   RMDir /r "$INSTDIR"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\IQRA"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NoorZekr"
   DeleteRegKey HKCU "Software\IQRA"
 SectionEnd

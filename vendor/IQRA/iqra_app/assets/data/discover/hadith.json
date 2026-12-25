@@ -1648,7 +1648,12 @@
         "Look at one person nearby whose pain has gone unnoticed.",
         "Make du‘a for the believers each day by name, and by place."
       ]
-    }
+    },
+    "faTitle": "مؤمنان مانند یک پیکرند",
+    "arTitle": "المؤمنون كالجسد الواحد",
+    "faEn": "مؤمنان در دوستی، مهربانی و دلسوزی با یکدیگر مانند یک پیکرند؛ هرگاه عضوی از آن به درد آید، دیگر اعضا با بی‌خوابی و تب با او همراه می‌شوند.",
+    "faSrc": "صحیح مسلم، از نعمان بن بشیر",
+    "arSrc": "صحيح مسلم، عن النعمان بن بشير"
   },
   {
     "id": "in-his-need",
@@ -1670,7 +1675,12 @@
         "Hold a friend’s secret. Do not share what you were told in confidence.",
         "Never hand a brother over. Stay with those who are in trouble."
       ]
-    }
+    },
+    "faTitle": "خداوند نیاز برادر نیازمند را برآورده می‌کند",
+    "arTitle": "الله في عون من يعين أخاه",
+    "faEn": "مسلمان برادر مسلمان است؛ به او ستم نمی‌کند و او را به حال خود رها نمی‌سازد. هرکس نیاز برادرش را برآورده کند، خداوند نیاز او را برآورده می‌کند؛ هرکس اندوهی از اندوه‌های مسلمانی را برطرف کند، خداوند اندوهی از اندوه‌های روز قیامت را از او برطرف می‌کند؛ و هرکس عیب مسلمانی را بپوشاند، خداوند در روز قیامت عیب او را می‌پوشاند.",
+    "faSrc": "صحیح بخاری، از ابن‌عمر",
+    "arSrc": "صحيح البخاري، عن ابن عمر"
   },
   {
     "id": "cheerful-face",
@@ -1692,7 +1702,12 @@
         "Do not skip a small good because it seems unimportant.",
         "Keep a habit of small deeds each day, and let them add up."
       ]
-    }
+    },
+    "faTitle": "هیچ کار نیکی را کوچک نشمار",
+    "arTitle": "لا تحقرن من المعروف شيئاً",
+    "faEn": "هیچ کار نیکی را کوچک نشمار، حتی اگر تنها با چهره‌ای گشاده با برادرت روبه‌رو شوی.",
+    "faSrc": "صحیح مسلم، از ابوذَر",
+    "arSrc": "صحيح مسلم، عن أبي ذر"
   },
   {
     "id": "every-kindness",
@@ -1714,7 +1729,12 @@
         "When you have nothing to give, give your effort, your voice, your ear.",
         "Teach children that kindness itself is a sadaqah."
       ]
-    }
+    },
+    "faTitle": "هر نیکی صدقه است",
+    "arTitle": "كل معروف صدقة",
+    "faEn": "هر کار نیک و مهربانانه‌ای صدقه است.",
+    "faSrc": "صحیح بخاری، از جابر",
+    "arSrc": "صحيح البخاري، عن جابر"
   },
   {
     "id": "thank-people",
@@ -1736,7 +1756,12 @@
         "When you receive a favour, pray for the person with “JazakAllahu khayran”.",
         "Write down the people whose help you have never thanked, and do so."
       ]
-    }
+    },
+    "faTitle": "سپاسگزاری از مردم",
+    "arTitle": "شكر الناس",
+    "faEn": "هرکس از مردم سپاسگزاری نکند، شکر خداوند را نیز به‌جا نیاورده است.",
+    "faSrc": "سنن ابوداوود و ترمذی، از ابوهریره",
+    "arSrc": "سنن أبي داود والترمذي، عن أبي هريرة"
   },
   {
     "id": "repay-kindness",
@@ -1758,7 +1783,12 @@
         "Respond to a request made in Allah’s name with respect, even when you must decline.",
         "Pray for those who have helped you, by name."
       ]
-    }
+    },
+    "faTitle": "جبران نیکی دیگران",
+    "arTitle": "مكافأة الإحسان",
+    "faEn": "هرکس به نام خدا از تو پناه بخواهد، به او پناه بده؛ هرکس به نام خدا از تو چیزی بخواهد، به او عطا کن؛ هرکس تو را دعوت کرد، دعوتش را بپذیر؛ و هرکس به تو نیکی کرد، آن را جبران کن. اگر چیزی برای جبران نیافتی، آن‌قدر برایش دعا کن تا احساس کنی نیکی او را پاسخ داده‌ای.",
+    "faSrc": "سنن ابوداوود، از ابن‌عمر",
+    "arSrc": "سنن أبي داود، عن ابن عمر"
   },
   {
     "id": "modesty-brings-good",
@@ -1780,7 +1810,12 @@
         "Let your sense of shame guard you in private: that is where it works best.",
         "Respect the shy; their reserve often protects them from much."
       ]
-    }
+    },
+    "faTitle": "حیا جز خیر به همراه ندارد",
+    "arTitle": "الحياء لا يأتي إلا بخير",
+    "faEn": "حیا جز خیر و نیکی به همراه ندارد.",
+    "faSrc": "صحیح بخاری، از عمران بن حصین",
+    "arSrc": "صحيح البخاري، عن عمران بن حصين"
   },
   {
     "id": "no-cheating",
@@ -1802,7 +1837,12 @@
         "Be the same person at work as in the mosque.",
         "Trust grows out of small honesties. Practise them."
       ]
-    }
+    },
+    "faTitle": "آسیب رساندن و فریب‌کاری از راه و رسم ما نیست",
+    "arTitle": "الإضرار بالمسلمين والغش ليس من هدي الإسلام",
+    "faEn": "کسی که به مسلمانان آسیب برساند یا آنان را فریب دهد، از راه و رسم پیامبر ﷺ پیروی نکرده است.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "easy-going-seller",
@@ -1824,7 +1864,12 @@
         "If someone owes you and is struggling, give them time, or write it off.",
         "Be gracious when you ask for what is yours."
       ]
-    }
+    },
+    "faTitle": "آسان‌گیری در خرید و فروش",
+    "arTitle": "السماحة في البيع والشراء",
+    "faEn": "خداوند به کسی رحم کند که هنگام فروش، خرید و مطالبهٔ حق خود آسان‌گیر و خوش‌رفتار باشد.",
+    "faSrc": "صحیح بخاری، از جابر",
+    "arSrc": "صحيح البخاري، عن جابر"
   },
   {
     "id": "worker-wages",
@@ -1846,7 +1891,12 @@
         "Agree the wage clearly before work begins.",
         "Treat those who work for you as the Prophet ﷺ would, with respect and fairness."
       ]
-    }
+    },
+    "faTitle": "دستمزد کارگر را به‌موقع بپرداز",
+    "arTitle": "أعطوا الأجير أجره",
+    "faEn": "دستمزد کارگر را پیش از آنکه عرقش خشک شود، بپرداز.",
+    "faSrc": "سنن ابن‌ماجه، از ابن‌عمر",
+    "arSrc": "سنن ابن ماجه، عن ابن عمر"
   },
   {
     "id": "trials-expiate",
@@ -1868,7 +1918,12 @@
         "Visit the sick and remind them gently of this hadith.",
         "Do not ask why it is you. Ask what Allah is cleansing."
       ]
-    }
+    },
+    "faTitle": "حتی رنجی کوچک سبب آمرزش است",
+    "arTitle": "حتى الشوكة تكفر الخطايا",
+    "faEn": "هیچ خستگی، بیماری، نگرانی، اندوه، آسیب یا ناراحتی به مسلمان نمی‌رسد، حتی خاری که به او می‌خلد، مگر آنکه خداوند به سبب آن بخشی از گناهانش را می‌زداید.",
+    "faSrc": "صحیح بخاری، از ابوسعید و ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي سعيد وأبي هريرة"
   },
   {
     "id": "remember-death",
@@ -1890,7 +1945,12 @@
         "Visit a grave, or attend a funeral, when you can.",
         "Settle debts, write your will, and ask forgiveness while you have time."
       ]
-    }
+    },
+    "faTitle": "بسیار به یاد مرگ باشید",
+    "arTitle": "أكثروا من ذكر هادم اللذات",
+    "faEn": "بسیار به یاد چیزی باشید که لذت‌ها را پایان می‌دهد؛ یعنی مرگ.",
+    "faSrc": "سنن ترمذی و نسائی، از ابوهریره",
+    "arSrc": "سنن الترمذي والنسائي، عن أبي هريرة"
   },
   {
     "id": "sweetness-of-faith",

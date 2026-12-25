@@ -1,4 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:iqra/core/content.dart';
+import 'package:iqra/core/quran.dart';
+import 'package:iqra/core/translation.dart';
+import 'package:iqra/core/updates.dart';
+import 'package:iqra/ui/discover/discover.dart';
+import 'package:iqra/ui/discover/lists.dart';
+import 'package:iqra/ui/library.dart';
+import 'package:iqra/ui/mushaf.dart';
+import 'package:iqra/ui/review_screen.dart';
+import 'package:iqra/ui/search.dart';
+import 'package:iqra/ui/settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iqra/core/store.dart';
 import 'package:iqra/core/theme.dart';
@@ -19,6 +31,60 @@ const _viewports = <Size>[
 void _setViewport(WidgetTester tester, Size size) {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
+}
+
+
+const _languages = <String>['en', 'fa', 'ar'];
+var _responsiveDataLoaded = false;
+
+Future<void> _loadResponsiveData(WidgetTester tester) async {
+  if (_responsiveDataLoaded) return;
+  await tester.runAsync(() async {
+    await Quran.I.load();
+    await Content.I.load();
+  });
+  _responsiveDataLoaded = true;
+}
+
+Future<void> _checkPageInAllLocalesAndWidths(
+  WidgetTester tester,
+  Widget Function() page, {
+  bool withUpdates = false,
+}) async {
+  await _loadResponsiveData(tester);
+  SharedPreferences.setMockInitialValues({});
+  final store = await AppStore.open();
+  addTearDown(store.dispose);
+
+  for (final language in _languages) {
+    store.languageCode = language;
+    for (final size in _viewports) {
+      _setViewport(tester, size);
+      await tester.pumpWidget(MultiProvider(
+        providers: [
+          ChangeNotifierProvider<AppStore>.value(value: store),
+          ChangeNotifierProvider<TranslationModel>(create: (_) => TranslationModel(store)),
+          if (withUpdates) ChangeNotifierProvider<UpdateChecker>(create: (_) => UpdateChecker()),
+        ],
+        child: MaterialApp(
+          locale: Locale(language),
+          supportedLocales: const [Locale('en'), Locale('fa'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: buildTheme(kThemes.first.colors),
+          home: Directionality(
+            textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl,
+            child: page(),
+          ),
+        ),
+      ));
+      await tester.pump(const Duration(milliseconds: 80));
+      expect(
+        tester.takeException(),
+        isNull,
+        reason: '${language.toUpperCase()} layout at ${size.width.toInt()}px',
+      );
+    }
+  }
 }
 
 void main() {
@@ -88,4 +154,46 @@ void main() {
       });
     }
   });
+  group('real app pages across every requested width and locale', () {
+    testWidgets('Discover screen', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const DiscoverScreen());
+    });
+    testWidgets('Search screen', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const SearchScreen());
+    });
+    testWidgets('Tools screen', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const ToolsScreen());
+    });
+    testWidgets('Library screen', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const LibraryScreen());
+    });
+    testWidgets('Guide library', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const GuidesScreen());
+    });
+    testWidgets('Hadith library', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const HadithScreen());
+    });
+    testWidgets('Hisn library', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const HisnScreen());
+    });
+    testWidgets('Surah guide', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const SurahGuideScreen());
+    });
+    testWidgets('Nawawi collection', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const NawawiScreen());
+    });
+    testWidgets('Morning adhkar', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const AdhkarScreen(kind: 'morning'));
+    });
+    testWidgets('Review screen', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const ReviewScreen());
+    });
+    testWidgets('Settings screen', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const SettingsScreen(), withUpdates: true);
+    });
+    testWidgets('Mushaf page', (tester) async {
+      await _checkPageInAllLocalesAndWidths(tester, () => const MushafPage(page: 50));
+    });
+  });
+
 }

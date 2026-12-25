@@ -164,6 +164,7 @@ class NawawiScreen extends StatelessWidget {
             final h = ar[i] as Map<String, dynamic>;
             final number = (h['n'] as num).toInt();
             final note = number < notes.length ? notes[number] : null;
+            final noteTitle = note == null ? '' : localizedField(context, note, 't');
             final hasX = h['x'] != null;
             void open() => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => HadithDetailScreen(
@@ -185,7 +186,7 @@ class NawawiScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(uiText(context, 'Hadith ${h['n']}${note != null ? ' · ${note['t']}' : ''}', 'حدیث ${h['n']}${note != null ? ' · ${note['t']}' : ''}', 'الحديث ${h['n']}${note != null ? ' · ${note['t']}' : ''}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                  Text('${uiText(context, 'Hadith ${h['n']}', 'حدیث ${h['n']}', 'الحديث ${h['n']}')}${noteTitle.isNotEmpty ? ' · $noteTitle' : ''}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 10),
                   Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, maxLines: 4, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: 24, height: 1.9, color: c.text))),
                   if (language == 'en' ? h['en'] != null : language == 'fa' && h['fa'] != null) ...[

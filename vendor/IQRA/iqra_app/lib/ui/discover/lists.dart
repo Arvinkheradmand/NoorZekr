@@ -421,6 +421,7 @@ class NamesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     final names = Content.I.names;
+    final language = context.watch<AppStore>().languageCode;
     return LargePage(
       title: uiText(context, '99 Names', '۹۹ نام خداوند', 'أسماء الله الحسنى'),
       subtitle: uiText(context, 'Asma’ Allah al-Husna', 'اسماء الحسنی', 'أسماء الله الحسنى'),
@@ -444,9 +445,9 @@ class NamesScreen extends StatelessWidget {
                       Directionality(textDirection: TextDirection.rtl, child: Text(n[0] as String, style: TextStyle(fontFamily: kArabicFont, fontSize: 27, color: c.text))),
                     ]),
                     const Spacer(),
-                    Text(n[1] as String, style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 15.5)),
+                    if (language == 'en') Text(n[1] as String, style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 15.5)),
                     const SizedBox(height: 2),
-                    Text(n[2] as String, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.3)),
+                    Text((language == 'fa' ? n[3] : language == 'ar' ? n[4] : n[2]) as String, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.3)),
                   ]),
                 ),
               );

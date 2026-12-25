@@ -255,7 +255,7 @@ class CollectionScreen extends StatelessWidget {
                   child: Row(children: [
                     Icon(Icons.favorite_rounded, color: context.c.accent),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(ch['en'] as String, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5))),
+                    Expanded(child: Text(localizedField(context, ch, 'title'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5))),
                     Directionality(textDirection: TextDirection.rtl, child: Text(ch['ar'] as String, style: TextStyle(fontFamily: kArabicFont, color: context.c.textSecondary, fontSize: 16))),
                   ]),
                 ),
@@ -281,7 +281,7 @@ class CollectionScreen extends StatelessWidget {
             }
             if (it['dua'] != null) {
               final d = it['dua'] as Map<String, dynamic>;
-              return _pad(DuaBlock(ar: d['ar'] as String, en: d['en'] as String?, tl: d['tl'] as String?, note: d['title'] as String?, source: d['src'] as String?));
+              return _pad(DuaBlock(ar: d['ar'] as String, en: d['en'] as String?, fa: d['fa'] as String?, arTranslation: d['arTranslation'] as String?, tl: d['tl'] as String?, note: d['title'] as String?, faNote: d['faTitle'] as String?, arNote: d['arTitle'] as String?, source: d['src'] as String?, faSource: d['faSrc'] as String?, arSource: d['arSrc'] as String?));
             }
             return const SizedBox.shrink();
           },
@@ -594,7 +594,7 @@ class MomentsScreen extends StatelessWidget {
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   for (final ch in chapters)
                     if (ch < Content.I.hisn.length)
-                      Pill(uiText(context, (Content.I.hisn[ch] as Map)['en'] as String, (Content.I.hisn[ch] as Map)['ar'] as String, (Content.I.hisn[ch] as Map)['ar'] as String), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: ch)))),
+                      Pill(localizedField(context, Content.I.hisn[ch] as Map<String, dynamic>, 'title'), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: ch)))),
                 ]),
               ]),
             ));
@@ -661,10 +661,16 @@ class AdhkarScreen extends StatelessWidget {
             return _pad(DuaBlock(
               ar: z['ar'] as String,
               en: z['en'] as String?,
+              fa: z['fa'] as String?,
+              arTranslation: z['arTranslation'] as String?,
               tl: z['tl'] as String?,
               count: (z['count'] as num?)?.toInt() ?? 1,
               note: z['fadl'] as String?,
+              faNote: z['faFadl'] as String?,
+              arNote: z['arFadl'] as String?,
               source: z['source'] as String?,
+              faSource: z['faSource'] as String?,
+              arSource: z['arSource'] as String?,
               favKey: 'azkar:$kind:${z['order']}',
             ));
           },
@@ -689,7 +695,7 @@ class _HisnScreenState extends State<HisnScreen> {
     final c = context.c;
     final all = Content.I.hisn;
     final q = _q.trim().toLowerCase();
-    final idx = [for (var i = 0; i < all.length; i++) if (q.isEmpty || (all[i] as Map)['en'].toString().toLowerCase().contains(q)) i];
+    final idx = [for (var i = 0; i < all.length; i++) if (q.isEmpty || [((all[i] as Map)['en'] ?? ''), ((all[i] as Map)['faTitle'] ?? ''), ((all[i] as Map)['arTitle'] ?? ''), ((all[i] as Map)['ar'] ?? '')].any((v) => v.toString().toLowerCase().contains(q))) i];
     return LargePage(
       title: uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'),
       subtitle: uiText(context, '${all.length} chapters of duas', '${all.length} فصل دعا', '${all.length} باب من الأدعية'),
@@ -724,7 +730,7 @@ class _HisnScreenState extends State<HisnScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                   child: Row(children: [
                     SizedBox(width: 34, child: Text('${i + 1}', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700))),
-                    Expanded(child: Text(ch['en'] as String, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600))),
+                    Expanded(child: Text(localizedField(context, ch, 'title'), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600))),
                     Directionality(textDirection: TextDirection.rtl, child: Text(ch['ar'] as String, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 16))),
                     Icon(Icons.chevron_right_rounded, color: c.textSecondary),
                   ]),
@@ -748,7 +754,7 @@ class HisnChapterScreen extends StatelessWidget {
     final ch = Content.I.hisn[index] as Map<String, dynamic>;
     final items = (ch['items'] as List).cast<Map<String, dynamic>>();
     return LargePage(
-      title: heading ?? ch['en'] as String,
+      title: heading ?? localizedField(context, ch, 'title'),
       subtitle: ch['ar'] as String?,
       maxWidth: 820,
       slivers: [
@@ -756,7 +762,7 @@ class HisnChapterScreen extends StatelessWidget {
           itemCount: items.length,
           itemBuilder: (_, i) {
             final d = items[i];
-            return _pad(DuaBlock(ar: d['ar'] as String, en: d['en'] as String?, tl: d['tl'] as String?, count: (d['count'] as num?)?.toInt() ?? 1, favKey: 'hisn:$index:$i'));
+            return _pad(DuaBlock(ar: d['ar'] as String, en: d['en'] as String?, fa: d['fa'] as String?, arTranslation: d['arTranslation'] as String?, tl: d['tl'] as String?, note: d['note'] as String?, faNote: d['faNote'] as String?, arNote: d['arNote'] as String?, source: d['source'] as String?, faSource: d['faSource'] as String?, arSource: d['arSource'] as String?, count: (d['count'] as num?)?.toInt() ?? 1, favKey: 'hisn:$index:$i'));
           },
         ),
       ],

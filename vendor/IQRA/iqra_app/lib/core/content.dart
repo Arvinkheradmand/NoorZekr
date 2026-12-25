@@ -38,7 +38,12 @@ class Content {
   List<List<dynamic>> get names => [for (final e in _d['names'] as List) (e as List)];
   J? deep(String id) => (_d['deep'] as J)[id] as J?;
   List<J> get guides => [for (final e in _c['guides'] as List) (e as J)];
-  String surahIntro(int n) => ((_c['surahIntros'] as J)['$n'] ?? '') as String;
+  String surahIntro(int n, {String language = 'en'}) {
+    final key = language == 'fa' ? 'surahIntrosFa' : language == 'ar' ? 'surahIntrosAr' : 'surahIntros';
+    final localized = (_c[key] as J?) ?? const <String, dynamic>{};
+    final english = _c['surahIntros'] as J;
+    return (localized['$n'] ?? english['$n'] ?? '').toString();
+  }
 
   J? story(String id) {
     for (final s in stories) {

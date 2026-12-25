@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../core/perf.dart';
@@ -322,8 +323,8 @@ class _ArtTileState extends State<ArtTile> {
               ]);
             }),
             const SizedBox(height: 9),
-            Text(s.en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
-            Text('${s.meaning} · ${s.ayahs.length}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.textSecondary)),
+            Text(uiText(context, s.en, s.ar, s.ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+            Text(uiText(context, '${s.meaning} · ${s.ayahs.length}', '${s.ar} · ${s.ayahs.length} آیه', '${s.ar} · ${s.ayahs.length} آية'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.textSecondary)),
           ]),
         ),
       ),

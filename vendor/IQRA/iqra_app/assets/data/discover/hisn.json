@@ -602,17 +602,20 @@
       {
         "ar": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
         "en": "May Allah answer he who praises Him.)(This supplication is to be made while rising.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند دعای کسی را که او را ستایش می‌کند می‌شنود. این ذکر هنگام برخاستن از رکوع گفته می‌شود."
       },
       {
         "ar": "رَبَّنَا وَلَكَ الْحَمْدُ، حَمْداً كَثيراً طَيِّباً مُبارَكاً فِيهِ",
         "en": "Our Lord, for You is all praise, an abundant beautiful blessed praise.",
-        "count": 1
+        "count": 1,
+        "fa": "پروردگارا، ستایش فراوان، پاکیزه و پربرکت از آنِ توست."
       },
       {
         "ar": "مِلْءَ السَّمَوَاتِ وَمِلْءَ الأَرْضِ، وَمَا بَيْنَهُمَا، وَمِلْءَ مَا شِئْتَ مِنْ شَيءٍ بَعْدُ. أَهلَ الثَّناءِ وَالْمَجْدِ، أَحَقُّ مَا قَالَ الْعَبْدُ، وَكُلُّنَا لَكَ عَبْدٌ. اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الجَدِّ مِنْكَ الجَدُّ",
         "en": "The heavens and the Earth and all between them abound with Your praises, and all that You will abounds with Your praises. O Possessor of praise and majesty, the truest thing a slave has said (of You) and we are all Your slaves. O Allah, none can prevent what You have willed to bestow and none can bestow what You have willed to prevent, and no wealth or majesty can benefit anyone, as from You is all wealth and majesty.)(This supplication is made optionally only in conjunction with the previous one.",
-        "count": 1
+        "count": 1,
+        "fa": "به اندازهٔ آسمان‌ها و زمین و آنچه میان آن‌هاست، و به اندازهٔ هرچه پس از آن بخواهی، تو را می‌ستاییم. ای شایستهٔ ستایش و بزرگواری، سزاوارترین سخنی که بنده می‌گوید این است و همهٔ ما بندگان تو هستیم. خدایا، آنچه را عطا کنی کسی نمی‌تواند بازدارد و آنچه را بازداری کسی نمی‌تواند عطا کند؛ و دارایی و بزرگی هیچ صاحب قدرتی در برابر تو سودی ندارد. این دعا به‌صورت تکمیلی پس از ذکر پیشین خوانده می‌شود."
       }
     ],
     "faTitle": "ذکر هنگام برخاستن از رکوع",
@@ -625,37 +628,44 @@
       {
         "ar": "((سُبْحَانَ رَبِّيَ الأَعْلَى)) ثلاث مرَّاتٍ.",
         "en": "How perfect my Lord is, The Most High.’(three times)",
-        "count": 3
+        "count": 3,
+        "fa": "پاک و منزه است پروردگار والای من."
       },
       {
         "ar": "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي",
         "en": "How perfect You are O Allah, our Lord, and I praise You. O Allah, forgive me.",
-        "count": 1
+        "count": 1,
+        "fa": "پروردگارا، تو پاک و منزهی و ستایش از آنِ توست؛ خدایا، مرا بیامرز."
       },
       {
         "ar": "سُبوحٌ، قُدُّوسٌ، رَبُّ الْمَلَائِكَةِ وَالرُّوحِ",
         "en": "Perfect and Holy (He is), Lord of the angles and the Rooh (i.e. Jibra-eel).",
-        "count": 1
+        "count": 1,
+        "fa": "پاک و مقدس است پروردگار فرشتگان و روح."
       },
       {
         "ar": "اللَّهُمَّ لَكَ سَجَدْتُ وَبِكَ آمَنْتُ، وَلَكَ أَسْلَمْتُ، سَجَدَ وَجْهِيَ لِلَّذِي خَلَقَهُ، وَصَوَّرَهُ، وَشَقَّ سَمْعَهُ وَبَصَرَهُ، تَبَارَكَ اللَّهُ أَحْسنُ الْخَالِقينَ",
         "en": "O Allah, unto You I have prostrated and in You I have believed, and unto You I have submitted. My face has prostrated before He Who created it and fashioned it, and brought forth its faculties of hearing and seeing. Blessed is Allah, the Best of creators.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، برای تو سجده کردم، به تو ایمان آوردم و تسلیم تو شدم. چهره‌ام برای کسی سجده کرد که آن را آفرید و شکل بخشید و نیروی شنیدن و دیدن را در آن قرار داد. پس پربرکت است خداوند، بهترین آفرینندگان."
       },
       {
         "ar": "سُبْحَانَ ذِي الْجَبَرُوتِ، وَالْمَلَكُوتِ، وَالْكِبْرِيَاءِ، وَالْعَظَمَةِ",
         "en": "How perfect He is, The Possessor of total power, sovereignty, magnificence and grandeur.",
-        "count": 1
+        "count": 1,
+        "fa": "پاک و منزه است صاحب قدرت مطلق، فرمانروایی، شکوه و بزرگی."
       },
       {
         "ar": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ: دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلاَنِيَّتَهُ وَسِرَّهُ",
         "en": "O Allah, forgive me all of my sins, the small and great of them, the first and last of them, and the seen and hidden of them.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، همهٔ گناهانم را بیامرز؛ کوچک و بزرگ، نخستین و واپسین، آشکار و پنهان آن‌ها را."
       },
       {
         "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقوبَتِكَ، وَأَعُوذُ بِكَ مِنْكَ، لاَ أُحْصِي ثَنَاءً عَلَيْكَ، أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ",
         "en": "O Allah, I take refuge within Your pleasure from Your displeasure and within Your pardon from Your punishment, and I take refuge in You from You. I cannot enumerate Your praise, You are as You have praised Yourself.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، از خشنودی تو در برابر خشمت و از عفو تو در برابر کیفر تو پناه می‌برم؛ و از تو به خودت پناه می‌برم. من توان شمارش ستایش تو را ندارم؛ تو همان‌گونه‌ای که خودت خویش را ستوده‌ای."
       }
     ],
     "faTitle": "دعاهای سجده",
@@ -668,12 +678,14 @@
       {
         "ar": "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",
         "en": "My Lord forgive me, My Lord forgive me.",
-        "count": 1
+        "count": 1,
+        "fa": "پروردگارا، مرا بیامرز؛ پروردگارا، مرا بیامرز."
       },
       {
         "ar": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَاجْبُرْنِي، وَعَافِنِي، وَارْزُقْنِي، وَارْفَعْنِي",
         "en": "O Allah, forgive me, have mercy upon me, guide me, enrich me, give me health, grant me sustenance and raise my rank.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، مرا بیامرز، بر من رحم کن، هدایتم کن، کمبودهایم را جبران کن، به من عافیت بده، روزی‌ام را عطا کن و مقامم را بالا ببر."
       }
     ],
     "faTitle": "دعاهای نشستن میان دو سجده",
@@ -686,12 +698,14 @@
       {
         "ar": "سَجَدَ وَجْهِيَ لِلَّذِي خَلَقَهُ، وَشَقَّ سَمْعَهُ وَبَصَرَهُ بِحَوْلِهِ وَقُوَّتِهِ، ﴿فَتَبارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ﴾",
         "en": "My face fell prostrate before He who created it and brought forth its faculties of hearing and seeing by His might and power.<< So Blessed is Allah, the best of creators.",
-        "count": 1
+        "count": 1,
+        "fa": "چهره‌ام برای کسی سجده کرد که آن را آفرید و با نیرو و قدرت خود توان شنیدن و دیدن را در آن قرار داد؛ پس پربرکت است خداوند، بهترین آفرینندگان."
       },
       {
         "ar": "اللَّهُمَّ اكْتُبْ لِي بِهَا عِنْدَكَ أَجْراً، وَضَعْ عَنِّي بِهَا وِزْراً، وَاجْعَلْهَا لِي عِنْدَكَ ذُخْراً، وَتَقَبَّلْهَا مِنِّي كَمَا تَقَبَّلْتَهَا مِنْ عَبْدِكَ دَاوُدَ",
         "en": "O Allah, record for me a reward for this (prostration), and remove from me a sin. Save it for me and accept it from me just as You had accepted it from Your servant Dawood.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، به‌سبب این سجده برای من نزد خود پاداشی ثبت کن، گناهی از من بردار، آن را برایم ذخیره‌ای قرار بده و همان‌گونه که از بنده‌ات داوود پذیرفتی، از من نیز بپذیر."
       }
     ],
     "faTitle": "دعای سجدهٔ تلاوت قرآن",
@@ -704,7 +718,8 @@
       {
         "ar": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَواتُ، وَالطَّيِّباتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسولُهُ",
         "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
-        "count": 1
+        "count": 1,
+        "fa": "همهٔ بزرگداشت‌ها، عبادت‌ها و پاکیزه‌ترین سخنان از آنِ خداست. سلام و رحمت و برکات خدا بر تو باد ای پیامبر. سلام بر ما و بر بندگان شایستهٔ خدا. گواهی می‌دهم که معبودی جز خدا نیست و گواهی می‌دهم که محمد بنده و فرستادهٔ اوست. مقصود از «تحیات»، همهٔ سخنانی است که بزرگی، جاودانگی، کمال و فرمانروایی خداوند را بیان می‌کنند."
       }
     ],
     "faTitle": "تشهد",
@@ -717,12 +732,14 @@
       {
         "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
         "en": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.)(send prayers: praise and exalt him in the highest and superior of gatherings: that of the closest angels to Allah)((al) has been translated in it’s broadest sense: some scholars are of the view that the meaning here is more specific and that it means: his followers from among his family.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، بر محمد و خاندان محمد درود بفرست، همان‌گونه که بر ابراهیم و خاندان ابراهیم درود فرستادی؛ بی‌گمان تو ستوده و بزرگواری. خدایا، بر محمد و خاندان محمد برکت عطا کن، همان‌گونه که بر ابراهیم و خاندان ابراهیم برکت دادی؛ بی‌گمان تو ستوده و بزرگواری. درود فرستادن یعنی پیامبر را در جایگاهی والا بستایی و گرامی بداری."
       },
       {
         "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ. وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى أَزْواجِهِ وَذُرِّيَّتِهِ، كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ. إِنَّكَ حَمِيدٌ مَجِيدٌ",
         "en": "O Allah, send prayers upon Muhammad and upon the wives and descendants of Muhammad, just as You sent prayers upon the family of Ibraheem, and send blessings upon Muhammad and upon the wives and descendants of Muhammad, just as You sent blessings upon the family of Ibraheem. Verily, You are full of praise and majesty.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، بر محمد، همسران و فرزندان او درود بفرست، همان‌گونه که بر خاندان ابراهیم درود فرستادی؛ و بر محمد، همسران و فرزندان او برکت عطا کن، همان‌گونه که بر خاندان ابراهیم برکت دادی؛ بی‌گمان تو ستوده و بزرگواری."
       }
     ],
     "faTitle": "درود بر پیامبر پس از تشهد",
@@ -735,42 +752,50 @@
       {
         "ar": "اللَّهُــمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ عَذَابِ جَهَنَّمَ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",
         "en": "O Allah, I take refuge in You from the punishment of the grave, from the torment of the Fire, from the trials and tribulations of life and death and from the evil affliction of Al-Maseeh Ad-Dajjal.)(Al-Maseeh Ad-Dajjal: among the great signs of the last hour and the greatest trials to befall mankind, which every Prophet has warned about. Most of mankind will follow him. He will appear from Asbahan, Iran at the time when the Muslims will conquer Constantinople. He will be given special powers and will make the truth seem false and vice versa. He will claim to be righteous and then he will claim prophethood and finally, divinity. From his features is that he will be blind in his right eye which is a definite proof that contradicts his claim to be Allah as it is a sign of imperfection. The word Kafir will be written between his eyes which every believer, literate or illiterate will recognise.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، از عذاب قبر، عذاب دوزخ، فتنه‌های زندگی و مرگ و از شرّ فتنهٔ مسیح دجال به تو پناه می‌برم."
       },
       {
         "ar": "اللَّهُمَّ إِنِّي أَعوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَأَعوذُ بِكَ مِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ، وَأَعوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ. اللَّهُمَّ إِنِّي أَعوذُ بِكَ مِنَ الْمَأْثَمِ وَالْمَغْرَمِ",
         "en": "O Allah, I take refuge in You from the punishment of the grave, and I take refuge in You from the temptation and trial of Al-Maseeh Ad-Dajjal, and I take refuge in You from the trials and tribulations of life and death. O Allah, I take refuge in You from sin and debt.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، از عذاب قبر، فتنهٔ مسیح دجال، فتنه‌های زندگی و مرگ، گناه و بدهی به تو پناه می‌برم."
       },
       {
         "ar": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْماً كَثِيراً، وَلاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الغَفورُ الرَّحيمُ",
         "en": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.)(From Yourself: i.e. from Your innermost grace without deserving it and a forgiveness which is befitting to your tremendous generosity.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، من به خود بسیار ستم کرده‌ام و جز تو کسی گناهان را نمی‌آمرزد؛ پس از جانب خود آمرزشی به من عطا کن و بر من رحم آور؛ بی‌گمان تو بسیار آمرزنده و مهربانی."
       },
       {
         "ar": "اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ، وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ، وَمَا أَعْلَنْتُ، وَمَا أَسْرَفْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي. أَنْتَ الْمُقَدِّمُ، وَأَنْتَ الْمُؤَخِّرُ لاَ إِلَهَ إِلاَّ أَنْتَ",
         "en": "O Allah, forgive me for those sins which have come to pass as well as those which shall come to pass, and those I have committed in secret as well as those I have made public, and where I have exceeded all bounds as well as those things about which You are more knowledgeable. You are Al-Muqaddim and Al-Mu-akhkhir. None has the right to be worshipped except You.)(Meaning of Al-Muqaddim and Al-Mu-akhkhir: Allah puts forward and favours whom He wills from amongst His creation just as He defers and holds back whom He wills in accordance to His wisdom. E.g. Favouring man over the rest of creation, favouring the Prophets over the rest of mankind, favouring Muhammad over all the Prophets and Messengers…etc.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، گناهان گذشته و آینده، پنهان و آشکار و زیاده‌روی‌هایم را بیامرز؛ و آنچه را تو بهتر از من می‌دانی نیز ببخش. تو پیش‌اندازنده و پس‌اندازنده‌ای؛ معبودی جز تو نیست. «مقدم» و «مؤخر» از نام‌های خداوندند؛ او به حکمت خود هرکس را بخواهد پیش می‌اندازد و هرکس را بخواهد به تأخیر می‌اندازد."
       },
       {
         "ar": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبادَتِكَ",
         "en": "O Allah, help me to remember You, to thank You, and to worship You in the best of manners.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، مرا یاری کن تا تو را یاد کنم، شکر تو را به‌جا آورم و تو را به بهترین شکل عبادت کنم."
       },
       {
         "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبُخْلِ، وَأَعوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ مِنْ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا وَعَذَابِ الْقَبْرِ",
         "en": "O Allah, I take refuge in You from miserliness and cowardice, I take refuge in You lest I be returned to the worst of lives “i.e. old age, being weak, incapable and in a state of fear”, and I take refuge in You from the trials and tribulations of this life and the punishment of the grave.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، از بخل و ترس به تو پناه می‌برم؛ از اینکه به ناتوانی دوران پیری بازگردانده شوم به تو پناه می‌برم؛ و از فتنه‌های دنیا و عذاب قبر به تو پناه می‌برم."
       },
       {
         "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ",
         "en": "O Allah, I ask You to grant me Paradise and I take refuge in You from the Fire.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، بهشت را از تو می‌خواهم و از آتش دوزخ به تو پناه می‌برم."
       },
       {
         "ar": "اللَّهُمَّ بِعِلْمِكَ الغَيْبَ وَقُدْرَتِكَ عَلَى الْخَلقِ أَحْيِنِي مَا عَلِمْتَ الْحَيَاةَ خَيْراً لِي، وَتَوَفَّنِي إِذَا عَلِمْتَ الْوَفَاةَ خَيْراً لِي، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَشْيَتَكَ فِي الْغَيْبِ وَالشَّهَادَةِ، وَأَسْأَلُكَ كَلِمَةَ الْحَقِّ فِي الرِّضَا وَالْغَضَبِ، وَأَسْأَلُكَ الْقَصْدَ فِي الْغِنَى وَالْفَقْرِ، وَأَسْأَلُكَ نَعِيماً لاَ يَنْفَدُ، وَأَسْأَلُكَ قُرَّةَ عَيْنٍ لاَ تَنْقَطِعُ، وَأَسْأَلُكَ الرِّضَا بَعْدَ الْقَضَاءِ، وَأَسْــــأَلُكَ بَرْدَ الْعَيْشِ بَعْدَ الْمَوْتِ، وَأَسْأَلُكَ لَذَّةَ النَّظَرِ إِلَى وَجْهِكَ، وَالشَّوْقَ إِلَى لِقائِكَ فِي غَيرِ ضَرَّاءَ مُضِرَّةٍ، وَلاَ فِتْنَةٍ مُضِلَّةٍ، اللَّهُمَّ زَيِّنَا بِزِينَةِ الإِيمَانِ، وَاجْعَلْنَا هُدَاةً مُهْتَدِينَ",
         "en": "O Allah, by Your knowledge of the unseen and Your power over creation, keep me alive so long as You know such life to be good for me and take me if You know death to be better for me. O Allah, make me fearful of You whether in secret or in public and I ask You to make me true in speech, in times of pleasure and anger.I ask you to make me moderate in times of wealth and poverty and I ask You for everlasting bliss and joy which will never cease.I ask You to make me pleased with what You have decreed and for an easy life after death.I ask You for the sweetness of looking upon Your Face and a longing to encounter You in a manner which does not entail a calamity which will bring about harm nor a trial which will cause deviation. O Allah, beautify us with the adornment of faith and make us of those who guide and are rightly guided.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، به دانش تو دربارهٔ نهان و قدرتت بر آفریدگان سوگند، تا زمانی که زندگی برایم بهتر است مرا زنده بدار و هرگاه مرگ برایم بهتر بود، جانم را بگیر. خدایا، در نهان و آشکار خشیت خود را به من عطا کن؛ در خشنودی و خشم، سخن حق را بر زبانم جاری ساز؛ و در توانگری و تنگدستی میانه‌روی نصیبم کن. از تو نعمتی پایدار و روشنی چشمی می‌خواهم که پایان نپذیرد. مرا به آنچه مقدر کرده‌ای خشنود ساز و پس از مرگ زندگی آسوده عطا کن. شیرینی نگریستن به ذات تو و شوق دیدارت را از تو می‌خواهم، بی‌آنکه به زیان یا گمراهی گرفتار شوم. خدایا، ما را به زیور ایمان بیارای و از هدایتگران و هدایت‌یافتگان قرار بده."
       },
       {
         "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ يَا أَللَّهُ بِأَنَّكَ الْوَاحِدُ الْأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يولَدْ، وَلَمْ يَكنْ لَهُ كُفُواً أَحَدٌ، أَنْ تَغْفِرَ لِي ذُنُوبِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِّيمُ",

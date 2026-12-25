@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Sama Ommy" "\0"
-            VALUE "FileDescription", "IQRA" "\0"
+            VALUE "CompanyName", "Sama Ommy / NoorZekr" "\0"
+            VALUE "FileDescription", "NoorZekr" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "iqra" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 Sama Ommy. MIT licence." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Sama Ommy. MIT licence. NoorZekr adaptation." "\0"
             VALUE "OriginalFilename", "iqra.exe" "\0"
-            VALUE "ProductName", "IQRA" "\0"
+            VALUE "ProductName", "NoorZekr" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

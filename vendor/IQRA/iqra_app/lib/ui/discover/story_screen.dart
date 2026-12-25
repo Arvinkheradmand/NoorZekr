@@ -197,9 +197,9 @@ class StoryScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),
             child: Row(children: [
-              Expanded(child: prev == null ? const SizedBox() : _NavBtn(label: _storyTitle(prev, language), icon: Icons.chevron_left_rounded, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: prev['id'] as String))))),
+              Expanded(child: prev == null ? const SizedBox() : _NavBtn(label: localizedStoryTitle(context, prev), icon: Icons.chevron_left_rounded, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: prev['id'] as String))))),
               const SizedBox(width: 12),
-              Expanded(child: next == null ? const SizedBox() : _NavBtn(label: _storyTitle(next, language), icon: Icons.chevron_right_rounded, right: true, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: next['id'] as String))))),
+              Expanded(child: next == null ? const SizedBox() : _NavBtn(label: localizedStoryTitle(context, next), icon: Icons.chevron_right_rounded, right: true, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: next['id'] as String))))),
             ]),
           ),
         ),

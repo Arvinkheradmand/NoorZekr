@@ -3596,7 +3596,12 @@
         "Choose your heroes carefully: they are the people you are going toward.",
         "Do not wait to understand the Hour. Prepare for it."
       ]
-    }
+    },
+    "faTitle": "با کسانی خواهی بود که دوستشان داری",
+    "arTitle": "المرء مع من أحب",
+    "faEn": "مردی از پیامبر ﷺ پرسید: «قیامت چه زمانی برپا می‌شود؟» فرمود: «برای آن چه آماده کرده‌ای؟» مرد گفت: «نماز و روزه و صدقهٔ زیادی آماده نکرده‌ام، اما خدا و پیامبرش را دوست دارم.» پیامبر ﷺ فرمود: «تو با کسانی خواهی بود که دوستشان داری.»",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از انس",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أنس"
   },
   {
     "id": "rights-of-muslim",
@@ -3618,7 +3623,12 @@
         "Accept invitations with a good heart, and extend them.",
         "Learn the etiquette of sneezing and greeting, and teach the children."
       ]
-    }
+    },
+    "faTitle": "پنج حق مسلمان بر مسلمان",
+    "arTitle": "خمس من حقوق المسلم",
+    "faEn": "حق مسلمان بر مسلمان پنج چیز است: پاسخ دادن به سلام، عیادت بیمار، همراهی در تشییع جنازه، پذیرفتن دعوت و دعا کردن برای کسی که عطسه می‌کند.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "guarantee-tongue",
@@ -3640,7 +3650,12 @@
         "Fill the tongue with remembrance so that it has less room for idle speech.",
         "Avoid the places and habits that lead to both."
       ]
-    }
+    },
+    "faTitle": "وعدهٔ بهشت برای حفظ زبان و پاکدامنی",
+    "arTitle": "ضمان الجنة بحفظ اللسان والعفة",
+    "faEn": "هرکس زبان و پاکدامنی خود را برای من تضمین کند، من بهشت را برای او تضمین می‌کنم.",
+    "faSrc": "صحیح بخاری، از سهل بن سعد",
+    "arSrc": "صحيح البخاري، عن سهل بن سعد"
   },
   {
     "id": "backbiting-defined",
@@ -3662,7 +3677,12 @@
         "If you have backbitten, ask forgiveness and speak well of the person.",
         "Use the test: would he dislike me saying this? If so, do not."
       ]
-    }
+    },
+    "faTitle": "غیبت چیست؟",
+    "arTitle": "ما الغيبة؟",
+    "faEn": "آیا می‌دانید غیبت چیست؟ گفتند: خدا و پیامبرش داناترند. فرمود: «این است که دربارهٔ برادرت چیزی بگویی که دوست ندارد.» پرسیدند: «اگر آنچه می‌گوییم واقعاً در او باشد چه؟» فرمود: «اگر آنچه می‌گویی در او باشد، غیبتش کرده‌ای؛ و اگر در او نباشد، به او تهمت زده‌ای.»",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "best-repayers",
@@ -3684,7 +3704,12 @@
         "Be patient with creditors, and just with debtors.",
         "Write debts down, and keep them clean."
       ]
-    }
+    },
+    "faTitle": "بهترین مردم در بازپرداخت حق دیگران",
+    "arTitle": "خير الناس في قضاء الحقوق",
+    "faEn": "بهترین شما کسانی هستند که حق دیگران را به بهترین شکل ادا می‌کنند.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "wish-not-death",
@@ -3706,7 +3731,12 @@
         "Seek help: a person who is in despair should speak to someone, a family member or a counsellor.",
         "Remember that every day is a chance to improve your account."
       ]
-    }
+    },
+    "faTitle": "در سختی آرزوی مرگ نکن",
+    "arTitle": "لا يتمنين أحدكم الموت لضر نزل به",
+    "faEn": "هیچ‌یک از شما به‌سبب سختی‌ای که به او رسیده است آرزوی مرگ نکند. اگر ناچار به دعا شد، بگوید: «خدایا، تا زمانی که زندگی برایم بهتر است مرا زنده بدار و هرگاه مرگ برایم بهتر بود، جانم را بگیر.»",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از انس",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أنس"
   },
   {
     "id": "afflicted-for-good",
@@ -3728,7 +3758,12 @@
         "Do not be quick to judge another person’s difficulties as punishment.",
         "Be patient, and ask for ease."
       ]
-    }
+    },
+    "faTitle": "آزمون نشانهٔ خیر الهی است",
+    "arTitle": "الابتلاء علامة إرادة الخير",
+    "faEn": "هرگاه خداوند برای کسی خیر بخواهد، او را با آزمون‌هایی روبه‌رو می‌کند.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "i-was-sick",
@@ -3750,7 +3785,12 @@
         "See each person in need as an opportunity.",
         "Do not wait for a large occasion. A visit, a meal, a drink of water is enough."
       ]
-    }
+    },
+    "faTitle": "عیادت بیمار و یاری نیازمند",
+    "arTitle": "عيادة المريض وإغاثة المحتاج",
+    "faEn": "خداوند متعال در روز قیامت می‌فرماید: «ای فرزند آدم، بیمار شدم و به عیادتم نیامدی.» بنده می‌گوید: «پروردگارا، چگونه تو را عیادت کنم، درحالی‌که تو پروردگار جهانیانی؟» خداوند می‌فرماید: «آیا نمی‌دانستی فلان بنده‌ام بیمار شد و به عیادتش نرفتی؟ آیا نمی‌دانستی اگر به عیادتش می‌رفتی، مرا نزد او می‌یافتی؟» سپس همین معنا دربارهٔ غذا دادن به گرسنه و آب دادن به تشنه ادامه می‌یابد.",
+    "faSrc": "صحیح مسلم، از ابوهریره، حدیث قدسی",
+    "arSrc": "صحيح مسلم، عن أبي هريرة، حديث قدسي"
   },
   {
     "id": "good-opinion",
@@ -3772,7 +3812,12 @@
         "When you visit someone who is dying, remind them gently of Allah’s mercy.",
         "Keep hope joined to action: good thoughts of Allah show in good deeds."
       ]
-    }
+    },
+    "faTitle": "به خداوند گمان نیک داشته باش",
+    "arTitle": "أحسنوا الظن بالله",
+    "faEn": "هیچ‌یک از شما از دنیا نرود مگر آنکه به خداوند عزوجل گمان نیک داشته باشد.",
+    "faSrc": "صحیح مسلم، از جابر بن عبدالله",
+    "arSrc": "صحيح مسلم، عن جابر بن عبد الله"
   },
   {
     "id": "by-mercy",
@@ -3794,7 +3839,12 @@
         "Never feel proud of your worship: even the Prophet ﷺ depended on Allah’s mercy.",
         "Hope in Allah’s mercy is not a reason to stop doing good."
       ]
-    }
+    },
+    "faTitle": "بهشت تنها با عمل به دست نمی‌آید",
+    "arTitle": "لا يدخل أحد الجنة بعمله وحده",
+    "faEn": "هیچ‌یک از شما تنها با اعمال خود وارد بهشت نمی‌شود. گفتند: «حتی شما ای رسول خدا؟» فرمود: «حتی من نیز، مگر آنکه خداوند مرا در رحمت و فضل خود فرو گیرد.»",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "word-of-pleasure",
@@ -3816,7 +3866,12 @@
         "Look for small good words to say: a greeting, an apology or a word of encouragement.",
         "Remember that something that costs you nothing to say may weigh heavily on the scale."
       ]
-    }
+    },
+    "faTitle": "سخنی که به آن نمی‌اندیشی",
+    "arTitle": "كلمة لا يلقي لها بالاً",
+    "faEn": "بنده ممکن است سخنی بگوید که خشنودی خدا در آن است، بی‌آنکه به اهمیتش توجه کند؛ و خداوند به سبب آن سخن، مقامش را بالا ببرد. و ممکن است سخنی بگوید که خشم خدا در آن است، بی‌آنکه به پیامدش توجه کند؛ و به سبب آن در دوزخ گرفتار شود.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "not-a-curser",
@@ -3838,7 +3893,12 @@
         "Do not use curse words as a habit, and avoid them online and in joking.",
         "A believer’s tongue is a means to build, not to tear down."
       ]
-    }
+    },
+    "faTitle": "مؤمن طعنه‌زن و ناسزاگو نیست",
+    "arTitle": "ليس المؤمن بالطعان ولا اللعان",
+    "faEn": "مؤمن طعنه‌زن، بسیار لعنت‌کننده، بدزبان و زشت‌گفتار نیست.",
+    "faSrc": "سنن ترمذی، از عبدالله بن مسعود، حدیث حسن",
+    "arSrc": "سنن الترمذي، عن عبد الله بن مسعود، حسن"
   },
   {
     "id": "nearest-seat",

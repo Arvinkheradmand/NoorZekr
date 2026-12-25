@@ -996,7 +996,12 @@
         "Conceal faults rather than spread them, as you would hope to be concealed.",
         "Make a study circle a part of your week."
       ]
-    }
+    },
+    "faTitle": "راهی به سوی بهشت",
+    "arTitle": "طريق إلى الجنة",
+    "faEn": "هرکس اندوهی از اندوه‌های دنیا را از مؤمنی برطرف کند، خداوند اندوهی از اندوه‌های روز قیامت را از او برطرف می‌کند. هرکس بر تنگدستی آسان بگیرد، خداوند در دنیا و آخرت بر او آسان می‌گیرد. هرکس عیب مسلمانی را بپوشاند، خداوند عیب او را در دنیا و آخرت می‌پوشاند. خداوند تا زمانی که بنده در کمک برادرش باشد، او را یاری می‌کند. هرکس برای طلب دانش راهی بپیماید، خداوند راهی به سوی بهشت برایش آسان می‌کند. هیچ گروهی در یکی از خانه‌های خدا گرد نمی‌آیند تا کتاب خدا را بخوانند و با یکدیگر بیاموزند، مگر آنکه آرامش بر آنان فرود می‌آید، رحمت آنان را فرا می‌گیرد، فرشتگان پیرامونشان را می‌گیرند و خداوند آنان را نزد کسانی که نزد او هستند یاد می‌کند. و هرکس را عملش عقب نگه دارد، نسب و خاندانش او را پیش نمی‌اندازد.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "ongoing-charity",
@@ -1018,7 +1023,12 @@
         "Write down or record something useful that others could learn from.",
         "Raise children who know how to ask for good. Teach them du‘a for their parents."
       ]
-    }
+    },
+    "faTitle": "کارهایی که پاداششان ادامه دارد",
+    "arTitle": "أعمال لا ينقطع أجرها",
+    "faEn": "هنگامی که انسان از دنیا می‌رود، عملش پایان می‌یابد، جز در سه مورد: صدقهٔ جاری، دانشی که دیگران از آن بهره می‌برند و فرزند شایسته‌ای که برای او دعا می‌کند.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "plant-a-tree",
@@ -1040,7 +1050,12 @@
         "Treat land, water and plants as a trust.",
         "Do good things even when you will not see them finish."
       ]
-    }
+    },
+    "faTitle": "کاشت درخت، صدقه است",
+    "arTitle": "الغرس صدقة",
+    "faEn": "هیچ مسلمانی درختی نمی‌کارد یا بذری نمی‌افشاند که پرنده یا انسان یا حیوانی از آن بخورد، مگر آنکه برای او صدقه به شمار می‌آید.",
+    "faSrc": "صحیح مسلم",
+    "arSrc": "صحيح مسلم"
   },
   {
     "id": "convey",
@@ -1062,7 +1077,12 @@
         "Before forwarding a saying attributed to the Prophet ﷺ, check its source.",
         "Do not wait to be a scholar to teach; a verse is enough to begin."
       ]
-    }
+    },
+    "faTitle": "از من برسانید، حتی یک آیه",
+    "arTitle": "بلغوا عني ولو آية",
+    "faEn": "از من برسانید، حتی اگر یک آیه باشد؛ و هرکس آگاهانه به من دروغ نسبت دهد، جایگاه خود را در آتش آماده کند.",
+    "faSrc": "صحیح بخاری، از عبدالله بن عمرو",
+    "arSrc": "صحيح البخاري، عن عبد الله بن عمرو"
   },
   {
     "id": "understanding-religion",
@@ -1084,7 +1104,12 @@
         "Study the reasons and wisdom behind the rulings, as well as the rulings themselves.",
         "If you are given understanding, stay humble: it is a gift, not an achievement."
       ]
-    }
+    },
+    "faTitle": "فهم درست دین",
+    "arTitle": "الفقه في الدين",
+    "faEn": "هرگاه خداوند برای کسی خیر بخواهد، به او فهم درست دین عطا می‌کند. خداوند بخشنده است و من تنها تقسیم‌کننده‌ام. این امت پیوسته در برابر مخالفان خود استوار خواهد ماند تا فرمان خدا فرا رسد، درحالی‌که همچنان بر حق است.",
+    "faSrc": "صحیح بخاری، از معاویه",
+    "arSrc": "صحيح البخاري، عن معاوية"
   },
   {
     "id": "half-a-date",
@@ -1107,7 +1132,12 @@
         "If you have no money, a kind word is still a form of charity.",
         "Teach children to give from what they hold, even a half."
       ]
-    }
+    },
+    "faTitle": "حتی به اندازهٔ نیم خرما",
+    "arTitle": "ولو بنصف تمرة",
+    "faEn": "خود را از آتش حفظ کنید، حتی اگر با صدقه دادن نصف یک خرما باشد.",
+    "faSrc": "صحیح بخاری، از عدی بن حاتم",
+    "arSrc": "صحيح البخاري، عن عدي بن حاتم"
   },
   {
     "id": "charity-never-decreases",
@@ -1129,7 +1159,12 @@
         "Forgive someone this week who has not asked. See what it does to your own heart.",
         "Humility is not weakness. It is the road by which Allah lifts."
       ]
-    }
+    },
+    "faTitle": "صدقه دارایی را کم نمی‌کند",
+    "arTitle": "الصدقة لا تنقص المال",
+    "faEn": "صدقه از دارایی نمی‌کاهد. خداوند بر عزت بنده‌ای که می‌بخشد می‌افزاید؛ و هرکس برای خدا فروتنی کند، خداوند مقامش را بالا می‌برد.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "upper-hand",
@@ -1152,7 +1187,12 @@
         "Meet the needs of your household first, then give from what is left.",
         "Train your heart to be content: a full heart is better than a full purse."
       ]
-    }
+    },
+    "faTitle": "دست بخشنده",
+    "arTitle": "اليد المعطية",
+    "faEn": "بهترین صدقه آن است که از داراییِ مازاد داده شود. دستِ بخشنده از دستِ گیرنده بهتر است و از کسانی آغاز کن که تأمین زندگی‌شان بر عهدهٔ توست.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "two-cool-prayers",
@@ -1174,7 +1214,12 @@
         "Arrange your night so that Fajr is not a struggle: sleep early.",
         "At ‘Asr, put the day down and pray before the sun yellows."
       ]
-    }
+    },
+    "faTitle": "دو نماز خنک",
+    "arTitle": "البردان",
+    "faEn": "هرکس دو نماز خنک، یعنی نماز فجر و عصر، را بخواند وارد بهشت می‌شود.",
+    "faSrc": "صحیح بخاری، از ابوموسی",
+    "arSrc": "صحيح البخاري، عن أبي موسى"
   },
   {
     "id": "after-adhan",
@@ -1196,7 +1241,12 @@
         "Memorise the words. They are short and the reward is large.",
         "Between the adhan and the iqamah, make your own du‘a: it is not rejected."
       ]
-    }
+    },
+    "faTitle": "دعای پس از اذان",
+    "arTitle": "الدعاء بعد الأذان",
+    "faEn": "هرکس هنگام شنیدن اذان بگوید: «خدایا، پروردگار این دعوت کامل و نماز برپا‌شونده، به محمد وسیله و فضیلت عطا کن و او را به جایگاه ستوده‌ای که وعده داده‌ای برسان»، شفاعت من در روز قیامت برای او واجب می‌شود.",
+    "faSrc": "صحیح بخاری، از جابر",
+    "arSrc": "صحيح البخاري، عن جابر"
   },
   {
     "id": "fajr-sunnah",
@@ -1218,7 +1268,12 @@
         "Recite al-Kafirun and al-Ikhlas in them, as he did.",
         "If you are late, make them up after sunrise as the scholars allow."
       ]
-    }
+    },
+    "faTitle": "دو رکعت پیش از نماز فجر",
+    "arTitle": "ركعتا الفجر",
+    "faEn": "دو رکعت نماز سنت پیش از نماز فجر از دنیا و هرچه در آن است بهتر است.",
+    "faSrc": "صحیح مسلم، از عایشه",
+    "arSrc": "صحيح مسلم، عن عائشة"
   },
   {
     "id": "fajr-protection",
@@ -1240,7 +1295,12 @@
         "Be careful never to wrong someone who has prayed Fajr, because they walk in Allah’s protection.",
         "Start your day with Allah and let it set the course of everything after."
       ]
-    }
+    },
+    "faTitle": "در پناه خداوند",
+    "arTitle": "في ذمة الله",
+    "faEn": "هرکس نماز صبح را بخواند، در پناه خداوند است. پس مراقب باش که خداوند دربارهٔ عهد و پناه خود از تو بازخواست نکند؛ زیرا هرکس را خداوند بازخواست کند، او را درمی‌یابد و به سبب کوتاهی‌اش گرفتار عذاب می‌شود.",
+    "faSrc": "صحیح مسلم، از جندب",
+    "arSrc": "صحيح مسلم، عن جندب"
   },
   {
     "id": "fasting-shield",

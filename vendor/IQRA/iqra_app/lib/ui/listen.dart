@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'l10n.dart';
 
@@ -146,6 +147,26 @@ class _ListenScreenState extends State<ListenScreen> {
               child: _NowCard(audio: audio),
             ),
           ),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(18)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(uiText(context, 'Persian Qur’an translation audio', 'صوت ترجمه فارسی قرآن', 'الصوت الفارسي لترجمة القرآن'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                const SizedBox(height: 5),
+                Text(uiText(context, 'Translation by Masoud Riaei · voiced by Behrouz Razavi. Opens the publisher’s official audio library; source attribution is retained.', 'ترجمه مسعود ریاعی با صدای بهروز رضوی. کتابخانه صوتی رسمی ناشر باز می‌شود و منبع اثر مشخص است.', 'ترجمة مسعود ريائي بصوت بهروز رضوي. يفتح مكتبة الصوت الرسمية مع حفظ نسبة العمل إلى مصدره.'), style: TextStyle(color: c.textSecondary, height: 1.4, fontSize: 12.5)),
+                const SizedBox(height: 10),
+                Align(alignment: AlignmentDirectional.centerStart, child: FilledButton.tonalIcon(
+                  onPressed: () => launchUrl(Uri.parse('https://www.masoudriaei.com/?page_id=4275'), mode: LaunchMode.externalApplication),
+                  icon: const Icon(Icons.open_in_new_rounded),
+                  label: Text(uiText(context, 'Open official translation audio', 'بازکردن صوت ترجمه رسمی', 'فتح الصوت الرسمي للترجمة')),
+                )),
+              ]),
+            ),
+          ),
+        ),
         SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Playlists', 'فهرست‌های پخش', 'قوائم التشغيل'))),
         SliverToBoxAdapter(
           child: Shelf(height: 176, gap: 14, children: [

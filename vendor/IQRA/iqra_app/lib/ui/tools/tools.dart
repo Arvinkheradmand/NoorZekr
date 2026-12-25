@@ -296,19 +296,19 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
       backgroundColor: colors.bg,
       body: SafeArea(
         child: LayoutBuilder(builder: (context, constraints) {
-          final compact = constraints.maxHeight < 700;
+          final compact = constraints.maxHeight < 640;
           final diameter = math.min(
-            math.min(constraints.maxWidth - 48, constraints.maxHeight * (compact ? 0.30 : 0.34)),
+            math.min(constraints.maxWidth - 48, constraints.maxHeight * (compact ? 0.24 : 0.34)),
             230.0,
-          ).clamp(112.0, 230.0).toDouble();
+          ).clamp(100.0, 230.0).toDouble();
           return Padding(
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
+            padding: EdgeInsets.fromLTRB( compact ? 12 : 18, compact ? 4 : 8, compact ? 12 : 18, compact ? 4 : 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(children: [
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(_t('Tasbih', 'ذکرشمار', 'المسبحة'), style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800, color: colors.text)),
+                    Text(_t('Tasbih', 'ذکرشمار', 'المسبحة'), style: TextStyle(fontSize: compact ? 21 : 25, fontWeight: FontWeight.w800, color: colors.text)),
                     Text('${store.tasbihTotal} ${_t('total counted', 'ذکر ثبت‌شده', 'إجمالي الأذكار')}', style: TextStyle(color: colors.textSecondary, fontSize: 12)),
                   ])),
                   IconButton(tooltip: _t('Add custom dhikr', 'افزودن ذکر دلخواه', 'إضافة ذكر مخصص'), onPressed: () => _edit(store), icon: const Icon(Icons.add_circle_outline_rounded)),
@@ -335,10 +335,10 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                 ),
                 const SizedBox(height: 6),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: compact ? 7 : 10),
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: compact ? 5 : 10),
                   decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(16)),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Directionality(textDirection: TextDirection.rtl, child: Text(arabic, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: compact ? 23 : 26, color: colors.text, height: 1.45))),
+                    Directionality(textDirection: TextDirection.rtl, child: Text(arabic, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: compact ? 20 : 26, color: colors.text, height: 1.45))),
                     const SizedBox(height: 3),
                     Text(store.languageCode == 'fa' ? selected.meaningFa : store.languageCode == 'ar' ? (selected.meaningAr.isNotEmpty ? selected.meaningAr : _arabicDhikrName(selected.id, selected.ar)) : selected.meaningEn,
                       textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: colors.textSecondary, height: 1.3, fontSize: 12.5)),

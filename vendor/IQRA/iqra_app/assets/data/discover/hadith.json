@@ -2622,7 +2622,12 @@
         "Notice the Prophet’s way of loving: he said it and gave something to take away.",
         "Tell someone you love them for Allah’s sake, and give them a du‘a."
       ]
-    }
+    },
+    "faTitle": "یاری برای یاد و سپاس و عبادت",
+    "arTitle": "العون على الذكر والشكر وحسن العبادة",
+    "faEn": "خدایا، مرا یاری کن تا تو را یاد کنم، شکر تو را به‌جا آورم و تو را به بهترین شکل عبادت کنم. پیامبر ﷺ به معاذ سفارش کرد این دعا را پس از هر نماز بخواند.",
+    "faSrc": "سنن ابوداوود و نسائی، از معاذ بن جبل، حدیث صحیح",
+    "arSrc": "سنن أبي داود والنسائي، عن معاذ بن جبل، صحيح"
   },
   {
     "id": "world-prison",
@@ -2644,7 +2649,12 @@
         "Enjoy lawful blessings with gratitude, and remember that the best is to come.",
         "When the world feels narrow, remember the comparison: it is a station."
       ]
-    }
+    },
+    "faTitle": "دنیا برای مؤمن و کافر",
+    "arTitle": "الدنيا سجن المؤمن وجنة الكافر",
+    "faEn": "دنیا برای مؤمن زندان و برای کافر بهشت است. عالمان توضیح داده‌اند که در مقایسه با نعمت‌های آخرت، دنیا برای مؤمن جای محدودیت و تلاش است.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "trial-believer",
@@ -2666,7 +2676,12 @@
         "Do not interpret hardship as a sign that Allah is displeased.",
         "Support others in their trials as you would want to be supported."
       ]
-    }
+    },
+    "faTitle": "آزمایش‌هایی که گناهان را می‌زدایند",
+    "arTitle": "الابتلاءات تكفر الذنوب",
+    "faEn": "آزمایش‌ها پیوسته برای مرد و زن مؤمن در جان، فرزندان و دارایی‌شان پیش می‌آیند تا زمانی که خداوند را ملاقات کنند، درحالی‌که گناهی بر عهدهٔ آنان نمانده است.",
+    "faSrc": "سنن ترمذی، از ابوهریره، حسن صحیح",
+    "arSrc": "سنن الترمذي، عن أبي هريرة، حسن صحيح"
   },
   {
     "id": "great-reward-trial",
@@ -2688,7 +2703,12 @@
         "Choose rida, even if the heart is sore. Say: Allah decreed it and He is wise.",
         "Be gentle with those in great hardship: they carry a weight you do not see."
       ]
-    }
+    },
+    "faTitle": "پاداش بزرگ در آزمون بزرگ",
+    "arTitle": "عظم الجزاء مع عظم البلاء",
+    "faEn": "بزرگی پاداش با بزرگی آزمایش همراه است. هرگاه خداوند گروهی را دوست بدارد، آنان را می‌آزماید؛ پس هرکس خشنود باشد، خشنودی خدا برای اوست و هرکس ناخشنود باشد، ناخشنودی خدا برای اوست.",
+    "faSrc": "سنن ترمذی و ابن‌ماجه، از انس، حسن",
+    "arSrc": "سنن الترمذي وابن ماجه، عن أنس، حسن"
   },
   {
     "id": "rich-of-soul",
@@ -2711,7 +2731,12 @@
         "Ask Allah for qana‘ah, contentment, as the Prophet ﷺ taught us.",
         "Before buying, ask whether it is a need, a want or a comparison."
       ]
-    }
+    },
+    "faTitle": "ثروت حقیقی، بی‌نیازی دل است",
+    "arTitle": "الغنى غنى النفس",
+    "faEn": "ثروت به فراوانی دارایی نیست؛ ثروت حقیقی، بی‌نیازی و غنای دل است.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "look-below",
@@ -2733,7 +2758,12 @@
         "Limit what feeds comparison, whether people or screens.",
         "Turn a feeling of lack into a list of blessings."
       ]
-    }
+    },
+    "faTitle": "به پایین‌تر از خود بنگر",
+    "arTitle": "انظروا إلى من هو أسفل منكم",
+    "faEn": "به کسانی بنگر که از نظر امکانات پایین‌تر از تو هستند و به کسانی که بالاتر از تو هستند چشم ندوز؛ این کار باعث می‌شود نعمت‌هایی را که خداوند به تو داده کوچک نشماری.",
+    "faSrc": "صحیح مسلم و سنن ترمذی، از ابوهریره",
+    "arSrc": "صحيح مسلم وسنن الترمذي، عن أبي هريرة"
   },
   {
     "id": "dearer-than-self",
@@ -2755,7 +2785,12 @@
         "Send blessings on him often, and learn about his life.",
         "When your inclinations pull one way and his teaching another, go with the teaching."
       ]
-    }
+    },
+    "faTitle": "محبت پیامبر ﷺ",
+    "arTitle": "محبة الرسول ﷺ",
+    "faEn": "هیچ‌یک از شما ایمان کامل ندارد تا زمانی که من نزد او از پدر، فرزند و همهٔ مردم محبوب‌تر باشم.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از انس",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أنس"
   },
   {
     "id": "faith-branches",
@@ -2777,7 +2812,12 @@
         "Do not think faith is only in the mosque. It extends to the street.",
         "Care for the highest branch most: renew your tawhid each day."
       ]
-    }
+    },
+    "faTitle": "ایمان شاخه‌های فراوان دارد",
+    "arTitle": "الإيمان بضع وسبعون شعبة",
+    "faEn": "ایمان بیش از هفتاد شاخه دارد و حیا یکی از شاخه‌های ایمان است.",
+    "faSrc": "صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "reliance-birds",
@@ -2799,7 +2839,12 @@
         "When worried about provision, go out and work, as the bird does.",
         "Say “Hasbunallahu wa ni‘mal-wakil” and keep going."
       ]
-    }
+    },
+    "faTitle": "توکل بر خدا مانند پرندگان",
+    "arTitle": "التوكل على الله كحال الطير",
+    "faEn": "اگر آن‌گونه که شایسته است بر خدا توکل می‌کردید، همان‌گونه که به پرندگان روزی می‌دهد، به شما نیز روزی می‌داد؛ پرندگان صبح گرسنه بیرون می‌روند و شامگاه سیر بازمی‌گردند.",
+    "faSrc": "سنن ترمذی، از عمر بن خطاب، حسن صحیح",
+    "arSrc": "سنن الترمذي، عن عمر بن الخطاب، حسن صحيح"
   },
   {
     "id": "seven-destroyers",
@@ -2821,7 +2866,12 @@
         "Learn the major sins so that you can avoid them.",
         "If you have fallen into one, repent sincerely and make amends where there is a right owed."
       ]
-    }
+    },
+    "faTitle": "هفت گناه نابودکننده",
+    "arTitle": "السبع الموبقات",
+    "faEn": "از هفت گناه نابودکننده دوری کنید. پرسیدند: «ای رسول خدا، آن‌ها کدام‌اند؟» فرمود: شریک قرار دادن برای خدا، جادوگری، کشتن انسانی که خداوند جان او را حرام کرده مگر به حق، رباخواری، خوردن مال یتیم، پشت کردن در روز نبرد و نسبت دادن زنا به زنان پاکدامن و بی‌خبر مؤمن.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوهریره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي هريرة"
   },
   {
     "id": "greatest-sins",
@@ -2843,7 +2893,12 @@
         "Check your words in disputes and in favours: does this serve the truth?",
         "Care for your parents as the Qur’an commands."
       ]
-    }
+    },
+    "faTitle": "بزرگ‌ترین گناهان کبیره",
+    "arTitle": "أكبر الكبائر",
+    "faEn": "آیا شما را از بزرگ‌ترین گناهان کبیره آگاه نکنم؟ شریک قرار دادن برای خدا، نافرمانی پدر و مادر و شهادت یا گفتار دروغ. پیامبر ﷺ که تکیه داده بود، نشست و پیوسته این مورد آخر را تکرار کرد تا جایی که یاران آرزو کردند سخن را متوقف کند.",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از ابوبکره",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن أبي بكرة"
   },
   {
     "id": "mother-and-child",
@@ -2865,7 +2920,12 @@
         "Repent and return, trusting a Lord who is more merciful than a mother.",
         "Show the same mercy toward children and the vulnerable."
       ]
-    }
+    },
+    "faTitle": "خداوند از مادر مهربان‌تر است",
+    "arTitle": "الله أرحم بعباده من الأم بولدها",
+    "faEn": "گروهی از اسیران نزد پیامبر ﷺ آورده شدند. زنی در میان آنان در جست‌وجوی فرزندش بود؛ چون او را یافت، به سینه چسباند و شیر داد. پیامبر ﷺ فرمود: «آیا تصور می‌کنید این زن فرزندش را در آتش می‌اندازد؟» گفتند: نه، تا زمانی که توان جلوگیری داشته باشد. فرمود: «خداوند نسبت به بندگانش از این زن به فرزندش مهربان‌تر است.»",
+    "faSrc": "صحیح بخاری و صحیح مسلم، از عمر بن خطاب",
+    "arSrc": "صحيح البخاري وصحيح مسلم، عن عمر بن الخطاب"
   },
   {
     "id": "mercy-overcomes",

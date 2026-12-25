@@ -163,6 +163,12 @@ class _ListenScreenState extends State<ListenScreen> {
                   icon: const Icon(Icons.open_in_new_rounded),
                   label: Text(uiText(context, 'Open official translation audio', 'بازکردن صوت ترجمه رسمی', 'فتح الصوت الرسمي للترجمة')),
                 )),
+                const SizedBox(height: 6),
+                Align(alignment: AlignmentDirectional.centerStart, child: TextButton.icon(
+                  onPressed: () => launchUrl(Uri.parse('https://masoudriaei.com/wp-content/uploads/quran/quran.pdf'), mode: LaunchMode.externalApplication),
+                  icon: const Icon(Icons.menu_book_rounded),
+                  label: Text(uiText(context, 'Open the translator’s Qur’an text (PDF)', 'مشاهده متن قرآن با ترجمه مسعود ریاعی (PDF)', 'فتح نص القرآن بترجمة مسعود ريائي (PDF)')),
+                )),
               ]),
             ),
           ),

@@ -10,6 +10,30 @@ import '../core/theme.dart';
 import 'page_scaffold.dart';
 import 'widgets.dart';
 
+String _localizedReciter(AppStore store) {
+  const fa = {
+    'Alafasy_128kbps':'مشاری عفاسی','Abdul_Basit_Murattal_192kbps':'عبدالباسط (ترتیل)','Abdul_Basit_Mujawwad_128kbps':'عبدالباسط (تجوید)',
+    'Husary_128kbps':'محمود خلیل حصری','Husary_Muallim_128kbps':'حصری (آموزشی)','Minshawy_Murattal_128kbps':'محمد صدیق منشاوی (ترتیل)',
+    'Minshawy_Mujawwad_192kbps':'محمد صدیق منشاوی (تجوید)','Abdurrahmaan_As-Sudais_192kbps':'عبدالرحمن سدیس','Saood_ash-Shuraym_128kbps':'سعود شریم',
+    'Maher_AlMuaiqly_64kbps':'ماهر معیقلی','Abdullah_Basfar_192kbps':'عبدالله بصفر','Hudhaify_128kbps':'علی حذیفی',
+    'Muhammad_Ayyoub_128kbps':'محمد ایوب','Muhammad_Jibreel_128kbps':'محمد جبریل','Ghamadi_40kbps':'سعد غامدی',
+    'Abu_Bakr_Ash-Shaatree_128kbps':'ابوبکر شاطری','Hani_Rifai_192kbps':'هانی رفاعی','Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net':'احمد عجمی',
+    'Yasser_Ad-Dussary_128kbps':'یاسر دوسری','Nasser_Alqatami_128kbps':'ناصر قطامی','Salah_Al_Budair_128kbps':'صلاح بدیر'
+  };
+  const ar = {
+    'Alafasy_128kbps':'مشاري العفاسي','Abdul_Basit_Murattal_192kbps':'عبد الباسط (مرتل)','Abdul_Basit_Mujawwad_128kbps':'عبد الباسط (مجود)',
+    'Husary_128kbps':'محمود خليل الحصري','Husary_Muallim_128kbps':'الحصري (للتعليم)','Minshawy_Murattal_128kbps':'محمد صديق المنشاوي (مرتل)',
+    'Minshawy_Mujawwad_192kbps':'محمد صديق المنشاوي (مجود)','Abdurrahmaan_As-Sudais_192kbps':'عبد الرحمن السديس','Saood_ash-Shuraym_128kbps':'سعود الشريم',
+    'Maher_AlMuaiqly_64kbps':'ماهر المعيقلي','Abdullah_Basfar_192kbps':'عبد الله بصفر','Hudhaify_128kbps':'علي الحذيفي',
+    'Muhammad_Ayyoub_128kbps':'محمد أيوب','Muhammad_Jibreel_128kbps':'محمد جبريل','Ghamadi_40kbps':'سعد الغامدي',
+    'Abu_Bakr_Ash-Shaatree_128kbps':'أبو بكر الشاطري','Hani_Rifai_192kbps':'هاني الرفاعي','Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net':'أحمد العجمي',
+    'Yasser_Ad-Dussary_128kbps':'ياسر الدوسري','Nasser_Alqatami_128kbps':'ناصر القطامي','Salah_Al_Budair_128kbps':'صلاح البدير'
+  };
+  if (store.languageCode == 'fa') return fa[store.reciter] ?? 'قاری انتخاب‌شده';
+  if (store.languageCode == 'ar') return ar[store.reciter] ?? 'القارئ المحدد';
+  return reciterName(store.reciter);
+}
+
 String _mb(int bytes) => bytes > 1e9 ? '${(bytes / 1e9).toStringAsFixed(2)} GB' : '${(bytes / 1e6).toStringAsFixed(1)} MB';
 
 class DownloadsScreen extends StatefulWidget {
@@ -69,7 +93,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
       slivers: [
         SliverToBoxAdapter(
           child: card([
-            Text(uiText(context, 'Recitation · ${reciterName(reciter)}', 'تلاوت · ${reciterName(reciter)}', 'التلاوة · ${reciterName(reciter)}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+            Text(uiText(context, 'Recitation · ${reciterName(reciter)}', 'تلاوت · ${_localizedReciter(store)}', 'التلاوة · ${_localizedReciter(store)}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
             const SizedBox(height: 4),
             Text(uiText(context, '${fullSurahs.length} of 114 surahs are fully available offline for this reciter. Change the reciter in Listen.', '${fullSurahs.length} سوره از ۱۱۴ سوره برای این قاری به‌طور کامل آفلاین در دسترس است. قاری را در بخش شنیدن تغییر دهید.', '${fullSurahs.length} سورة من أصل ١١٤ متاحة بالكامل دون اتصال لهذا القارئ. غيّر القارئ من قسم الاستماع.'), style: TextStyle(color: c.textSecondary, height: 1.4)),
             const SizedBox(height: 14),

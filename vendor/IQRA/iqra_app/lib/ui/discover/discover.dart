@@ -129,7 +129,7 @@ class DiscoverScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: Shelf(height: 46, gap: 8, children: [
             for (final t in kHadithThemes) Pill(t.$2, onTap: () => _push(context, HadithScreen(theme: t.$1))),
-            Pill('The Forty Hadith', onTap: () => _push(context, const NawawiScreen()), icon: Icons.menu_book_rounded),
+            Pill(uiText(context, 'The Forty Hadith', 'چهل حدیث نووی', 'الأربعون النووية'), onTap: () => _push(context, const NawawiScreen()), icon: Icons.menu_book_rounded),
           ]),
         ),
         SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Collections', 'مجموعه‌ها', 'المجموعات'), onMore: () => _push(context, const CollectionsScreen()))),
@@ -163,12 +163,12 @@ class DiscoverScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(children: [
-              _Row(Icons.checklist_rounded, 'Step-by-step guides', 'Wudu, the prayer, Friday, fasting, Eid, Umrah, Hajj', () => _push(context, const GuidesScreen())),
-              _Row(Icons.auto_awesome_rounded, 'The 99 Names of Allah', 'With meanings', () => _push(context, const NamesScreen())),
-              _Row(Icons.menu_book_rounded, 'The Forty Hadith of an-Nawawi', 'Arabic with a short summary', () => _push(context, const NawawiScreen())),
-              _Row(Icons.format_list_numbered_rounded, 'About each surah', 'A short introduction to all 114', () => _push(context, const SurahGuideScreen())),
-              _Row(Icons.event_rounded, 'Fasting through the year', 'Recommended days and their basis', () => _push(context, const FastingScreen())),
-              _Row(Icons.sentiment_satisfied_alt_rounded, 'Duas for moments', 'Waking, travelling, hardship, joy', () => _push(context, const MomentsScreen())),
+              _Row(Icons.checklist_rounded, uiText(context, 'Step-by-step guides', 'راهنماهای گام‌به‌گام', 'أدلة خطوة بخطوة'), uiText(context, 'Wudu, the prayer, Friday, fasting, Eid, Umrah, Hajj', 'وضو، نماز، جمعه، روزه، عید، عمره و حج', 'الوضوء والصلاة والجمعة والصيام والعيد والعمرة والحج'), () => _push(context, const GuidesScreen())),
+              _Row(Icons.auto_awesome_rounded, uiText(context, 'The 99 Names of Allah', '۹۹ نام نیکوی خداوند', 'أسماء الله الحسنى التسعة والتسعون'), uiText(context, 'With meanings', 'همراه با معنا', 'مع المعاني'), () => _push(context, const NamesScreen())),
+              _Row(Icons.menu_book_rounded, uiText(context, 'The Forty Hadith of an-Nawawi', 'چهل حدیث نووی', 'الأربعون النووية'), uiText(context, 'Arabic with a short summary', 'متن عربی همراه با خلاصه کوتاه', 'باللغة العربية مع ملخص موجز'), () => _push(context, const NawawiScreen())),
+              _Row(Icons.format_list_numbered_rounded, uiText(context, 'About each surah', 'درباره هر سوره', 'عن كل سورة'), uiText(context, 'A short introduction to all 114', 'معرفی کوتاهی از هر ۱۱۴ سوره', 'نبذة موجزة عن السور الـ 114'), () => _push(context, const SurahGuideScreen())),
+              _Row(Icons.event_rounded, uiText(context, 'Fasting through the year', 'روزه‌های مستحب در طول سال', 'الصيام المستحب على مدار العام'), uiText(context, 'Recommended days and their basis', 'روزهای پیشنهادی و مستندات آن‌ها', 'الأيام المستحبة وأدلتها'), () => _push(context, const FastingScreen())),
+              _Row(Icons.sentiment_satisfied_alt_rounded, uiText(context, 'Duas for moments', 'دعاهای موقعیت‌های گوناگون', 'أدعية لمختلف المواقف'), uiText(context, 'Waking, travelling, hardship, joy', 'بیداری، سفر، سختی و شادی', 'الاستيقاظ والسفر والشدة والفرح'), () => _push(context, const MomentsScreen())),
             ]),
           ),
         ),

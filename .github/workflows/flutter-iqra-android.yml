@@ -2,6 +2,9 @@ name: NoorZekr Flutter migration (IQRA foundation)
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
 
 permissions:
   contents: write
@@ -35,6 +38,9 @@ jobs:
           test -f vendor/IQRA/LICENSE
           test -f vendor/IQRA/NOTICE.md
           python3 scripts/brand_iqra.py
+
+      - name: Exclude licensed assets from the public release
+        run: python3 scripts/prepare_public_build.py
 
       - name: Verify Android manifest component classes
         run: |

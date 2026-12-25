@@ -22,6 +22,7 @@ class DownloadsScreen extends StatefulWidget {
 class _DownloadsScreenState extends State<DownloadsScreen> {
   int _bytes = 0;
   Map<int, int> _cached = {};
+  Map<int, int?> _estimated = {};
 
   @override
   void initState() {
@@ -34,9 +35,14 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final reciter = context.read<AppStore>().reciter;
     final m = <int, int>{for (final s in Quran.I.surahs) s.n: AudioCache.cachedCount(reciter, s.n)};
     final b = await AudioCache.totalBytes();
+    final estimates = <int, int?>{};
+    for (final s in Quran.I.surahs) {
+      estimates[s.n] = await AudioCache.estimatedSurahBytes(reciter, s.n);
+    }
     if (mounted) {
       setState(() {
         _cached = m;
+        _estimated = estimates;
         _bytes = b;
       });
     }
@@ -119,7 +125,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               ),
           ]),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('Surahs')),
+        SliverToBoxAdapter(child: SectionHeader(uiText(context, 'Surahs', 'سوره‌ها', 'السور'))),
         SliverList.builder(
           itemCount: 114,
           itemBuilder: (context, i) {
@@ -131,7 +137,10 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
               child: Row(children: [
                 SizedBox(width: 34, child: Text('${s.n}', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700))),
-                Expanded(child: Text(s.en, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15))),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(uiText(context, s.en, s.ar, s.ar), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5)),
+                  Text(have > 0 ? _mb(_estimated[s.n] ?? 0) : (_estimated[s.n] == null ? uiText(context, 'Size unavailable until downloaded', 'حجم پس از دریافت مشخص می‌شود', 'يتحدد الحجم بعد التنزيل') : uiText(context, 'Approx. ${_mb(_estimated[s.n]!)}', 'حدود ${_mb(_estimated[s.n]!)}', 'حوالي ${_mb(_estimated[s.n]!)}')), style: TextStyle(color: c.textSecondary, fontSize: 11.5)),
+                ])),
                 if (prog != null)
                   SizedBox(width: 90, child: LinearProgressIndicator(value: prog, color: c.accent, backgroundColor: c.surface, minHeight: 5, borderRadius: BorderRadius.circular(3)))
                 else if (full)

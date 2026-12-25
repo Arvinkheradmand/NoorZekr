@@ -364,7 +364,8 @@
       {
         "ar": "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا، ثُمَّ لِيُسَلِّمْ عَلَى أَهْلِهِ",
         "en": "In the name of Allah we enter and in the name of Allah we leave, and upon our Lord we place our trust.",
-        "count": 1
+        "count": 1,
+        "fa": "به نام خدا وارد می‌شویم و به نام خدا خارج می‌شویم و بر پروردگارمان توکل می‌کنیم. سپس به خانوادهٔ خود سلام می‌کنیم."
       }
     ],
     "faTitle": "ذکر هنگام ورود به خانه",
@@ -377,7 +378,8 @@
       {
         "ar": "(اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُوراً، وَفِي لِسَانِي نُوراً، وَفِي سَمْعِي نُوراً، وَفِي بَصَرِي نُوراً، وَمِنْ فَوْقِي نُوراً، وَمِنْ تَحْتِي نُوراً، وَعَنْ يَمِينِي نُوراً، وَعَنْ شِمَالِي نُوراً، وَمِنْ أَمَامِي نُوراً، وَمِنْ خَلْفِي نُوراً، وَاجْعَلْ فِي نَفْسِي نُوراً، وَأَعْظِمْ لِي نُوراً، وَعَظِّم لِي نُوراً، وَاجْعَلْ لِي نُوراً، وَاجْعَلْنِي نُوراً، اللَّهُمَّ أَعْطِنِي نُوراً، وَاجْعَلْ فِي عَصَبِي نُوراً، وَفِي لَحْمِي نُوراً، وَفِي دَمِي نُوراً، وَفِي شَعْرِي نُوراً، وَفِي بَشَرِي نُوراً)([اللَّهُمَّ اجْعَلْ لِي نُوراً فِي قَبْرِي... وَنُوراً فِي عِظَامِي])[(وَزِدْنِي نُوراً، وَزِدْنِي نُوراً، وَزِدْنِي نُوراً)][(وَهَبْ لِي نُوراً عَلَى نُورٍ)]",
         "en": "‘O Allaah, place within my heart light; and upon my tongue light; and within my ears light; and within my eyes light; and place above me light; and beneath me light; and on my right light; and on my left light; and in front of me light; and behind me light; and place light within my soul; and augment light for me; and greaten light for me; and grant me light and make me light. O Allaah, bestow upon me light; and place light in my tendons; and light in my flesh; and light in my blood; and in light in my hair and light in my skin.’ [O Allaah, place light for me in my grave and light in my bones]. [And increase me with light and increase me with light and increase me with light]. [And grant me light upon light.]’",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، در دلم نوری قرار ده، در زبانم نوری، در گوشم نوری و در چشمم نوری؛ بالای سرم و زیر پایم، سمت راست و چپم، پیش رو و پشت سرم نوری قرار ده. در جانم نوری قرار ده، نورم را افزون کن و برایم نوری بزرگ قرار بده. خدایا، به من نور عطا کن و در رگ‌ها، گوشت، خون، مو و پوستم نور قرار بده. خدایا، در قبرم و استخوان‌هایم نور قرار بده؛ نورم را پیوسته افزون کن و نوری بر فراز نور به من ببخش."
       }
     ],
     "faTitle": "دعای رفتن به مسجد",
@@ -390,7 +392,8 @@
       {
         "ar": "يَبْدَأُ بِرِجْلِهِ الْيُمْنَى) ، وَيَقُولُ: ((أَعُوذُ بِاللَّهِ العَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ)) [بِسْمِ اللَّهِ، وَالصَّلَاةُ] [وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ] ((اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ)",
         "en": "I take refuge with Allah, The Supreme and with His Noble Face, and His eternal authority from the accursed devil. In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, open the gates of Your mercy for me.",
-        "count": 1
+        "count": 1,
+        "fa": "با پای راست وارد مسجد شو و بگو: «به خدای بزرگ و به ذات کریم و فرمانروایی دیرپایش از شیطان رانده‌شده پناه می‌برم. به نام خدا؛ درود و سلام بر فرستادهٔ خدا. خدایا، درهای رحمتت را به رویم بگشا.»"
       }
     ],
     "faTitle": "دعای ورود به مسجد",
@@ -403,7 +406,8 @@
       {
         "ar": "يَبْدَأُ بِرِجْلِهِ الْيُسْرَى)) وَيَقُولُ: ((بِسْمِ اللَّهِ وَالصّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِك، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ",
         "en": "In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, I ask You from Your favour. O Allah, guard me from the accursed devil.",
-        "count": 1
+        "count": 1,
+        "fa": "با پای چپ از مسجد خارج شو و بگو: «به نام خدا؛ درود و سلام بر فرستادهٔ خدا. خدایا، از فضل تو درخواست می‌کنم. خدایا، مرا از شیطان رانده‌شده حفظ کن.»"
       }
     ],
     "faTitle": "دعای خروج از مسجد",
@@ -416,27 +420,32 @@
       {
         "ar": "يَقُولُ مِثْلَ مَا يَقُولُ المُؤَذِّنُ إِلاَّ فِي ((حَيَّ عَلَى الصَّلَاةِ وَحَيَّ عَلَى الْفَلَاحِ)) فَيقُولُ: ((لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ)).",
         "en": "‘One repeats just as the mu-aththin (one who calls to prayer) says, except when he says: Hayya AAalas-salah (or) hayya AAalal-falah ‘come to prayer, come to success’ instead, one should say: La hawla wala quwwata illa billah. ‘There is no might nor power except with Allah.’",
-        "count": 1
+        "count": 1,
+        "fa": "همان عبارتی را تکرار کن که مؤذن می‌گوید؛ اما هنگامی که می‌گوید «بشتابید به سوی نماز» و «بشتابید به سوی رستگاری»، بگو: «هیچ نیرو و توانی جز به یاری خداوند نیست.»"
       },
       {
         "ar": "يَقُولُ: ((وَأَنَا أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبَّاً، وَبِمُحَمَّدٍ رَسُولاً، وَبِالْإِسْلاَمِ دِينَاً)) ((يَقُولُ ذَلِكَ عَقِبَ تَشَهُّدِ الْمُؤَذِّنِ)).",
         "en": "Immediately following the declaration of faith called by the mu-aththin, one says:‘And I too bear witness that none has the right to be worshipped except Allah, alone, without partner, and that Muhammad is His salve and Messenger. I am pleased with Allah as a Lord, and Muhammad as a Messenger and Islam as a religion.’",
-        "count": 1
+        "count": 1,
+        "fa": "پس از شهادت مؤذن بگو: «من نیز گواهی می‌دهم که معبودی جز خداوند یگانه نیست و شریکی ندارد؛ و گواهی می‌دهم که محمد بنده و فرستادهٔ اوست. به خداوند به‌عنوان پروردگار، محمد به‌عنوان پیامبر و اسلام به‌عنوان دین خشنودم.»"
       },
       {
         "ar": "يُصَلِّي عَلَى النَّبِيِّ صلى الله عليه وسلم بَعْدَ فَرَاغِهِ مِنْ إِجَابَةِ الْمُؤَذِّنِ",
         "en": "‘One should then send prayers on the Prophet (sal-Allaahu 'alayhe wa sallam) after answering the call of the mu.adhdhin’.",
-        "count": 1
+        "count": 1,
+        "fa": "پس از پاسخ دادن به اذان، بر پیامبر ﷺ درود بفرست."
       },
       {
         "ar": "يَقُولُ: ((اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّداً الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامَاً مَحمُوداً الَّذِي وَعَدْتَهُ، [إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ])).",
         "en": "‘O Allah, Owner of this perfect call and Owner of this prayer to be performed, bestow upon Muhammad al-waseelah and al-fadeelah and send him upon a praised platform which You have promised him. Verily, You never fail in Your promise.’al-waseelah: A station in paradise.al-fadeelah: A rank above the rest of creation.praised platform: One in which all of creation will praise him on, in order to bring about the account quickly and be relieved from the lengthy standing or the role of intercession.",
-        "count": 1
+        "count": 1,
+        "fa": "بگو: «خدایا، پروردگار این دعوت کامل و نماز برپا‌شونده، به محمد وسیله و فضیلت عطا کن و او را به جایگاه ستوده‌ای که وعده داده‌ای برسان؛ بی‌گمان تو از وعده‌ات تخلف نمی‌کنی.» وسیله جایگاهی ویژه در بهشت و مقام محمود جایگاهی ستوده است که در روز قیامت به پیامبر ﷺ عطا می‌شود."
       },
       {
         "ar": "يَدْعُو لِنَفسِهِ بَيْنَ الْأَذَانِ وَالْإِقَامَةِ فَإِنَّ الدُّعَاءَ حِينَئِذٍ لاَ يُرَدُّ",
         "en": "One should also supplicate for himself during the time between the athan and the iqamah as supplication at such time is not rejected.",
-        "count": 1
+        "count": 1,
+        "fa": "در فاصلهٔ میان اذان و اقامه برای خود دعا کن؛ زیرا دعا در این زمان رد نمی‌شود."
       }
     ],
     "faTitle": "ذکرهای هنگام شنیدن اذان",
@@ -449,7 +458,8 @@
       {
         "ar": "الْحَمْدُ للَّهِ الَّذِي كَسَانِي هَذَا (الثَّوْبَ) وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّة...",
         "en": "All Praise is for Allah who has clothed me with this garment and provided it for me, with no power nor might from myself.",
-        "count": 1
+        "count": 1,
+        "fa": "ستایش از آنِ خداوندی است که این لباس را بر من پوشاند و آن را بدون نیرو و توان خودم روزی من کرد."
       }
     ],
     "faTitle": "دعای پوشیدن لباس",
@@ -462,7 +472,8 @@
       {
         "ar": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
         "en": "O Allah, for You is all praise, You have clothed me with it (i.e. the garment), I ask You for the good of it and the good for which it was made, and I seek refuge with You from the evil of it and the evil for which it was made.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، ستایش از آنِ توست؛ تو این لباس را به من پوشاندی. خیر آن و خیری را که برای آن ساخته شده از تو می‌خواهم و از شرّ آن و شرّی که برای آن ساخته شده به تو پناه می‌برم."
       }
     ],
     "faTitle": "دعای پوشیدن لباس نو",
@@ -475,12 +486,14 @@
       {
         "ar": "تُبْلِي وَيُخْلِفُ اللَّهُ تَعَالَى",
         "en": "May you wear it out and Allah تعالى replace it (with another).’ The intended meaning: A supplication for long life.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند آن را برایت فرسوده کند و لباسی بهتر جایگزین آن سازد. این دعا برای برخورداری از عمر و استفادهٔ طولانی از لباس است."
       },
       {
         "ar": "اِلْبَسْ جَدِيداً وَعِشْ حَمِيداً وَمُتْ شَهِيداً",
         "en": "Wear anew, live commendably and die a shaheed.)(shaheed:One who dies fighting the kuffar in order to make the word of Allah superior or in defense of Islam. It also has other meanings found in the Sunnah such as: the one who dies defending his life, wealth or family; the woman who passes away due to childbirth; one who drowns…etc.",
-        "count": 1
+        "count": 1,
+        "fa": "لباس نو بپوش، با نیکی زندگی کن و با نیک‌نامی از دنیا برو. واژهٔ «شهید» در متون دینی معانی گوناگونی دارد."
       }
     ],
     "faTitle": "دعا برای کسی که لباس تازه پوشیده است",
@@ -493,7 +506,8 @@
       {
         "ar": "بِسْمِ اللَّهِ",
         "en": "In the name of Allah.",
-        "count": 1
+        "count": 1,
+        "fa": "به نام خدا."
       }
     ],
     "faTitle": "ذکر هنگام درآوردن لباس",
@@ -506,32 +520,38 @@
       {
         "ar": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنْ خَطَايَايَ كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْني مِنْ خَطَايَايَ، بِالثَّلْجِ وَالْماءِ وَالْبَرَدِ",
         "en": "O Allah, distance me from my sins just as You have distanced The East from The West, O Allah, purify me of my sins as a white robe is purified of filth, O Allah, cleanse me of my sins with snow, water, and ice.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، میان من و گناهانم فاصله‌ای قرار ده، همان‌گونه که میان مشرق و مغرب فاصله انداخته‌ای. خدایا، مرا از گناهان پاک کن، همان‌گونه که لباس سفید از آلودگی پاک می‌شود. خدایا، گناهانم را با برف و آب و تگرگ از من بشوی."
       },
       {
         "ar": "سُبْحانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلاَ إِلَهَ غَيْرُكَ",
         "en": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، تو پاک و منزهی و ستایش از آنِ توست؛ نامت پربرکت و بزرگی‌ات بلندمرتبه است و معبودی جز تو نیست."
       },
       {
         "ar": "وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَوَاتِ وَالأَرْضَ حَنِيفَاً وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلاَتِي، وَنُسُكِي، وَمَحْيَايَ، وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ، لاَ شَرِيكَ لَهُ وَبِذَلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِينَ. اللَّهُمَّ أَنْتَ المَلِكُ لاَ إِلَهَ إِلاَّ أَنْتَ، أَنْتَ رَبِّي وَأَنَا عَبْدُكَ، ظَلَمْتُ نَفْسِي وَاعْتَرَفْتُ بِذَنْبِي فَاغْفِرْ لِي ذُنُوبي جَمِيعَاً إِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ. وَاهْدِنِي لِأَحْسَنِ الأَخْلاقِ لاَ يَهْدِي لِأَحْسَنِها إِلاَّ أَنْتَ، وَاصْرِفْ عَنِّي سَيِّئَهَا، لاَ يَصْرِفُ عَنِّي سَيِّئَهَا إِلاَّ أَنْتَ، لَبَّيْكَ وَسَعْدَيْكَ، وَالخَيْرُ كُلُّهُ بِيَـــــــدَيْكَ، وَالشَّـــــرُّ لَيْسَ إِلَيْــــــكَ، أَنَا بِكَ وَإِلَيْكَ، تَبارَكْتَ وَتَعَالَيْتَ، أَسْتَغْفِرُكَ وَأَتوبُ إِلَيْكَ",
         "en": "I have turned my face sincerely towards He who has brought forth the heavens and the Earth and I am not of those who associate (others with Allah). Indeed my prayer, my sacrifice, my life and my death are for Allah, Lord of the worlds, no partner has He, with this I am commanded and I am of the Muslims. O Allah, You are the Sovereign, none has the right to be worshipped except You. You are my Lord and I am Your servant, I have wronged my own soul and have acknowledged my sin, so forgive me all my sins for no one forgives sins except You. Guide me to the best of characters for none can guide to it other than You, and deliver me from the worst of characters for none can deliver me from it other than You. Here I am, in answer to Your call, happy to serve you. All good is within Your hands and evil does not stem from You. I exist by your will and will return to you. Blessed and High are You, I seek Your forgiveness and repent unto You.)(Allah does not create pure evil which does not have any good or contain any benefit, wisdom or mercy at all, nor does He punish anyone without having commited a sin. Something can be good in terms of its creation when viewed in a particular perspective and at the same time be evil when viewed in another way. Allah created the devil and by him, He tests His servants, so there are those who hate the devil, fight him and his way and they stand at enmity towards him and his followers and there are others who are at allegiance with the devil and follow his steps. So evil exists in His creatures by His will and wisdom, not in His actions or act of creating.",
-        "count": 1
+        "count": 1,
+        "fa": "روی خود را خالصانه به سوی کسی گرداندم که آسمان‌ها و زمین را آفرید و من از مشرکان نیستم. نماز، عبادت، زندگی و مرگ من برای خداوند، پروردگار جهانیان است؛ شریکی ندارد و به این فرمان داده شده‌ام و از مسلمانانم. خدایا، تو فرمانروایی و معبودی جز تو نیست؛ تو پروردگار منی و من بندهٔ توام. به خود ستم کرده و به گناهم اعتراف دارم؛ پس همهٔ گناهانم را بیامرز که جز تو کسی گناهان را نمی‌آمرزد. مرا به بهترین اخلاق راهنمایی کن، زیرا جز تو کسی به آن راهنمایی نمی‌کند؛ و اخلاق ناپسند را از من دور کن، زیرا جز تو کسی آن را دور نمی‌کند. با شوق و آمادگی به فرمانت آمده‌ام؛ همهٔ خیر در دست توست و شرّ به تو نسبت داده نمی‌شود. به یاری تو هستم و بازگشتم به سوی توست. پربرکت و بلندمرتبه‌ای؛ از تو آمرزش می‌خواهم و به سوی تو توبه می‌کنم. توضیح: خداوند شرّ محض و بی‌هیچ حکمت و خیری نمی‌آفریند؛ وجود برخی امور ناخوشایند در مخلوقات، در چارچوب حکمت و آزمون الهی است، نه در فعل و آفرینش خداوند."
       },
       {
         "ar": "اللَّهُمَّ رَبَّ جِبْرَائِيلَ، وَمِيْكَائِيلَ، وَإِسْرَافِيلَ، فَاطِرَ السَّمَوَاتِ وَالأَرْضِ، عَالِمَ الغَيْبِ وَالشَّهَادَةِ أَنْتَ تَحْكُمُ بَيْنَ عِبَادِكَ فِيمَا كَانُوا فِيهِ يَخْتَلِفُونَ. اهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنَ الْحَقِّ بِإِذْنِكَ إِنَّكَ تَهْدِي مَنْ تَشَاءُ إِلَى صِرَاطٍ مُسْتَقيمٍ",
         "en": "O Allah, Lord of Jibra-eel, Meeka-eel and Israfeel (great angles), Creator of the heavens and the Earth, Knower of the seen and the unseen. You are the arbitrator between Your servants in that which they have disputed. Guide me to the truth by Your leave, in that which they have differed, for verily You guide whom You will to a straight path.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، پروردگار جبرئیل، میکائیل و اسرافیل، آفرینندهٔ آسمان‌ها و زمین و دانای نهان و آشکار، تو میان بندگانت در آنچه اختلاف دارند داوری می‌کنی. به اذن خود، مرا در آنچه دربارهٔ حق اختلاف کرده‌اند به حقیقت راهنمایی کن؛ بی‌گمان تو هرکس را بخواهی به راه راست هدایت می‌کنی."
       },
       {
         "ar": "اللَّهُ أَكْبَرُ كَبِيرَاً، اللَّهُ أَكْبَرُ كَبِيراً، اللَّهُ أَكْبَرُ كَبِيراً، وَالْحَمْدُ لِلَّهِ كَثيراً، وَالْحَمْدُ لِلَّهِ كَثيراً، وَالْحَمْدُ لِلَّهِ كَثيراً، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً)) ثَلاثاً ((أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ: مِنْ نَفْخِهِ، وَنَفْثِهِ، وَهَمْزِهِ",
         "en": "Allah is Most Great, Allah is Most Great, Allah is Most Great, much praise is for Allah, much praise is for Allah, much praise is for Allah, and I declare the perfection of Allah in the early morning and in the late afternoon.)(I take refuge with Allah from the devil, from his pride, his poetry and his madness.",
-        "count": 1
+        "count": 1,
+        "fa": "خداوند بزرگ‌تر است؛ ستایش بسیار از آنِ خداست و خداوند را در بامداد و شامگاه به پاکی یاد می‌کنم. سپس سه بار این ذکر را بگو. از شیطان و غرور و وسوسه‌هایش به خدا پناه می‌برم."
       },
       {
         "ar": "اللَّهُمَّ لَكَ الْحَمْدُ، أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، [وَلَكَ الْحَمْدُ أَنْتَ رَبُّ السَّمَواتِ وَالأَرْضِ وَمَنْ فِيهِنَّ] [وَلَكَ الْحَمْدُ لَكَ مُلْكُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ] [وَلَكَ الْحَمْدُ أَنْتَ مَلِكُ السَّمَوَاتِ وَالأَرْضِ] [وَلَكَ الْحَمْدُ] [أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَقَوْلُكَ الْحَقُّ، وَلِقاؤُكَ الْحَقُّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمحَمَّدٌ صلى الله عليه وسلم حَقٌّ، وَالسّاعَةُ حَقٌّ] [اللَّهُمَّ لَكَ أَسْلَمتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَبِكَ آمَنْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خاصَمْتُ، وَإِلَيْكَ حاكَمْتُ. فَاغْفِرْ لِي مَا قَدَّمْتُ، وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ، وَمَا أَعْلَنْتُ] [وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي] [أَنْتَ المُقَدِّمُ، وَأَنْتَ المُؤَخِّرُ لاَ إِلَهَ إِلاَّ أَنْتَ] [أَنْتَ إِلَهِي لاَ إِلَهَ إِلاَّ أَنْتَ] [وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ]",
         "en": "O Allah, to You belongs all praise, You are the Light of the heavens and the Earth and all that is within them. To You belongs all praise, You are the Sustainer of the heavens and the Earth and all that is within them. To You belongs all praise. You are Lord of the heavens and the Earth and all that is within them. To You belongs all praise and the kingdom of the heavens and the Earth and all that is within them. To You belongs all praise, You are the King of the heavens and the Earth and to You belongs all praise. You are The Truth, Your promise is true, your Word is true, and the Day in which we will encounter You is true, the Garden of Paradise is true and the Fire is true, and the Prophets are true, Muhammad is true and the Final Hour is true. O Allah, unto You I have submitted, and upon You I have relied, and in You I have believed, and to You I have turned in repentance, and over You I have disputed, and to You I have turned for judgment. So forgive me for what has come to pass of my sins and what will come to pass, and what I have hidden and what I have made public. You are Al-Muqaddim and Al-Mu-akhkhir. None has the right to be worshipped except You, You are my Deity, none has the right to be worshipped except You.)(Meaning of Al-Muqaddim and Al-Mu-akhkhir: Allah puts forward and favours whom He wills from amongst His creation just as He defers and holds back whom He wills in accordance to His wisdom. E.g. Favouring man over the rest of creation, favouring the Prophets over the rest of mankind, favouring Muhammad over all the Prophets and Messengers…etc.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، ستایش از آنِ توست؛ تو نور آسمان‌ها و زمین و هرچه در آن‌هاست. ستایش از آنِ توست؛ تو برپادارندهٔ آسمان‌ها و زمین و هرچه در آن‌هاست. ستایش از آنِ توست؛ تو پروردگار و فرمانروای آسمان‌ها و زمین هستی. تو حقی، وعده‌ات حق است، سخنت حق است، دیدار تو حق است، بهشت و آتش حق‌اند، پیامبران حق‌اند، محمد ﷺ حق است و قیامت حق است. خدایا، به تو تسلیم شدم، بر تو توکل کردم، به تو ایمان آوردم، به سوی تو بازگشتم و برای داوری به تو روی آوردم. گناهان گذشته و آینده، پنهان و آشکارم را بیامرز. تو پیش‌اندازنده و پس‌اندازنده‌ای؛ معبودی جز تو نیست و تو معبود منی. هیچ نیرو و توانی جز به یاری خداوند نیست. توضیح: «مقدم» و «مؤخر» از نام‌های خداوندند؛ او به حکمت خود هرکس را بخواهد پیش می‌اندازد و هرکس را بخواهد به تأخیر می‌اندازد."
       }
     ],
     "faTitle": "دعاهای آغاز نماز",
@@ -544,27 +564,32 @@
       {
         "ar": "((سُبْحانَ رَبِّيَ الْعَظِيمِ)). ثلاث مرَّاتٍ.",
         "en": "How perfect my Lord is, The Supreme.’(three times)",
-        "count": 3
+        "count": 3,
+        "fa": "پاک و منزه است پروردگار بزرگ من."
       },
       {
         "ar": "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي",
         "en": "How perfect You are O Allah, our Lord and I praise You. O Allah, forgive me.",
-        "count": 1
+        "count": 1,
+        "fa": "پروردگارا، تو پاک و منزهی و ستایش از آنِ توست؛ خدایا، مرا بیامرز."
       },
       {
         "ar": "سُبُّوُحٌ، قُدُّوسٌ، رَبُّ المَلاَئِكَةِ وَالرُّوحِ",
         "en": "Perfect and Holy (He is), Lord of the angles and the Rooh (i.e. Jibra-eel).",
-        "count": 1
+        "count": 1,
+        "fa": "پاک و مقدس است پروردگار فرشتگان و روح."
       },
       {
         "ar": "اللَّهُمَّ لَكَ رَكَعْتُ، وَبِكَ آمَنْتُ، وَلَكَ أَسْلَمْتُ، خَشَعَ لَكَ سَمْعِي، وَبَصَرِي، وَمُخِّي، وَعَــــظْمِي، وَعَصَبِي، [وَمَا استَقَلَّتْ بِهِ قَدَمِي]",
         "en": "O Allah, unto You I have bowed, and in You I have believed, and to You I have submitted. My hearing, sight, mind, bones, tendons and what my feet carry are humbled before You.",
-        "count": 1
+        "count": 1,
+        "fa": "خدایا، برای تو رکوع کردم، به تو ایمان آوردم و تسلیم تو شدم. گوش و چشم و عقل و استخوان و رگ‌هایم و آنچه پاهایم بر آن استوار است، در برابر تو فروتن‌اند."
       },
       {
         "ar": "سُبْحَانَ ذِي الْجَبَرُوتِ، وَالْمَلَكُوتِ، وَالْكِبْرِيَاءِ، وَالْعَظَمَةِ",
         "en": "How perfect He is, The Possessor of total power, sovereignty, magnificence and grandeur.",
-        "count": 1
+        "count": 1,
+        "fa": "پاک و منزه است صاحب قدرت مطلق، فرمانروایی، شکوه و بزرگی."
       }
     ],
     "faTitle": "دعاهای رکوع",

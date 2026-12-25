@@ -240,7 +240,7 @@ class CollectionsScreen extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Align(alignment: Alignment.centerRight, child: Directionality(textDirection: TextDirection.rtl, child: Text(col['ar'] as String, style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 21)))),
                       const Spacer(),
-                      Text(col['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.15)),
+                      Text(localizedField(context, col, 'title'), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.15)),
                       Text(uiText(context, '${(col['items'] as List).length} items', '${(col['items'] as List).length} مورد', '${(col['items'] as List).length} عناصر'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
                     ]),
                   ),
@@ -354,9 +354,9 @@ class GuidesScreen extends StatelessWidget {
                   ),
                   const SizedBox(width: 14),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(g['title'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+                    Text(localizedField(context, g, 'title'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                     const SizedBox(height: 2),
-                    Text(g['blurb'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.35)),
+                    Text(localizedField(context, g, 'blurb'), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.35)),
                   ])),
                   Icon(Icons.chevron_right_rounded, color: c.textSecondary),
                 ]),

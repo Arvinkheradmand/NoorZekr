@@ -116,9 +116,9 @@ def main() -> int:
 
     hisn = read_json(DATA / "discover" / "hisn.json")
     hisn_gaps = {
-        "fa": sum(not present(chapter.get("fa")) for chapter in hisn)
+        "fa": sum(not present(chapter.get("faTitle")) for chapter in hisn)
         + sum(not present(item.get("fa")) for chapter in hisn for item in chapter.get("items", [])),
-        "ar": sum(not present(chapter.get("ar")) for chapter in hisn)
+        "ar": sum(not present(chapter.get("arTitle")) for chapter in hisn)
         + sum(not present(item.get("ar")) for chapter in hisn for item in chapter.get("items", [])),
     }
 

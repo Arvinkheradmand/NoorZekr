@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/content.dart';
+import '../l10n.dart';
 import '../../core/quran.dart';
 import '../../core/store.dart';
 import '../../core/theme.dart';
@@ -27,6 +28,7 @@ class StoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = story['id'] as String;
     final mins = Content.I.readingMinutes(story);
+    final title = localizedStoryTitle(context, story);
     return Pressable(
       onTap: () => openStory(context, id),
       radius: 20,
@@ -43,7 +45,7 @@ class StoryTile extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('$mins min', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 11.5, fontWeight: FontWeight.w700)),
+                Text(uiText(context, '$mins min', '$mins دقیقه', '$mins دقيقة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 11.5, fontWeight: FontWeight.w700)),
                 const Spacer(),
                 Directionality(
                   textDirection: TextDirection.rtl,
@@ -60,7 +62,7 @@ class StoryTile extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(story['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.25)),
+          Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.25)),
         ]),
       ),
     );
@@ -77,7 +79,9 @@ class StoryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     final id = story['id'] as String;
-    final first = ((story['p'] as List).first as String).replaceAll(RegExp(r'\s+'), ' ');
+    final first = localizedStoryParagraph(context, story, 0).replaceAll(RegExp(r'\s+'), ' ');
+    final title = localizedStoryTitle(context, story);
+    final language = context.watch<AppStore>().languageCode;
     final mins = Content.I.readingMinutes(story);
     final era = story['era'] as String?;
     return Pressable(
@@ -104,9 +108,9 @@ class StoryRow extends StatelessWidget {
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${index != null ? '$index. ' : ''}${story['title']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, height: 1.25)),
+              Text('${index != null ? '$index. ' : ''}$title', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, height: 1.25)),
               const SizedBox(height: 2),
-              Text('${era != null ? '$era · ' : ''}$mins min read', style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
+              Text(language == 'en' ? '${era != null ? '$era · ' : ''}$mins min read' : uiText(context, '$mins min read', '$mins دقیقه مطالعه', '$mins دقیقه قراءة'), style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               Text(first, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.35)),
             ]),

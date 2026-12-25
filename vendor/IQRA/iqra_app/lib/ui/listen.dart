@@ -30,6 +30,81 @@ final _playlists = <_Playlist>[
   _Playlist('The Qur’an from the start', 'المصحف كاملا', 'All 114 surahs, in order', [for (var i = 1; i <= 114; i++) i], 2),
 ];
 
+String _reciterLabel(String id, String language) {
+  const labels = <String, (String, String)>{
+    'Alafasy_128kbps': ('مشاری العفاسی', 'مشاري العفاسي'),
+    'Abdul_Basit_Murattal_192kbps': ('عبدالباسط (ترتیل)', 'عبد الباسط (مرتل)'),
+    'Abdul_Basit_Mujawwad_128kbps': ('عبدالباسط (تجوید)', 'عبد الباسط (مجود)'),
+    'Husary_128kbps': ('محمود خلیل الحصری', 'محمود خليل الحصري'),
+    'Husary_Muallim_128kbps': ('حصری (آموزشی)', 'الحصري (للتعليم)'),
+    'Minshawy_Murattal_128kbps': ('محمد صدیق منشاوی (ترتیل)', 'محمد صديق المنشاوي (مرتل)'),
+    'Minshawy_Mujawwad_192kbps': ('محمد صدیق منشاوی (تجوید)', 'محمد صديق المنشاوي (مجود)'),
+    'Abdurrahmaan_As-Sudais_192kbps': ('عبدالرحمن السدیس', 'عبد الرحمن السديس'),
+    'Saood_ash-Shuraym_128kbps': ('سعود الشریم', 'سعود الشريم'),
+    'Maher_AlMuaiqly_64kbps': ('ماهر المعیقلی', 'ماهر المعيقلي'),
+    'Abdullah_Basfar_192kbps': ('عبدالله بصفر', 'عبد الله بصفر'),
+    'Hudhaify_128kbps': ('علی الحذیفی', 'علي الحذيفي'),
+    'Muhammad_Ayyoub_128kbps': ('محمد ایوب', 'محمد أيوب'),
+    'Muhammad_Jibreel_128kbps': ('محمد جبریل', 'محمد جبريل'),
+    'Ghamadi_40kbps': ('سعد الغامدی', 'سعد الغامدي'),
+    'Abu_Bakr_Ash-Shaatree_128kbps': ('ابوبکر شاطری', 'أبو بكر الشاطري'),
+    'Hani_Rifai_192kbps': ('هانی رفاعی', 'هاني الرفاعي'),
+    'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net': ('احمد العجمی', 'أحمد العجمي'),
+    'Yasser_Ad-Dussary_128kbps': ('یاسر الدوسری', 'ياسر الدوسري'),
+    'Nasser_Alqatami_128kbps': ('ناصر القطامی', 'ناصر القطامي'),
+    'Salah_Al_Budair_128kbps': ('صلاح البدیر', 'صلاح البدير'),
+  };
+  final names = labels[id];
+  if (names == null) return language == 'en' ? reciterName(id) : id;
+  return language == 'fa' ? names.$1 : language == 'ar' ? names.$2 : reciterName(id);
+}
+
+String _playlistTitle(_Playlist p, String language) {
+  if (language == 'en') return p.title;
+  const fa = {
+    'Juz’ ‘Amma': 'جزء عم',
+    'Before sleep': 'پیش از خواب',
+    'Friday': 'جمعه',
+    'Heart softeners': 'نرم‌کننده‌های دل',
+    'Stories of the prophets': 'داستان پیامبران',
+    'Short surahs for prayer': 'سوره‌های کوتاه برای نماز',
+    'The Qur’an from the start': 'قرآن از ابتدا',
+  };
+  const ar = {
+    'Juz’ ‘Amma': 'جزء عم',
+    'Before sleep': 'قبل النوم',
+    'Friday': 'يوم الجمعة',
+    'Heart softeners': 'رقائق القلوب',
+    'Stories of the prophets': 'قصص الأنبياء',
+    'Short surahs for prayer': 'سور قصيرة للصلاة',
+    'The Qur’an from the start': 'القرآن من البداية',
+  };
+  return (language == 'fa' ? fa : ar)[p.title] ?? p.ar;
+}
+
+String _playlistBlurb(_Playlist p, String language) {
+  if (language == 'en') return p.blurb;
+  const fa = {
+    'Juz’ ‘Amma': 'بخش پایانی قرآن، سوره به سوره',
+    'Before sleep': 'ملک، سجده و سه سوره توحید',
+    'Friday': 'سوره کهف؛ خواندن آن در روز جمعه توصیه شده است',
+    'Heart softeners': 'یادآوری رحمت خدا و سرای آخرت',
+    'Stories of the prophets': 'یوسف، مریم، ابراهیم، نوح و پیامبران',
+    'Short surahs for prayer': 'سوره‌هایی کوتاه برای حفظ و قرائت در نماز',
+    'The Qur’an from the start': 'تمام ۱۱۴ سوره به ترتیب',
+  };
+  const ar = {
+    'Juz’ ‘Amma': 'الجزء الأخير من القرآن، سورةً بعد سورة',
+    'Before sleep': 'الملك والسجدة والمعوذات الثلاث',
+    'Friday': 'سورة الكهف، ويُستحب قراءتها يوم الجمعة',
+    'Heart softeners': 'تذكير برحمة الله والآخرة',
+    'Stories of the prophets': 'يوسف ومريم وإبراهيم ونوح والأنبياء',
+    'Short surahs for prayer': 'سور قصيرة للحفظ والقراءة في الصلاة',
+    'The Qur’an from the start': 'السور الـ١١٤ كاملة بالترتيب',
+  };
+  return (language == 'fa' ? fa : ar)[p.title] ?? p.ar;
+}
+
 class ListenScreen extends StatefulWidget {
   const ListenScreen({super.key});
 
@@ -62,7 +137,7 @@ class _ListenScreenState extends State<ListenScreen> {
     final reciter = store.reciter;
     return LargePage(
       title: uiText(context, 'Listen', 'شنیدن', 'الاستماع'),
-      subtitle: reciterName(reciter),
+      subtitle: _reciterLabel(reciter, store.languageCode),
       slivers: [
         if (audio.active)
           SliverToBoxAdapter(
@@ -76,7 +151,7 @@ class _ListenScreenState extends State<ListenScreen> {
           child: Shelf(height: 176, gap: 14, children: [
             for (final p in _playlists)
               Pressable(
-                onTap: () => audio.playQueue(p.surahs, title: p.title),
+                onTap: () => audio.playQueue(p.surahs, title: _playlistTitle(p, store.languageCode)),
                 radius: 20,
                 scale: 0.97,
                 hover: false,
@@ -99,7 +174,7 @@ class _ListenScreenState extends State<ListenScreen> {
                         Directionality(textDirection: TextDirection.rtl, child: Text(p.ar, style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 19))),
                       ]),
                       const Spacer(),
-                      Text(p.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.15)),
+                      Text(_playlistTitle(p, store.languageCode), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.15)),
                       const SizedBox(height: 3),
                       Text(uiText(context, '${p.surahs.length} surah${p.surahs.length == 1 ? '' : 's'}', '${p.surahs.length} سوره', '${p.surahs.length} سورة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
                     ]),
@@ -131,12 +206,12 @@ class _ListenScreenState extends State<ListenScreen> {
               _ReciterChip(
                 index: i,
                 id: kReciters[i].$1,
-                name: kReciters[i].$2,
+                name: _reciterLabel(kReciters[i].$1, store.languageCode),
                 selected: kReciters[i].$1 == reciter,
                 onTap: () {
                   store.reciter = kReciters[i].$1;
                   _refresh();
-                  showToast(context, uiText(context, '${kReciters[i].$2} selected', '${kReciters[i].$2} انتخاب شد', 'تم اختيار ${kReciters[i].$2}'));
+                  showToast(context, uiText(context, 'Reciter selected', 'قاری انتخاب شد', 'تم اختيار القارئ'));
                 },
               ),
           ]),
@@ -161,7 +236,7 @@ class _ListenScreenState extends State<ListenScreen> {
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(s.en, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: playing ? c.accent : c.text)),
+                        Text(uiText(context, s.en, s.ar, s.ar), style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: playing ? c.accent : c.text)),
                         Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
                       ]),
                     ),
@@ -196,8 +271,8 @@ class _NowCard extends StatelessWidget {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle}' : 'NOW PLAYING', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
-            Text(s.en, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+            Text(audio.queueTitle != null ? uiText(context, 'PLAYLIST · ${audio.queueTitle}', 'فهرست پخش · ${audio.queueTitle}', 'قائمة التشغيل · ${audio.queueTitle}') : uiText(context, 'NOW PLAYING', 'در حال پخش', 'يُشغّل الآن'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
+            Text(uiText(context, s.en, s.ar, s.ar), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
             Text(uiText(context, 'Verse ${v.a} of ${s.ayahs.length}', 'آیه ${v.a} از ${s.ayahs.length}', 'الآية ${v.a} من ${s.ayahs.length}'), style: TextStyle(color: c.textSecondary, fontSize: 13)),
           ]),
         ),

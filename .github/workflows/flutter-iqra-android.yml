@@ -84,41 +84,67 @@ jobs:
         working-directory: vendor/IQRA/iqra_app
         run: flutter test --no-pub
 
-      - name: Restore persistent release signing key
+      - name: Restore protected Android release signing identity
         id: signing
         env:
           GH_TOKEN: ${{ github.token }}
+          NOORZEKKER_RELEASE_KEYSTORE_BASE64: ${{ secrets.NOORZEKKER_RELEASE_KEYSTORE_BASE64 }}
+          NOORZEKKER_RELEASE_STORE_PASSWORD: ${{ secrets.NOORZEKKER_RELEASE_STORE_PASSWORD }}
+          NOORZEKKER_RELEASE_KEY_ALIAS: ${{ secrets.NOORZEKKER_RELEASE_KEY_ALIAS }}
+          NOORZEKKER_RELEASE_KEY_PASSWORD: ${{ secrets.NOORZEKKER_RELEASE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/noorzekr-signing"
-          RESTORED_RUN="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "NoorZekr-Release-Signing-Key-BACKUP" and .expired == false) | .workflow_run.id' | head -n 1 || true)"
-          if [ -n "$RESTORED_RUN" ] && gh run download "$RESTORED_RUN" --repo "$GITHUB_REPOSITORY" --name NoorZekr-Release-Signing-Key-BACKUP --dir "$RUNNER_TEMP/noorzekr-signing" >/dev/null 2>&1; then
-            KEY_FILE="$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
-            META_FILE="$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt"
-            test -s "$KEY_FILE"
-            STORE_PASS="$(sed -n 's/^Keystore password: //p' "$META_FILE")"
-            KEY_PASS="$(sed -n 's/^Key password: //p' "$META_FILE")"
-            KEY_ALIAS="$(sed -n 's/^Alias: //p' "$META_FILE")"
-            echo "Restored the signing identity from run $RESTORED_RUN."
+          KEY_FILE="$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
+          SECRET_COUNT=0
+          for value in "$NOORZEKKER_RELEASE_KEYSTORE_BASE64" "$NOORZEKKER_RELEASE_STORE_PASSWORD" "$NOORZEKKER_RELEASE_KEY_ALIAS" "$NOORZEKKER_RELEASE_KEY_PASSWORD"; do
+            if [ -n "$value" ]; then SECRET_COUNT=$((SECRET_COUNT + 1)); fi
+          done
+
+          if [ "$SECRET_COUNT" -ne 0 ] && [ "$SECRET_COUNT" -ne 4 ]; then
+            echo "::error::All four Android signing secrets must be configured together."
+            exit 1
+          fi
+
+          if [ "$SECRET_COUNT" -eq 4 ]; then
+            printf '%s' "$NOORZEKKER_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$KEY_FILE"
+            STORE_PASS="$NOORZEKKER_RELEASE_STORE_PASSWORD"
+            KEY_ALIAS="$NOORZEKKER_RELEASE_KEY_ALIAS"
+            KEY_PASS="$NOORZEKKER_RELEASE_KEY_PASSWORD"
+            echo "Using the protected repository signing secrets."
+            echo "source=secrets" >> "$GITHUB_OUTPUT"
             echo "persistent=true" >> "$GITHUB_OUTPUT"
           else
-            KEY_FILE="$RUNNER_TEMP/noorzekr-signing/NoorZekr-Release-Key.jks"
-            STORE_PASS="$(openssl rand -hex 24)"
-            KEY_PASS="$STORE_PASS"
-            KEY_ALIAS="noorzekr-release"
-            keytool -genkeypair -noprompt -keystore "$KEY_FILE" -storetype JKS \
-              -storepass "$STORE_PASS" -keypass "$KEY_PASS" -alias "$KEY_ALIAS" \
-              -keyalg RSA -keysize 3072 -validity 10000 \
-              -dname "CN=NoorZekr Release, O=NoorZekr, C=IE"
-            {
-              echo "Alias: $KEY_ALIAS"
-              echo "Keystore password: $STORE_PASS"
-              echo "Key password: $KEY_PASS"
-              echo "IMPORTANT: Keep this exact key and metadata for every future update."
-            } > "$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt"
-            echo "::warning::Created the first persistent release key. It will be retained as a workflow artifact."
-            echo "persistent=false" >> "$GITHUB_OUTPUT"
+            RESTORED_RUN="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "NoorZekr-Release-Signing-Key-BACKUP" and .expired == false) | .workflow_run.id' | head -n 1 || true)"
+            if [ -n "$RESTORED_RUN" ] && gh run download "$RESTORED_RUN" --repo "$GITHUB_REPOSITORY" --name NoorZekr-Release-Signing-Key-BACKUP --dir "$RUNNER_TEMP/noorzekr-signing" >/dev/null 2>&1; then
+              test -s "$KEY_FILE"
+              META_FILE="$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt"
+              STORE_PASS="$(sed -n 's/^Keystore password: //p' "$META_FILE")"
+              KEY_PASS="$(sed -n 's/^Key password: //p' "$META_FILE")"
+              KEY_ALIAS="$(sed -n 's/^Alias: //p' "$META_FILE")"
+              echo "Restored the existing signing identity. It must be migrated to repository secrets before publishing."
+              echo "source=artifact" >> "$GITHUB_OUTPUT"
+              echo "persistent=true" >> "$GITHUB_OUTPUT"
+            else
+              STORE_PASS="$(openssl rand -hex 24)"
+              KEY_PASS="$STORE_PASS"
+              KEY_ALIAS="noorzekr-release"
+              keytool -genkeypair -noprompt -keystore "$KEY_FILE" -storetype JKS \
+                -storepass "$STORE_PASS" -keypass "$KEY_PASS" -alias "$KEY_ALIAS" \
+                -keyalg RSA -keysize 3072 -validity 10000 \
+                -dname "CN=NoorZekr Release, O=NoorZekr, C=IE"
+              {
+                echo "Alias: $KEY_ALIAS"
+                echo "Keystore password: $STORE_PASS"
+                echo "Key password: $KEY_PASS"
+                echo "IMPORTANT: Keep this exact key and metadata for every future update."
+              } > "$RUNNER_TEMP/noorzekr-signing/KEEP-THIS-KEY.txt"
+              echo "::warning::Created the first release signing identity. Migrate it to repository secrets before publishing."
+              echo "source=generated" >> "$GITHUB_OUTPUT"
+              echo "persistent=false" >> "$GITHUB_OUTPUT"
+            fi
           fi
+
           echo "::add-mask::$STORE_PASS"
           echo "::add-mask::$KEY_PASS"
           echo "::add-mask::$KEY_ALIAS"
@@ -129,7 +155,7 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASS"
           } >> "$GITHUB_ENV"
- 
+
       - name: Cache Gradle dependencies
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -193,7 +219,8 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" dist/NoorZekr-Android-all-phones.apk --repo "$GITHUB_REPOSITORY" --title "NoorZekr $GITHUB_REF_NAME" --generate-notes
 
-      - name: Refresh persistent release signing key backup
+      - name: Upload newly generated release signing key backup
+        if: steps.signing.outputs.persistent == 'false'
         uses: actions/upload-artifact@v4
         with:
           name: NoorZekr-Release-Signing-Key-BACKUP

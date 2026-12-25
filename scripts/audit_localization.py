@@ -139,6 +139,46 @@ def main() -> int:
         "fa": sum(not present(item.get("faTitle")) or not present(item.get("faEn")) for item in hadith),
         "ar": sum(not present(item.get("arTitle")) or not present(item.get("ar")) for item in hadith),
     }
+    def explanation_is_complete(item: dict[str, Any], language: str) -> bool:
+        source = item.get("x")
+        translated = item.get(f"{language}X")
+        if not isinstance(source, dict) or not isinstance(translated, dict):
+            return False
+        for level in ("s", "m", "l"):
+            source_parts = source.get(level, [])
+            translated_parts = translated.get(level, [])
+            if len(source_parts) != len(translated_parts) or not all(present(part) for part in translated_parts):
+                return False
+        return True
+
+    hadith_explanation_gaps = {
+        language: sum(
+            isinstance(item.get("x"), dict) and not explanation_is_complete(item, language)
+            for item in hadith
+        )
+        for language in ("fa", "ar")
+    }
+
+    nawawi_notes = discover.get("nawawi", [])
+    nawawi_note_gaps = {
+        "fa": sum(not present(item.get("faT")) for item in nawawi_notes if isinstance(item, dict)),
+        "ar": sum(not present(item.get("arT")) for item in nawawi_notes if isinstance(item, dict)),
+    }
+    moments = discover.get("moments", [])
+    moment_gaps = {
+        "fa": sum(not present(item.get("faTitle")) for item in moments),
+        "ar": sum(not present(item.get("arTitle")) for item in moments),
+    }
+    collections = discover.get("collections", [])
+    collection_gaps = {
+        "fa": sum(not present(item.get("faTitle")) or not present(item.get("faBlurb")) for item in collections),
+        "ar": sum(not present(item.get("arTitle")) or not present(item.get("arBlurb")) for item in collections),
+    }
+    names = discover.get("names", [])
+    name_gaps = {
+        "fa": sum(len(item) < 4 or not present(item[3]) for item in names),
+        "ar": sum(len(item) < 5 or not present(item[4]) for item in names),
+    }
 
     hisn = read_json(DATA / "discover" / "hisn.json")
     hisn_gaps = {
@@ -168,7 +208,11 @@ def main() -> int:
             "deep_facts": deep_facts,
         },
         "guides": {"count": len(guides), "missing": guide_gaps},
-        "hadith": {"count": len(hadith), "missing": hadith_gaps},
+        "hadith": {"count": len(hadith), "missing": hadith_gaps, "explanation_gaps": hadith_explanation_gaps},
+        "nawawi_notes": {"count": sum(isinstance(item, dict) for item in nawawi_notes), "missing": nawawi_note_gaps},
+        "moments": {"count": len(moments), "missing": moment_gaps},
+        "collections": {"count": len(collections), "missing": collection_gaps},
+        "names": {"count": len(names), "missing": name_gaps},
         "hisn": {"chapters": len(hisn), "missing": hisn_gaps},
         "azkar": {"count": len(azkar), "missing": azkar_gaps},
         "nawawi": {"count": len(nawawi), "missing": nawawi_gaps},
@@ -184,6 +228,11 @@ def main() -> int:
         or deep_story_gaps > 0
         or any(guide_gaps.values())
         or any(hadith_gaps.values())
+        or any(hadith_explanation_gaps.values())
+        or any(nawawi_note_gaps.values())
+        or any(moment_gaps.values())
+        or any(collection_gaps.values())
+        or any(name_gaps.values())
         or any(hisn_gaps.values())
         or any(azkar_gaps.values())
         or any(nawawi_gaps.values())

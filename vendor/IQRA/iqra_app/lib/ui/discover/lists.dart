@@ -807,7 +807,7 @@ class HisnChapterByTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final i = Content.I.hisn.indexWhere((c) => (c as Map)['en'].toString().toLowerCase().contains(title));
+    final i = Content.I.hisn.indexWhere((c) => (c as Map).values.whereType<String>().any((value) => value.toLowerCase().contains(title)));
     if (i < 0) return LargePage(title: uiText(context, 'Not found', 'پیدا نشد', 'غير موجود'), slivers: const []);
     return HisnChapterScreen(index: i, heading: heading);
   }

@@ -41,8 +41,8 @@ class StoryScreen extends StatelessWidget {
     final lessons = (language == 'en' ? ((story['l'] as List?) ?? const []) : ((story['${language}L'] as List?) ?? const [])).cast<String>();
     final localized = language == 'en' || (story['${language}P'] is List && story['${language}L'] is List && story['${language}Title'] is String);
     final verses = ((story['v'] as List?) ?? const []).map((e) => (e as List).cast<int>()).toList();
-    final facts = deep == null ? const [] : (deep['facts'] as List);
-    final sections = deep == null ? const [] : (deep['s'] as List);
+    final facts = deep == null ? const [] : (language == 'en' ? (deep['facts'] as List? ?? const []) : (deep['${language}Facts'] as List? ?? const []));
+    final sections = deep == null ? const [] : (language == 'en' ? (deep['s'] as List? ?? const []) : (deep['${language}S'] as List? ?? const []));
     final key = 'story:$id';
     final mins = Content.I.readingMinutes(story);
     final shelf = Content.I.shelves.firstWhere((s) => s['id'] == story['shelf'], orElse: () => <String, dynamic>{});
@@ -106,7 +106,7 @@ class StoryScreen extends StatelessWidget {
             ),
           ),
         ),
-        if (language == 'en' && facts.isNotEmpty)
+        if (facts.isNotEmpty)
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
@@ -119,7 +119,7 @@ class StoryScreen extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        SizedBox(width: 110, child: Text((facts[i] as List)[0] as String, style: TextStyle(color: c.textSecondary, fontSize: 13.5, fontWeight: FontWeight.w600))),
+                        ConstrainedBox(constraints: const BoxConstraints(maxWidth: 110), child: Text((facts[i] as List)[0] as String, style: TextStyle(color: c.textSecondary, fontSize: 13.5, fontWeight: FontWeight.w600))),
                         Expanded(child: Text((facts[i] as List)[1] as String, style: const TextStyle(fontSize: 14.5, height: 1.35))),
                       ]),
                     ),
@@ -137,7 +137,7 @@ class StoryScreen extends StatelessWidget {
             ]),
           ),
         ),
-        if (language == 'en' && sections.isNotEmpty) ...[
+        if (sections.isNotEmpty) ...[
           SliverList.builder(
             itemCount: sections.length,
             itemBuilder: (context, i) {

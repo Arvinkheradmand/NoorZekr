@@ -109,7 +109,7 @@ class _VerseActions extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${sr.en} · $s:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                Text('${uiText(context, sr.en, sr.ar, sr.ar)} · $s:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                 Text(uiText(context, 'Juz ${ay.juz} · Page ${ay.page}${ay.sajda ? ' · Sajdah verse' : ''}', 'جزء ${ay.juz} · صفحه ${ay.page}${ay.sajda ? ' · آیه سجده' : ''}', 'الجزء ${ay.juz} · الصفحة ${ay.page}${ay.sajda ? ' · آية سجدة' : ''}'), style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
               ]),
             ),
@@ -128,7 +128,7 @@ class _VerseActions extends StatelessWidget {
           Clipboard.setData(ClipboardData(text: verseShareText(ay, tr.text(ay))));
           showToast(context, uiText(context, 'Verse copied', 'آیه کپی شد', 'تم نسخ الآية'));
         }),
-        action(Icons.image_rounded, uiText(context, 'Share as image', 'اشتراک‌گذاری به‌صورت تصویر', 'مشاركة كصورة'), () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${sr.en} $s:$a', surah: s)),
+        action(Icons.image_rounded, uiText(context, 'Share as image', 'اشتراک‌گذاری به‌صورت تصویر', 'مشاركة كصورة'), () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${uiText(context, sr.en, sr.ar, sr.ar)} $s:$a', surah: s)),
         action(Icons.ios_share_rounded, uiText(context, 'Share text', 'اشتراک‌گذاری متن', 'مشاركة النص'), () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
       ]),
     );
@@ -258,9 +258,9 @@ class _WordsTab extends StatelessWidget {
                   child: Column(children: [
                     Text(w.ar, style: TextStyle(fontFamily: kArabicFont, fontSize: 24, color: c.text)),
                     const SizedBox(height: 6),
-                    Directionality(textDirection: TextDirection.ltr, child: Text(w.translit, textAlign: TextAlign.center, style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600))),
+                    if (context.watch<AppStore>().languageCode == 'en') Directionality(textDirection: TextDirection.ltr, child: Text(w.translit, textAlign: TextAlign.center, style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600))),
                     const SizedBox(height: 2),
-                    Directionality(textDirection: TextDirection.ltr, child: Text(w.meaning, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.25))),
+                    if (context.watch<AppStore>().languageCode == 'en') Directionality(textDirection: TextDirection.ltr, child: Text(w.meaning, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.25))),
                   ]),
                 ),
             ],
@@ -368,7 +368,7 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
         final c = ctx.c;
         return AlertDialog(
           backgroundColor: c.bg,
-          title: Text(uiText(context, 'Loop ${Quran.I.surah(s).en} from verse $a', 'تکرار ${Quran.I.surah(s).en} از آیه $a', 'تكرار ${Quran.I.surah(s).en} من الآية $a')),
+          title: Text(uiText(context, 'Loop ${Quran.I.surah(s).en} from verse $a', 'تکرار سورهٔ ${Quran.I.surah(s).ar} از آیه $a', 'تكرار سورة ${Quran.I.surah(s).ar} من الآية $a')),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(uiText(context, 'Up to verse', 'تا آیه', 'حتى الآية'), style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(

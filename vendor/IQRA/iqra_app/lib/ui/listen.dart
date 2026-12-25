@@ -266,7 +266,7 @@ class _ListenScreenState extends State<ListenScreen> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(uiText(context, s.en, s.ar, s.ar), style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: playing ? c.accent : c.text)),
-                        Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+                        Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', 'سورهٔ ${s.ar} · ${s.ayahs.length} آیه', 'سورة ${s.ar} · ${s.ayahs.length} آية'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
                       ]),
                     ),
                     if (full) Icon(Icons.download_done_rounded, size: 19, color: c.textSecondary) else if (cached > 0) Text('$cached/${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 12)),

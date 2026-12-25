@@ -352,8 +352,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         behavior: HitTestBehavior.opaque,
                         onTap: _mushaf ? _askPage : null,
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text(sr.en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
-                        Text(_mushaf ? 'Page $_page · Juz ${Quran.I.ayah(midNow.surah, midNow.ayah).juz}' : '${sr.meaning} · ${sr.ayahs.length} verses',
+                        Text(uiText(context, sr.en, sr.ar, sr.ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
+                        Text(uiText(context, _mushaf ? 'Page $_page · Juz ${Quran.I.ayah(midNow.surah, midNow.ayah).juz}' : '${sr.meaning} · ${sr.ayahs.length} verses', _mushaf ? 'صفحه $_page · جزء ${Quran.I.ayah(midNow.surah, midNow.ayah).juz}' : 'سورهٔ ${sr.ar} · ${sr.ayahs.length} آیه', _mushaf ? 'الصفحة $_page · الجزء ${Quran.I.ayah(midNow.surah, midNow.ayah).juz}' : 'سورة ${sr.ar} · ${sr.ayahs.length} آية'),
                             style: TextStyle(fontSize: 12, color: c.textSecondary)),
                         ]),
                       ),

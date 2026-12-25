@@ -37,7 +37,7 @@ class HadithDetailScreen extends StatelessWidget {
         );
 
     return LargePage(
-      title: number != null ? 'Hadith $number' : title,
+      title: number != null ? uiText(context, 'Hadith $number', 'حدیث $number', 'الحديث $number') : title,
       subtitle: number != null ? title : source,
       maxWidth: 820,
       actions: [

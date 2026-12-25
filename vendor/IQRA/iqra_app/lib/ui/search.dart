@@ -178,7 +178,7 @@ class _SearchScreenState extends State<SearchScreen> {
         row(localizedField(context, g, 'title'), uiText(context, 'Guide', 'راهنما', 'دليل'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
       }
       for (final i in hisn) {
-        row(localizedField(context, content.hisn[i] as Map, 'title'), uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
+        row(localizedField(context, content.hisn[i] as Map<String, dynamic>, 'title'), uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
       }
       if (names.isNotEmpty) {
         results.add(header(uiText(context, 'Names of Allah', 'نام‌های نیکوی خداوند', 'أسماء الله الحسنى')));

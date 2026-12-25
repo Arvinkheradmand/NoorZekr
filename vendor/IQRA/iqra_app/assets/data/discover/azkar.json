@@ -162,7 +162,10 @@
     "countText": "Four times",
     "fadl": "Allah will spare whoever says this four times in the morning or evening from the fire of Hell.",
     "source": "It was narrated by Abu Dawood, 4/317, No. 5069, and by Al-Bukhari in Al-Adab Al-Mufrad, No. 1201, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 9, and by Ibn Al-Sunni, No. 70. Sheikh Ibn Baz classified the isnad of Al-Nasa'i and Abu Dawood as hasan in Tuhfat Al-Akhyar, p. 23.",
-    "type": 1
+    "type": 1,
+    "fa": "خدایا، صبح کردم و تو و حاملان عرشت و فرشتگانت و همهٔ آفریدگانت را گواه می‌گیرم که تو خدایی و معبودی جز تو نیست؛ یگانه‌ای و شریکی نداری، و محمد بنده و فرستادهٔ توست.",
+    "faFadl": "خداوند هرکس این ذکر را صبح یا شام چهار بار بگوید، از آتش دوزخ حفظ می‌کند.",
+    "faSource": "سنن ابوداوود، حدیث ۵۰۶۹؛ ادب مفرد بخاری، حدیث ۱۲۰۱؛ نسائی، عمل الیوم واللیلة، حدیث ۹."
   },
   {
     "order": 13,
@@ -173,7 +176,10 @@
     "countText": "Four times",
     "fadl": "Allah will spare whoever says this four times in the morning or evening from the fire of Hell.",
     "source": "It was narrated by Abu Dawood, 4/317, No. 5069, and by Al-Bukhari in Al-Adab Al-Mufrad, No. 1201, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 9, and by Ibn Al-Sunni, No. 70. Sheikh Ibn Baz classified the isnad of Al-Nasa'i and Abu Dawood as hasan in Tuhfat Al-Akhyar, p. 23.",
-    "type": 2
+    "type": 2,
+    "fa": "خدایا، شام کردم و تو و حاملان عرشت و فرشتگانت و همهٔ آفریدگانت را گواه می‌گیرم که تو خدایی و معبودی جز تو نیست؛ یگانه‌ای و شریکی نداری، و محمد بنده و فرستادهٔ توست.",
+    "faFadl": "خداوند هرکس این ذکر را صبح یا شام چهار بار بگوید، از آتش دوزخ حفظ می‌کند.",
+    "faSource": "سنن ابوداوود، حدیث ۵۰۶۹؛ ادب مفرد بخاری، حدیث ۱۲۰۱؛ نسائی، عمل الیوم واللیلة، حدیث ۹."
   },
   {
     "order": 14,
@@ -184,7 +190,10 @@
     "countText": "Once",
     "fadl": "Whoever recites this in the morning, has completed his obligation to thank Allah for that day; and whoever says it in the evening, has completed his obligation for that night.",
     "source": "It was narrated by Abu Dawood, 4/318, No. 5073, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 7, and by Ibn Al-Sunni, No. 41, and by Ibn Hibban in Mawarid, No. 2361. Sheikh Ibn Baz classified the isnad as hasan in Tuhfat Al-Akhyar, p. 24.",
-    "type": 1
+    "type": 1,
+    "fa": "خدایا، هر نعمتی که امروز من یا هر یک از آفریدگانت به آن رسیده‌ایم، تنها از سوی توست و شریکی نداری؛ پس ستایش و سپاس از آنِ توست.",
+    "faFadl": "هرکس این ذکر را صبح بخواند، سپاس آن روز را به‌جا آورده است؛ و هرکس شام بخواند، سپاس آن شب را ادا کرده است.",
+    "faSource": "سنن ابوداوود، حدیث ۵۰۷۳؛ نسائی، عمل الیوم واللیلة، حدیث ۷؛ ابن‌حبان، موارد، حدیث ۲۳۶۱."
   },
   {
     "order": 15,
@@ -195,7 +204,10 @@
     "countText": "Once",
     "fadl": "Whoever recites this in the morning, has completed his obligation to thank Allah for that day; and whoever says it in the evening, has completed his obligation for that night.",
     "source": "It was narrated by Abu Dawood, 4/318, No. 5073, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 7, and by Ibn Al-Sunni, No. 41, and by Ibn Hibban in Mawarid, No. 2361. Sheikh Ibn Baz classified the isnad as hasan in Tuhfat Al-Akhyar, p. 24.",
-    "type": 2
+    "type": 2,
+    "fa": "خدایا، هر نعمتی که امشب من یا هر یک از آفریدگانت به آن رسیده‌ایم، تنها از سوی توست و شریکی نداری؛ پس ستایش و سپاس از آنِ توست.",
+    "faFadl": "هرکس این ذکر را صبح بخواند، سپاس آن روز را به‌جا آورده است؛ و هرکس شام بخواند، سپاس آن شب را ادا کرده است.",
+    "faSource": "سنن ابوداوود، حدیث ۵۰۷۳؛ نسائی، عمل الیوم واللیلة، حدیث ۷؛ ابن‌حبان، موارد، حدیث ۲۳۶۱."
   },
   {
     "order": 16,
@@ -206,7 +218,10 @@
     "countText": "Three times",
     "fadl": "",
     "source": "Abu Dawud 4/324, Ahmad 5/42, An-Nasa'i, 'Amalul-Yawm wal-Laylah (No. 22), Ibn As-Sunni (No. 69), Al-Bukhari Al-'Adab Al-Mufrad. Its chain of transmission is good (Hasan), Ibn Baz, p. 26.",
-    "type": 0
+    "type": 0,
+    "fa": "خدایا، به بدنم تندرستی عطا کن؛ به شنوایی‌ام تندرستی عطا کن؛ به بینایی‌ام تندرستی عطا کن. معبودی جز تو نیست. خدایا، از کفر و فقر و عذاب قبر به تو پناه می‌برم؛ معبودی جز تو نیست.",
+    "faFadl": "",
+    "faSource": "ابوداوود، ج ۴، ص ۳۲۴؛ احمد، ج ۵، ص ۴۲؛ نسائی، عمل الیوم واللیلة، حدیث ۲۲."
   },
   {
     "order": 17,
@@ -217,7 +232,10 @@
     "countText": "Seven times",
     "fadl": "Allah will grant whoever recites this seven times in the morning or evening whatever he desires from this world or the next",
     "source": "It was narrated by Ibn As-Sunni, No. 71, attributed directly to the Prophet (Marfu'), and by Abu Dawud as a statement of a Companion (Mawquf), 4/321, No. 5081. The chain of transmission was authenticated by Shu'ayb and 'Abd al-Qadir al-Arna'ut. See: Zad Al-Ma'ad 2/376.",
-    "type": 0
+    "type": 0,
+    "fa": "خداوند برای من کافی است؛ معبودی جز او نیست. بر او توکل کرده‌ام و او پروردگار عرش بزرگ است.",
+    "faFadl": "در روایتی آمده است که خداوند خواسته‌های دنیوی و اخروی کسی را که این ذکر را صبح یا شام هفت بار بگوید، کفایت می‌کند.",
+    "faSource": "ابن‌سنی، عمل الیوم واللیلة، حدیث ۷۱؛ ابوداوود، ج ۴، ص ۳۲۱، حدیث ۵۰۸۱."
   },
   {
     "order": 18,
@@ -228,7 +246,10 @@
     "countText": "Once",
     "fadl": "",
     "source": "Abu Dawood, No. 5074, and Ibn Majah, No. 3871. See: Sahih Ibn Majah, 2/332.",
-    "type": 0
+    "type": 0,
+    "fa": "خدایا، از تو بخشایش و تندرستی در دنیا و آخرت می‌خواهم. خدایا، در دین و دنیا و خانواده و دارایی‌ام از تو بخشایش و عافیت می‌خواهم. خدایا، عیب‌هایم را بپوشان، ترس‌هایم را به آرامش تبدیل کن و از پیش رو و پشت سر و راست و چپ و بالای سرم نگاهم دار؛ و به عظمتت پناه می‌برم از اینکه ناگهان از زیر پایم گرفتار شوم.",
+    "faFadl": "",
+    "faSource": "سنن ابوداوود، حدیث ۵۰۷۴؛ ابن‌ماجه، حدیث ۳۸۷۱؛ صحیح ابن‌ماجه، ج ۲، ص ۳۳۲."
   },
   {
     "order": 19,
@@ -239,7 +260,10 @@
     "countText": "Once",
     "fadl": "",
     "source": "Al-Tirmidhi, No. 3392, and Abu Dawood, No. 5067. See: Sahih Al-Tirmidhi, 3/142.",
-    "type": 0
+    "type": 0,
+    "fa": "خدایا، ای دانای نهان و آشکار، ای آفرینندهٔ آسمان‌ها و زمین، ای پروردگار و فرمانروای همه چیز، گواهی می‌دهم که معبودی جز تو نیست. از شرّ خودم و از شرّ شیطان و وسوسه‌هایش به تو پناه می‌برم؛ و از اینکه به خودم بدی کنم یا آن را به مسلمانی دیگر برسانم، به تو پناه می‌آورم.",
+    "faFadl": "",
+    "faSource": "سنن ترمذی، حدیث ۳۳۹۲؛ ابوداوود، حدیث ۵۰۶۷؛ صحیح ترمذی، ج ۳، ص ۱۴۲."
   },
   {
     "order": 20,
@@ -250,7 +274,10 @@
     "countText": "Three times",
     "fadl": "Whoever recites it three times in the morning will not be afflicted by any calamity before evening, and whoever recites it three times in the evening will not be overtaken by any calamity before morning.",
     "source": "It was narrated by Abu Dawood, 4/323, No. 5088, Al-Tirmidhi, 5/465, No. 3388, Ibn Majah, No. 3869, and Ahmad, No. 446. See: Sahih Ibn Majah, 2/332. Sheikh Ibn Baz classified the isnad as hasan in Tuhfat Al-Akhyar, p. 39.",
-    "type": 0
+    "type": 0,
+    "fa": "به نام خداوندی که با نام او هیچ چیز در زمین و آسمان زیان نمی‌رساند؛ و او شنوای داناست.",
+    "faFadl": "هرکس این ذکر را صبح سه بار بگوید، تا شب آسیبی به او نمی‌رسد؛ و هرکس شام سه بار بگوید، تا صبح آسیبی به او نمی‌رسد.",
+    "faSource": "سنن ابوداوود، حدیث ۵۰۸۸؛ سنن ترمذی، حدیث ۳۳۸۸؛ ابن‌ماجه، حدیث ۳۸۶۹."
   },
   {
     "order": 21,
@@ -261,7 +288,10 @@
     "countText": "Three times",
     "fadl": "Allah has promised that anyone who says this three times every morning or evening will be pleased on the Day of Resurrection.",
     "source": "Ahmad, 4/337, No. 18967, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 4, Ibn Al-Sunni, No. 68, Abu Dawood, 4/318, No. 1531, and Al-Tirmidhi, 5/465, No. 3389. Sheikh Ibn Baz classified it as hasan in Tuhfat Al-Akhyar, p. 39.",
-    "type": 0
+    "type": 0,
+    "fa": "به خداوند به‌عنوان پروردگار، اسلام به‌عنوان دین و محمد ﷺ به‌عنوان پیامبر خشنودم.",
+    "faFadl": "در روایت آمده است خداوند وعده داده هرکس این ذکر را صبح و شام سه بار بگوید، در روز قیامت خشنود خواهد بود.",
+    "faSource": "مسند احمد، ج ۴، ص ۳۳۷؛ نسائی، عمل الیوم واللیلة، حدیث ۴؛ ابوداوود، حدیث ۱۵۳۱؛ ترمذی، حدیث ۳۳۸۹."
   },
   {
     "order": 22,

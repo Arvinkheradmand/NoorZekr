@@ -672,7 +672,12 @@
         "Avoid making the religion harder for yourself or others than Allah has made it.",
         "When you advise people, give them good news and a path they can walk."
       ]
-    }
+    },
+    "faTitle": "دین آسان است",
+    "arTitle": "الدين يسر",
+    "faEn": "دین آسان است و هرکس در دین بر خود سخت‌گیری کند، سرانجام مغلوب آن می‌شود. پس راه میانه را پیش بگیرید، به درستی نزدیک شوید، مژده دهید و از فرصت‌های صبح، بعدازظهر و بخشی از شب برای عبادت بهره ببرید.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "make-it-easy",
@@ -694,7 +699,12 @@
         "Make it easy for a person to come back to Allah. Do not create hurdles that Allah has not.",
         "In a team or a family, look for what joins people rather than what separates them."
       ]
-    }
+    },
+    "faTitle": "آسان بگیرید و سخت نگیرید",
+    "arTitle": "يسروا ولا تعسروا",
+    "faEn": "آسان بگیرید و سخت نگیرید؛ مژده دهید و مردم را گریزان نکنید.",
+    "faSrc": "صحیح بخاری، از انس",
+    "arSrc": "صحيح البخاري، عن أنس"
   },
   {
     "id": "fast-ramadan",
@@ -716,7 +726,12 @@
         "Add to the fast the things that complete it: prayer at night, Qur’an, generosity, a guarded tongue.",
         "If Ramadan found you tired and busy, remember that sincere effort is what He asks."
       ]
-    }
+    },
+    "faTitle": "روزهٔ رمضان با ایمان",
+    "arTitle": "صيام رمضان إيماناً واحتساباً",
+    "faEn": "هرکس ماه رمضان را از روی ایمان و برای به‌دست آوردن پاداش الهی روزه بگیرد، گناهان گذشته‌اش آمرزیده می‌شود.",
+    "faSrc": "صحیح بخاری",
+    "arSrc": "صحيح البخاري"
   },
   {
     "id": "five-prayers",
@@ -738,7 +753,12 @@
         "Be careful with the major sins; the promise is attached to avoiding them.",
         "Preserve the Friday prayer, and remember that it too is a cleansing."
       ]
-    }
+    },
+    "faTitle": "پنج نماز، پاک‌کنندهٔ گناهان",
+    "arTitle": "الصلوات الخمس تكفر الخطايا",
+    "faEn": "نمازهای پنج‌گانه و یک نماز جمعه تا جمعهٔ بعد، گناهان میان آن‌ها را می‌زدایند؛ به شرط آنکه از گناهان بزرگ دوری شود.",
+    "faSrc": "صحیح مسلم",
+    "arSrc": "صحيح مسلم"
   },
   {
     "id": "nearest-in-sujood",
@@ -760,7 +780,12 @@
         "Use words you know and words of your own: the Prophet ﷺ encouraged striving in du‘a in this position.",
         "When life is heavy, remember that the lowest point can be the closest."
       ]
-    }
+    },
+    "faTitle": "نزدیک‌ترین حالت بنده به پروردگار",
+    "arTitle": "أقرب ما يكون العبد من ربه",
+    "faEn": "نزدیک‌ترین حالت بنده به پروردگارش زمانی است که در سجده است؛ پس در سجده بسیار دعا کنید.",
+    "faSrc": "صحیح مسلم",
+    "arSrc": "صحيح مسلم"
   },
   {
     "id": "dua-is-worship",
@@ -782,7 +807,12 @@
         "Ask with presence of heart, and expect an answer: in the form you asked, or something better stored.",
         "Do not leave du‘a for emergencies. A servant who asks every day is practising his servanthood every day."
       ]
-    }
+    },
+    "faTitle": "دعا همان عبادت است",
+    "arTitle": "الدعاء هو العبادة",
+    "faEn": "دعا خودِ عبادت است.",
+    "faSrc": "سنن ترمذی و ابوداوود",
+    "arSrc": "سنن الترمذي وأبو داود"
   },
   {
     "id": "wudu-sins",
@@ -804,7 +834,12 @@
         "Say the du‘a after wudu: you will find that it is short and rewarding.",
         "Treat the minutes before prayer as a preparation of the heart, as well as the hands."
       ]
-    }
+    },
+    "faTitle": "پاداش وضوی نیکو",
+    "arTitle": "فضل إسباغ الوضوء",
+    "faEn": "هرکس وضو بگیرد و آن را نیکو انجام دهد، گناهانش از بدن او بیرون می‌روند، حتی از زیر ناخن‌هایش.",
+    "faSrc": "صحیح مسلم، از عثمان",
+    "arSrc": "صحيح مسلم، عن عثمان"
   },
   {
     "id": "two-light-words",
@@ -826,7 +861,12 @@
         "Do not underestimate small deeds. The one that costs nothing may be the heaviest.",
         "End the day with them: they are an appropriate close to a book, and to a day."
       ]
-    }
+    },
+    "faTitle": "دو کلمهٔ سبک و سنگین",
+    "arTitle": "كلمتان خفيفتان على اللسان",
+    "faEn": "دو جمله بر زبان سبک، در ترازوی اعمال سنگین و نزد خداوند رحمان محبوب‌اند: «سبحان‌الله و بحمده، سبحان‌الله العظیم».",
+    "faSrc": "صحیح بخاری",
+    "arSrc": "صحيح البخاري"
   },
   {
     "id": "la-ilaha-100",
@@ -848,7 +888,12 @@
         "Keep the dhikr with understanding. The words are a declaration of the truth you live by.",
         "Teach it to children: it is short, and its reward is huge."
       ]
-    }
+    },
+    "faTitle": "پاداش ذکر صدباره",
+    "arTitle": "فضل الذكر مئة مرة",
+    "faEn": "هرکس در یک روز صد بار بگوید: «معبودی جز خداوند یگانه نیست؛ شریکی ندارد؛ فرمانروایی و ستایش از آنِ اوست و او بر هر چیزی تواناست»، پاداش آزاد کردن ده برده برایش نوشته می‌شود، صد نیکی برایش ثبت و صد بدی از او پاک می‌شود و تا شام از شیطان در امان خواهد بود؛ و کسی بهتر از او عمل نکرده، مگر آنکه بیش از این گفته باشد. همچنین هرکس در یک روز صد بار بگوید «سبحان‌الله و بحمده»، گناهانش پاک می‌شود، هرچند به اندازهٔ کف دریا باشد.",
+    "faSrc": "صحیح بخاری و صحیح مسلم",
+    "arSrc": "صحيح البخاري وصحيح مسلم"
   },
   {
     "id": "istighfar-seventy",
@@ -870,7 +915,12 @@
         "Do not leave seeking forgiveness only for when you remember a particular wrong.",
         "If the Prophet ﷺ did this, none of us can say we have no need of it."
       ]
-    }
+    },
+    "faTitle": "آمرزش‌خواهی هر روز",
+    "arTitle": "الاستغفار كل يوم",
+    "faEn": "سوگند به خدا، من بیش از هفتاد بار در روز از خداوند آمرزش می‌خواهم و به سوی او توبه می‌کنم.",
+    "faSrc": "صحیح بخاری",
+    "arSrc": "صحيح البخاري"
   },
   {
     "id": "best-learn-quran",
@@ -892,7 +942,12 @@
         "Teach what you know to someone: a child, a new Muslim, a sibling.",
         "Support those who teach the Qur’an, because they carry the best of the community."
       ]
-    }
+    },
+    "faTitle": "بهترین شما",
+    "arTitle": "خيركم من تعلم القرآن وعلمه",
+    "faEn": "بهترین شما کسانی هستند که قرآن را می‌آموزند و آن را آموزش می‌دهند.",
+    "faSrc": "صحیح بخاری، از عثمان",
+    "arSrc": "صحيح البخاري، عن عثمان"
   },
   {
     "id": "seven-in-shade",
@@ -914,7 +969,12 @@
         "Hold the people you love for Allah’s sake and tell them so.",
         "Guard your solitude. It is where much of your standing with Allah is decided."
       ]
-    }
+    },
+    "faTitle": "هفت گروه در سایهٔ رحمت خدا",
+    "arTitle": "سبعة يظلهم الله في ظله",
+    "faEn": "هفت گروه را خداوند در روزی که هیچ سایه‌ای جز سایهٔ او نیست، در سایهٔ رحمت خود جای می‌دهد: پیشوای دادگر؛ جوانی که در عبادت خدا رشد کرده است؛ کسی که دلش به مسجد وابسته است؛ دو نفری که برای خدا یکدیگر را دوست دارند؛ کسی که دعوت به گناه را از ترس خدا نمی‌پذیرد؛ کسی که چنان پنهانی صدقه می‌دهد که دست چپش از بخشش دست راستش آگاه نمی‌شود؛ و کسی که در تنهایی خدا را یاد می‌کند و چشمانش اشکبار می‌شود.",
+    "faSrc": "صحیح بخاری، از ابوهریره",
+    "arSrc": "صحيح البخاري، عن أبي هريرة"
   },
   {
     "id": "path-of-knowledge",

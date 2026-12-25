@@ -27,8 +27,11 @@ class StoryScreen extends StatelessWidget {
     final story = Content.I.story(id);
     if (story == null) return LargePage(title: uiText(context, 'Story', 'داستان', 'قصة'), slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, uiText(context, 'Not found', 'پیدا نشد', 'غير موجود'), uiText(context, 'This story could not be found.', 'این داستان پیدا نشد.', 'تعذّر العثور على هذه القصة.')))]);
     final deep = Content.I.deep(id);
-    final paras = (story['p'] as List).cast<String>();
-    final lessons = ((story['l'] as List?) ?? const []).cast<String>();
+    final language = store.languageCode;
+    final localized = language == 'en' || story['${language}P'] is List;
+    final title = language == 'fa' ? (story['faTitle'] as String? ?? story['ar'] as String? ?? story['title'] as String) : language == 'ar' ? (story['ar'] as String? ?? story['title'] as String) : story['title'] as String;
+    final paras = (language == 'en' ? (story['p'] as List) : (story['${language}P'] as List? ?? const ['ترجمه این داستان هنوز تکمیل نشده است.'])).cast<String>();
+    final lessons = (language == 'en' ? ((story['l'] as List?) ?? const []) : ((story['${language}L'] as List?) ?? const [])).cast<String>();
     final verses = ((story['v'] as List?) ?? const []).map((e) => (e as List).cast<int>()).toList();
     final facts = deep == null ? const [] : (deep['facts'] as List);
     final sections = deep == null ? const [] : (deep['s'] as List);
@@ -51,7 +54,7 @@ class StoryScreen extends StatelessWidget {
 
     return LargePage(
       key: ValueKey('story-$id'),
-      title: story['title'] as String,
+      title: title,
       subtitle: uiText(context, '${shelf['title'] ?? ''} · $mins min read', '${shelf['title'] ?? ''} · $mins دقیقه مطالعه', '${shelf['title'] ?? ''} · $mins دقيقة قراءة'),
       maxWidth: 820,
       actions: [
@@ -78,7 +81,7 @@ class StoryScreen extends StatelessWidget {
                     child: Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.start, children: [
                       if (story['era'] != null) Text(story['era'] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13.5, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 4),
-                      Text(story['title'] as String, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: wide ? 24 : 22, fontWeight: FontWeight.w800, height: 1.15, letterSpacing: -0.5)),
+                      Text(title, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: wide ? 24 : 22, fontWeight: FontWeight.w800, height: 1.15, letterSpacing: -0.5)),
                     ]),
                   ),
                   const SizedBox(width: 12),
@@ -95,7 +98,7 @@ class StoryScreen extends StatelessWidget {
             ),
           ),
         ),
-        if (facts.isNotEmpty)
+        if (language == 'en' && facts.isNotEmpty)
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
@@ -117,7 +120,7 @@ class StoryScreen extends StatelessWidget {
               ),
             ),
           ),
-        SliverToBoxAdapter(child: section('The story')),
+        SliverToBoxAdapter(child: section(uiText(context, 'The story', 'داستان', 'القصة'))),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -126,7 +129,7 @@ class StoryScreen extends StatelessWidget {
             ]),
           ),
         ),
-        if (sections.isNotEmpty) ...[
+        if (language == 'en' && sections.isNotEmpty) ...[
           SliverList.builder(
             itemCount: sections.length,
             itemBuilder: (context, i) {
@@ -149,7 +152,7 @@ class StoryScreen extends StatelessWidget {
           ),
         ],
         if (lessons.isNotEmpty) ...[
-          SliverToBoxAdapter(child: section('What it teaches')),
+          SliverToBoxAdapter(child: section(uiText(context, 'What it teaches', 'آموخته‌های داستان', 'الدروس المستفادة'))),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -171,7 +174,7 @@ class StoryScreen extends StatelessWidget {
           ),
         ],
         if (verses.isNotEmpty) ...[
-          SliverToBoxAdapter(child: section('From the Qur’an')),
+          SliverToBoxAdapter(child: section(uiText(context, 'From the Qur’an', 'در قرآن', 'من القرآن'))),
           SliverList.separated(
             itemCount: verses.length,
             separatorBuilder: (_, __) => const SizedBox(height: 12),
@@ -181,8 +184,10 @@ class StoryScreen extends StatelessWidget {
             },
           ),
         ],
-        if (story['src'] != null)
-          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text(uiText(context, 'Source: ${story['src']}', 'منبع: ${story['src']}', 'المصدر: ${story['src']}'), style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
+        if (language == 'en' && story['src'] != null)
+          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text('Source: ${story['src']}', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
+        if (!localized)
+          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 18, 24, 0), child: Text(uiText(context, 'This story is being translated. Its English text is hidden in this language.', 'ترجمه این داستان هنوز تکمیل نشده است؛ متن انگلیسی در این زبان نمایش داده نمی‌شود.', 'تجري ترجمة هذه القصة؛ لن يُعرض نصها الإنجليزي بهذه اللغة.'), style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.5)))),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),

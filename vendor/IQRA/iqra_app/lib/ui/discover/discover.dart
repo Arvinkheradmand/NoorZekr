@@ -11,6 +11,14 @@ import '../widgets.dart';
 import 'discover_widgets.dart';
 import 'lists.dart';
 
+String _shelfTitle(Map<String, dynamic> shelf, String language) {
+  if (language == 'en') return shelf['title'] as String;
+  const fa = {'prophets':'داستان پیامبران','quran':'داستان‌های قرآن','sira':'زندگی پیامبر','companions':'یاران پیامبر','situations':'موقعیت‌های نبوی','told':'داستان‌های روایت‌شده از پیامبر','women':'زنان مؤمن','scholars':'عالمان و دانش‌پژوهان','history':'رویدادهای تاریخ اسلام'};
+  const ar = {'prophets':'قصص الأنبياء','quran':'قصص القرآن','sira':'السيرة النبوية','companions':'الصحابة','situations':'مواقف نبوية','told':'قصص رواها النبي ﷺ','women':'نساء مؤمنات','scholars':'العلماء وطلاب العلم','history':'محطات من التاريخ الإسلامي'};
+  final id = shelf['id'] as String;
+  return (language == 'fa' ? fa : ar)[id] ?? shelf['ar'] as String? ?? shelf['title'] as String;
+}
+
 int _seed(String s) => s.codeUnits.fold<int>(11, (a, b) => (a * 31 + b) & 0xFFFF);
 
 class DiscoverScreen extends StatelessWidget {
@@ -85,7 +93,7 @@ class DiscoverScreen extends StatelessWidget {
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.end, children: [
                                   Text(uiText(context, '${content.storiesOf(shelves[i]['id'] as String).length} stories', '${content.storiesOf(shelves[i]['id'] as String).length} داستان', '${content.storiesOf(shelves[i]['id'] as String).length} قصة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12, fontWeight: FontWeight.w700)),
                                   const SizedBox(height: 3),
-                                  Text(shelves[i]['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.15)),
+                                  Text(_shelfTitle(shelves[i], store.languageCode), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.15)),
                                 ]),
                               ),
                               Directionality(textDirection: TextDirection.rtl, child: Text(shelves[i]['ar'] as String, style: TextStyle(fontFamily: kArabicFont, color: Colors.white.withValues(alpha: 0.9), fontSize: 19))),

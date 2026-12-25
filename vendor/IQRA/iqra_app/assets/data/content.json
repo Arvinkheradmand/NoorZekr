@@ -189,190 +189,306 @@
         "d": 1,
         "name": "Islamic New Year",
         "note": "The first day of Muharram, a sacred month. The calendar counts from the Hijrah.",
-        "story": "h-hijri"
+        "story": "h-hijri",
+        "faName": "آغاز سال هجری قمری",
+        "arName": "بداية السنة الهجرية",
+        "faNote": "نخستین روز ماه محرم، یکی از ماه‌های حرام است. مبدأ شمارش سال‌ها در تقویم هجری، هجرت پیامبر ﷺ است.",
+        "arNote": "أول يوم من شهر محرم، وهو أحد الأشهر الحرم. ويبدأ التأريخ الهجري من هجرة النبي ﷺ."
       },
       {
         "m": 1,
         "d": 10,
         "name": "Day of Ashura",
-        "note": "Fasting Ashura expiates the sins of the previous year, and it is recommended to fast the 9th or 11th with it (Muslim). The Prophet ﷺ found the Jews of Madinah fasting it because Allah saved Musa on that day (Bukhari)."
+        "note": "Fasting Ashura expiates the sins of the previous year, and it is recommended to fast the 9th or 11th with it (Muslim). The Prophet ﷺ found the Jews of Madinah fasting it because Allah saved Musa on that day (Bukhari).",
+        "faName": "روز عاشورا",
+        "arName": "يوم عاشوراء",
+        "faNote": "روزهٔ عاشورا گناهان سال گذشته را می‌زداید و مستحب است روز نهم یا یازدهم محرم نیز همراه آن روزه گرفته شود (مسلم). پیامبر ﷺ دید یهودیان مدینه به شکرانهٔ نجات موسی در این روز روزه می‌گیرند (بخاری).",
+        "arNote": "صيام عاشوراء يكفّر ذنوب السنة الماضية، ويُستحب صيام اليوم التاسع أو الحادي عشر معه (مسلم). وقد وجد النبي ﷺ يهود المدينة يصومونه شكراً لله على نجاة موسى في ذلك اليوم (البخاري)."
       },
       {
         "m": 3,
         "d": 12,
         "name": "The Prophet’s arrival in Madinah and his passing (traditional date)",
         "note": "The classical historians give 12 Rabi‘ al-Awwal for his arrival in Madinah in 1 AH, and for his passing in 11 AH. His birth is also commonly given on this date, though scholars differ about the day.",
-        "story": "sira-hijrah"
+        "story": "sira-hijrah",
+        "faName": "ورود پیامبر به مدینه و رحلت ایشان؛ تاریخ مشهور",
+        "arName": "قدوم النبي إلى المدينة ووفاته؛ التاريخ المشهور",
+        "faNote": "مورخان کلاسیک، دوازدهم ربیع‌الاول را تاریخ ورود پیامبر ﷺ به مدینه در سال نخست هجری و نیز تاریخ رحلت ایشان در سال یازدهم دانسته‌اند. تاریخ تولد ایشان نیز به‌طور مشهور همین روز گفته می‌شود، هرچند عالمان دربارهٔ روز دقیق اختلاف دارند.",
+        "arNote": "يذكر المؤرخون المتقدمون الثاني عشر من ربيع الأول تاريخاً لقدوم النبي ﷺ إلى المدينة في السنة الأولى للهجرة، ولوفاته في السنة الحادية عشرة. ويُذكر هذا اليوم أيضاً على أنه تاريخ مولده على المشهور، مع اختلاف العلماء في تحديد اليوم."
       },
       {
         "m": 4,
         "d": 24,
         "name": "Battle of Hattin (583 AH)",
         "note": "On 24 Rabi‘ ath-Thani 583 AH (4 July 1187 CE), Salah ad-Din defeated the Crusader army and opened the way to Jerusalem.",
-        "story": "h-salahuddin"
+        "story": "h-salahuddin",
+        "faName": "نبرد حطین؛ سال ۵۸۳ هجری",
+        "arName": "معركة حطين؛ سنة 583 هـ",
+        "faNote": "در ۲۴ ربیع‌الثانی سال ۵۸۳ هجری، برابر با ۴ ژوئیهٔ ۱۱۸۷ میلادی، صلاح‌الدین سپاه صلیبی را شکست داد و راه بازپس‌گیری اورشلیم را گشود.",
+        "arNote": "في 24 ربيع الآخر سنة 583هـ، الموافق 4 يوليو 1187م، هزم صلاح الدين الجيش الصليبي وفتح الطريق لاستعادة القدس."
       },
       {
         "m": 5,
         "d": 20,
         "name": "Fall of Constantinople (857 AH)",
         "note": "On 20 Jumada al-Ula 857 AH (29 May 1453 CE) the city fell to Sultan Muhammad al-Fatih, as the Prophet ﷺ had foretold to his community.",
-        "story": "h-constantinople"
+        "story": "h-constantinople",
+        "faName": "فتح قسطنطنیه؛ سال ۸۵۷ هجری",
+        "arName": "فتح القسطنطينية؛ سنة 857 هـ",
+        "faNote": "در ۲۰ جمادی‌الاول سال ۸۵۷ هجری، برابر با ۲۹ مهٔ ۱۴۵۳ میلادی، شهر به دست سلطان محمد فاتح فتح شد؛ رویدادی که در روایتی نبوی به آن بشارت داده شده است.",
+        "arNote": "في 20 جمادى الأولى سنة 857هـ، الموافق 29 مايو 1453م، فُتحت المدينة على يد السلطان محمد الفاتح، وهو حدث وردت بشارة به في حديث نبوي."
       },
       {
         "m": 6,
         "d": 22,
         "name": "Passing of Abu Bakr (13 AH)",
         "note": "The first caliph died on 22 Jumada ath-Thaniyah, two years and about three months after the Prophet ﷺ.",
-        "story": "c-abu-bakr"
+        "story": "c-abu-bakr",
+        "faName": "رحلت ابوبکر؛ سال ۱۳ هجری",
+        "arName": "وفاة أبي بكر؛ سنة 13 هـ",
+        "faNote": "نخستین خلیفه در ۲۲ جمادی‌الثانی درگذشت؛ حدود دو سال و سه ماه پس از رحلت پیامبر ﷺ.",
+        "arNote": "توفي الخليفة الأول في 22 جمادى الآخرة، بعد وفاة النبي ﷺ بنحو سنتين وثلاثة أشهر."
       },
       {
         "m": 7,
         "d": 1,
         "name": "Rajab begins",
-        "note": "One of the four sacred months in which Allah forbade fighting and wrongdoing (Qur’an 9:36)."
+        "note": "One of the four sacred months in which Allah forbade fighting and wrongdoing (Qur’an 9:36).",
+        "faName": "آغاز ماه رجب",
+        "arName": "بداية شهر رجب",
+        "faNote": "رجب یکی از چهار ماه حرام است که خداوند در آن‌ها جنگ و ستم را ممنوع کرده است (توبه، ۳۶).",
+        "arNote": "رجب أحد الأشهر الحرم الأربعة التي نهى الله فيها عن القتال والظلم (التوبة: 36)."
       },
       {
         "m": 7,
         "d": 27,
         "name": "The Night Journey, as remembered by many Muslims",
         "note": "Many Muslims remember the Isra’ and Mi‘raj on 27 Rajab. Scholars say that the exact night is not established by an authentic report. Salah ad-Din entered Jerusalem on this date in 583 AH.",
-        "story": "sira-isra"
+        "story": "sira-isra",
+        "faName": "شب اسراء و معراج؛ یادبود رایج میان مسلمانان",
+        "arName": "ذكرى الإسراء والمعراج عند كثير من المسلمين",
+        "faNote": "بسیاری از مسلمانان شب بیست‌وهفتم رجب را یادآور اسراء و معراج می‌دانند. عالمان می‌گویند تعیین دقیق این شب با گزارش صحیح ثابت نشده است. صلاح‌الدین نیز در همین تاریخ در سال ۵۸۳ هجری وارد اورشلیم شد.",
+        "arNote": "يحيي كثير من المسلمين ذكرى الإسراء والمعراج في ليلة 27 رجب، لكن العلماء يقولون إن تحديد الليلة بعينها لم يثبت بخبر صحيح. وفي هذا التاريخ من سنة 583هـ دخل صلاح الدين القدس."
       },
       {
         "m": 8,
         "d": 1,
         "name": "Sha‘ban begins",
-        "note": "‘A’ishah said that the Prophet ﷺ fasted more in Sha‘ban than in any other month (Bukhari and Muslim)."
+        "note": "‘A’ishah said that the Prophet ﷺ fasted more in Sha‘ban than in any other month (Bukhari and Muslim).",
+        "faName": "آغاز ماه شعبان",
+        "arName": "بداية شهر شعبان",
+        "faNote": "عایشه رضی‌الله‌عنها گفت پیامبر ﷺ در هیچ ماهی به اندازهٔ شعبان روزه نمی‌گرفت (بخاری و مسلم).",
+        "arNote": "قالت عائشة رضي الله عنها إن النبي ﷺ لم يكن يصوم في شهر أكثر من صيامه في شعبان (البخاري ومسلم)."
       },
       {
         "m": 9,
         "d": 1,
         "name": "Ramadan begins",
-        "note": "The month of fasting, the Qur’an and mercy."
+        "note": "The month of fasting, the Qur’an and mercy.",
+        "faName": "آغاز ماه رمضان",
+        "arName": "بداية شهر رمضان",
+        "faNote": "ماه روزه، قرآن و رحمت.",
+        "arNote": "شهر الصيام والقرآن والرحمة."
       },
       {
         "m": 9,
         "d": 15,
         "name": "Birth of al-Hasan (3 AH)",
         "note": "The Prophet’s first grandson by Fatimah and ‘Ali, born in the middle of Ramadan in the third year, according to most historians.",
-        "story": "s-hasan"
+        "story": "s-hasan",
+        "faName": "ولادت حسن بن علی؛ سال ۳ هجری",
+        "arName": "مولد الحسن بن علي؛ سنة 3 هـ",
+        "faNote": "حسن نخستین نوهٔ پیامبر ﷺ از فاطمه و علی بود که بنا بر نظر بیشتر مورخان، در میانهٔ ماه رمضان سال سوم هجری به دنیا آمد.",
+        "arNote": "الحسن أول أحفاد النبي ﷺ من فاطمة وعلي، وقد وُلد في منتصف رمضان من السنة الثالثة للهجرة على قول أكثر المؤرخين."
       },
       {
         "m": 9,
         "d": 17,
         "name": "Battle of Badr (2 AH)",
         "note": "On 17 Ramadan, the Muslims, about three hundred strong, met Quraysh at Badr, and Allah gave them victory on the day He called the Day of Criterion (Qur’an 8:41).",
-        "story": "sira-badr"
+        "story": "sira-badr",
+        "faName": "نبرد بدر؛ سال ۲ هجری",
+        "arName": "غزوة بدر؛ سنة 2 هـ",
+        "faNote": "در هفدهم رمضان، مسلمانان با شمار اندک در بدر با قریش روبه‌رو شدند و خداوند پیروزی را نصیب آنان کرد؛ روزی که قرآن آن را «روز فرقان» نامیده است (انفال، ۴۱).",
+        "arNote": "في السابع عشر من رمضان، واجه المسلمون قريشاً في بدر وكانوا قلة، فنصرهم الله. وقد سمّى القرآن ذلك اليوم «يوم الفرقان» (الأنفال: 41)."
       },
       {
         "m": 9,
         "d": 20,
         "name": "The conquest of Makkah (8 AH)",
         "note": "The Prophet ﷺ entered Makkah in Ramadan of the eighth year, most commonly dated to the 20th, and forgave its people.",
-        "story": "sira-conquest"
+        "story": "sira-conquest",
+        "faName": "فتح مکه؛ سال ۸ هجری",
+        "arName": "فتح مكة؛ سنة 8 هـ",
+        "faNote": "پیامبر ﷺ در رمضان سال هشتم هجری، در تاریخی که مشهوراً بیستم این ماه دانسته می‌شود، وارد مکه شد و مردم آن را بخشید.",
+        "arNote": "دخل النبي ﷺ مكة في رمضان من السنة الثامنة للهجرة، ويُؤرخ ذلك على المشهور باليوم العشرين، فعفا عن أهلها."
       },
       {
         "m": 9,
         "d": 21,
         "name": "Last ten nights of Ramadan",
-        "note": "Seek Laylat al-Qadr in the odd nights of the last ten (Bukhari)."
+        "note": "Seek Laylat al-Qadr in the odd nights of the last ten (Bukhari).",
+        "faName": "ده شب پایانی ماه رمضان",
+        "arName": "العشر الأواخر من رمضان",
+        "faNote": "شب قدر را در شب‌های فردِ ده شب پایانی رمضان بجویید (بخاری).",
+        "arNote": "التمسوا ليلة القدر في الليالي الوتر من العشر الأواخر من رمضان (البخاري)."
       },
       {
         "m": 9,
         "d": 21,
         "name": "Passing of ‘Ali (40 AH)",
         "note": "The fourth caliph was struck while praying in the mosque of Kufa and died of the wound on 21 Ramadan.",
-        "story": "c-ali"
+        "story": "c-ali",
+        "faName": "شهادت علی بن ابی‌طالب؛ سال ۴۰ هجری",
+        "arName": "وفاة علي بن أبي طالب؛ سنة 40 هـ",
+        "faNote": "خلیفهٔ چهارم هنگام نماز در مسجد کوفه مورد حمله قرار گرفت و در بیست‌ویکم رمضان بر اثر جراحت درگذشت.",
+        "arNote": "تعرّض الخليفة الرابع للاعتداء أثناء الصلاة في مسجد الكوفة، وتوفي متأثراً بجراحه في 21 رمضان."
       },
       {
         "m": 9,
         "d": 25,
         "name": "‘Ayn Jalut (658 AH)",
         "note": "On 25 Ramadan 658 AH (3 September 1260 CE), the Mamluk army under Qutuz and Baybars defeated a Mongol army in Palestine.",
-        "story": "h-ain-jalut"
+        "story": "h-ain-jalut",
+        "faName": "عین جالوت؛ سال ۶۵۸ هجری",
+        "arName": "عين جالوت؛ سنة 658 هـ",
+        "faNote": "در ۲۵ رمضان سال ۶۵۸ هجری، برابر با ۳ سپتامبر ۱۲۶۰ میلادی، سپاه ممالیک به فرماندهی قطز و بیبرس در فلسطین سپاه مغول را شکست داد.",
+        "arNote": "في 25 رمضان سنة 658هـ، الموافق 3 سبتمبر 1260م، هزم جيش المماليك بقيادة قطز وبيبرس جيش المغول في فلسطين."
       },
       {
         "m": 9,
         "d": 27,
         "name": "The 27th night of Ramadan",
-        "note": "Ubayy ibn Ka‘b used to swear that Laylat al-Qadr was the 27th night (Muslim). Its exact night is hidden: seek it in the odd nights of the last ten."
+        "note": "Ubayy ibn Ka‘b used to swear that Laylat al-Qadr was the 27th night (Muslim). Its exact night is hidden: seek it in the odd nights of the last ten.",
+        "faName": "شب بیست‌وهفتم رمضان",
+        "arName": "ليلة السابع والعشرين من رمضان",
+        "faNote": "اُبیّ بن کعب سوگند می‌خورد که شب قدر، شب بیست‌وهفتم است (مسلم). بااین‌حال شب دقیق آن پنهان است؛ پس آن را در شب‌های فرد دههٔ پایانی بجویید.",
+        "arNote": "كان أُبيّ بن كعب يقسم أن ليلة القدر هي ليلة السابع والعشرين (مسلم). لكن ليلتها بعينها مخفية، فالتمسوها في أوتار العشر الأواخر."
       },
       {
         "m": 10,
         "d": 1,
         "name": "Eid al-Fitr",
-        "note": "Fasting on this day is not permitted (Bukhari and Muslim)."
+        "note": "Fasting on this day is not permitted (Bukhari and Muslim).",
+        "faName": "عید فطر",
+        "arName": "عيد الفطر",
+        "faNote": "روزه گرفتن در روز عید فطر جایز نیست (بخاری و مسلم).",
+        "arNote": "لا يجوز صيام يوم عيد الفطر (البخاري ومسلم)."
       },
       {
         "m": 10,
         "d": 2,
         "name": "Six days of Shawwal",
-        "note": "Whoever fasts Ramadan then follows it with six days of Shawwal, it is as if he fasted the whole year (Muslim)."
+        "note": "Whoever fasts Ramadan then follows it with six days of Shawwal, it is as if he fasted the whole year (Muslim).",
+        "faName": "شش روز ماه شوال",
+        "arName": "صيام ستة أيام من شوال",
+        "faNote": "هرکس رمضان را روزه بگیرد و سپس شش روز از شوال را به آن بیفزاید، مانند کسی است که تمام سال را روزه گرفته باشد (مسلم).",
+        "arNote": "من صام رمضان ثم أتبعه ستاً من شوال فكأنما صام الدهر كله (مسلم)."
       },
       {
         "m": 10,
         "d": 7,
         "name": "Battle of Uhud (3 AH)",
         "note": "On Saturday 7 Shawwal, the Muslims met Quraysh at the foot of Mount Uhud. Hamzah was killed, and the Prophet ﷺ was wounded.",
-        "story": "sira-uhud"
+        "story": "sira-uhud",
+        "faName": "نبرد احد؛ سال ۳ هجری",
+        "arName": "غزوة أحد؛ سنة 3 هـ",
+        "faNote": "روز شنبه، هفتم شوال، مسلمانان در دامنهٔ کوه احد با قریش روبه‌رو شدند. حمزه به شهادت رسید و پیامبر ﷺ نیز زخمی شد.",
+        "arNote": "في يوم السبت السابع من شوال، واجه المسلمون قريشاً عند سفح جبل أحد. واستشهد حمزة وأصيب النبي ﷺ."
       },
       {
         "m": 11,
         "d": 1,
         "name": "Dhul-Qa‘dah begins",
         "note": "A sacred month. In it the Prophet ﷺ made three of his four ‘Umrahs, including Hudaybiyyah in 6 AH.",
-        "story": "sira-hudaybiyyah"
+        "story": "sira-hudaybiyyah",
+        "faName": "آغاز ماه ذی‌القعده",
+        "arName": "بداية شهر ذي القعدة",
+        "faNote": "ذی‌القعده یکی از ماه‌های حرام است. پیامبر ﷺ سه عمره از چهار عمرهٔ خود را در این ماه انجام داد که عمرهٔ حدیبیه در سال ششم هجری نیز از آن جمله بود.",
+        "arNote": "ذو القعدة أحد الأشهر الحرم. وقد اعتمر النبي ﷺ في هذا الشهر ثلاث مرات من عمراته الأربع، ومنها عمرة الحديبية في السنة السادسة للهجرة."
       },
       {
         "m": 12,
         "d": 1,
         "name": "First ten days of Dhul Hijjah",
-        "note": "No deeds are more beloved to Allah than righteous deeds in these days (Bukhari)."
+        "note": "No deeds are more beloved to Allah than righteous deeds in these days (Bukhari).",
+        "faName": "ده روز نخست ذی‌الحجه",
+        "arName": "العشر الأوائل من ذي الحجة",
+        "faNote": "هیچ روزهایی نیست که کار نیک در آن‌ها نزد خداوند محبوب‌تر از این روزها باشد (بخاری).",
+        "arNote": "ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام (البخاري)."
       },
       {
         "m": 12,
         "d": 8,
         "name": "Day of Tarwiyah",
-        "note": "The pilgrims go to Mina and spend the day and night there."
+        "note": "The pilgrims go to Mina and spend the day and night there.",
+        "faName": "روز ترویه",
+        "arName": "يوم التروية",
+        "faNote": "حاجیان به منا می‌روند و روز و شب را در آنجا می‌گذرانند.",
+        "arNote": "يتوجه الحجاج إلى منى ويمضون فيها يوم التروية وليلته."
       },
       {
         "m": 12,
         "d": 9,
         "name": "Day of Arafah",
-        "note": "Fasting Arafah, for those not on Hajj, expiates the previous and the coming year (Muslim)."
+        "note": "Fasting Arafah, for those not on Hajj, expiates the previous and the coming year (Muslim).",
+        "faName": "روز عرفه",
+        "arName": "يوم عرفة",
+        "faNote": "روزهٔ روز عرفه برای کسی که در حج نیست، گناهان سال گذشته و سال آینده را می‌زداید (مسلم).",
+        "arNote": "صيام يوم عرفة لغير الحاج يكفّر السنة الماضية والسنة القادمة (مسلم)."
       },
       {
         "m": 12,
         "d": 9,
         "name": "The Farewell Sermon (10 AH)",
         "note": "On the Day of Arafah in the tenth year, the Prophet ﷺ spoke to more than a hundred thousand Muslims in the valley of ‘Uranah.",
-        "story": "sira-farewell"
+        "story": "sira-farewell",
+        "faName": "خطبهٔ حجةالوداع؛ سال ۱۰ هجری",
+        "arName": "خطبة حجة الوداع؛ سنة 10 هـ",
+        "faNote": "پیامبر ﷺ در روز عرفهٔ سال دهم هجری، در وادی عُرَنه برای بیش از صد هزار مسلمان سخن گفت.",
+        "arNote": "خطب النبي ﷺ في يوم عرفة من السنة العاشرة للهجرة في وادي عُرنة أمام أكثر من مئة ألف مسلم."
       },
       {
         "m": 12,
         "d": 10,
         "name": "Eid al-Adha",
-        "note": "The Day of Sacrifice."
+        "note": "The Day of Sacrifice.",
+        "faName": "عید قربان",
+        "arName": "عيد الأضحى",
+        "faNote": "روز قربانی.",
+        "arNote": "يوم الأضحية."
       },
       {
         "m": 12,
         "d": 11,
         "name": "Days of Tashriq",
-        "note": "The 11th, 12th and 13th are days of eating, drinking and remembering Allah (Muslim). Fasting on them is not allowed except for those who could not offer the hady."
+        "note": "The 11th, 12th and 13th are days of eating, drinking and remembering Allah (Muslim). Fasting on them is not allowed except for those who could not offer the hady.",
+        "faName": "روزهای تشریق",
+        "arName": "أيام التشريق",
+        "faNote": "روزهای یازدهم، دوازدهم و سیزدهم ذی‌الحجه، روزهای خوردن، نوشیدن و یاد خدا هستند (مسلم). روزه گرفتن در این روزها جایز نیست، مگر برای حاجی‌ای که قربانیِ واجب را نیافته است.",
+        "arNote": "أيام 11 و12 و13 من ذي الحجة أيام أكل وشرب وذكر لله (مسلم). ولا يجوز صيامها إلا لمن لم يجد الهدي من الحجاج."
       },
       {
         "m": 12,
         "d": 18,
         "name": "Martyrdom of ‘Uthman (35 AH)",
         "note": "The third caliph was killed in his house in Madinah in Dhul-Hijjah of 35 AH, while reciting the Qur’an, according to the classical historians.",
-        "story": "c-uthman"
+        "story": "c-uthman",
+        "faName": "شهادت عثمان بن عفان؛ سال ۳۵ هجری",
+        "arName": "استشهاد عثمان بن عفان؛ سنة 35 هـ",
+        "faNote": "خلیفهٔ سوم در ذی‌الحجهٔ سال ۳۵ هجری در خانه‌اش در مدینه، درحالی‌که قرآن می‌خواند، کشته شد؛ بنا بر گزارش مورخان کلاسیک.",
+        "arNote": "قُتل الخليفة الثالث في بيته بالمدينة في ذي الحجة سنة 35هـ وهو يتلو القرآن، وفق ما ذكره المؤرخون المتقدمون."
       },
       {
         "m": 12,
         "d": 26,
         "name": "‘Umar is struck (23 AH)",
         "note": "The second caliph was stabbed while leading the dawn prayer, and died three days later. He was buried at the beginning of Muharram.",
-        "story": "c-umar"
+        "story": "c-umar",
+        "faName": "مجروح شدن عمر بن خطاب؛ سال ۲۳ هجری",
+        "arName": "إصابة عمر بن الخطاب؛ سنة 23 هـ",
+        "faNote": "خلیفهٔ دوم هنگام امامت نماز صبح مورد حمله قرار گرفت و سه روز بعد درگذشت. پیکرش در آغاز ماه محرم به خاک سپرده شد.",
+        "arNote": "تعرّض الخليفة الثاني للاعتداء أثناء إمامته صلاة الفجر، وتوفي بعد ثلاثة أيام. ودُفن في بداية شهر محرم."
       }
     ],
     "moments": [
@@ -386,7 +502,9 @@
           28,
           29,
           30
-        ]
+        ],
+        "faTitle": "بیداری و خواب",
+        "arTitle": "الاستيقاظ والنوم"
       },
       {
         "id": "home",
@@ -399,7 +517,9 @@
           10,
           11,
           12
-        ]
+        ],
+        "faTitle": "خانه و مسجد",
+        "arTitle": "البيت والمسجد"
       },
       {
         "id": "prayer",
@@ -418,7 +538,9 @@
           25,
           26,
           27
-        ]
+        ],
+        "faTitle": "وضو و نماز",
+        "arTitle": "الوضوء والصلاة"
       },
       {
         "id": "food",
@@ -434,7 +556,9 @@
           73,
           74,
           75
-        ]
+        ],
+        "faTitle": "خوردن و روزه‌داری",
+        "arTitle": "الطعام والصيام"
       },
       {
         "id": "travel",
@@ -452,7 +576,9 @@
           102,
           103,
           104
-        ]
+        ],
+        "faTitle": "سفر",
+        "arTitle": "السفر"
       },
       {
         "id": "hardship",
@@ -468,7 +594,9 @@
           105,
           123,
           125
-        ]
+        ],
+        "faTitle": "نگرانی و سختی",
+        "arTitle": "الهم والكرب"
       },
       {
         "id": "forgiveness",
@@ -479,7 +607,9 @@
           43,
           84,
           85
-        ]
+        ],
+        "faTitle": "آمرزش‌خواهی و توبه",
+        "arTitle": "الاستغفار والتوبة"
       },
       {
         "id": "protection",
@@ -493,7 +623,9 @@
           47,
           93,
           91
-        ]
+        ],
+        "faTitle": "حفاظت و پناه‌جویی",
+        "arTitle": "الحماية والتحصين"
       },
       {
         "id": "illness",
@@ -512,7 +644,9 @@
           57,
           58,
           59
-        ]
+        ],
+        "faTitle": "بیماری، فقدان و قبر",
+        "arTitle": "المرض والفقد والقبر"
       },
       {
         "id": "weather",
@@ -526,7 +660,9 @@
           64,
           65,
           66
-        ]
+        ],
+        "faTitle": "باران، باد و ماه",
+        "arTitle": "المطر والريح والقمر"
       },
       {
         "id": "family",
@@ -537,7 +673,9 @@
           47,
           78,
           79
-        ]
+        ],
+        "faTitle": "ازدواج و فرزندان",
+        "arTitle": "الزواج والأولاد"
       },
       {
         "id": "manners",
@@ -557,7 +695,9 @@
           112,
           113,
           131
-        ]
+        ],
+        "faTitle": "آداب روزمره",
+        "arTitle": "الآداب اليومية"
       },
       {
         "id": "hajj",
@@ -571,7 +711,9 @@
           118,
           119,
           120
-        ]
+        ],
+        "faTitle": "حج و عمره",
+        "arTitle": "الحج والعمرة"
       },
       {
         "id": "dhikr",
@@ -581,7 +723,9 @@
           129,
           130,
           106
-        ]
+        ],
+        "faTitle": "یاد خداوند",
+        "arTitle": "ذكر الله"
       }
     ],
     "collections": [
@@ -790,7 +934,11 @@
               28
             ]
           }
-        ]
+        ],
+        "faTitle": "دعاهایی از قرآن",
+        "arTitle": "أدعية من القرآن",
+        "faBlurb": "دعاهای پیامبران و بندگان شایسته، با همان واژه‌هایی که خداوند در قرآن نقل کرده است.",
+        "arBlurb": "أدعية الأنبياء والصالحين بالألفاظ التي حكاها الله في القرآن."
       },
       {
         "id": "protection",
@@ -857,7 +1005,11 @@
               98
             ]
           }
-        ]
+        ],
+        "faTitle": "حفاظت و پناه‌جویی",
+        "arTitle": "الحفظ والاستعاذة",
+        "faBlurb": "آیات و سوره‌هایی که پیامبر ﷺ برای درخواست پناه و حفاظت از خداوند آموزش داد.",
+        "arBlurb": "آيات وسور علّمها النبي ﷺ للاستعاذة وطلب الحفظ من الله."
       },
       {
         "id": "friday",
@@ -905,7 +1057,11 @@
           {
             "hisn": 24
           }
-        ]
+        ],
+        "faTitle": "جمعه",
+        "arTitle": "يوم الجمعة",
+        "faBlurb": "بهترین روز هفته.",
+        "arBlurb": "أفضل أيام الأسبوع."
       },
       {
         "id": "ramadan",
@@ -963,7 +1119,11 @@
           {
             "hisn": 67
           }
-        ]
+        ],
+        "faTitle": "رمضان و شب قدر",
+        "arTitle": "رمضان وليلة القدر",
+        "faBlurb": "ماه روزه و شبی که ارزش آن از هزار ماه بیشتر است.",
+        "arBlurb": "شهر الصيام والليلة التي هي خير من ألف شهر."
       },
       {
         "id": "eid",
@@ -1009,7 +1169,11 @@
               "title": "Eid greeting"
             }
           }
-        ]
+        ],
+        "faTitle": "عید",
+        "arTitle": "العيد",
+        "faBlurb": "تکبیر، سپاسگزاری و قربانی.",
+        "arBlurb": "التكبير والشكر والأضحية."
       },
       {
         "id": "hajj",
@@ -1050,7 +1214,11 @@
           {
             "hisn": 118
           }
-        ]
+        ],
+        "faTitle": "حج و خانهٔ خدا",
+        "arTitle": "الحج والبيت الحرام",
+        "faBlurb": "آیاتی دربارهٔ کعبه و حج، همراه با دعاهای مناسک.",
+        "arBlurb": "آيات عن الكعبة والحج، مع أدعية المناسك."
       },
       {
         "id": "patience",
@@ -1114,7 +1282,11 @@
           {
             "hisn": 34
           }
-        ]
+        ],
+        "faTitle": "صبر و دشواری",
+        "arTitle": "الصبر والشدة",
+        "faBlurb": "آیاتی برای روزهای دشوار.",
+        "arBlurb": "آيات تعين على مواجهة الأوقات الصعبة."
       },
       {
         "id": "gratitude",
@@ -1159,7 +1331,11 @@
           {
             "hisn": 130
           }
-        ]
+        ],
+        "faTitle": "سپاسگزاری و ستایش",
+        "arTitle": "الشكر والحمد",
+        "faBlurb": "سپاس گفتن خداوند برای نعمت‌هایی که داریم.",
+        "arBlurb": "شكر الله على النعم التي أنعم بها علينا."
       },
       {
         "id": "forgiveness",
@@ -1220,7 +1396,11 @@
           {
             "hisn": 128
           }
-        ]
+        ],
+        "faTitle": "آمرزش و رحمت",
+        "arTitle": "المغفرة والرحمة",
+        "faBlurb": "بازگشت به سوی خداوند.",
+        "arBlurb": "الرجوع إلى الله."
       },
       {
         "id": "knowledge",
@@ -1272,7 +1452,11 @@
               10
             ]
           }
-        ]
+        ],
+        "faTitle": "دانش و هدایت",
+        "arTitle": "العلم والهداية",
+        "faBlurb": "درخواست فهم و راه راست از خداوند.",
+        "arBlurb": "سؤال الله الفهم والهداية إلى الصراط المستقيم."
       },
       {
         "id": "family",
@@ -1325,7 +1509,11 @@
               38
             ]
           }
-        ]
+        ],
+        "faTitle": "پدر و مادر و خانواده",
+        "arTitle": "الوالدان والأسرة",
+        "faBlurb": "نیکی به پدر و مادر و دعا برای فرزندان و همسران.",
+        "arBlurb": "الإحسان إلى الوالدين والدعاء للأبناء والأزواج."
       },
       {
         "id": "trust",
@@ -1396,7 +1584,11 @@
               123
             ]
           }
-        ]
+        ],
+        "faTitle": "توکل بر خدا",
+        "arTitle": "التوكل على الله",
+        "faBlurb": "آیاتی دربارهٔ اعتماد به خداوند پس از انجام وظیفه و تلاش.",
+        "arBlurb": "آيات عن الاعتماد على الله بعد الأخذ بالأسباب."
       },
       {
         "id": "night",
@@ -1467,7 +1659,11 @@
               17
             ]
           }
-        ]
+        ],
+        "faTitle": "نماز شب",
+        "arTitle": "قيام الليل",
+        "faBlurb": "مؤمنانی که شب‌هنگام برمی‌خیزند، در بیان قرآن.",
+        "arBlurb": "المؤمنون الذين يقومون في الليل كما وصفهم القرآن."
       },
       {
         "id": "mercy",
@@ -1542,7 +1738,11 @@
               82
             ]
           }
-        ]
+        ],
+        "faTitle": "رحمت خداوند",
+        "arTitle": "رحمة الله",
+        "faBlurb": "آیاتی سرشار از امید برای کسی که کوتاهی کرده است.",
+        "arBlurb": "آيات تبعث الرجاء في قلب من قصّر."
       },
       {
         "id": "reflection",
@@ -1610,7 +1810,11 @@
               53
             ]
           }
-        ]
+        ],
+        "faTitle": "اندیشه در آفرینش",
+        "arTitle": "التفكر في الخلق",
+        "faBlurb": "آیاتی که انسان را به نگریستن در آسمان، زمین و وجود خود دعوت می‌کنند.",
+        "arBlurb": "آيات تدعو الإنسان إلى التأمل في السماء والأرض ونفسه."
       },
       {
         "id": "character",
@@ -1687,7 +1891,11 @@
               11
             ]
           }
-        ]
+        ],
+        "faTitle": "اخلاق و آداب",
+        "arTitle": "الأخلاق والآداب",
+        "faBlurb": "آیاتی دربارهٔ سخن گفتن، رفتار کردن و برخورد مؤمن با دیگران.",
+        "arBlurb": "آيات عن كلام المؤمن وسلوكه ومعاملته للآخرين."
       },
       {
         "id": "justice",
@@ -1743,7 +1951,11 @@
               152
             ]
           }
-        ]
+        ],
+        "faTitle": "عدالت",
+        "arTitle": "العدل",
+        "faBlurb": "پایبندی به انصاف، حتی اگر به زیان خود انسان باشد.",
+        "arBlurb": "القيام بالعدل ولو كان على النفس."
       },
       {
         "id": "brotherhood",
@@ -1800,7 +2012,11 @@
               10
             ]
           }
-        ]
+        ],
+        "faTitle": "برادری و همبستگی",
+        "arTitle": "الأخوة والوحدة",
+        "faBlurb": "پیوند میان مؤمنان.",
+        "arBlurb": "الرابطة التي تجمع المؤمنين."
       },
       {
         "id": "spending",
@@ -1870,7 +2086,11 @@
               9
             ]
           }
-        ]
+        ],
+        "faTitle": "بخشش و انفاق",
+        "arTitle": "العطاء والإنفاق",
+        "faBlurb": "آیاتی دربارهٔ صدقه، بخشندگی و چگونگی استفاده از دارایی.",
+        "arBlurb": "آيات عن الصدقة والسخاء وحسن استعمال المال."
       },
       {
         "id": "ease",
@@ -1934,7 +2154,11 @@
               139
             ]
           }
-        ]
+        ],
+        "faTitle": "امید و گشایش",
+        "arTitle": "الأمل والفرج",
+        "faBlurb": "آیاتی برای چنگ زدن به آن‌ها در روزهای سخت.",
+        "arBlurb": "آيات يتمسك بها الإنسان في أوقات الشدة."
       },
       {
         "id": "akhirah",
@@ -2003,44 +2227,90 @@
               8
             ]
           }
-        ]
+        ],
+        "faTitle": "زندگی دنیا و آخرت",
+        "arTitle": "الدنيا والآخرة",
+        "faBlurb": "یادآوری اینکه این جهان ایستگاهی گذرا در مسیر زندگی است.",
+        "arBlurb": "تذكير بأن الدنيا محطة عابرة في طريق الحياة."
       }
     ],
     "fasting": [
       {
         "t": "Mondays and Thursdays",
         "n": "Deeds are presented to Allah on these days, and the Prophet ﷺ loved to be fasting when his deeds were presented.",
-        "s": "at-Tirmidhi and an-Nasa’i"
+        "s": "at-Tirmidhi and an-Nasa’i",
+        "faT": "دوشنبه‌ها و پنجشنبه‌ها",
+        "arT": "الاثنين والخميس",
+        "faN": "اعمال بندگان در این دو روز به پیشگاه خداوند عرضه می‌شود و پیامبر ﷺ دوست داشت هنگام عرضه شدن اعمالش روزه‌دار باشد.",
+        "arN": "تُعرض الأعمال على الله في هذين اليومين، وكان النبي ﷺ يحب أن يُعرض عمله وهو صائم.",
+        "faS": "ترمذی و نسائی",
+        "arS": "الترمذي والنسائي"
       },
       {
         "t": "The White Days (13th, 14th and 15th of each month)",
         "n": "The Prophet ﷺ advised fasting three days every month.",
-        "s": "Sahih al-Bukhari and Sahih Muslim; an-Nasa’i for the White Days"
+        "s": "Sahih al-Bukhari and Sahih Muslim; an-Nasa’i for the White Days",
+        "faT": "روزهای سپید؛ سیزدهم، چهاردهم و پانزدهم هر ماه",
+        "arT": "الأيام البيض؛ الثالث عشر والرابع عشر والخامس عشر من كل شهر",
+        "faN": "پیامبر ﷺ به روزه گرفتن سه روز در هر ماه سفارش می‌کرد.",
+        "arN": "أوصى النبي ﷺ بصيام ثلاثة أيام من كل شهر.",
+        "faS": "صحیح بخاری و صحیح مسلم؛ دربارهٔ روزهای سپید: نسائی",
+        "arS": "صحيح البخاري وصحيح مسلم؛ وفي الأيام البيض: النسائي"
       },
       {
         "t": "Six days of Shawwal",
         "n": "Whoever fasts Ramadan and follows it with six days of Shawwal, it is as if he fasted the whole year.",
-        "s": "Sahih Muslim"
+        "s": "Sahih Muslim",
+        "faT": "شش روز شوال",
+        "arT": "ستة أيام من شوال",
+        "faN": "هرکس رمضان را روزه بگیرد و شش روز شوال را نیز به آن بیفزاید، مانند کسی است که تمام سال را روزه گرفته است.",
+        "arN": "من صام رمضان وأتبعه ستة أيام من شوال فكأنما صام الدهر كله.",
+        "faS": "صحیح مسلم",
+        "arS": "صحيح مسلم"
       },
       {
         "t": "The Day of Arafah (9 Dhul Hijjah)",
         "n": "It expiates the sins of the previous year and the coming year, for those who are not on Hajj.",
-        "s": "Sahih Muslim"
+        "s": "Sahih Muslim",
+        "faT": "روز عرفه؛ نهم ذی‌الحجه",
+        "arT": "يوم عرفة؛ التاسع من ذي الحجة",
+        "faN": "روزهٔ این روز برای کسی که در حج نیست، گناهان سال گذشته و سال آینده را می‌زداید.",
+        "arN": "صيام هذا اليوم لغير الحاج يكفّر السنة الماضية والسنة القادمة.",
+        "faS": "صحیح مسلم",
+        "arS": "صحيح مسلم"
       },
       {
         "t": "Ashura (10 Muharram)",
         "n": "It expiates the sins of the previous year. It is recommended to fast the 9th or the 11th with it.",
-        "s": "Sahih Muslim"
+        "s": "Sahih Muslim",
+        "faT": "عاشورا؛ دهم محرم",
+        "arT": "عاشوراء؛ العاشر من محرم",
+        "faN": "روزهٔ عاشورا گناهان سال گذشته را می‌زداید. مستحب است روز نهم یا یازدهم نیز همراه آن روزه گرفته شود.",
+        "arN": "صيام عاشوراء يكفّر ذنوب السنة الماضية، ويُستحب صيام اليوم التاسع أو الحادي عشر معه.",
+        "faS": "صحیح مسلم",
+        "arS": "صحيح مسلم"
       },
       {
         "t": "Muharram",
         "n": "The best fasting after Ramadan is in Allah’s month of Muharram.",
-        "s": "Sahih Muslim"
+        "s": "Sahih Muslim",
+        "faT": "ماه محرم",
+        "arT": "شهر محرم",
+        "faN": "بهترین روزه پس از ماه رمضان، روزهٔ ماه محرم است که ماه خداوند است.",
+        "arN": "أفضل الصيام بعد رمضان صيام شهر الله المحرم.",
+        "faS": "صحیح مسلم",
+        "arS": "صحيح مسلم"
       },
       {
         "t": "Days on which fasting is not permitted",
         "n": "The two days of Eid.",
-        "s": "Sahih al-Bukhari and Sahih Muslim"
+        "s": "Sahih al-Bukhari and Sahih Muslim",
+        "faT": "روزهایی که روزه در آن‌ها جایز نیست",
+        "arT": "الأيام التي لا يجوز صيامها",
+        "faN": "روزه گرفتن در دو روز عید فطر و عید قربان جایز نیست.",
+        "arN": "لا يجوز صيام يومي عيد الفطر وعيد الأضحى.",
+        "faS": "صحیح بخاری و صحیح مسلم",
+        "arS": "صحيح البخاري وصحيح مسلم"
       }
     ],
     "nawawi": [

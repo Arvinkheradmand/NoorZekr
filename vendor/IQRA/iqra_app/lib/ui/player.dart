@@ -69,7 +69,7 @@ class MiniPlayer extends StatelessWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text(Quran.I.surah(v.s).en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                            Text(uiText(context, Quran.I.surah(v.s).en, Quran.I.surah(v.s).ar, Quran.I.surah(v.s).ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                             Text(audio.error ?? uiText(context, 'Verse ${v.a} · ${reciterName(context.read<AppStore>().reciter)}', 'آیه ${v.a} · ${reciterName(context.read<AppStore>().reciter)}', 'الآية ${v.a} · ${reciterName(context.read<AppStore>().reciter)}'),
                                 maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 12.5)),
                           ]),

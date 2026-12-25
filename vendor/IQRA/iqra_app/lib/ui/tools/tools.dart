@@ -291,7 +291,6 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final target = sequence.isEmpty ? store.tasbihTarget : sequence[stage].$2;
     final arabic = sequence.isEmpty ? selected.arabic : sequence[stage].$1;
     final progress = target <= 0 ? 0.0 : (store.tasbihCount / target).clamp(0.0, 1.0).toDouble();
-    final counterSize = tasbihCounterDiameter(MediaQuery.sizeOf(context).width);
 
     return Scaffold(
       backgroundColor: colors.bg,

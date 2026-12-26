@@ -22,8 +22,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: noorzekr-windows-release
-  cancel-in-progress: true
+  group: noorzekr-windows-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   windows-x64:

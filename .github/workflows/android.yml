@@ -59,7 +59,7 @@ jobs:
           MANIFEST="vendor/IQRA/iqra_app/android/app/src/main/AndroidManifest.xml"
           KOTLIN="vendor/IQRA/iqra_app/android/app/src/main/kotlin/ir/noorzekr/app"
           for component in MainActivity AdhanService AdhanReceiver AdhanBootReceiver DownloadClickReceiver; do
-            grep -Fq "android:name=\\\"ir.noorzekr.app.$component\\\"" "$MANIFEST"
+            grep -Fq "android:name=\"ir.noorzekr.app.$component\"" "$MANIFEST"
             grep -R -Eq "(class|object) $component([[:space:]:({]|$)" "$KOTLIN"
           done
           for kotlin_file in "$KOTLIN"/*.kt; do

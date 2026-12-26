@@ -10,6 +10,7 @@ import 'package:iqra/ui/tools/prayer_screen.dart';
 import 'package:iqra/ui/tools/tools.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
 
 const _viewports = <Size>[
   Size(320, 568), Size(360, 640), Size(375, 667), Size(390, 844),
@@ -27,6 +28,7 @@ void _setViewport(WidgetTester tester, Size size) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  tzdata.initializeTimeZones();
 
   group('responsive page scaffold', () {
     for (final size in _viewports) {

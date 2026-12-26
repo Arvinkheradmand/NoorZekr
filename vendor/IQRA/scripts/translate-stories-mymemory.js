@@ -107,6 +107,7 @@ function splitText(text, maxBytes) {
 }
 
 let usedChars = 0;
+const usedCharsByLang = { fa: 0, ar: 0 };
 let usedRequests = 0;
 let completedFields = 0;
 let stoppedByBudget = false;
@@ -184,13 +185,14 @@ async function run() {
           console.log('[TIME LIMIT] ' + lang + ' reached its 10-minute limit during ' + job.label + '; this field will be retried next run.');
           break;
         }
-        if (usedChars + part.length > MAX_CHARS || usedRequests >= MAX_REQUESTS) {
+        if (usedChars + part.length > MAX_CHARS || usedCharsByLang[lang] + part.length > Math.floor(MAX_CHARS / 2) || usedRequests >= MAX_REQUESTS) {
           stoppedByBudget = true;
           break;
         }
         try {
           const response = await translateSegment(part, lang);
           usedChars += part.length;
+          usedCharsByLang[lang] += part.length;
           usedRequests++;
           translatedParts.push(response.translatedText);
           await new Promise(resolve => setTimeout(resolve, 120));
@@ -224,6 +226,7 @@ async function run() {
     totalStories: discover.stories.length,
     translatedFieldsThisRun: completedFields,
     sourceCharactersSent: usedChars,
+    sourceCharactersByLanguage: usedCharsByLang,
     requestsSent: usedRequests,
     stoppedByDailyBudget: stoppedByBudget,
     stoppedByLanguageTimeout,

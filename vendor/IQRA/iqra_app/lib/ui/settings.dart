@@ -282,7 +282,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: () => _pickVerseTime(context),
             ),
             if ((s.notifyPrayers && s.place != null) || s.dailyVerseAt >= 0)
-              ListTile(title: Text(_settingsText(s, 'Send a test notification', 'ارسال اعلان آزمایشی', 'إرسال إشعار تجريبي')), trailing: const Icon(Icons.notifications_active_outlined), onTap: () => PrayerNotifier.test(adhan: s.adhan, sound: s.adhanSound, file: s.adhanFile)),
+              ListTile(title: Text(_settingsText(s, 'Send a test notification', 'ارسال اعلان آزمایشی', 'إرسال إشعار تجريبي')), trailing: const Icon(Icons.notifications_active_outlined), onTap: () => PrayerNotifier.test(adhan: s.adhan, sound: s.adhanSound, file: s.adhanFile, language: s.languageCode)),
           ]),
         ),
         SliverToBoxAdapter(

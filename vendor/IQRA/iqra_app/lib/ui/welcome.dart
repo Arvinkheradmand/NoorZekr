@@ -81,10 +81,9 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
             constraints: const BoxConstraints(maxWidth: 560),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(26, 30, 26, 24),
-              child: Column(children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child: SingleChildScrollView(
+                child: Column(children: [
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   for (var i = 0; i < 3; i++)
                     Expanded(
@@ -188,8 +187,6 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                     },
                 ),
                     ]),
-                  ),
-                ),
                 const SizedBox(height: 12),
                 Row(children: [
                   if (_step == 1) TextButton(onPressed: _next, child: Text(uiText(context, 'Skip', 'رد کردن', 'تخطّي'))),
@@ -201,6 +198,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                   ),
                 ]),
               ]),
+              ),
             ),
           ),
         ),

@@ -43,7 +43,7 @@ jobs:
           MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
           MYMEMORY_MAX_CHARS: "45000"
           MYMEMORY_MAX_REQUESTS: "850"
-        run: node scripts/translate-stories-google.js
+        run: node scripts/translate-stories-mymemory.js
 
       - name: Commit translation progress
         env:

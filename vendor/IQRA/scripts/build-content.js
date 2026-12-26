@@ -43,8 +43,22 @@ for (const m of modules) {
     if (!story.id || !story.title || !Array.isArray(story.p) || !story.p.length) problems.push(`${m}: story without id/title/p: ${story.id}`);
     if (!d.shelves.some((x) => x.id === story.shelf)) problems.push(`${m}: ${story.id} has unknown shelf ${story.shelf}`);
     const i = d.stories.findIndex((x) => x.id === story.id);
-    if (i >= 0) { d.stories[i] = story; replaced++; } else { d.stories.push(story); added++; }
-    if (s && s.length) d.deep[story.id] = { facts: facts || [], s };
+    if (i >= 0) {
+      // Keep completed Persian/Arabic fields when source story copy is refreshed.
+      const previous = d.stories[i];
+      const localized = Object.fromEntries(Object.entries(previous).filter(([key]) => /^(fa|ar)/.test(key)));
+      d.stories[i] = { ...story, ...localized };
+      replaced++;
+    } else {
+      d.stories.push(story);
+      added++;
+    }
+    if (s && s.length) {
+      // Deep facts and sections are regenerated from source modules; retain their translations.
+      const previous = d.deep[story.id] || {};
+      const localized = Object.fromEntries(Object.entries(previous).filter(([key]) => /^(fa|ar)/.test(key)));
+      d.deep[story.id] = { facts: facts || [], s, ...localized };
+    }
   }
   for (const [id, ext] of Object.entries(mod.extend || {})) {
     if (!d.stories.some((x) => x.id === id)) { problems.push(`${m}: extend of unknown story ${id}`); continue; }

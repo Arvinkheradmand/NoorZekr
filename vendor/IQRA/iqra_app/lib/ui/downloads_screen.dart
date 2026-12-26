@@ -47,7 +47,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   int _bytes = 0;
   bool _checkingAudioSize = false;
   Map<int, int> _cached = {};
-  final Map<int, Future<int?>> _sizeChecks = {};
+  Future<Map<int, int>>? _sizeEstimatesFuture;
   String? _sizeReciter;
 
   @override
@@ -66,13 +66,13 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final language = context.read<AppStore>().languageCode;
     final sizeText = bytes == null
         ? uiTextFor(language,
-            'The audio host did not provide a reliable total size. The download size cannot be confirmed before starting.',
-            'سرور صوتی حجم دقیق همه فایل‌ها را اعلام نکرد؛ بنابراین حجم کل پیش از شروع قابل تأیید نیست.',
-            'لم يوفّر خادم الصوت حجمًا موثوقًا لكل الملفات؛ لذلك لا يمكن تأكيد الحجم الإجمالي قبل البدء.')
+            'The estimated download size is about ${_mb(bytes)}.',
+            'حجم دانلود حدود ${_mb(bytes)} است.',
+            'حجم التنزيل التقديري نحو ${_mb(bytes)}.')
         : uiTextFor(language,
-            'Exact download size: ${_mb(bytes)} (${bytes.toString()} bytes)',
-            'حجم دقیق دانلود: ${_mb(bytes)} (${bytes.toString()} بایت)',
-            'حجم التنزيل الدقيق: ${_mb(bytes)} (${bytes.toString()} بايت)');
+            'Estimated download size: about ${_mb(bytes)}',
+            'حجم تقریبی دانلود: حدود ${_mb(bytes)}',
+            'حجم التنزيل التقديري: نحو ${_mb(bytes)}');
 
     final proceed = await showDialog<bool>(
       context: context,
@@ -95,7 +95,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     await context.read<DownloadManager>().downloadSurahs(surahs, reciter);
     if (mounted) {
       for (final surah in surahs) {
-        _sizeChecks.remove(surah);
+        _sizeEstimatesFuture = null;
       }
       _refresh();
     }
@@ -122,8 +122,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final reciter = store.reciter;
     if (_sizeReciter != reciter) {
       _sizeReciter = reciter;
-      _sizeChecks.clear();
+      _sizeEstimatesFuture = null;
     }
+    final sizeEstimatesFuture = _sizeEstimatesFuture ??= AudioCache.estimatedSurahDownloadBytesAll(reciter);
     final tafsir = Quran.I.tafsirs.firstWhere((t) => t.id == store.tafsirId, orElse: () => Quran.I.tafsirs.first);
 
     Widget card(List<Widget> children) => Container(
@@ -236,14 +237,13 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                           textDirection: TextDirection.rtl,
                           child: Text(s.ar, textAlign: TextAlign.start, style: const TextStyle(fontFamily: kArabicFont, fontWeight: FontWeight.w600, fontSize: 14.5)),
                         ),
-                  FutureBuilder<int?>(
-                    future: _sizeChecks.putIfAbsent(s.n, () => AudioCache.downloadBytesForSurahs(reciter, [s.n])),
+                  FutureBuilder<Map<int, int>>(
+                    future: sizeEstimatesFuture,
                     builder: (context, snapshot) {
+                      final size = snapshot.data?[s.n];
                       final label = snapshot.connectionState != ConnectionState.done
-                          ? uiText(context, 'Checking exact size…', 'در حال بررسی حجم دقیق…', 'جارٍ التحقق من الحجم الدقيق…')
-                          : snapshot.data == null
-                              ? uiText(context, 'Exact size unavailable', 'حجم دقیق در دسترس نیست', 'الحجم الدقيق غير متاح')
-                              : uiText(context, 'Download size: ${_mb(snapshot.data!)} (${snapshot.data} bytes)', 'حجم دانلود: ${_mb(snapshot.data!)} (${snapshot.data} بایت)', 'حجم التنزيل: ${_mb(snapshot.data!)} (${snapshot.data} بايت)');
+                          ? uiText(context, 'Calculating size…', 'در حال محاسبه حجم…', 'جارٍ حساب الحجم…')
+                          : uiText(context, 'About ${_mb(size ?? 0)}', 'حدود ${_mb(size ?? 0)}', 'نحو ${_mb(size ?? 0)}');
                       return Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 11.5));
                     },
                   ),

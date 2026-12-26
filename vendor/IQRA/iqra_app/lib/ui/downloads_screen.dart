@@ -47,7 +47,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   int _bytes = 0;
   bool _checkingAudioSize = false;
   Map<int, int> _cached = {};
-  Future<Map<int, int>>? _sizeEstimatesFuture;
+  final Map<int, Future<int?>> _sizeChecks = {};
   String? _sizeReciter;
 
   @override
@@ -59,15 +59,18 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   Future<void> _downloadAudio(List<int> surahs, String reciter) async {
     if (_checkingAudioSize || context.read<DownloadManager>().busy) return;
     setState(() => _checkingAudioSize = true);
-    final bytes = await AudioCache.downloadBytesForSurahs(reciter, surahs);
+    int? bytes;
+    try {
+      bytes = await AudioCache.downloadBytesForSurahs(reciter, surahs);
+    } finally {
+      if (mounted) setState(() => _checkingAudioSize = false);
+    }
     if (!mounted) return;
-    setState(() => _checkingAudioSize = false);
 
     final language = context.read<AppStore>().languageCode;
-    final sizeText = uiTextFor(language,
-            'Estimated download size: about ${_mb(bytes)}',
-            'حجم تقریبی دانلود: حدود ${_mb(bytes)}',
-            'حجم التنزيل التقديري: نحو ${_mb(bytes)}');
+    final sizeText = bytes == null
+        ? uiTextFor(language, 'Exact size is unavailable because the audio server did not provide complete file-size metadata.', 'حجم دقیق در دسترس نیست؛ سرور اطلاعات حجم همه فایل‌ها را ارائه نکرد.', 'الحجم الدقيق غير متاح لأن خادم الصوت لم يوفّر بيانات جميع الملفات.')
+        : uiTextFor(language, 'Exact download size: ${_mb(bytes)}', 'حجم دقیق دانلود: ${_mb(bytes)}', 'حجم التنزيل الدقيق: ${_mb(bytes)}');
 
     final proceed = await showDialog<bool>(
       context: context,
@@ -89,7 +92,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     if (proceed != true || !mounted) return;
     await context.read<DownloadManager>().downloadSurahs(surahs, reciter);
     if (mounted) {
-      _sizeEstimatesFuture = null;
+      for (final surah in surahs) { _sizeChecks.remove(surah); }
       _refresh();
     }
   }
@@ -115,7 +118,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final reciter = store.reciter;
     if (_sizeReciter != reciter) {
       _sizeReciter = reciter;
-      _sizeEstimatesFuture = null;
+      _sizeChecks.clear();
     }
     final sizeEstimatesFuture = _sizeEstimatesFuture ??= AudioCache.estimatedSurahDownloadBytesAll(reciter);
     final tafsir = Quran.I.tafsirs.firstWhere((t) => t.id == store.tafsirId, orElse: () => Quran.I.tafsirs.first);
@@ -177,7 +180,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                     LinearProgressIndicator(color: c.accent, backgroundColor: c.bg, minHeight: 5, borderRadius: BorderRadius.circular(4)),
                     const SizedBox(height: 7),
                     Text(
-                      uiText(context, 'Calculating approximate audio size…', 'در حال محاسبه حجم تقریبی فایل‌های صوتی…', 'جارٍ حساب الحجم التقريبي للملفات الصوتية…'),
+                      uiText(context, 'Checking exact audio file sizes…', 'در حال بررسی حجم دقیق فایل‌های صوتی…', 'جارٍ التحقق من أحجام الملفات الصوتية بدقة…'),
                       style: TextStyle(color: c.textSecondary, fontSize: 12.5),
                     ),
                   ],
@@ -230,13 +233,15 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                           textDirection: TextDirection.rtl,
                           child: Text(s.ar, textAlign: TextAlign.start, style: const TextStyle(fontFamily: kArabicFont, fontWeight: FontWeight.w600, fontSize: 14.5)),
                         ),
-                  FutureBuilder<Map<int, int>>(
-                    future: sizeEstimatesFuture,
+                  FutureBuilder<int?>(
+                    future: _sizeChecks.putIfAbsent(s.n, () => AudioCache.downloadBytesForSurah(reciter, s.n)),
                     builder: (context, snapshot) {
                       final size = snapshot.data?[s.n];
                       final label = snapshot.connectionState != ConnectionState.done
-                          ? uiText(context, 'Calculating size…', 'در حال محاسبه حجم…', 'جارٍ حساب الحجم…')
-                          : uiText(context, 'About ${_mb(size ?? 0)}', 'حدود ${_mb(size ?? 0)}', 'نحو ${_mb(size ?? 0)}');
+                          ? uiText(context, 'Checking exact size…', 'در حال بررسی حجم دقیق…', 'جارٍ التحقق من الحجم الدقيق…')
+                          : size == null
+                              ? uiText(context, 'Exact size unavailable', 'حجم دقیق در دسترس نیست', 'الحجم الدقيق غير متاح')
+                              : uiText(context, '${_mb(size)}', '${_mb(size)}', '${_mb(size)}');
                       return Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 11.5));
                     },
                   ),

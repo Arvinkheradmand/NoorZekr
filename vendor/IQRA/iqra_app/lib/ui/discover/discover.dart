@@ -71,8 +71,8 @@ class DiscoverScreen extends StatelessWidget {
           child: Shelf(height: 112, gap: 12, children: [
             _Tile(uiText(context, 'Morning adhkar', 'اذکار صبح', 'أذكار الصباح'), 'أذكار الصباح', Icons.wb_twilight_rounded, 1, () => _push(context, const AdhkarScreen(kind: 'morning'))),
             _Tile(uiText(context, 'Evening adhkar', 'اذکار شامگاه', 'أذكار المساء'), 'أذكار المساء', Icons.nights_stay_rounded, 3, () => _push(context, const AdhkarScreen(kind: 'evening'))),
-            _Tile(uiText(context, 'After the prayer', 'پس از نماز', 'بعد الصلاة'), 'بعد الصلاة', Icons.mosque_rounded, 5, () => _push(context, HisnChapterByTitle(title: 'after completing the prayer', heading: store.languageCode == 'fa' ? 'پس از نماز' : store.languageCode == 'ar' ? 'بعد الصلاة' : 'After the prayer'))),
-            _Tile(uiText(context, 'Before sleep', 'پیش از خواب', 'أذكار النوم'), 'أذكار النوم', Icons.bedtime_rounded, 7, () => _push(context, HisnChapterByTitle(title: 'before sleeping', heading: store.languageCode == 'fa' ? 'پیش از خواب' : store.languageCode == 'ar' ? 'قبل النوم' : 'Before you sleep'))),
+            _Tile(uiText(context, 'After the prayer', 'پس از نماز', 'بعد الصلاة'), 'بعد الصلاة', Icons.mosque_rounded, 5, () => _push(context, HisnChapterByTitle(title: 'after completing the prayer', heading: 'After the prayer'))),
+            _Tile(uiText(context, 'Before sleep', 'پیش از خواب', 'أذكار النوم'), 'أذكار النوم', Icons.bedtime_rounded, 7, () => _push(context, HisnChapterByTitle(title: 'before sleeping', heading: 'Before you sleep'))),
             _Tile(uiText(context, 'All duas', 'همه دعاها', 'حصن المسلم'), 'حصن المسلم', Icons.favorite_rounded, 9, () => _push(context, const HisnScreen())),
           ]),
         ),

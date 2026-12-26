@@ -9,7 +9,50 @@ import 'quran.dart';
 class AudioCache {
   static final http.Client _http = http.Client();
   static final Map<String, Future<String>> _inflight = {};
+  static final Map<String, int> _remoteLengthCache = {};
   static Directory? _root;
+
+  /// Exact bytes still needed for the requested surahs. Uses HTTP HEAD
+  /// Content-Length values and excludes files already present on the device.
+  /// Returns null if the host does not disclose a size for every missing file.
+  static Future<int?> downloadBytesForSurahs(String reciter, List<int> surahs) async {
+    final checks = <Future<int?> Function()>[];
+    for (final surah in surahs) {
+      final count = Quran.I.surah(surah).ayahs.length;
+      for (var ayah = 1; ayah <= count; ayah++) {
+        final f = await file(reciter, surah, ayah);
+        if (f.existsSync() && f.lengthSync() > 1024) continue;
+        final key = '$reciter/$surah:$ayah';
+        final known = _remoteLengthCache[key];
+        if (known != null) {
+          checks.add(() async => known);
+          continue;
+        }
+        checks.add(() async {
+          try {
+            final response = await _http.head(
+              Uri.parse('https://everyayah.com/data/$reciter/${fileName(surah, ayah)}'),
+            ).timeout(const Duration(seconds: 20));
+            if (response.statusCode != 200) return null;
+            final length = int.tryParse(response.headers['content-length'] ?? '');
+            if (length == null || length <= 0) return null;
+            _remoteLengthCache[key] = length;
+            return length;
+          } catch (_) {
+            return null;
+          }
+        });
+      }
+    }
+
+    var total = 0;
+    for (var i = 0; i < checks.length; i += 12) {
+      final batch = await Future.wait(checks.skip(i).take(12).map((check) => check()));
+      if (batch.any((size) => size == null)) return null;
+      total += batch.cast<int>().fold<int>(0, (sum, size) => sum + size);
+    }
+    return total;
+  }
 
   static String fileName(int s, int a) => '${s.toString().padLeft(3, '0')}${a.toString().padLeft(3, '0')}.mp3';
 

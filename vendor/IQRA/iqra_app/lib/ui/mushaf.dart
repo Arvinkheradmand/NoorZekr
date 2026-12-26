@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'l10n.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
@@ -229,7 +230,7 @@ class _MushafPageState extends State<MushafPage> {
           SizedBox(
             height: headH,
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Flexible(child: Text('Surah ${Quran.I.surah(mid.surah).en}', maxLines: 1, overflow: TextOverflow.ellipsis, style: headStyle)),
+              Flexible(child: Text(uiText(context, 'Surah ${Quran.I.surah(mid.surah).en}', 'سوره ${mid.surah}', 'سورة ${mid.surah}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: headStyle)),
               const SizedBox(width: 8),
               Text("Juz\u2019 $juz${hizb.isEmpty ? '' : ', $hizb'}", maxLines: 1, style: headStyle),
             ]),

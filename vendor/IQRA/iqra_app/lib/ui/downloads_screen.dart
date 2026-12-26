@@ -177,7 +177,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                     LinearProgressIndicator(color: c.accent, backgroundColor: c.bg, minHeight: 5, borderRadius: BorderRadius.circular(4)),
                     const SizedBox(height: 7),
                     Text(
-                      uiText(context, 'Checking remote audio file sizes…', 'در حال بررسی حجم فایل‌های صوتی از سرور…', 'جارٍ التحقق من أحجام الملفات الصوتية من الخادم…'),
+                      uiText(context, 'Calculating approximate audio size…', 'در حال محاسبه حجم تقریبی فایل‌های صوتی…', 'جارٍ حساب الحجم التقريبي للملفات الصوتية…'),
                       style: TextStyle(color: c.textSecondary, fontSize: 12.5),
                     ),
                   ],

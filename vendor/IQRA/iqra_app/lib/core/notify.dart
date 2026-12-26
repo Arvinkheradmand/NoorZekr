@@ -151,7 +151,7 @@ class PrayerNotifier {
     if (s.dailyVerseAt >= 0) {
       List<String>? dailyTranslation;
       try {
-        dailyTranslation = await Quran.I.translation(s.translationId);
+        dailyTranslation = await Quran.I.translation(s.translationId).timeout(const Duration(seconds: 8));
       } catch (_) {}
       final local = DateTime.now();
       for (var d = 0; d < days + 1; d++) {

@@ -152,7 +152,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(uiText(context, 'Qibla', 'قبله', 'القبلة'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 4),
-                      Text('${bearing.toStringAsFixed(1)}° ${compassName(bearing)}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 15.5)),
+                      Text('${bearing.toStringAsFixed(1)}° ${compassLabel(bearing, store.languageCode)}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 15.5)),
                       Text(uiText(context, '${dist.round()} km to the Ka‘bah', '${dist.round()} کیلومتر تا کعبه', '${dist.round()} كم إلى الكعبة'), style: TextStyle(color: c.textSecondary)),
                       const SizedBox(height: 6),
                       Text(uiText(context, 'Open the compass', 'بازکردن قطب‌نما', 'فتح البوصلة'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),

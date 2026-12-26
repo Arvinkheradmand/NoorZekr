@@ -3,13 +3,13 @@
   #define AppVersion "3.7.3"
 #endif
 #ifndef BuildDir
-  #define BuildDir "vendor\IQRA\iqra_app\build\windows\x64\runner\Release"
+  #define BuildDir "..\..\vendor\IQRA\iqra_app\build\windows\x64\runner\Release"
 #endif
 #ifndef OutputDir
-  #define OutputDir "dist"
+  #define OutputDir "..\..\dist"
 #endif
 #ifndef VCRedistPath
-  #define VCRedistPath "dist\vc_redist.x64.exe"
+  #define VCRedistPath "..\..\dist\vc_redist.x64.exe"
 #endif
 
 [Setup]
@@ -23,7 +23,7 @@ DefaultDirName={autopf}\NoorZekr
 DefaultGroupName=NoorZekr
 UninstallDisplayName=NoorZekr
 UninstallDisplayIcon={app}\NoorZekr.exe
-SetupIconFile=vendor\IQRA\iqra_app\windows\runner\resources\app_icon.ico
+SetupIconFile=..\..\vendor\IQRA\iqra_app\windows\runner\resources\app_icon.ico
 OutputDir={#OutputDir}
 OutputBaseFilename=NoorZekr-Setup-x64
 Compression=lzma2

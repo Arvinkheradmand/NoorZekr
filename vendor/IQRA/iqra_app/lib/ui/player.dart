@@ -276,7 +276,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
     final controls = _Controls(audio: audio, store: store);
     final art = (size.height - 470).clamp(220.0, 380.0);
     final artwork = Hero(tag: 'art', child: SurahArt(surah: v.s, size: wide ? art : 300, radius: 24));
-    final text = _VerseCard(ayah: ay, translation: tr.text(ay), surahName: sr.en);
+    final text = _VerseCard(ayah: ay, translation: tr.text(ay), surahName: uiText(context, sr.en, sr.ar, sr.ar));
     final lyricsView = _Lyrics(
       key: const ValueKey('l'),
       surah: v.s,

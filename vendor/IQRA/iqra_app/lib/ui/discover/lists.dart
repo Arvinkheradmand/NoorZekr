@@ -810,6 +810,11 @@ class HisnChapterByTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final i = Content.I.hisn.indexWhere((c) => (c as Map)['en'].toString().toLowerCase().contains(title));
     if (i < 0) return LargePage(title: uiText(context, 'Not found', 'پیدا نشد', 'غير موجود'), slivers: const []);
-    return HisnChapterScreen(index: i, heading: heading);
+    final localizedHeading = title == 'after completing the prayer'
+        ? uiText(context, heading, 'پس از نماز', 'بعد الصلاة')
+        : title == 'before sleeping'
+            ? uiText(context, heading, 'پیش از خواب', 'قبل النوم')
+            : heading;
+    return HisnChapterScreen(index: i, heading: localizedHeading);
   }
 }

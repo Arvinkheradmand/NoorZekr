@@ -19,7 +19,7 @@ class UpcomingEvent {
 }
 
 /// Occasions of the Islamic calendar in the next [horizon] days, soonest first (today counts as 0).
-List<UpcomingEvent> upcomingEvents({int horizon = 60, DateTime? from}) {
+List<UpcomingEvent> upcomingEvents({int horizon = 60, DateTime? from, String language = 'en'}) {
   final start = from ?? DateTime.now();
   final today = DateTime(start.year, start.month, start.day);
   final occ = Content.I.occasions;
@@ -29,7 +29,9 @@ List<UpcomingEvent> upcomingEvents({int horizon = 60, DateTime? from}) {
     final h = hijriOf(d);
     for (final o in occ) {
       if (o['m'] == h.hMonth && o['d'] == h.hDay) {
-        out.add(UpcomingEvent(o['name'] as String, o['note'] as String, i, d, o['story'] as String?));
+        final name = language == 'fa' ? (o['faName'] ?? o['name']) as String : language == 'ar' ? (o['arName'] ?? o['name']) as String : o['name'] as String;
+        final note = language == 'fa' ? (o['faNote'] ?? o['note']) as String : language == 'ar' ? (o['arNote'] ?? o['note']) as String : o['note'] as String;
+        out.add(UpcomingEvent(name, note, i, d, o['story'] as String?));
       }
     }
   }

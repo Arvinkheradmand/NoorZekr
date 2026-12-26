@@ -66,6 +66,16 @@ class _PrayerScreenState extends State<PrayerScreen> {
     final bearing = qiblaBearing(place.lat, place.lon);
     final dist = distanceToKaabaKm(place.lat, place.lon);
     final method = kPrayerMethods.firstWhere((m) => m.id == store.prayerMethod, orElse: () => kPrayerMethods.first);
+    final methodDetails = method.ishaMinutes > 0
+        ? uiText(context, '(Isha ${method.ishaMinutes} minutes after Maghrib)', '(عشا ${method.ishaMinutes} دقیقه پس از مغرب)', '(العشاء بعد المغرب بـ ${method.ishaMinutes} دقيقة)')
+        : uiText(context, '(Fajr ${method.fajr}°, Isha ${method.isha}°)', '(فجر ${method.fajr}°، عشا ${method.isha}°)', '(الفجر ${method.fajr}°، العشاء ${method.isha}°)');
+    final methodLabel = method.localizedName(store.languageCode);
+    final methodDescription = uiText(
+      context,
+      'Calculated on your device for ${place.name} using $methodLabel $methodDetails. They are estimates: if your mosque publishes a timetable, use “Adjust minutes” to match it.',
+      'اوقات نماز برای ${place.name} با روش $methodLabel روی دستگاه شما محاسبه می‌شوند $methodDetails. این زمان‌ها تقریبی‌اند؛ اگر مسجد محل شما جدول اوقات دارد، با گزینه «تنظیم دقیقه‌ها» آن‌ها را هماهنگ کنید.',
+      'تُحسب أوقات الصلاة على جهازك لمدينة ${place.name} باستخدام $methodLabel $methodDetails. هذه الأوقات تقديرية؛ إذا كان لمسجدك جدول معتمد، فاستخدم «ضبط الدقائق» لمطابقتها.',
+    );
     return LargePage(
       title: uiText(context, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة'),
       subtitle: '${place.name}${place.country.isEmpty ? '' : ', ${place.country}'}',
@@ -82,7 +92,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(22),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(uiText(context, 'NEXT · ${kPrayerNames[next.key]!.toUpperCase()}', 'نماز بعدی · ${kPrayerNames[next.key]}', 'الصلاة التالية · ${kPrayerNames[next.key]}'), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontWeight: FontWeight.w800, letterSpacing: 1.3, fontSize: 12)),
+                  Text(store.languageCode == 'fa' ? 'نماز بعدی · ${prayerLabel(next.key, store.languageCode)}' : store.languageCode == 'ar' ? 'الصلاة التالية · ${prayerLabel(next.key, store.languageCode)}' : 'NEXT · ${prayerLabel(next.key, store.languageCode).toUpperCase()}', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontWeight: FontWeight.w800, letterSpacing: 1.3, fontSize: 12)),
                   const Spacer(),
                   FittedBox(
                     fit: BoxFit.scaleDown,
@@ -114,7 +124,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                       child: Row(children: [
                         Icon(k == 'sunrise' ? Icons.wb_twilight_rounded : Icons.circle, size: k == 'sunrise' ? 20 : 10, color: isNext ? c.accent : c.textSecondary),
                         const SizedBox(width: 14),
-                        Expanded(child: Text(kPrayerNames[k]!, style: TextStyle(fontSize: 16.5, fontWeight: isNext ? FontWeight.w800 : FontWeight.w600, color: isNext ? c.accent : c.text))),
+                        Expanded(child: Text(prayerLabel(k, store.languageCode), style: TextStyle(fontSize: 16.5, fontWeight: isNext ? FontWeight.w800 : FontWeight.w600, color: isNext ? c.accent : c.text))),
                         Directionality(textDirection: TextDirection.rtl, child: Text(kPrayerArabic[k]!, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17))),
                         const SizedBox(width: 18),
                         Text(clockText(times[k]!, place, h24: store.clock24), style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: isNext ? c.accent : c.text, fontFeatures: const [FontFeature.tabularFigures()])),
@@ -173,7 +183,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                         value: method.id,
                         dropdownColor: c.surface,
                         alignment: Alignment.centerRight,
-                        items: [for (final m in kPrayerMethods) DropdownMenuItem(value: m.id, child: Text(m.name, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14)))],
+                        items: [for (final m in kPrayerMethods) DropdownMenuItem(value: m.id, child: Text(m.localizedName(store.languageCode), overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14)))],
                         onChanged: (v) => v == null ? null : store.prayerMethod = v,
                       ),
                     ),
@@ -202,7 +212,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(26, 14, 26, 0),
             child: Text(
-              'Calculated on your device for ${place.name} using ${method.name}${method.ishaMinutes > 0 ? ' (Isha ${method.ishaMinutes} minutes after Maghrib)' : ' (Fajr ${method.fajr}°, Isha ${method.isha}°)'}. They are estimates: if your mosque publishes a timetable, use “Adjust minutes” to match it.',
+              methodDescription,
               style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45),
             ),
           ),
@@ -227,7 +237,7 @@ class _AdjustRow extends StatelessWidget {
           child: IconButton(visualDensity: VisualDensity.compact, onPressed: v + d < -kMaxPrayerAdjust || v + d > kMaxPrayerAdjust ? null : () => store.setPrayerAdjust(k, v + d), icon: Icon(icon)),
         );
     return Row(children: [
-      Expanded(child: Text(kPrayerNames[k]!, style: const TextStyle(fontSize: 15))),
+      Expanded(child: Text(prayerLabel(k, store.languageCode), style: const TextStyle(fontSize: 15))),
       step(Icons.remove_circle_outline_rounded, -1),
       InkWell(
         borderRadius: BorderRadius.circular(8),
@@ -247,7 +257,7 @@ class _AdjustRow extends StatelessWidget {
       builder: (ctx) {
         void done() => Navigator.pop(ctx, int.tryParse(ctl.text.trim().replaceFirst('+', '')));
         return AlertDialog(
-          title: Text(uiText(context, 'Move ${kPrayerNames[k]!}', 'تنظیم ${kPrayerNames[k]!}', 'تعديل ${kPrayerNames[k]!}')),
+          title: Text(uiText(context, 'Move ${kPrayerNames[k]!}', 'تنظیم ${prayerLabel(k, 'fa')}', 'تعديل ${prayerLabel(k, 'ar')}')),
           content: TextField(
             controller: ctl,
             autofocus: true,

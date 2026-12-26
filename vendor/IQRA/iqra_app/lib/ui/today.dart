@@ -335,7 +335,7 @@ class _ProgressRow extends StatelessWidget {
         bar(),
         stat(Icons.menu_book_rounded, '$today / $goal', uiText(context, 'pages today', 'صفحه امروز', 'صفحات اليوم')),
         bar(),
-        stat(Icons.flag_rounded, '${store.pagesRead.length}', 'of 604 pages'),
+        stat(Icons.flag_rounded, '${store.pagesRead.length}', uiText(context, 'of 604 pages', 'از ۶۰۴ صفحه', 'من أصل ٦٠٤ صفحات')),
       ]),
     );
   }

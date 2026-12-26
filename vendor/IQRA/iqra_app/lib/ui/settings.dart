@@ -149,7 +149,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: group(_settingsText(s, 'Reading', 'مطالعه قرآن', 'القراءة'), [
             ListTile(
               title: Text(_settingsText(s, 'Translation', 'ترجمه', 'الترجمة')),
-              subtitle: Text(Quran.I.translations.firstWhere((t) => t.id == s.translationId, orElse: () => Quran.I.translations.first).name),
+              subtitle: Text(localizedTranslationName(context, Quran.I.translations.firstWhere((t) => t.id == s.translationId, orElse: () => Quran.I.translations.first))),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => _pickTranslation(context),
             ),
@@ -164,7 +164,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: group(_settingsText(s, 'Audio', 'صوت', 'الصوت'), [
             ListTile(
               title: Text(_settingsText(s, 'Reciter', 'قاری', 'القارئ')),
-              subtitle: Text(reciterName(s.reciter)),
+              subtitle: Text(localizedReciterName(context, s.reciter)),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => _pickReciter(context),
             ),
@@ -453,7 +453,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: ListView(children: [
                   for (final t in Quran.I.translations)
                     ListTile(
-                      title: Text(t.name),
+                      title: Text(localizedTranslationName(context, t)),
                       subtitle: Text(localizedLanguageName(context, t.lang)),
                       trailing: t.id == s.translationId ? Icon(Icons.check_rounded, color: c.accent) : null,
                       onTap: () {
@@ -490,7 +490,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: ListView(children: [
               for (final r in kReciters)
                 ListTile(
-                  title: Text(r.$2),
+                  title: Text(localizedReciterName(context, r.$1)),
                   trailing: r.$1 == s.reciter ? Icon(Icons.check_rounded, color: c.accent) : null,
                   onTap: () {
                     s.reciter = r.$1;

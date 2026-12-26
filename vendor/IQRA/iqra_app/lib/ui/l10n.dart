@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:provider/provider.dart';
 
+import '../core/quran.dart';
 import '../core/store.dart';
 import '../core/theme.dart';
 
@@ -120,4 +121,86 @@ List<String> localizedListField(BuildContext context, Map<String, dynamic> data,
   final key = language == 'fa' ? 'fa$suffix' : language == 'ar' ? 'ar$suffix' : field;
   final value = language == 'en' ? data[field] : data[key];
   return value is List ? value.map((item) => item.toString()).toList() : const <String>[];
+}
+
+/// Display reciter names in the selected interface script without changing their identity.
+String localizedReciterName(BuildContext context, String id) {
+  final language = context.watch<AppStore>().languageCode;
+  if (language == 'en') return reciterName(id);
+  const fa = {
+    'Alafasy_128kbps': 'مشاری العفاسی',
+    'Abdul_Basit_Murattal_192kbps': 'عبدالباسط عبدالصمد (مرتل)',
+    'Abdul_Basit_Mujawwad_128kbps': 'عبدالباسط عبدالصمد (مجود)',
+    'Husary_128kbps': 'محمود خلیل الحصری',
+    'Husary_Muallim_128kbps': 'حصری (آموزشی، همراه با تکرار)',
+    'Minshawy_Murattal_128kbps': 'محمد صدیق منشاوی (مرتل)',
+    'Minshawy_Mujawwad_192kbps': 'محمد صدیق منشاوی (مجود)',
+    'Abdurrahmaan_As-Sudais_192kbps': 'عبدالرحمن السدیس',
+    'Saood_ash-Shuraym_128kbps': 'سعود الشریم',
+    'Maher_AlMuaiqly_64kbps': 'ماهر المعیقلی',
+    'Abdullah_Basfar_192kbps': 'عبدالله بصفر',
+    'Hudhaify_128kbps': 'علی حذیفی',
+    'Muhammad_Ayyoub_128kbps': 'محمد ایوب',
+    'Muhammad_Jibreel_128kbps': 'محمد جبریل',
+    'Ghamadi_40kbps': 'سعد الغامدی',
+    'Abu_Bakr_Ash-Shaatree_128kbps': 'ابوبکر شاطری',
+    'Hani_Rifai_192kbps': 'هانی رفاعی',
+    'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net': 'احمد عجمی',
+    'Yasser_Ad-Dussary_128kbps': 'یاسر الدوسری',
+    'Nasser_Alqatami_128kbps': 'ناصر القطامی',
+    'Salah_Al_Budair_128kbps': 'صلاح البدیر',
+  };
+  const ar = {
+    'Alafasy_128kbps': 'مشاري العفاسي',
+    'Abdul_Basit_Murattal_192kbps': 'عبد الباسط عبد الصمد (مرتل)',
+    'Abdul_Basit_Mujawwad_128kbps': 'عبد الباسط عبد الصمد (مجود)',
+    'Husary_128kbps': 'محمود خليل الحصري',
+    'Husary_Muallim_128kbps': 'الحصري (تعليمي مع التكرار)',
+    'Minshawy_Murattal_128kbps': 'محمد صديق المنشاوي (مرتل)',
+    'Minshawy_Mujawwad_192kbps': 'محمد صديق المنشاوي (مجود)',
+    'Abdurrahmaan_As-Sudais_192kbps': 'عبد الرحمن السديس',
+    'Saood_ash-Shuraym_128kbps': 'سعود الشريم',
+    'Maher_AlMuaiqly_64kbps': 'ماهر المعيقلي',
+    'Abdullah_Basfar_192kbps': 'عبد الله بصفر',
+    'Hudhaify_128kbps': 'علي الحذيفي',
+    'Muhammad_Ayyoub_128kbps': 'محمد أيوب',
+    'Muhammad_Jibreel_128kbps': 'محمد جبريل',
+    'Ghamadi_40kbps': 'سعد الغامدي',
+    'Abu_Bakr_Ash-Shaatree_128kbps': 'أبو بكر الشاطري',
+    'Hani_Rifai_192kbps': 'هاني الرفاعي',
+    'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net': 'أحمد العجمي',
+    'Yasser_Ad-Dussary_128kbps': 'ياسر الدوسري',
+    'Nasser_Alqatami_128kbps': 'ناصر القطامي',
+    'Salah_Al_Budair_128kbps': 'صلاح البدير',
+  };
+  return (language == 'fa' ? fa : ar)[id] ?? reciterName(id);
+}
+
+/// Localize translator attributions while preserving source identifiers.
+String localizedTranslationName(BuildContext context, PackInfo translation) {
+  final language = context.watch<AppStore>().languageCode;
+  if (language == 'en') return translation.name;
+  const fa = {
+    'en.sahih': 'صحیح اینترنشنال', 'en.yusufali': 'عبدالله یوسف‌علی',
+    'en.pickthall': 'محمد مارمادوکه ویلیام پیکتال', 'en.asad': 'محمد اسد',
+    'en.itani': 'قرآن روشن، ترجمه طلال ایتانی',
+    'en.hilali': 'محمد تقی‌الدین هلالی و محمد محسن خان',
+    'en.arberry': 'آرتور جان آربری', 'en.shakir': 'محمد حبیب شاکر',
+    'en.maududi': 'ابوالاعلی مودودی', 'en.qarai': 'علی‌قلی قرائی',
+    'en.wahiduddin': 'وحیدالدین خان', 'en.mubarakpuri': 'مبارکپوری',
+    'fa.makarem': 'ناصر مکارم شیرازی', 'fa.ayati': 'عبدالمحمد آیتی',
+    'fa.ghomshei': 'مهدی الهی قمشه‌ای',
+  };
+  const ar = {
+    'en.sahih': 'صحيح إنترناشيونال', 'en.yusufali': 'عبد الله يوسف علي',
+    'en.pickthall': 'محمد مارمادوك ويليام بيكتال', 'en.asad': 'محمد أسد',
+    'en.itani': 'القرآن الواضح، ترجمة طلال إيتاني',
+    'en.hilali': 'محمد تقي الدين الهلالي ومحمد محسن خان',
+    'en.arberry': 'آرثر جون آربري', 'en.shakir': 'محمد حبيب شاكر',
+    'en.maududi': 'أبو الأعلى المودودي', 'en.qarai': 'علي قلي قرائي',
+    'en.wahiduddin': 'وحيد الدين خان', 'en.mubarakpuri': 'مباركبوري',
+    'fa.makarem': 'ناصر مكارم الشيرازي', 'fa.ayati': 'عبد المحمد آيتي',
+    'fa.ghomshei': 'مهدي إلهي قمشه إي',
+  };
+  return (language == 'fa' ? fa : ar)[translation.id] ?? translation.name;
 }

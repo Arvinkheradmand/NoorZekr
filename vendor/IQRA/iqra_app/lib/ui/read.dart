@@ -132,7 +132,7 @@ class _GoToState extends State<_GoTo> {
   void _openPage() {
     final p = int.tryParse(_page.text.trim());
     if (p == null || p < 1 || p > 604) {
-      showToast(context, 'Enter a page from 1 to 604');
+      showToast(context, uiText(context, 'Enter a page from 1 to 604', 'شماره صفحه را از ۱ تا ۶۰۴ وارد کنید', 'أدخل رقم صفحة من ١ إلى ٦٠٤'));
       return;
     }
     final w = Quran.I.pageWords(p).first;
@@ -142,12 +142,12 @@ class _GoToState extends State<_GoTo> {
   void _openVerse() {
     final m = RegExp(r'^\s*(\d{1,3})\s*[:.\s]\s*(\d{1,3})\s*$').firstMatch(_verse.text);
     if (m == null) {
-      showToast(context, 'Type a verse like 2:255');
+      showToast(context, uiText(context, 'Type a verse like 2:255', 'شماره آیه را مانند ۲:۲۵۵ وارد کنید', 'أدخل مرجع الآية مثل ٢:٢٥٥'));
       return;
     }
     final s = int.parse(m[1]!), a = int.parse(m[2]!);
     if (s < 1 || s > 114 || a < 1 || a > Quran.I.surah(s).ayahs.length) {
-      showToast(context, 'That verse does not exist');
+      showToast(context, uiText(context, 'That verse does not exist', 'چنین آیه‌ای وجود ندارد', 'هذه الآية غير موجودة'));
       return;
     }
     openReader(context, surah: s, ayah: a);
@@ -172,16 +172,16 @@ class _GoToState extends State<_GoTo> {
                 ),
               ),
               const SizedBox(width: 10),
-              FilledButton(onPressed: go, style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16)), child: const Text('Go')),
+              FilledButton(onPressed: go, style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16)), child: Text(uiText(context, 'Go', 'برو', 'انتقال'))),
             ]),
           ]),
         );
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Column(children: [
-        field('Go to a page', 'Page 1–604', _page, _openPage, TextInputType.number),
+        field(uiText(context, 'Go to a page', 'رفتن به صفحه', 'الانتقال إلى صفحة'), uiText(context, 'Page 1–604', 'صفحهٔ ۱ تا ۶۰۴', 'صفحة من ١ إلى ٦٠٤'), _page, _openPage, TextInputType.number),
         const SizedBox(height: 14),
-        field('Go to a verse', 'Surah:verse, for example 2:255', _verse, _openVerse, TextInputType.text),
+        field(uiText(context, 'Go to a verse', 'رفتن به آیه', 'الانتقال إلى آية'), uiText(context, 'Surah:verse, for example 2:255', 'سوره:آیه؛ برای نمونه ۲:۲۵۵', 'السورة:الآية، مثل ٢:٢٥٥'), _verse, _openVerse, TextInputType.text),
       ]),
     );
   }

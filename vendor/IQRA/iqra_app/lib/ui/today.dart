@@ -483,7 +483,7 @@ class _ComingUp extends StatelessWidget {
       }
     } else {
       final toRamadan = daysUntilRamadan();
-      final events = upcomingEvents(horizon: 45);
+      final events = upcomingEvents(horizon: 45, language: store.languageCode);
       if (toRamadan <= 45 && (events.isEmpty || toRamadan <= events.first.daysAway)) {
         icon = Icons.nights_stay_rounded;
         seed = 3;

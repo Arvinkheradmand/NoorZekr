@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
@@ -15,6 +16,52 @@ class AudioCache {
 
   // Exact remote sizes are memoized per reciter/surah for this app session.
   static final Map<String, Future<int?>> _exactSurahSizeCache = {};
+  static final Map<String, int> _storedExactSurahSizes = {};
+  static Future<void>? _sizeCacheLoad;
+  static Future<void> _sizeCacheWrites = Future<void>.value();
+
+  static Future<File> _sizeCacheFile() async {
+    final base = await getApplicationSupportDirectory();
+    return File('${base.path}${Platform.pathSeparator}audio_sizes.json');
+  }
+
+  static Future<void> _loadStoredExactSizes() {
+    return _sizeCacheLoad ??= () async {
+      try {
+        final file = await _sizeCacheFile();
+        if (!await file.exists()) return;
+        final decoded = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+        final savedAt = decoded['savedAt'] as int? ?? 0;
+        if (DateTime.now().millisecondsSinceEpoch - savedAt > const Duration(days: 7).inMilliseconds) {
+          await file.delete();
+          return;
+        }
+        final sizes = decoded['sizes'];
+        if (sizes is Map) {
+          for (final entry in sizes.entries) {
+            final value = entry.value;
+            if (value is int && value >= 0) _storedExactSurahSizes[entry.key.toString()] = value;
+          }
+        }
+      } catch (_) {
+        _storedExactSurahSizes.clear();
+      }
+    }();
+  }
+
+  static Future<void> _persistStoredExactSizes() {
+    _sizeCacheWrites = _sizeCacheWrites.then((_) async {
+      final file = await _sizeCacheFile();
+      final temp = File('${file.path}.tmp');
+      await temp.writeAsString(jsonEncode({
+        'savedAt': DateTime.now().millisecondsSinceEpoch,
+        'sizes': _storedExactSurahSizes,
+      }), flush: true);
+      if (await file.exists()) await file.delete();
+      await temp.rename(file.path);
+    }).catchError((_) {});
+    return _sizeCacheWrites;
+  }
   static int _activeHeadRequests = 0;
   static final Queue<Completer<void>> _headWaiters = Queue<Completer<void>>();
   static const int _maxHeadRequests = 32;
@@ -55,8 +102,10 @@ class AudioCache {
   /// Returns the exact remaining bytes for one surah. Only HEAD metadata is
   /// requested; no audio payload is downloaded during size verification.
   /// A null result means the host did not provide a reliable Content-Length.
-  static Future<int?> downloadBytesForSurah(String reciter, int surah) {
+  static Future<int?> downloadBytesForSurah(String reciter, int surah) async {
+    await _loadStoredExactSizes();
     final key = '$reciter/$surah';
+    if (_storedExactSurahSizes.containsKey(key)) return _storedExactSurahSizes[key];
     final future = _exactSurahSizeCache.putIfAbsent(key, () async {
       final cached = await root();
       final dir = Directory('${cached.path}${Platform.pathSeparator}$reciter');
@@ -78,14 +127,21 @@ class AudioCache {
       }
       return total;
     });
-    return future.then((size) {
-      if (size == null) _exactSurahSizeCache.remove(key);
-      return size;
-    });
+    final size = await future;
+    if (size == null) {
+      _exactSurahSizeCache.remove(key);
+      return null;
+    }
+    _storedExactSurahSizes[key] = size;
+    await _persistStoredExactSizes();
+    return size;
   }
 
   static void invalidateSurahSize(String reciter, int surah) {
-    _exactSurahSizeCache.remove('$reciter/$surah');
+    final key = '$reciter/$surah';
+    _exactSurahSizeCache.remove(key);
+    _storedExactSurahSizes.remove(key);
+    unawaited(_persistStoredExactSizes());
   }
 
   /// Exact total for the selected surahs. Per-file requests are bounded and

@@ -619,7 +619,7 @@ class SalahScreen extends StatelessWidget {
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     for (final day in week)
                       Column(children: [
-                        Text(_weekDayNames(store.languageCode)[day.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
+                        Text(_weekDayNames(s.languageCode)[day.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 8),
                         for (var k = 0; k < 5; k++)
                           Container(

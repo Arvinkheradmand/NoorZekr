@@ -24,12 +24,12 @@ jobs:
         with:
           node-version: 22
 
-      - name: Verify translation credential
+      - name: Verify MyMemory contact email
         env:
-          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
         run: |
-          if [ -z "$GOOGLE_TRANSLATE_API_KEY" ]; then
-            echo "::error::Add GOOGLE_TRANSLATE_API_KEY in repository Actions secrets, then run this workflow again."
+          if [ -z "$MYMEMORY_EMAIL" ]; then
+            echo "::error::Add MYMEMORY_EMAIL in repository Actions secrets, then run this workflow again."
             exit 1
           fi
 
@@ -37,13 +37,15 @@ jobs:
         working-directory: vendor/IQRA
         run: node scripts/build-content.js
 
-      - name: Translate all missing story content
+      - name: Translate missing story content (resumable)
         working-directory: vendor/IQRA
         env:
-          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
+          MYMEMORY_MAX_CHARS: "45000"
+          MYMEMORY_MAX_REQUESTS: "850"
         run: node scripts/translate-stories-google.js
 
-      - name: Commit completed translations
+      - name: Commit translation progress
         env:
           BRANCH_NAME: ${{ github.ref_name }}
         run: |
@@ -51,8 +53,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add vendor/IQRA/iqra_app/assets/data/content.json
           if git diff --cached --quiet; then
-            echo "No missing story translations were found."
+            echo "No new translations in this run."
           else
-            git commit -m "Translate all IQRA stories into Persian and Arabic"
+            git commit -m "Translate IQRA stories with resumable MyMemory batches"
             git push origin "HEAD:${BRANCH_NAME}"
           fi

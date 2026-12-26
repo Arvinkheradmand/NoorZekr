@@ -253,7 +253,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Expanded(
                       child: Text(
                         [
-                          _settingsText(s, 'Madinah: the call to prayer from the Prophet\\'s Mosque, by ejaz215 (CC BY 3.0)', 'مدینه: اذان مسجدالنبی، اثر ejaz215 (CC BY 3.0)', 'المدينة: أذان المسجد النبوي، أداء ejaz215 (CC BY 3.0)'),
+                          _settingsText(s, "Madinah: the call to prayer from the Prophet's Mosque, by ejaz215 (CC BY 3.0)", 'مدینه: اذان مسجدالنبی، اثر ejaz215 (CC BY 3.0)', 'المدينة: أذان المسجد النبوي، أداء ejaz215 (CC BY 3.0)'),
                           _settingsText(s, 'Casablanca: the Hassan II Mosque, by Fraguando (CC BY-SA 4.0)', 'کازابلانکا: مسجد حسن دوم، اثر Fraguando (CC BY-SA 4.0)', 'الدار البيضاء: مسجد الحسن الثاني، أداء Fraguando (CC BY-SA 4.0)'),
                           _settingsText(s, 'Ramadan: a mosque call during Ramadan, by daSupremo (CC BY-SA 4.0)', 'رمضان: اذان مسجد در ماه رمضان، اثر daSupremo (CC BY-SA 4.0)', 'رمضان: أذان مسجد خلال شهر رمضان، أداء daSupremo (CC BY-SA 4.0)'),
                           _settingsText(s, 'Calm: "Beautiful adhan" by Adam-synagda (CC0)', 'آرام: «اذان زیبا» اثر Adam-synagda (CC0)', 'هادئ: «أذان جميل» أداء Adam-synagda (CC0)'),

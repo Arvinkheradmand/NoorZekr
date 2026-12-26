@@ -44,7 +44,7 @@ jobs:
           tag="v$version"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-          release_id="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.id' 2>/dev/null || true)"
+          release_id="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id" | head -n 1 || true)"
           [[ "$release_id" =~ ^[0-9]+$ ]] || release_id=""
           if [[ -n "$release_id" ]]; then
             draft="$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" --jq '.draft')"
@@ -65,9 +65,21 @@ jobs:
               --notes "NoorZekr $tag\n\nThis release is published only after the Android and Windows builds, tests, signing checks, and installer smoke test succeed."
           fi
           echo "already_published=false" >> "$GITHUB_OUTPUT"
+          release_id="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id" | head -n 1)"
+          assets="$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" --jq '.assets[].name')"
+          assets_ready=true
+          for required in \
+            "NoorZekr-Universal-release.apk" \
+            "NoorZekr-arm64-v8a-release.apk" \
+            "NoorZekr-armeabi-v7a-release.apk" \
+            "NoorZekr-x86_64-release.apk" \
+            "NoorZekr-Setup-x64.exe"; do
+            grep -Fxq "$required" <<< "$assets" || assets_ready=false
+          done
+          echo "assets_ready=$assets_ready" >> "$GITHUB_OUTPUT"
 
       - name: Dispatch Android and Windows release builds
-        if: steps.release.outputs.already_published != 'true'
+        if: steps.release.outputs.already_published != 'true' && steps.release.outputs.assets_ready != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
@@ -126,7 +138,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          release_id="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq '.id')"
+          release_id="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$RELEASE_TAG\") | .id" | head -n 1)"
+          [[ "$release_id" =~ ^[0-9]+$ ]] || { echo "Draft release $RELEASE_TAG was not found."; exit 1; }
           assets="$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" --jq '.assets[].name')"
           for required in \
             "NoorZekr-Universal-release.apk" \

@@ -20,13 +20,16 @@ String uiTextFor(String language, String en, String fa, String ar) {
 String uiText(BuildContext context, String en, String fa, String ar) =>
     uiTextFor(context.watch<AppStore>().languageCode, en, fa, ar);
 
-String localizedLanguageName(BuildContext context, String code) {
+String localizedLanguageNameFor(String languageCode, String code) {
   final language = code.split(RegExp(r'[_-]')).first.toLowerCase();
   const en = {'en': 'English', 'fa': 'Persian', 'ar': 'Arabic'};
   const fa = {'en': 'انگلیسی', 'fa': 'فارسی', 'ar': 'عربی'};
   const ar = {'en': 'الإنجليزية', 'fa': 'الفارسية', 'ar': 'العربية'};
-  return uiText(context, en[language] ?? code.toUpperCase(), fa[language] ?? code.toUpperCase(), ar[language] ?? code.toUpperCase());
+  return uiTextFor(languageCode, en[language] ?? code.toUpperCase(), fa[language] ?? code.toUpperCase(), ar[language] ?? code.toUpperCase());
 }
+
+String localizedLanguageName(BuildContext context, String code) =>
+    localizedLanguageNameFor(context.watch<AppStore>().languageCode, code);
 
 String localizedThemeName(BuildContext context, ThemeDef theme) {
   const fa = {
@@ -124,8 +127,7 @@ List<String> localizedListField(BuildContext context, Map<String, dynamic> data,
 }
 
 /// Display reciter names in the selected interface script without changing their identity.
-String localizedReciterName(BuildContext context, String id) {
-  final language = context.watch<AppStore>().languageCode;
+String localizedReciterNameFor(String language, String id) {
   if (language == 'en') return reciterName(id);
   const fa = {
     'Alafasy_128kbps': 'مشاری العفاسی',
@@ -176,9 +178,11 @@ String localizedReciterName(BuildContext context, String id) {
   return (language == 'fa' ? fa : ar)[id] ?? reciterName(id);
 }
 
+String localizedReciterName(BuildContext context, String id) =>
+    localizedReciterNameFor(context.watch<AppStore>().languageCode, id);
+
 /// Localize translator attributions while preserving source identifiers.
-String localizedTranslationName(BuildContext context, PackInfo translation) {
-  final language = context.watch<AppStore>().languageCode;
+String localizedTranslationNameFor(String language, PackInfo translation) {
   if (language == 'en') return translation.name;
   const fa = {
     'en.sahih': 'صحیح اینترنشنال', 'en.yusufali': 'عبدالله یوسف‌علی',
@@ -204,3 +208,6 @@ String localizedTranslationName(BuildContext context, PackInfo translation) {
   };
   return (language == 'fa' ? fa : ar)[translation.id] ?? translation.name;
 }
+
+String localizedTranslationName(BuildContext context, PackInfo translation) =>
+    localizedTranslationNameFor(context.watch<AppStore>().languageCode, translation);

@@ -83,7 +83,7 @@ class MiniPlayer extends StatelessWidget {
                         Expanded(
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(uiText(context, Quran.I.surah(v.s).en, Quran.I.surah(v.s).ar, Quran.I.surah(v.s).ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                            Text(_audioErrorLabel(context, audio.error) ?? uiText(context, 'Verse ${v.a} · ${localizedReciterName(context, context.read<AppStore>().reciter)}', 'آیه ${v.a} · ${localizedReciterName(context, context.read<AppStore>().reciter)}', 'الآية ${v.a} · ${localizedReciterName(context, context.read<AppStore>().reciter)}'),
+                            Text(_audioErrorLabel(context, audio.error) ?? uiText(context, 'Verse ${v.a} · ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}', 'آیه ${v.a} · ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}', 'الآية ${v.a} · ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}'),
                                 maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 12.5)),
                           ]),
                         ),
@@ -239,7 +239,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
     }
     final surahLabel = uiTextFor(context.read<AppStore>().languageCode, '${sr.en} $surah', 'سوره $surah', 'سورة $surah');
     final ref = list.length == 1 ? '$surahLabel:${list.first}' : (consecutive ? '$surahLabel:${list.first}–${list.last}' : '$surahLabel:${list.join(', ')}');
-    showShareCard(context, arabic: ayahs.map((a) => a.ar).join(' '), translation: ayahs.map((a) => tr.text(a)).join(' '), reference: ref, surah: surah, subtitle: uiTextFor(context.read<AppStore>().languageCode, 'Recited by ${localizedReciterName(context, context.read<AppStore>().reciter)}', 'با صدای ${localizedReciterName(context, context.read<AppStore>().reciter)}', 'بصوت ${localizedReciterName(context, context.read<AppStore>().reciter)}'));
+    showShareCard(context, arabic: ayahs.map((a) => a.ar).join(' '), translation: ayahs.map((a) => tr.text(a)).join(' '), reference: ref, surah: surah, subtitle: uiTextFor(context.read<AppStore>().languageCode, 'Recited by ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}', 'با صدای ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}', 'بصوت ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}'));
   }
 
   KeyEventResult _key(FocusNode n, KeyEvent e, AudioController audio) {
@@ -769,7 +769,7 @@ class _ControlsState extends State<_Controls> {
 
   void _speedSheet(BuildContext context) => _pick<double>(context, 'Speed', [for (final s in [0.6, 0.75, 0.9, 1.0, 1.15, 1.25, 1.5, 2.0]) ('$s×', s)], store.speed, audio.setSpeed);
   void _repeatSheet(BuildContext context) => _pick<int>(context, 'Repeat each verse', [for (final n in [1, 2, 3, 5, 7, 10]) (n == 1 ? 'Off' : '$n times', n)], audio.repeatEach, audio.setRepeat);
-  void _reciterSheet(BuildContext context) => _pick<String>(context, 'Reciter', [for (final r in kReciters) (localizedReciterName(context, r.$1), r.$1)], store.reciter, (id) {
+  void _reciterSheet(BuildContext context) => _pick<String>(context, 'Reciter', [for (final r in kReciters) (localizedReciterNameFor(store.languageCode, r.$1), r.$1)], store.reciter, (id) {
         store.reciter = id;
         final v = audio.current;
         if (v != null) audio.playVerse(v.s, v.a);

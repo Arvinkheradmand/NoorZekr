@@ -453,8 +453,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: ListView(children: [
                   for (final t in Quran.I.translations)
                     ListTile(
-                      title: Text(localizedTranslationName(context, t)),
-                      subtitle: Text(localizedLanguageName(context, t.lang)),
+                      title: Text(localizedTranslationNameFor(s.languageCode, t)),
+                      subtitle: Text(localizedLanguageNameFor(s.languageCode, t.lang)),
                       trailing: t.id == s.translationId ? Icon(Icons.check_rounded, color: c.accent) : null,
                       onTap: () {
                         s.translationId = t.id;
@@ -490,7 +490,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: ListView(children: [
               for (final r in kReciters)
                 ListTile(
-                  title: Text(localizedReciterName(context, r.$1)),
+                  title: Text(localizedReciterNameFor(s.languageCode, r.$1)),
                   trailing: r.$1 == s.reciter ? Icon(Icons.check_rounded, color: c.accent) : null,
                   onTap: () {
                     s.reciter = r.$1;

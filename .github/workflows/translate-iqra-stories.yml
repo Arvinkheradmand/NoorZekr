@@ -42,6 +42,11 @@ jobs:
         working-directory: vendor/IQRA
         run: node scripts/build-content.js
 
+      - name: Configure translation checkpoint commits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Translate missing story content (resumable)
         timeout-minutes: 22
         working-directory: vendor/IQRA

@@ -16,7 +16,7 @@ if (!discover || !Array.isArray(discover.stories) || !discover.deep) {
 
 const MAX_CHARS = Number(process.env.MYMEMORY_MAX_CHARS || 45000);
 const MAX_REQUESTS = Number(process.env.MYMEMORY_MAX_REQUESTS || 850);
-const MAX_SEGMENT = 450;
+const MAX_SEGMENT = 350;
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const jobs = { fa: [], ar: [] };
 const add = (lang, source, current, setter, label) => {
@@ -177,12 +177,6 @@ async function run() {
   }
 
   saveProgress();
-  const remaining = [];
-  for (const lang of ['fa', 'ar']) {
-    for (const job of jobs[lang]) {
-      if (!isText(cache[lang].get(job.source)) && !isText(job.current)) remaining.push(lang + ':' + job.label);
-    }
-  }
   console.log(JSON.stringify({
     totalStories: discover.stories.length,
     translatedFieldsThisRun: completedFields,

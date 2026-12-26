@@ -8,6 +8,8 @@ import 'package:iqra/ui/page_scaffold.dart';
 import 'package:iqra/ui/plan_screen.dart';
 import 'package:iqra/ui/settings.dart';
 import 'package:iqra/ui/tools/prayer_screen.dart';
+import 'package:iqra/ui/tools/qibla_screen.dart';
+import 'package:iqra/ui/tools/city_picker.dart';
 import 'package:iqra/ui/welcome.dart';
 import 'package:iqra/ui/tools/tools.dart';
 import 'package:provider/provider.dart';
@@ -182,6 +184,57 @@ void main() {
           ));
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 250));
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  });
+
+  group('Qibla and city picker RTL layouts', () {
+    for (final size in _viewports) {
+      for (final language in const ['fa', 'ar']) {
+        testWidgets('Qibla page $language at ${size.width.toInt()}px', (tester) async {
+          _setViewport(tester, size);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          SharedPreferences.setMockInitialValues({});
+          final store = await AppStore.open();
+          store.languageCode = language;
+          store.place = const Place('Tehran', 'Iran', 35.7, 51.4, 'UTC');
+          addTearDown(store.dispose);
+          await tester.pumpWidget(MultiProvider(
+            providers: [ChangeNotifierProvider<AppStore>.value(value: store)],
+            child: MaterialApp(
+              theme: buildTheme(kThemes.first.colors),
+              home: Directionality(
+                textDirection: TextDirection.rtl,
+                child: const QiblaScreen(),
+              ),
+            ),
+          ));
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+        });
+
+        testWidgets('city picker $language at ${size.width.toInt()}px', (tester) async {
+          _setViewport(tester, size);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          SharedPreferences.setMockInitialValues({});
+          final store = await AppStore.open();
+          store.languageCode = language;
+          addTearDown(store.dispose);
+          await tester.pumpWidget(MultiProvider(
+            providers: [ChangeNotifierProvider<AppStore>.value(value: store)],
+            child: MaterialApp(
+              theme: buildTheme(kThemes.first.colors),
+              home: Directionality(
+                textDirection: TextDirection.rtl,
+                child: Scaffold(body: CityPicker(onPick: (_) {})),
+              ),
+            ),
+          ));
+          await tester.pump();
           expect(tester.takeException(), isNull);
         });
       }

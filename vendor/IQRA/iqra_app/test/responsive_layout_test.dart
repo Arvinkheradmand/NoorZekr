@@ -244,9 +244,7 @@ void main() {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
-          SharedPreferences.setMockInitialValues({});
-          final store = await AppStore.open();
-          store.languageCode = language;
+          final store = await _openStore(language: language);
           addTearDown(store.dispose);
           await tester.pumpWidget(MultiProvider(
             providers: [ChangeNotifierProvider<AppStore>.value(value: store)],

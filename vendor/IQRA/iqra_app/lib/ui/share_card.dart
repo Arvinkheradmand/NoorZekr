@@ -79,7 +79,7 @@ class _ShareSheetState extends State<_ShareSheet> {
     super.dispose();
   }
 
-  String get _caption => '${widget.reference}  ·  IQRA';
+  String get _caption => '${widget.reference}  ·  NoorZekr';
 
   Future<File> _render() async {
     final b = _keys[_look].currentContext!.findRenderObject() as RenderRepaintBoundary;

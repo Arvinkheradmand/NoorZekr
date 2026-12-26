@@ -14,6 +14,51 @@ import 'review_screen.dart';
 import 'study.dart';
 import 'widgets.dart';
 
+const _milestoneFa = <String, (String, String)>{
+  'first': ('اولین صفحه', 'اولین صفحه قرآن را بخوانید'),
+  'p50': ('پنجاه صفحه', '۵۰ صفحه قرآن بخوانید'),
+  'p300': ('سیصد صفحه', '۳۰۰ صفحه قرآن بخوانید'),
+  'khatam': ('ختم قرآن', 'کل قرآن را به پایان برسانید'),
+  's3': ('سه روز پیاپی', 'سه روز پیاپی مطالعه کنید'),
+  's7': ('یک هفته', 'هفت روز پیاپی مطالعه کنید'),
+  's30': ('یک ماه', 'سی روز پیاپی مطالعه کنید'),
+  'story10': ('دوستدار داستان‌ها', 'ده داستان بخوانید'),
+  'story50': ('پژوهشگر سیره', 'پنجاه داستان بخوانید'),
+  'mem10': ('حافظه‌یار', 'ده آیه را به‌عنوان حفظ‌شده علامت بزنید'),
+  'mem100': ('صد آیه', 'صد آیه را به‌عنوان حفظ‌شده علامت بزنید'),
+  'dhikr': ('یاد خدا', 'شمار ذکرها را به ۱۰۰۰ برسانید'),
+  'salah1': ('هر پنج نماز', 'هر پنج نماز یک روز را ثبت کنید'),
+  'salah7': ('نماز پیوسته', 'هر پنج نماز را هفت روز پیاپی ثبت کنید'),
+  'quiz': ('ذهن پویا', 'در آزمون امتیاز ۹ یا بیشتر بگیرید'),
+  'notes': ('یادداشت‌ها', 'برای پنج آیه یادداشت بنویسید'),
+  'plan': ('برنامه‌ریزی', 'برنامه ختم قرآن را آغاز کنید'),
+};
+const _milestoneAr = <String, (String, String)>{
+  'first': ('الصفحة الأولى', 'اقرأ صفحتك الأولى'),
+  'p50': ('خمسون صفحة', 'اقرأ ٥٠ صفحة'),
+  'p300': ('ثلاثمائة صفحة', 'اقرأ ٣٠٠ صفحة'),
+  'khatam': ('ختم القرآن', 'أتمّ القرآن كاملًا'),
+  's3': ('ثلاثة أيام متتالية', 'اقرأ ثلاثة أيام متتالية'),
+  's7': ('أسبوع واحد', 'اقرأ سبعة أيام متتالية'),
+  's30': ('شهر واحد', 'اقرأ ثلاثين يومًا متتاليًا'),
+  'story10': ('محب القصص', 'اقرأ عشر قصص'),
+  'story50': ('طالب السيرة', 'اقرأ خمسين قصة'),
+  'mem10': ('حافظ', 'حدّد عشر آيات على أنها محفوظة'),
+  'mem100': ('مئة آية', 'حدّد مئة آية على أنها محفوظة'),
+  'dhikr': ('ذكر الله', 'بلغ بالذكر ١٠٠٠ مرة'),
+  'salah1': ('الصلوات الخمس', 'سجّل الصلوات الخمس في يوم واحد'),
+  'salah7': ('المحافظة على الصلاة', 'سجّل الصلوات الخمس سبعة أيام متتالية'),
+  'quiz': ('ذهن متقد', 'احصل على ٩ درجات أو أكثر في الاختبار'),
+  'notes': ('التأملات', 'اكتب ملاحظات لخمس آيات'),
+  'plan': ('على خطة', 'ابدأ خطة ختم القرآن'),
+};
+
+String _milestoneText(Milestone milestone, String language, {required bool description}) {
+  if (language == 'fa') return _milestoneFa[milestone.id]?.$1 == null ? (description ? milestone.how : milestone.title) : (description ? _milestoneFa[milestone.id]!.$2 : _milestoneFa[milestone.id]!.$1);
+  if (language == 'ar') return _milestoneAr[milestone.id] == null ? (description ? milestone.how : milestone.title) : (description ? _milestoneAr[milestone.id]!.$2 : _milestoneAr[milestone.id]!.$1);
+  return description ? milestone.how : milestone.title;
+}
+
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
 
@@ -269,9 +314,9 @@ class _Progress extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Icon(b.icon, color: b.unlocked ? c.accent : c.textSecondary.withValues(alpha: 0.5), size: 28),
                   const SizedBox(height: 8),
-                  Text(b.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: b.unlocked ? c.text : c.textSecondary)),
+                  Text(_milestoneText(b, s.languageCode, description: false), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: b.unlocked ? c.text : c.textSecondary)),
                   const SizedBox(height: 2),
-                  Text(b.how, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.3)),
+                  Text(_milestoneText(b, s.languageCode, description: true), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.3)),
                   const SizedBox(height: 8),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(4),

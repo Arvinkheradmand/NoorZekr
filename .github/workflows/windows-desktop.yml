@@ -152,4 +152,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$env:GITHUB_REF_NAME" "dist/NoorZekr-Setup-x64.exe" --repo "$env:GITHUB_REPOSITORY" --title "NoorZekr $env:GITHUB_REF_NAME" --generate-notes
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag --repo "$env:GITHUB_REPOSITORY" 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag "dist/NoorZekr-Setup-x64.exe" --repo "$env:GITHUB_REPOSITORY" --clobber
+          } else {
+            gh release create $tag "dist/NoorZekr-Setup-x64.exe" --repo "$env:GITHUB_REPOSITORY" --title "NoorZekr $tag" --generate-notes
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Could not publish Windows installer." }

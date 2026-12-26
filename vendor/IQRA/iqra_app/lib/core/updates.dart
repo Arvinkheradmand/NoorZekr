@@ -108,7 +108,8 @@ class UpdateChecker extends ChangeNotifier {
       final res = await http.get(Uri.parse('https://api.github.com/repos/$kRepo/releases/latest'), headers: {'Accept': 'application/vnd.github+json'}).timeout(const Duration(seconds: 12));
       if (res.statusCode == 200) {
         final j = jsonDecode(res.body) as Map<String, dynamic>;
-        latest = (j['tag_name'] as String).replaceFirst('v', '');
+        final tag = (j['tag_name'] as String).trim();
+        latest = tag.startsWith('v') ? tag.substring(1) : tag;
         url = j['html_url'] as String;
         releaseNotes = (j['body'] as String? ?? '').trim();
         _assets = [
@@ -145,17 +146,27 @@ class UpdateChecker extends ChangeNotifier {
       }
     }
     if (Platform.isAndroid) {
-      var arm64 = true;
+      List<String> abis = const [];
       try {
-        final abis = (await _geo.invokeMethod<List<Object?>>('abis'))?.cast<String>() ?? const [];
-        arm64 = abis.contains('arm64-v8a');
+        abis = (await _geo.invokeMethod<List<Object?>>('abis'))?.cast<String>() ?? const [];
       } catch (_) {}
-      final want = arm64 ? 'Android-arm64.apk' : 'Android-all-phones.apk';
-      for (final a in _assets) {
-        if (a.name.endsWith(want)) return a;
+      final preferred = abis.contains('arm64-v8a')
+          ? 'NoorZekr-arm64-v8a-release.apk'
+          : abis.contains('armeabi-v7a')
+              ? 'NoorZekr-armeabi-v7a-release.apk'
+              : abis.contains('x86_64')
+                  ? 'NoorZekr-x86_64-release.apk'
+                  : null;
+      if (preferred != null) {
+        for (final a in _assets) {
+          if (a.name == preferred) return a;
+        }
       }
       for (final a in _assets) {
-        if (a.name.endsWith('.apk')) return a;
+        if (a.name == 'NoorZekr-Universal-release.apk') return a;
+      }
+      for (final a in _assets) {
+        if (a.name.toLowerCase().endsWith('.apk')) return a;
       }
     }
     return null;

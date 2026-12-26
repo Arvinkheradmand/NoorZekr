@@ -50,7 +50,35 @@ class UpdateBanner extends StatelessWidget {
                     else
                       const SizedBox(width: 8),
                   ]),
-                  if (busy) Padding(padding: const EdgeInsets.only(top: 8, right: 8), child: ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: u.progress == 0 ? null : u.progress, minHeight: 4, color: c.accent, backgroundColor: c.accent.withValues(alpha: 0.2)))),
+                  if (busy)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10, left: 8, right: 8),
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween<double>(begin: 0, end: u.progress),
+                        duration: const Duration(milliseconds: 420),
+                        curve: Curves.easeOutCubic,
+                        builder: (context, value, _) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: LinearProgressIndicator(
+                                value: value == 0 ? null : value,
+                                minHeight: 6,
+                                color: c.accent,
+                                backgroundColor: c.accent.withValues(alpha: 0.18),
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              value == 0 ? uiText(context, 'Preparing download…', 'آماده‌سازی دریافت…', 'جارٍ تجهيز التنزيل…') : '${(value * 100).round()}%',
+                              textAlign: TextAlign.end,
+                              style: TextStyle(color: c.textSecondary, fontSize: 11, fontWeight: FontWeight.w700),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                 ]),
               ),
             ),

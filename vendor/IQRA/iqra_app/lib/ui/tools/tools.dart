@@ -26,7 +26,8 @@ String _toolText(BuildContext context, String en, String fa, String ar) {
   return language == 'fa' ? fa : language == 'ar' ? ar : en;
 }
 
-double tasbihCounterDiameter(double viewportWidth) => (viewportWidth - 56).clamp(120.0, 248.0).toDouble();
+double tasbihCounterDiameter(double viewportWidth, {double availableHeight = 720}) =>
+    math.min(viewportWidth - 48, availableHeight * 0.58).clamp(120.0, 420.0).toDouble();
 
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
@@ -299,10 +300,10 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
           padding: EdgeInsets.only(bottom: MediaQuery.sizeOf(context).width < 860 ? 116 : 0),
           child: LayoutBuilder(builder: (context, constraints) {
           final compact = constraints.maxHeight < 640;
-          final diameter = math.min(
-            math.min(constraints.maxWidth - 48, constraints.maxHeight * (compact ? 0.24 : 0.34)),
-            230.0,
-          ).clamp(100.0, 230.0).toDouble();
+          final diameter = tasbihCounterDiameter(
+            constraints.maxWidth,
+            availableHeight: constraints.maxHeight,
+          );
           return Padding(
             padding: EdgeInsets.fromLTRB( compact ? 12 : 18, compact ? 4 : 8, compact ? 12 : 18, compact ? 4 : 10),
             child: Column(

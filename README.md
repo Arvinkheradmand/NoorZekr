@@ -1,53 +1,73 @@
+<div align="center">
+
+<img src="vendor/IQRA/iqra_app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" height="112" alt="NoorZekr app icon">
+
 # NoorZekr | نورذکر
 
-**A Quran, recitation and dhikr application for Android.**
+**A calm companion for Quran reading, recitation and daily dhikr.**
 
-- **Developer:** آروین خردمند (Arvin Kheradmand)
-- **Application foundation:** [IQRA (اقرأ)](https://github.com/SamaOmmy/IQRA) by Sama Ommy
-- **Upstream revision:** `4cc11f4d9befab7cde694dfb7e9b44f96257ca34`
-- **Flutter application:** [`vendor/IQRA/iqra_app`](vendor/IQRA/iqra_app)
+[![Android CI](https://github.com/Arvinkheradmand/NoorZekr/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/Arvinkheradmand/NoorZekr/actions/workflows/android.yml)
+[![Windows CI](https://github.com/Arvinkheradmand/NoorZekr/actions/workflows/windows-desktop.yml/badge.svg?branch=main)](https://github.com/Arvinkheradmand/NoorZekr/actions/workflows/windows-desktop.yml)
+[![Latest Release](https://img.shields.io/github/v/release/Arvinkheradmand/NoorZekr?display_name=tag&color=527fca)](https://github.com/Arvinkheradmand/NoorZekr/releases/latest)
 
-NoorZekr incorporates the complete IQRA source tree and retains its original MIT licence, copyright notice and third-party content notices. NoorZekr-specific branding and modifications are maintained separately. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [the upstream notice](vendor/IQRA/NOTICE.md).
+[**Download latest version**](https://github.com/Arvinkheradmand/NoorZekr/releases/latest) · [Report an issue](https://github.com/Arvinkheradmand/NoorZekr/issues)
 
-## Included capabilities
+</div>
 
-The imported Flutter foundation includes:
+---
 
-- The 604-page Madani Mushaf layout, page navigation and responsive reading views.
-- Quran text, translations (including Persian editions), word-by-word meanings, transliteration and tafsir.
-- Recitation playback, reciter selection, verse repetition, playback speed and synchronized word highlighting.
-- Bookmarks, notes, memorisation and reading progress.
-- Adhkar, duas, hadith and curated Islamic reading content.
-- Prayer-time calculations, Qibla compass, adhan/reminders, Hijri calendar and tasbih.
-- Search, sharing, themes and reading settings.
+<div align="center">
+<img src="docs/noorzekr-preview.svg" alt="Illustrative NoorZekr interface preview" width="92%">
+<sub>Illustrative interface preview · Quran, prayer times and dhikr</sub>
+</div>
 
-The upstream project documents its translation and content sources in `vendor/IQRA/NOTICE.md`. English, Persian and Arabic interface locales are available, including right-to-left direction and localized main navigation labels. Selecting Persian defaults the verse translation to Persian; selecting Arabic suppresses the extra translation beneath the Arabic verse. Translation of every screen and dialog is still in progress, so some interface text remains English.
+## Features
 
-## Build the Android app
+- 604-page Madani Mushaf and verse-by-verse Quran reading.
+- Persian and English translations, word meanings, tafsir and search.
+- Recitation library, playback speed, verse repeat and synchronized reading.
+- Bookmarks, notes, reading plans and memorisation progress.
+- Adhkar, duas, hadith, tasbih and custom dhikr goals.
+- Prayer times, Qibla compass, Hijri calendar and prayer tracker.
+- Persian, Arabic and English interface with RTL-aware responsive layouts.
+- Android and Windows desktop builds.
 
-Install the Flutter SDK compatible with the Dart constraint in `vendor/IQRA/iqra_app/pubspec.yaml`, then run:
+## Downloads
+
+Download published builds from [GitHub Releases](https://github.com/Arvinkheradmand/NoorZekr/releases).
+
+| Platform | Asset |
+|---|---|
+| Android (recommended) | `NoorZekr-Universal-release.apk` |
+| Android ARM64 | `NoorZekr-arm64-v8a-release.apk` |
+| Android ARMv7 | `NoorZekr-armeabi-v7a-release.apk` |
+| Android x86_64 | `NoorZekr-x86_64-release.apk` |
+| Windows 10/11 x64 | `NoorZekr-Setup-x64.exe` |
+
+The in-app updater checks GitHub Releases. Android downloads the matching APK and opens the system package installer. Windows downloads and launches the installer. Android upgrades require the same application ID and persistent signing certificate as the installed build.
+
+## Build from source
+
+Flutter source: `vendor/IQRA/iqra_app`. Requirements: Flutter stable matching the Dart constraint in `pubspec.yaml`, Java 17 for Android, and Visual Studio 2022 with Desktop development with C++ for Windows.
 
 ```bash
 cd vendor/IQRA/iqra_app
 flutter pub get
 flutter analyze --no-pub --no-fatal-infos
 flutter test --no-pub
-flutter build apk --debug
+flutter build apk --release
 ```
 
-The Android workflow runs on pushes to `feature/flutter-iqra-foundation` and can also be started manually. It builds from the committed `vendor/IQRA` source and does not replace the committed application with a temporary upstream checkout.
+For Windows, run `flutter build windows --release` from the same directory.
 
-## Fonts
+## Releases and updates
 
-The application UI uses the bundled **Vazirmatn** family (Regular, Medium, SemiBold and Bold), licensed under SIL Open Font License 1.1. The Quran/Mushaf reading fonts remain separately configured so the UI font does not replace the Arabic script font.
+Pushing a version tag such as `v3.7.4` starts Android and Windows release pipelines. Android attaches the universal and ABI-specific APKs plus obfuscation symbols; Windows attaches the x64 installer.
+
+Before creating an Android release tag, configure repository Actions secrets: `ANDROID_KEYSTORE_BASE64` (base64-encoded persistent JKS/PKCS12 keystore), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Tag builds intentionally fail without these values so CI cannot publish an APK signed with a temporary key that cannot update an existing installation. Back up the keystore securely.
 
 ## Credits
 
 **سازنده و توسعه‌دهنده NoorZekr: آروین خردمند**
 
-IQRA's original authorship and MIT licence remain credited. NoorZekr is an independent downstream project and is not presented as the original IQRA application.
-
-
-## Windows desktop
-
-The Flutter desktop build currently targets **Windows 10/11 x64** and is packaged as `NoorZekr-Setup-x64.exe`. See [Windows compatibility and installer notes](docs/WINDOWS_SUPPORT.md). Windows 7, Windows 8.1 and 32-bit Windows are not claimed as supported by the current Flutter engine.
+NoorZekr incorporates the [IQRA (اقرأ)](https://github.com/SamaOmmy/IQRA) Flutter foundation by Sama Ommy. Upstream MIT licensing and third-party attributions are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [the upstream notice](vendor/IQRA/NOTICE.md), and [content sources](docs/QURAN_DATA_SOURCES.md).

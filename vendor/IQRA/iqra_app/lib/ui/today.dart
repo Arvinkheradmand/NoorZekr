@@ -202,15 +202,26 @@ class _ContinueCard extends StatelessWidget {
         child: Stack(children: [
           Positioned.fill(child: CustomPaint(painter: GradientPainter.linear([c1, c2], radius: 24))),
           Padding(padding: const EdgeInsets.all(22), child: Stack(children: [
-          Positioned(
-            right: 0,
-            top: 0,
-            child: Directionality(textDirection: TextDirection.rtl, child: Text(sr.ar, style: TextStyle(fontFamily: kArabicFont, color: Colors.white.withValues(alpha: 0.95), fontSize: 46))),
-          ),
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(started ? uiText(context, 'CONTINUE READING', 'ادامه مطالعه', 'متابعة القراءة') : uiText(context, 'START READING', 'شروع مطالعه', 'ابدأ القراءة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
-            const SizedBox(height: 6),
-            Text(uiText(context, sr.en, 'سوره $s', 'سورة $s'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)), 
+            const SizedBox(height: 8),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: Directionality(
+                  textDirection: store.languageCode == 'en' ? TextDirection.ltr : TextDirection.rtl,
+                  child: Text(uiText(context, sr.en, 'سوره $s', 'سورة $s'),
+                    maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Directionality(textDirection: TextDirection.rtl,
+                  child: Text(sr.ar, textAlign: TextAlign.end, maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontFamily: kArabicFont, color: Colors.white.withValues(alpha: 0.95), fontSize: 34, height: 1.35))),
+              ),
+            ]),
+            const SizedBox(height: 4),
             Text(started ? uiText(context, 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}', 'آیه $a از ${sr.ayahs.length} · صفحه ${Quran.I.ayah(s, a).page}', 'الآية $a من ${sr.ayahs.length} · الصفحة ${Quran.I.ayah(s, a).page}') : uiText(context, sr.meaning, 'سورهٔ $s', 'سورة $s'), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)), 
             const Spacer(),
             Row(children: [

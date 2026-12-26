@@ -5,10 +5,10 @@ void main() {
   group('Tasbih responsive counter sizing', () {
     for (final width in <double>[180, 240, 320, 360, 600, 768, 1024, 1440]) {
       test('fits a viewport of ${width.toInt()} logical pixels', () {
-        final diameter = tasbihCounterDiameter(width);
-        expect(diameter, lessThanOrEqualTo(width - 56));
+        final diameter = tasbihCounterDiameter(width, availableHeight: 900);
+        expect(diameter, lessThanOrEqualTo(width - 48));
         expect(diameter, greaterThanOrEqualTo(120));
-        expect(diameter, lessThanOrEqualTo(248));
+        expect(diameter, lessThanOrEqualTo(420));
       });
     }
   });

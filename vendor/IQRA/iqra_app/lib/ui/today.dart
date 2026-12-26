@@ -479,7 +479,7 @@ class _ComingUp extends StatelessWidget {
         final t = store.prayersOn();
         sub = uiText(context, 'Suhoor ends ${clockText(t['fajr']!, place, h24: store.clock24)} · Iftar ${clockText(t['maghrib']!, place, h24: store.clock24)}', 'پایان سحری ${clockText(t['fajr']!, place, h24: store.clock24)} · افطار ${clockText(t['maghrib']!, place, h24: store.clock24)}', 'نهاية السحور ${clockText(t['fajr']!, place, h24: store.clock24)} · الإفطار ${clockText(t['maghrib']!, place, h24: store.clock24)}');
       } else {
-        sub = 'Juz $rd of the Qur’an is today’s portion for a khatam this month.';
+        sub = uiText(context, 'Juz $rd of the Qur’an is today’s portion for a khatam this month.', 'جزء $rd از قرآن، سهم امروز برای ختم این ماه است.', 'الجزء $rd من القرآن هو ورد اليوم لختمه هذا الشهر.');
       }
     } else {
       final toRamadan = daysUntilRamadan();
@@ -493,7 +493,7 @@ class _ComingUp extends StatelessWidget {
         final e = events.first;
         icon = Icons.event_rounded;
         seed = 9;
-        title = e.daysAway == 0 ? '${e.name} is today' : '${e.name} in ${e.daysAway} day${e.daysAway == 1 ? '' : 's'}';
+        title = store.languageCode == 'fa' ? (e.daysAway == 0 ? 'امروز: ${e.name}' : '${e.name} · ${e.daysAway} روز دیگر') : store.languageCode == 'ar' ? (e.daysAway == 0 ? 'اليوم: ${e.name}' : '${e.name} · بعد ${e.daysAway} يومًا') : (e.daysAway == 0 ? '${e.name} is today' : '${e.name} in ${e.daysAway} day${e.daysAway == 1 ? '' : 's'}');
         sub = e.note;
         story = e.story;
       } else {

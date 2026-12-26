@@ -316,7 +316,7 @@ class _Progress extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(_milestoneText(b, store.languageCode, description: false), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: b.unlocked ? c.text : c.textSecondary)),
                   const SizedBox(height: 2),
-                  Text(_milestoneText(b, s.languageCode, description: true), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.3)),
+                  Text(_milestoneText(b, store.languageCode, description: true), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.3)),
                   const SizedBox(height: 8),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(4),

@@ -132,7 +132,7 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 500));
           expect(tester.takeException(), isNull);
-          expect(find.text(language == 'fa' ? 'یک هفته' : 'أسبوع واحد'), findsOneWidget);
+          expect(find.text(language == 'fa' ? 'یک هفته' : language == 'ar' ? 'أسبوع واحد' : 'One week'), findsOneWidget);
         });
       }
     }

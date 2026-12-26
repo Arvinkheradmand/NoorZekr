@@ -57,7 +57,7 @@ class AudioCache {
   /// A null result means the host did not provide a reliable Content-Length.
   static Future<int?> downloadBytesForSurah(String reciter, int surah) {
     final key = '$reciter/$surah';
-    return _exactSurahSizeCache.putIfAbsent(key, () async {
+    final future = _exactSurahSizeCache.putIfAbsent(key, () async {
       final cached = await root();
       final dir = Directory('${cached.path}${Platform.pathSeparator}$reciter');
       final count = Quran.I.surah(surah).ayahs.length;
@@ -78,6 +78,14 @@ class AudioCache {
       }
       return total;
     });
+    return future.then((size) {
+      if (size == null) _exactSurahSizeCache.remove(key);
+      return size;
+    });
+  }
+
+  static void invalidateSurahSize(String reciter, int surah) {
+    _exactSurahSizeCache.remove('$reciter/$surah');
   }
 
   /// Exact total for the selected surahs. Per-file requests are bounded and

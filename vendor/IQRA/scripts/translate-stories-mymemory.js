@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 const CONTACT_EMAIL = process.env.MYMEMORY_EMAIL;
 if (!CONTACT_EMAIL || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT_EMAIL)) {
@@ -20,6 +21,17 @@ const MAX_SEGMENT = 450; // MyMemory's documented maximum is 500 UTF-8 bytes.
 const REQUEST_TIMEOUT_MS = 20000;
 const LANGUAGE_TIMEOUT_MS = 10 * 60 * 1000;
 const isText = value => typeof value === 'string' && value.trim().length > 0;
+const hasTargetScript = value => /[\u0600-\u06FF]/u.test(value);
+function validateTranslation(value, source, lang, label) {
+  const text = String(value || '').trim();
+  const compact = value => String(value || '').toLocaleLowerCase().replace(/[\s.,!?؛،:;'"“”‘’()\[\]{}<>]/gu, '');
+  if (!isText(text) || !hasTargetScript(text) || compact(text) === compact(source) ||
+      /\[(?:translation|ترجمة|ترجمه|translated term|مصطلح)[^\]]*\]/iu.test(text) ||
+      /response error|quota exceeded|translation unavailable/iu.test(text)) {
+    throw new Error('Rejected invalid ' + lang + ' translation for ' + label + ': ' + text.slice(0, 180));
+  }
+  return text;
+}
 const jobs = { fa: [], ar: [] };
 const add = (lang, source, current, setter, label) => {
   if (isText(source) && !isText(current)) jobs[lang].push({ source, setter, label });
@@ -151,6 +163,25 @@ function saveProgress() {
   fs.writeFileSync(FILE, JSON.stringify(content) + '\n');
 }
 
+function pushStoryProgress(label) {
+  saveProgress();
+  if (!process.env.GITHUB_ACTIONS) {
+    console.log('[CHECKPOINT] Saved locally after story ' + label + '.');
+    return;
+  }
+  const branch = process.env.GITHUB_REF_NAME;
+  if (!branch) throw new Error('GITHUB_REF_NAME is missing; cannot push checkpoint.');
+  execFileSync('git', ['add', 'vendor/IQRA/iqra_app/assets/data/content.json'], { stdio: 'inherit' });
+  try {
+    execFileSync('git', ['diff', '--cached', '--quiet'], { stdio: 'ignore' });
+    console.log('[CHECKPOINT] No changes after story ' + label + '.');
+    return;
+  } catch {}
+  execFileSync('git', ['commit', '-m', 'Save IQRA translation checkpoint: ' + label], { stdio: 'inherit' });
+  execFileSync('git', ['push', 'origin', 'HEAD:' + branch], { stdio: 'inherit' });
+  console.log('[CHECKPOINT PUSHED] Story ' + label + ' committed and pushed.');
+}
+
 async function run() {
   const summary = {};
 
@@ -168,7 +199,11 @@ async function run() {
     const languageStartedAt = Date.now();
     const list = jobs[lang];
     let done = 0;
-    for (const job of list) {
+    for (let jobIndex = 0; jobIndex < list.length; jobIndex++) {
+      const job = list[jobIndex];
+      const storyKey = job.label.split('.')[0];
+      const nextStoryKey = list[jobIndex + 1]?.label.split('.')[0];
+      const isLastJobForStory = storyKey !== nextStoryKey;
       if (Date.now() - languageStartedAt >= LANGUAGE_TIMEOUT_MS) {
         stoppedByLanguageTimeout = true;
         console.log('[TIME LIMIT] ' + lang + ' reached its 10-minute limit; remaining fields will be resumed next run.');
@@ -177,6 +212,7 @@ async function run() {
       if (cache[lang].has(job.source)) {
         job.setter(cache[lang].get(job.source));
         done++;
+        if (isLastJobForStory) pushStoryProgress(storyKey);
         continue;
       }
       console.log('[FIELD START] ' + lang + ' | ' + job.label + ' | ' + job.source.length + ' chars');
@@ -213,13 +249,13 @@ async function run() {
         }
       }
       if (stoppedByBudget || stoppedByLanguageTimeout || stoppedByLanguageBudget) break;
-      const result = translatedParts.join(' ');
-      if (!isText(result)) throw new Error('Empty translation: ' + job.label);
+      const result = validateTranslation(translatedParts.join(' '), job.source, lang, job.label);
       cache[lang].set(job.source, result);
       job.setter(result);
       console.log('[FIELD DONE] ' + lang + ' | ' + job.label);
       done++;
       completedFields++;
+      if (isLastJobForStory) pushStoryProgress(storyKey);
       if (completedFields % 10 === 0) {
         saveProgress();
         console.log('Progress: ' + completedFields + ' fields completed; ' + usedRequests + ' API requests; ' + usedChars + ' source characters.');

@@ -205,7 +205,7 @@ void main() {
               theme: buildTheme(kThemes.first.colors),
               home: Directionality(
                 textDirection: TextDirection.rtl,
-                child: const WelcomeScreen(),
+                child: WelcomeFlow(onDone: () {}),
               ),
             ),
           ));

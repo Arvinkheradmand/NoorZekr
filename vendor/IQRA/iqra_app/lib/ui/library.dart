@@ -54,9 +54,9 @@ const _milestoneAr = <String, (String, String)>{
 };
 
 String _milestoneText(Milestone milestone, String language, {required bool description}) {
-  if (language == 'fa') return _milestoneFa[milestone.id]?.$1 == null ? (description ? milestone.how : milestone.title) : (description ? _milestoneFa[milestone.id]!.$2 : _milestoneFa[milestone.id]!.$1);
-  if (language == 'ar') return _milestoneAr[milestone.id] == null ? (description ? milestone.how : milestone.title) : (description ? _milestoneAr[milestone.id]!.$2 : _milestoneAr[milestone.id]!.$1);
-  return description ? milestone.how : milestone.title;
+  final translated = language == 'fa' ? _milestoneFa[milestone.id] : language == 'ar' ? _milestoneAr[milestone.id] : null;
+  if (translated == null) return description ? milestone.how : milestone.title;
+  return description ? translated.$2 : translated.$1;
 }
 
 class LibraryScreen extends StatefulWidget {
@@ -314,7 +314,7 @@ class _Progress extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Icon(b.icon, color: b.unlocked ? c.accent : c.textSecondary.withValues(alpha: 0.5), size: 28),
                   const SizedBox(height: 8),
-                  Text(_milestoneText(b, s.languageCode, description: false), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: b.unlocked ? c.text : c.textSecondary)),
+                  Text(_milestoneText(b, store.languageCode, description: false), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: b.unlocked ? c.text : c.textSecondary)),
                   const SizedBox(height: 2),
                   Text(_milestoneText(b, s.languageCode, description: true), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.3)),
                   const SizedBox(height: 8),

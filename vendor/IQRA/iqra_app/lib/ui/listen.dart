@@ -265,7 +265,7 @@ class _ListenScreenState extends State<ListenScreen> {
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(uiText(context, s.en, s.ar, s.ar), style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: playing ? c.accent : c.text)),
+                        Text(uiText(context, s.en, s.ar, s.ar), textDirection: store.languageCode == 'en' ? TextDirection.ltr : TextDirection.rtl, style: TextStyle(fontFamily: store.languageCode == 'en' ? null : kArabicFont, fontSize: 15.5, fontWeight: FontWeight.w700, color: playing ? c.accent : c.text)),
                         Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.ayahs.length} آیه · ${s.meccan ? 'مکی' : 'مدنی'}', '${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}'), style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
                       ]),
                     ),
@@ -301,7 +301,7 @@ class _NowCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(audio.queueTitle != null ? uiText(context, 'PLAYLIST · ${audio.queueTitle}', 'فهرست پخش · ${audio.queueTitle}', 'قائمة التشغيل · ${audio.queueTitle}') : uiText(context, 'NOW PLAYING', 'در حال پخش', 'يُشغّل الآن'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
-            Text(uiText(context, s.en, s.ar, s.ar), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+            Text(uiText(context, s.en, s.ar, s.ar), textDirection: context.watch<AppStore>().languageCode == 'en' ? TextDirection.ltr : TextDirection.rtl, style: TextStyle(fontFamily: context.watch<AppStore>().languageCode == 'en' ? null : kArabicFont, fontSize: 17, fontWeight: FontWeight.w800)),
             Text(uiText(context, 'Verse ${v.a} of ${s.ayahs.length}', 'آیه ${v.a} از ${s.ayahs.length}', 'الآية ${v.a} من ${s.ayahs.length}'), style: TextStyle(color: c.textSecondary, fontSize: 13)),
           ]),
         ),

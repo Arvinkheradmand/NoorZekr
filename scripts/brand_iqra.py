@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply NoorZekr identity to the pinned IQRA Flutter checkout, preserving upstream attribution."""
 from pathlib import Path
+import importlib.util
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,31 @@ def replace_once(path: Path, old: str, new: str) -> None:
 replace_once(GRADLE, 'namespace = "com.samaommy.iqra"', 'namespace = "ir.noorzekr.app"')
 replace_once(GRADLE, 'applicationId = "com.samaommy.iqra"', 'applicationId = "ir.noorzekr.app"')
 replace_once(MANIFEST, 'android:label="IQRA"', 'android:label="NoorZekr"')
+
+# Give the Windows desktop executable and its file metadata the same identity.
+WINDOWS_CMAKE = APP / "windows" / "CMakeLists.txt"
+WINDOWS_MAIN = APP / "windows" / "runner" / "main.cpp"
+WINDOWS_RC = APP / "windows" / "runner" / "Runner.rc"
+replace_once(WINDOWS_CMAKE, 'set(BINARY_NAME "iqra")', 'set(BINARY_NAME "NoorZekr")')
+replace_once(WINDOWS_MAIN, 'window.Create(L"IQRA", origin, size)', 'window.Create(L"NoorZekr", origin, size)')
+for old, new in (
+    ('VALUE "CompanyName", "Sama Ommy" "\\0"', 'VALUE "CompanyName", "NoorZekr" "\\0"'),
+    ('VALUE "FileDescription", "IQRA" "\\0"', 'VALUE "FileDescription", "NoorZekr" "\\0"'),
+    ('VALUE "InternalName", "iqra" "\\0"', 'VALUE "InternalName", "NoorZekr" "\\0"'),
+    ('VALUE "LegalCopyright", "Copyright (C) 2026 Sama Ommy. MIT licence." "\\0"', 'VALUE "LegalCopyright", "Copyright (C) 2026 Arvin Kheradmand. Includes IQRA components under the MIT licence." "\\0"'),
+    ('VALUE "OriginalFilename", "iqra.exe" "\\0"', 'VALUE "OriginalFilename", "NoorZekr.exe" "\\0"'),
+    ('VALUE "ProductName", "IQRA" "\\0"', 'VALUE "ProductName", "NoorZekr" "\\0"'),
+):
+    replace_once(WINDOWS_RC, old, new)
+
+# When Pillow is available, use the NoorZekr Android launcher artwork for the Windows icon.
+# The Android workflow does not need Pillow; the Windows packaging workflow installs it.
+if importlib.util.find_spec("PIL") is not None:
+    from PIL import Image
+    icon_source = ROOT / "app" / "src" / "main" / "res" / "drawable-nodpi" / "noor_icon.jpg"
+    icon_target = APP / "windows" / "runner" / "resources" / "app_icon.ico"
+    with Image.open(icon_source) as image:
+        image.convert("RGBA").save(icon_target, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
 
 # Update only exact quoted product-name literals; do not rewrite source credits,
 # package names, licence notices, URLs or explanatory references to IQRA.

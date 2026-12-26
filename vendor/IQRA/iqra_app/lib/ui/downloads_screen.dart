@@ -125,7 +125,14 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 label: Text(uiText(context, 'Remove all', 'حذف همه', 'إزالة الكل')),
               ),
             ]),
-            if (dl.error != null) Padding(padding: const EdgeInsets.only(top: 10), child: Text(dl.error!, style: const TextStyle(color: Colors.redAccent))),
+            if (dl.error != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(
+                  uiText(context, 'Download failed. Check your connection and try again.', 'دریافت ناموفق بود. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'فشل التنزيل. تحقق من اتصالك بالإنترنت ثم حاول مجدداً.'),
+                  style: const TextStyle(color: Colors.redAccent),
+                ),
+              ),
           ]),
         ),
         SliverToBoxAdapter(

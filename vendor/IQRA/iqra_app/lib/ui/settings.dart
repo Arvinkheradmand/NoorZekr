@@ -342,8 +342,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: SingleChildScrollView(
                         child: SelectableText(
                           notes.isEmpty
-                              ? _settingsText(s, 'No release notes were published for this version.', 'برای این نسخه یادداشت تغییراتی منتشر نشده است.', 'لم تُنشر ملاحظات لهذا الإصدار.').replaceAll('this version', up.latest ?? '')
-                              : notes,
+                              ? _settingsText(s, 'No release notes were published for this version.', 'برای این نسخه یادداشت تغییراتی منتشر نشده است.', 'لم تُنشر ملاحظات لهذا الإصدار.')
+                              : s.languageCode == 'en'
+                                  ? notes
+                                  : _settingsText(s, 'Release notes are published in English. Open the release page to read the original text.', 'یادداشت‌های انتشار به زبان انگلیسی منتشر شده‌اند. برای مشاهده متن اصلی، صفحه انتشار را باز کنید.', 'ملاحظات الإصدار منشورة باللغة الإنجليزية. افتح صفحة الإصدار لقراءة النص الأصلي.'),
                           style: const TextStyle(height: 1.55),
                         ),
                       ),

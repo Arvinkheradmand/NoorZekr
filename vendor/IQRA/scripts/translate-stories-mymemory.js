@@ -16,7 +16,7 @@ if (!discover || !Array.isArray(discover.stories) || !discover.deep) {
 
 const MAX_CHARS = Number(process.env.MYMEMORY_MAX_CHARS || 45000);
 const MAX_REQUESTS = Number(process.env.MYMEMORY_MAX_REQUESTS || 850);
-const MAX_SEGMENT = 350;
+const MAX_SEGMENT = 450; // MyMemory's documented maximum is 500 UTF-8 bytes.
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const jobs = { fa: [], ar: [] };
 const add = (lang, source, current, setter, label) => {
@@ -73,20 +73,34 @@ for (const story of discover.stories) {
   }
 }
 
-function splitText(text, maxLength) {
+function splitText(text, maxBytes) {
+  const tokens = text.trim().split(/(\\s+)/u).filter(Boolean);
   const parts = [];
-  let rest = text.trim();
-  while (rest.length > maxLength) {
-    let cut = -1;
-    for (const marker of ['. ', '! ', '? ', '؛ ', '، ', '; ', ', ', ' ']) {
-      const candidate = rest.lastIndexOf(marker, maxLength);
-      if (candidate > maxLength * 0.45 && candidate > cut) cut = candidate + marker.length;
+  let current = '';
+  for (const token of tokens) {
+    if (Buffer.byteLength(token, 'utf8') > maxBytes) {
+      if (current.trim()) parts.push(current.trim());
+      current = '';
+      let piece = '';
+      for (const character of Array.from(token)) {
+        if (Buffer.byteLength(piece + character, 'utf8') > maxBytes) {
+          if (piece) parts.push(piece);
+          piece = character;
+        } else {
+          piece += character;
+        }
+      }
+      current = piece;
+      continue;
     }
-    if (cut < 1) cut = maxLength;
-    parts.push(rest.slice(0, cut).trim());
-    rest = rest.slice(cut).trim();
+    if (Buffer.byteLength(current + token, 'utf8') > maxBytes) {
+      if (current.trim()) parts.push(current.trim());
+      current = token.trimStart();
+    } else {
+      current += token;
+    }
   }
-  if (rest) parts.push(rest);
+  if (current.trim()) parts.push(current.trim());
   return parts;
 }
 

@@ -54,3 +54,38 @@ jobs:
           path: source/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Brand and prepare Flutter application
+        run: |
+          python source/scripts/brand_iqra.py
+          python source/scripts/prepare_public_build.py
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve Flutter dependencies
+        working-directory: source/vendor/IQRA/iqra_app
+        run: flutter pub get
+
+      - name: Analyze Flutter application
+        working-directory: source/vendor/IQRA/iqra_app
+        run: flutter analyze --no-pub --no-fatal-infos
+
+      - name: Run Flutter tests
+        working-directory: source/vendor/IQRA/iqra_app
+        run: flutter test --no-pub
+
+      - name: Build Flutter Android debug APK
+        working-directory: source/vendor/IQRA/iqra_app
+        run: flutter build apk --debug
+
+      - name: Upload Flutter Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoorZekr-Flutter-debug-apk
+          path: source/vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

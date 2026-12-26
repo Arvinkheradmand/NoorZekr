@@ -15,6 +15,7 @@ import '../core/updates.dart';
 import 'discover/discover.dart';
 import 'gradients.dart';
 import 'library.dart';
+import 'l10n.dart';
 import 'listen.dart';
 import 'welcome.dart';
 import 'player.dart';

@@ -105,19 +105,29 @@ class UpdateChecker extends ChangeNotifier {
     notifyListeners();
     try {
       if (current.isEmpty) current = (await PackageInfo.fromPlatform()).version;
-      final res = await http.get(Uri.parse('https://api.github.com/repos/$kRepo/releases/latest'), headers: {'Accept': 'application/vnd.github+json'}).timeout(const Duration(seconds: 12));
+      final res = await http.get(Uri.parse('https://api.github.com/repos/$kRepo/releases?per_page=10'), headers: {'Accept': 'application/vnd.github+json'}).timeout(const Duration(seconds: 12));
       if (res.statusCode == 200) {
-        final j = jsonDecode(res.body) as Map<String, dynamic>;
-        final tag = (j['tag_name'] as String).trim();
-        latest = tag.startsWith('v') ? tag.substring(1) : tag;
-        url = j['html_url'] as String;
-        releaseNotes = (j['body'] as String? ?? '').trim();
-        _assets = [
-          for (final a in (j['assets'] as List? ?? const []))
-            _Asset((a as Map)['name'] as String, a['browser_download_url'] as String, (a['size'] as num?)?.toInt() ?? 0),
-        ];
-        message = available ? (personal ? 'Version $latest is out. This copy includes the licensed fonts, so it is updated from your PC (a new personal build), not from here.' : 'Version $latest is available.') : 'You have the latest version.';
-        if (available && !personal) unawaited(resumePending());
+        final releases = (jsonDecode(res.body) as List)
+            .whereType<Map<String, dynamic>>()
+            .where((release) => release['draft'] != true)
+            .toList();
+        if (releases.isEmpty) {
+          message = 'Could not check for updates.';
+        } else {
+          // The releases/latest endpoint excludes prereleases. Read the published release list instead,
+          // so a published project release is discoverable even if GitHub marks it as a prerelease.
+          final j = releases.first;
+          final tag = (j['tag_name'] as String).trim();
+          latest = tag.startsWith('v') ? tag.substring(1) : tag;
+          url = j['html_url'] as String;
+          releaseNotes = (j['body'] as String? ?? '').trim();
+          _assets = [
+            for (final a in (j['assets'] as List? ?? const []))
+              _Asset((a as Map)['name'] as String, a['browser_download_url'] as String, (a['size'] as num?)?.toInt() ?? 0),
+          ];
+          message = available ? (personal ? 'Version $latest is out. This copy includes the licensed fonts, so it is updated from your PC (a new personal build), not from here.' : 'Version $latest is available.') : 'You have the latest version.';
+          if (available && !personal) unawaited(resumePending());
+        }
       } else {
         message = 'Could not check for updates.';
       }

@@ -27,7 +27,7 @@ String _toolText(BuildContext context, String en, String fa, String ar) {
 }
 
 double tasbihCounterDiameter(double viewportWidth, {double availableHeight = 720}) =>
-    math.min(viewportWidth - 48, availableHeight * 0.58).clamp(120.0, 420.0).toDouble();
+    math.min(420.0, math.max(0.0, math.min(viewportWidth - 48, availableHeight * 0.52)));
 
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
@@ -360,7 +360,18 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                           child: SizedBox(
                             width: diameter, height: diameter,
                             child: Stack(alignment: Alignment.center, children: [
-                              SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 10, strokeCap: StrokeCap.round, backgroundColor: colors.surface, color: colors.accent)),
+                              Padding(
+                                padding: const EdgeInsets.all(6),
+                                child: SizedBox.expand(
+                                  child: CircularProgressIndicator(
+                                    value: progress,
+                                    strokeWidth: diameter < 180 ? 7 : 9,
+                                    strokeCap: StrokeCap.round,
+                                    backgroundColor: colors.surface,
+                                    color: colors.accent,
+                                  ),
+                                ),
+                              ),
                               Container(
                                 width: diameter * 0.82, height: diameter * 0.82,
                                 decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface, boxShadow: [BoxShadow(color: colors.accent.withValues(alpha: 0.16), blurRadius: 18, offset: const Offset(0, 6))]),

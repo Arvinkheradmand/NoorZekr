@@ -216,7 +216,7 @@ async function run() {
       }
     }
     summary[lang] = { completed: done, pending: list.length - done };
-    if (stoppedByBudget) break;
+    if (stoppedByBudget || stoppedByLanguageTimeout) break;
   }
 
   saveProgress();

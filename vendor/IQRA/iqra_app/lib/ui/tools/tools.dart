@@ -399,12 +399,6 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
       ),
     );
   }
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
 }
 
 // ---------------------------------------------------------------- Calendar

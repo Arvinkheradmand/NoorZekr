@@ -171,7 +171,7 @@ function pushStoryProgress(label) {
   }
   const branch = process.env.GITHUB_REF_NAME;
   if (!branch) throw new Error('GITHUB_REF_NAME is missing; cannot push checkpoint.');
-  execFileSync('git', ['add', 'vendor/IQRA/iqra_app/assets/data/content.json'], { stdio: 'inherit' });
+  execFileSync('git', ['add', 'iqra_app/assets/data/content.json'], { stdio: 'inherit' });
   try {
     execFileSync('git', ['diff', '--cached', '--quiet'], { stdio: 'ignore' });
     console.log('[CHECKPOINT] No changes after story ' + label + '.');
@@ -189,7 +189,7 @@ async function run() {
   for (const lang of ['fa', 'ar']) {
     console.log('[TEST] Starting English -> ' + lang + ' smoke test: Hello');
     const test = await translateSegment('Hello', lang);
-    if (!isText(test.translatedText) || test.translatedText.toLowerCase().includes('hello') || /\[.*(?:translation|ترجمة|ترجمه).*(?:hello|term|مصطلح).*[\]]/iu.test(test.translatedText)) {
+    if (!isText(test.translatedText) || test.translatedText.toLowerCase().includes('hello') || !hasTargetScript(test.translatedText) || /\[.*(?:translation|ترجمة|ترجمه).*(?:hello|term|مصطلح).*\]/iu.test(test.translatedText)) {
       throw new Error('Smoke test did not return a genuine translation for ' + lang + ': ' + test.translatedText);
     }
     console.log('[TEST] PASS English -> ' + lang + ' | HTTP ' + test.httpStatus + ' | API ' + test.responseStatus + ' | result: ' + test.translatedText);

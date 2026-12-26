@@ -2,53 +2,111 @@ name: Android CI
 
 on:
   push:
-    branches: [ main, feature/quran-reader ]
+    branches:
+      - main
+      - feature/flutter-iqra-foundation
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: noorzekr-android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
+  flutter-android:
+    name: Analyze, test and build current Flutter Android app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
-      - name: Download selected branch snapshot
+      - name: Download selected NoorZekr revision
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          curl --fail --location --silent --show-error \
+          mkdir -p source
+          curl --fail --location --retry 3 \
             -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_REF}" \
-            -o source.tar.gz
-          mkdir source
-          tar -xzf source.tar.gz --strip-components=1 -C source
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
+            --output /tmp/noorzekr-source.tar.gz
+          tar -xzf /tmp/noorzekr-source.tar.gz --strip-components=1 -C source
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: "3.12"
+
+      - name: Prepare NoorZekr branding
+        working-directory: source
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python scripts/brand_iqra.py
+
       - name: Validate bundled Quran corpus
         working-directory: source
         run: python scripts/validate_quran_data.py
+
+      - name: Verify Android component branding
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          MANIFEST="vendor/IQRA/iqra_app/android/app/src/main/AndroidManifest.xml"
+          KOTLIN="vendor/IQRA/iqra_app/android/app/src/main/kotlin/ir/noorzekr/app"
+          for component in MainActivity AdhanService AdhanReceiver AdhanBootReceiver DownloadClickReceiver; do
+            grep -Fq "android:name=\"ir.noorzekr.app.$component\"" "$MANIFEST"
+            grep -R -Eq "(class|object) $component([[:space:]:({]|$)" "$KOTLIN"
+          done
+          for kotlin_file in "$KOTLIN"/*.kt; do
+            grep -Fq 'package ir.noorzekr.app' "$kotlin_file"
+          done
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          gradle-version: '8.9'
-      - name: Unit tests
-        working-directory: source
-        run: gradle :app:testDebugUnitTest
-      - name: Build APK
-        working-directory: source
-        run: gradle :app:assembleDebug
-      - name: Upload APK
+          channel: stable
+          cache: true
+
+      - name: Resolve Flutter dependencies
+        working-directory: source/vendor/IQRA/iqra_app
+        run: flutter pub get
+
+      - name: Analyze Flutter application
+        working-directory: source/vendor/IQRA/iqra_app
+        run: flutter analyze --no-pub --no-fatal-infos
+
+      - name: Run Flutter tests
+        working-directory: source/vendor/IQRA/iqra_app
+        run: flutter test --no-pub
+
+      - name: Build Flutter Android debug APK
+        working-directory: source/vendor/IQRA/iqra_app
+        run: flutter build apk --debug
+
+      - name: Verify APK
+        shell: bash
+        run: |
+          APK="source/vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK" >/dev/null
+          mkdir -p dist
+          cp "$APK" dist/NoorZekr-Flutter-Android-debug.apk
+          sha256sum dist/NoorZekr-Flutter-Android-debug.apk
+
+      - name: Upload Flutter Android debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: NoorZekr-debug-apk
-          path: source/app/build/outputs/apk/debug/app-debug.apk
+          name: NoorZekr-Flutter-Android-debug
+          path: dist/NoorZekr-Flutter-Android-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

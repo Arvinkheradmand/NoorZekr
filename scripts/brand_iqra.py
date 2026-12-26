@@ -3,7 +3,6 @@
 from pathlib import Path
 import importlib.util
 import re
-import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "vendor" / "IQRA" / "iqra_app"
@@ -46,6 +45,27 @@ if OLD_KOTLIN.exists():
             )
         elif kotlin_file.name == "ShareTargets.kt":
             replace_once(kotlin_file, '"Pictures/IQRA"', '"Pictures/NoorZekr"')
+        elif kotlin_file.name == "Adhan.kt":
+            replace_once(
+                kotlin_file,
+                'intent.getStringExtra("title") ?: "Prayer time"',
+                'intent.getStringExtra("title") ?: when (java.util.Locale.getDefault().language) { "fa" -> "وقت نماز"; "ar" -> "وقت الصلاة"; else -> "Prayer time" }',
+            )
+            replace_once(
+                kotlin_file,
+                'intent?.getStringExtra("title") ?: "Prayer time"',
+                'intent?.getStringExtra("title") ?: when (java.util.Locale.getDefault().language) { "fa" -> "وقت نماز"; "ar" -> "وقت الصلاة"; else -> "Prayer time" }',
+            )
+            replace_once(
+                kotlin_file,
+                'NotificationChannel("adhan_live", "Adhan playing", NotificationManager.IMPORTANCE_HIGH).apply { setSound(null, null); description = "Shown while the call to prayer plays" }',
+                'NotificationChannel("adhan_live", when (java.util.Locale.getDefault().language) { "fa" -> "پخش اذان"; "ar" -> "تشغيل الأذان"; else -> "Adhan playing" }, NotificationManager.IMPORTANCE_HIGH).apply { setSound(null, null); description = when (java.util.Locale.getDefault().language) { "fa" -> "هنگام پخش اذان نمایش داده می‌شود"; "ar" -> "يظهر أثناء تشغيل الأذان"; else -> "Shown while the call to prayer plays" } }',
+            )
+            replace_once(
+                kotlin_file,
+                'NotificationChannel("adhan_note", "Prayer times", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "A note when a prayer time begins" }',
+                'NotificationChannel("adhan_note", when (java.util.Locale.getDefault().language) { "fa" -> "اوقات نماز"; "ar" -> "أوقات الصلاة"; else -> "Prayer times" }, NotificationManager.IMPORTANCE_DEFAULT).apply { description = when (java.util.Locale.getDefault().language) { "fa" -> "هنگام آغاز وقت نماز یادآوری می‌شود"; "ar" -> "يظهر عند دخول وقت الصلاة"; else -> "A note when a prayer time begins" } }',
+            )
         target = NEW_KOTLIN / kotlin_file.name
         if target.exists():
             raise SystemExit(f"Duplicate Kotlin source while branding: {target}")

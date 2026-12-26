@@ -179,6 +179,11 @@ async function run() {
       const parts = splitText(job.source, MAX_SEGMENT);
       const translatedParts = [];
       for (const part of parts) {
+        if (Date.now() - languageStartedAt >= LANGUAGE_TIMEOUT_MS) {
+          stoppedByLanguageTimeout = true;
+          console.log('[TIME LIMIT] ' + lang + ' reached its 10-minute limit during ' + job.label + '; this field will be retried next run.');
+          break;
+        }
         if (usedChars + part.length > MAX_CHARS || usedRequests >= MAX_REQUESTS) {
           stoppedByBudget = true;
           break;

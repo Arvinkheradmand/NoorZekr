@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iqra/core/store.dart';
@@ -28,6 +29,14 @@ const _viewports = <Size>[
 void _setViewport(WidgetTester tester, Size size) {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
+}
+
+Future<AppStore> _openStore({String language = 'en', Place? place}) async {
+  final state = <String, dynamic>{'appLanguage': language};
+  if (language == 'fa') state['tr1'] = 'fa.makarem';
+  if (place != null) state['place'] = place.toJson();
+  SharedPreferences.setMockInitialValues({'iqra-flutter-state': jsonEncode(state)});
+  return AppStore.open();
 }
 
 void main() {
@@ -85,8 +94,7 @@ void main() {
         _setViewport(tester, size);
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        SharedPreferences.setMockInitialValues({});
-        final store = await AppStore.open();
+        final store = await _openStore();
         addTearDown(store.dispose);
         await tester.pumpWidget(MultiProvider(
           providers: [ChangeNotifierProvider<AppStore>.value(value: store)],
@@ -109,9 +117,7 @@ void main() {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
-          SharedPreferences.setMockInitialValues({});
-          final store = await AppStore.open();
-          store.languageCode = language;
+          final store = await _openStore(language: language);
           addTearDown(store.dispose);
           await tester.pumpWidget(MultiProvider(
             providers: [ChangeNotifierProvider<AppStore>.value(value: store)],
@@ -167,10 +173,7 @@ void main() {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
-          SharedPreferences.setMockInitialValues({});
-          final store = await AppStore.open();
-          store.languageCode = language;
-          store.place = const Place('Tehran', 'Iran', 35.7, 51.4, 'UTC');
+          final store = await _openStore(language: language, place: const Place('Tehran', 'Iran', 35.7, 51.4, 'UTC'));
           addTearDown(store.dispose);
           await tester.pumpWidget(MultiProvider(
             providers: [ChangeNotifierProvider<AppStore>.value(value: store)],

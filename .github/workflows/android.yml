@@ -2,7 +2,7 @@ name: Android CI
 
 on:
   push:
-    branches: [ main, feature/quran-reader ]
+    branches: [ main, feature/quran-reader, work/finalize-noorzekr ]
   workflow_dispatch:
 
 permissions:

@@ -2,6 +2,12 @@ name: Translate IQRA stories (Persian and Arabic)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/flutter-iqra-foundation
+    paths:
+      - .github/workflows/translate-iqra-stories.yml
+      - vendor/IQRA/scripts/translate-stories-mymemory.js
 
 permissions:
   contents: write

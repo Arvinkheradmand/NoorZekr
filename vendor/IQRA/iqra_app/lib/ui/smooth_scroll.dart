@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// A scroll controller whose mouse-wheel steps glide to their destination instead of jumping, and add up when the wheel is
-/// turned quickly. Dragging and touch scrolling are untouched.
+/// A mouse-wheel controller tuned for desktop reading: each wheel notch covers
+/// a useful amount of content while rapid wheel input accumulates smoothly.
+/// Touch dragging, trackpads and keyboard scrolling retain Flutter's behaviour.
 class SmoothScrollController extends ScrollController {
   SmoothScrollController({super.initialScrollOffset, super.keepScrollOffset, super.debugLabel});
 
@@ -22,18 +23,31 @@ class _SmoothPosition extends ScrollPositionWithSingleContext {
       goBallistic(0);
       return;
     }
-    final goal = ((_goal ?? pixels) + delta).clamp(minScrollExtent, maxScrollExtent).toDouble();
+
+    // Flutter's default mouse-wheel delta is deliberately small. On long
+    // desktop pages that makes users spin the wheel repeatedly just to move
+    // through a modest section. Increase the wheel step, but keep it bounded.
+    const wheelMultiplier = 3.0;
+    final scaledDelta = delta * wheelMultiplier;
+    final goal = ((_goal ?? pixels) + scaledDelta).clamp(minScrollExtent, maxScrollExtent).toDouble();
     if (goal == pixels) {
       _goal = null;
       return;
     }
+
     _goal = goal;
-    animateTo(goal, duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic).whenComplete(() => _goal = null);
+    animateTo(
+      goal,
+      duration: const Duration(milliseconds: 190),
+      curve: Curves.easeOutCubic,
+    ).whenComplete(() {
+      if (_goal == goal) _goal = null;
+    });
   }
 
   @override
   void beginActivity(ScrollActivity? newActivity) {
-    // anything but our own glide (a drag, a fling) takes over
+    // A drag, fling or other user-driven activity takes over immediately.
     if (newActivity is! DrivenScrollActivity) _goal = null;
     super.beginActivity(newActivity);
   }

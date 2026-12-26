@@ -139,11 +139,12 @@ class Quran {
   List<List<int>>? _rub; // for every verse, which quarter of a hizb (1..240) it is in
 
   /// "Hizb 60", "¼ Hizb 60", "½ Hizb 60" or "¾ Hizb 60" for a verse, as printed in the corner of a mushaf page.
-  String hizbLabel(int surah, int ayah) {
+  String hizbLabel(int surah, int ayah, {String language = 'en'}) {
     final r = _rub;
     if (r == null || surah < 1 || surah > r.length || ayah < 1 || ayah > r[surah - 1].length) return '';
     final rub = r[surah - 1][ayah - 1];
-    return '${const ['', '¼ ', '½ ', '¾ '][(rub - 1) % 4]}Hizb ${(rub - 1) ~/ 4 + 1}';
+    final prefix = language == 'fa' ? 'حزب' : language == 'ar' ? 'الحزب' : 'Hizb';
+    return '${const ['', '¼ ', '½ ', '¾ '][(rub - 1) % 4]}$prefix ${(rub - 1) ~/ 4 + 1}';
   }
 
   /// In the source data about 25 pages carry the first words of the next page at their end (or the last words of the previous page

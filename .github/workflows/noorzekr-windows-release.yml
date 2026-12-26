@@ -3,8 +3,21 @@ name: NoorZekr Windows installer
 on:
   workflow_dispatch:
   push:
+    branches:
+      - work/finalize-noorzekr
     tags:
       - 'v*'
+    paths:
+      - 'vendor/IQRA/**'
+      - 'scripts/**'
+      - '.github/workflows/noorzekr-windows-release.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'vendor/IQRA/**'
+      - 'scripts/**'
+      - '.github/workflows/noorzekr-windows-release.yml'
 
 permissions:
   contents: write

@@ -132,7 +132,7 @@ class _GoToState extends State<_GoTo> {
   void _openPage() {
     final p = int.tryParse(_page.text.trim());
     if (p == null || p < 1 || p > 604) {
-      showToast(context, uiText(context, 'Enter a page from 1 to 604', 'شماره صفحه را از ۱ تا ۶۰۴ وارد کنید', 'أدخل رقم صفحة من ١ إلى ٦٠٤'));
+      showToast(context, uiTextFor(context.read<AppStore>().languageCode, 'Enter a page from 1 to 604', 'شماره صفحه را از ۱ تا ۶۰۴ وارد کنید', 'أدخل رقم صفحة من ١ إلى ٦٠٤'));
       return;
     }
     final w = Quran.I.pageWords(p).first;
@@ -142,12 +142,12 @@ class _GoToState extends State<_GoTo> {
   void _openVerse() {
     final m = RegExp(r'^\s*(\d{1,3})\s*[:.\s]\s*(\d{1,3})\s*$').firstMatch(_verse.text);
     if (m == null) {
-      showToast(context, uiText(context, 'Type a verse like 2:255', 'شماره آیه را مانند ۲:۲۵۵ وارد کنید', 'أدخل مرجع الآية مثل ٢:٢٥٥'));
+      showToast(context, uiTextFor(context.read<AppStore>().languageCode, 'Type a verse like 2:255', 'شماره آیه را مانند ۲:۲۵۵ وارد کنید', 'أدخل مرجع الآية مثل ٢:٢٥٥'));
       return;
     }
     final s = int.parse(m[1]!), a = int.parse(m[2]!);
     if (s < 1 || s > 114 || a < 1 || a > Quran.I.surah(s).ayahs.length) {
-      showToast(context, uiText(context, 'That verse does not exist', 'چنین آیه‌ای وجود ندارد', 'هذه الآية غير موجودة'));
+      showToast(context, uiTextFor(context.read<AppStore>().languageCode, 'That verse does not exist', 'چنین آیه‌ای وجود ندارد', 'هذه الآية غير موجودة'));
       return;
     }
     openReader(context, surah: s, ayah: a);

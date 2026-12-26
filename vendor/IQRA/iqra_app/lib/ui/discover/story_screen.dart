@@ -192,7 +192,7 @@ class StoryScreen extends StatelessWidget {
           ),
         ],
         if (language == 'en' && story['src'] != null)
-          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text('Source: ${story['src']}', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
+          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text('${uiText(context, 'Source', 'منبع', 'المصدر')}: ${story['src']}', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),

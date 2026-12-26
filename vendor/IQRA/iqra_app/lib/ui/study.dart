@@ -222,7 +222,7 @@ class _TranslationTab extends StatelessWidget {
           value: store.translationId,
           dropdownColor: c.surface,
           items: [
-            for (final t in Quran.I.translations) DropdownMenuItem(value: t.id, child: Text('${t.name} (${t.lang})', overflow: TextOverflow.ellipsis)),
+            for (final t in Quran.I.translations) DropdownMenuItem(value: t.id, child: Text('${t.name} (${localizedLanguageName(context, t.lang)})', overflow: TextOverflow.ellipsis)),
           ],
           onChanged: (v) => v == null ? null : store.translationId = v,
         ),

@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import '../core/share_targets.dart';
 import '../core/store.dart';
 import 'widgets.dart';
+import 'l10n.dart';
 
 /// Opens the share screen for a verse or hadith, in the style of Apple Music's "share lyrics": a picture card to swipe through the
 /// looks of, and a row of apps below it to send it straight to (WhatsApp status, Instagram…), or to save.
@@ -19,7 +20,7 @@ Future<void> showShareCard(BuildContext context, {required String arabic, requir
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Close',
+    barrierLabel: uiText(context, 'Close', 'بستن', 'إغلاق'),
     barrierColor: Colors.black.withValues(alpha: 0.78),
     transitionDuration: const Duration(milliseconds: 240),
     pageBuilder: (_, __, ___) => _ShareSheet(arabic: arabic, translation: translation, reference: reference, surah: surah, subtitle: subtitle),
@@ -91,7 +92,7 @@ class _ShareSheetState extends State<_ShareSheet> {
     return f;
   }
 
-  String get _fileName => 'IQRA-${widget.reference.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')}.png';
+  String get _fileName => 'NoorZekr-${widget.reference.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')}.png';
 
   Future<void> _run(Future<void> Function(File f) job, String failure) async {
     if (_busy) return;
@@ -106,17 +107,17 @@ class _ShareSheetState extends State<_ShareSheet> {
 
   void _toApp(ShareApp app) => _run((f) async {
         final ok = await ShareTargets.send(f.path, pkg: app.pkg, text: _caption);
-        if (!ok && mounted) showToast(context, 'Could not open ${app.label}');
-      }, 'Could not share the image');
+        if (!ok && mounted) showToast(context, uiText(context, 'Could not open ${app.label}', 'بازکردن ${app.label} ممکن نشد', 'تعذر فتح ${app.label}'));
+      }, uiText(context, 'Could not share the image', 'اشتراک‌گذاری تصویر ممکن نشد', 'تعذّرت مشاركة الصورة'));
 
   void _system() => _run((f) async {
         if (Platform.isAndroid && await ShareTargets.send(f.path, text: _caption)) return;
         await SharePlus.instance.share(ShareParams(files: [XFile(f.path)], text: _caption));
-      }, 'Could not share the image');
+      }, uiText(context, 'Could not share the image', 'اشتراک‌گذاری تصویر ممکن نشد', 'تعذّرت مشاركة الصورة'));
 
   void _save() => _run((f) async {
         if (await ShareTargets.saveToGallery(f.path, _fileName)) {
-          if (mounted) showToast(context, 'Saved to your gallery (Pictures/IQRA)');
+          if (mounted) showToast(context, uiText(context, 'Saved to your gallery (Pictures/NoorZekr)', 'تصویر در گالری شما ذخیره شد (Pictures/NoorZekr)', 'حُفظت الصورة في معرضك (Pictures/NoorZekr)'));
           return;
         }
         Directory? target;
@@ -126,8 +127,8 @@ class _ShareSheetState extends State<_ShareSheet> {
         target ??= await getApplicationDocumentsDirectory();
         final out = File('${target.path}${Platform.pathSeparator}$_fileName');
         await f.copy(out.path);
-        if (mounted) showToast(context, 'Saved to ${out.path}');
-      }, 'Could not save the image');
+        if (mounted) showToast(context, uiText(context, 'Saved to ${out.path}', 'تصویر در این مسیر ذخیره شد: ${out.path}', 'حُفظت الصورة في هذا المسار: ${out.path}'));
+      }, uiText(context, 'Could not save the image', 'ذخیره تصویر ممکن نشد', 'تعذّر حفظ الصورة'));
 
   /// Windows: puts the picture on the clipboard, ready to paste into WhatsApp Web / Desktop, a document or a message.
   void _copy() => _run((f) async {
@@ -138,8 +139,8 @@ class _ShareSheetState extends State<_ShareSheet> {
           "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$i=[System.Drawing.Image]::FromFile('${f.path}'); [System.Windows.Forms.Clipboard]::SetImage(\$i); \$i.Dispose()",
         ]);
         if (r.exitCode != 0) throw StateError('clipboard');
-        if (mounted) showToast(context, 'Picture copied: paste it into WhatsApp or anywhere');
-      }, 'Could not copy the image');
+        if (mounted) showToast(context, uiText(context, 'Picture copied: paste it into WhatsApp or anywhere', 'تصویر کپی شد؛ می‌توانید آن را در واتساپ یا هر جای دیگری جای‌گذاری کنید', 'نُسخت الصورة؛ يمكنك لصقها في واتساب أو أي مكان آخر'));
+      }, uiText(context, 'Could not copy the image', 'کپی تصویر ممکن نشد', 'تعذّر نسخ الصورة'));
 
   IconData _icon(String pkg) => switch (pkg) {
         'com.instagram.android' => Icons.camera_alt_rounded,
@@ -155,9 +156,9 @@ class _ShareSheetState extends State<_ShareSheet> {
     final aspect = _format == 0 ? 4 / 5 : 9 / 16;
     final targets = <Widget>[
       for (final a in _apps) _Target(icon: _icon(a.pkg), label: a.label, color: Color(a.color), dark: a.pkg == 'com.snapchat.android', onTap: _busy ? null : () => _toApp(a)),
-      if (Platform.isWindows) _Target(icon: Icons.content_copy_rounded, label: 'Copy image', color: const Color(0xFF3A3A3C), onTap: _busy ? null : _copy),
-      _Target(icon: Icons.ios_share_rounded, label: 'More…', color: const Color(0xFF3A3A3C), onTap: _busy ? null : _system),
-      _Target(icon: Icons.download_rounded, label: 'Save', color: const Color(0xFF3A3A3C), onTap: _busy ? null : _save),
+      if (Platform.isWindows) _Target(icon: Icons.content_copy_rounded, label: uiText(context, 'Copy image', 'کپی تصویر', 'نسخ الصورة'), color: const Color(0xFF3A3A3C), onTap: _busy ? null : _copy),
+      _Target(icon: Icons.ios_share_rounded, label: uiText(context, 'More…', 'بیشتر…', 'المزيد…'), color: const Color(0xFF3A3A3C), onTap: _busy ? null : _system),
+      _Target(icon: Icons.download_rounded, label: uiText(context, 'Save', 'ذخیره', 'حفظ'), color: const Color(0xFF3A3A3C), onTap: _busy ? null : _save),
     ];
     return ScaffoldMessenger(
       child: Scaffold(
@@ -170,7 +171,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 6, 8, 0),
                   child: Row(children: [
-                    const Expanded(child: Text('Share', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800))),
+                    Expanded(child: Text(uiText(context, 'Share', 'اشتراک‌گذاری', 'مشاركة'), style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800))),
                     IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_rounded, color: Colors.white)),
                   ]),
                 ),
@@ -375,7 +376,7 @@ class _Card extends StatelessWidget {
                     Positioned.fill(child: CustomPaint(painter: ArtPatternPainter(surah ?? 1, const Color(0x40FFFFFF)))),
                     Center(
                       child: surah == null
-                          ? const Text('اقرأ', style: TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 20, height: 1.2))
+                          ? Text(uiText(context, 'Read', 'بخوان', 'اقرأ'), style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 20, height: 1.2))
                           : Text('$surah', style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800)),
                     ),
                   ]),
@@ -386,7 +387,7 @@ class _Card extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                   Text(reference, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: text, fontSize: 14.5, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 2),
-                  Text(subtitle ?? 'Qur’an', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: text.withValues(alpha: 0.65), fontSize: 12.5, fontWeight: FontWeight.w600)),
+                  Text(subtitle ?? uiText(context, 'Qur’an', 'قرآن', 'القرآن'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: text.withValues(alpha: 0.65), fontSize: 12.5, fontWeight: FontWeight.w600)),
                 ]),
               ),
               const SizedBox(width: 10),

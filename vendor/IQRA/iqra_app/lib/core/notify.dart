@@ -164,8 +164,8 @@ class PrayerNotifier {
         final a = Quran.I.ayah(surah, ayah);
         var text = dailyTranslation != null && a.global > 0 && a.global <= dailyTranslation.length ? dailyTranslation[a.global - 1] : a.t;
         if (text.length > 170) text = '${text.substring(0, 168)}…';
-        final ref = s.languageCode == 'en' ? '${Quran.I.surah(surah).en} $surah:$ayah' : s.languageCode == 'fa' ? 'سوره $surah، آیه $ayah' : 'سورة $surah، الآية $ayah';
-        final title = _localized(s.languageCode, 'Verse of the day · $ref', 'آیه روز · $ref', 'آية اليوم · $ref');
+        final verseRef = s.languageCode == 'en' ? '${Quran.I.surah(surah).en} $surah:$ayah' : s.languageCode == 'fa' ? 'سوره $surah، آیه $ayah' : 'سورة $surah، الآية $ayah';
+        final title = _localized(s.languageCode, 'Verse of the day · $verseRef', 'آیه روز · $verseRef', 'آية اليوم · $verseRef');
         await schedule(100 + d, at.toUtc(), title, text, 'daily_verse');
       }
     }

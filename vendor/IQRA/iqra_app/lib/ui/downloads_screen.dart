@@ -141,7 +141,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
             Wrap(spacing: 10, runSpacing: 10, children: [
               FilledButton.tonalIcon(
                 onPressed: dl.busy ? null : () async {
-                  await dl.downloadSurahs([for (var i = 78; i <= 114; i++) i], reciter);
+                  await _downloadAudio([for (var i = 78; i <= 114; i++) i], reciter);
                   _refresh();
                 },
                 icon: const Icon(Icons.download_rounded),
@@ -149,7 +149,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               ),
               FilledButton.tonalIcon(
                 onPressed: dl.busy ? null : () async {
-                  await dl.downloadSurahs([for (var i = 1; i <= 114; i++) i], reciter);
+                  await _downloadAudio([for (var i = 1; i <= 114; i++) i], reciter);
                   _refresh();
                 },
                 icon: const Icon(Icons.cloud_download_rounded),
@@ -233,7 +233,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   if (have > 0) Text('$have/${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 12)),
                   IconButton(
                     onPressed: dl.busy ? null : () async {
-                      await dl.downloadSurahs([s.n], reciter);
+                      await _downloadAudio([s.n], reciter);
                       _refresh();
                     },
                     icon: Icon(Icons.download_rounded, color: c.textSecondary, size: 22),

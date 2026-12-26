@@ -98,7 +98,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
       Widget header(String t) => SectionHeader(t, padding: const EdgeInsets.fromLTRB(24, 22, 24, 6));
       if (surahs.isNotEmpty) {
-        results.add(header('Surahs'));
+        results.add(header(uiText(context, 'Surahs', 'سوره‌ها', 'السور')));
         for (final s in surahs) {
           results.add(Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -119,7 +119,7 @@ class _SearchScreenState extends State<SearchScreen> {
         }
       }
       if (verses.isNotEmpty) {
-        results.add(header('Verses'));
+        results.add(header(uiText(context, 'Verses', 'آیه‌ها', 'الآيات')));
         for (final a in verses) {
           results.add(Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
@@ -137,7 +137,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   const SizedBox(height: 4),
                   Text(tr.text(a), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 14, height: 1.4)),
                   const SizedBox(height: 4),
-                  Text('${Quran.I.surah(a.surah).en} ${a.surah}:${a.n}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13)),
+                  Text(uiText(context, '${Quran.I.surah(a.surah).en} ${a.surah}:${a.n}', 'سوره ${a.surah} · آیه ${a.n}', 'سورة ${a.surah} · الآية ${a.n}'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13)),
                 ]),
               ),
             ),
@@ -145,13 +145,13 @@ class _SearchScreenState extends State<SearchScreen> {
         }
       }
       if (stories.isNotEmpty) {
-        results.add(header('Stories'));
+        results.add(header(uiText(context, 'Stories', 'داستان‌ها', 'القصص')));
         for (final s in stories) {
           results.add(Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: StoryRow(story: s)));
         }
       }
       if (hadith.isNotEmpty) {
-        results.add(header('Hadith'));
+        results.add(header(uiText(context, 'Hadith', 'حدیث‌ها', 'الأحاديث')));
         for (final h in hadith) {
           results.add(Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5), child: HadithCard(h: h)));
         }
@@ -170,7 +170,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ));
-      if (collections.isNotEmpty || guides.isNotEmpty || hisn.isNotEmpty) results.add(header('More'));
+      if (collections.isNotEmpty || guides.isNotEmpty || hisn.isNotEmpty) results.add(header(uiText(context, 'More', 'موارد بیشتر', 'المزيد')));
       for (final x in collections) {
         row(x['title'] as String, uiText(context, 'Collection', 'مجموعه', 'مجموعة'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
       }
@@ -181,13 +181,22 @@ class _SearchScreenState extends State<SearchScreen> {
         row((content.hisn[i] as Map)['en'] as String, uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
       }
       if (names.isNotEmpty) {
-        results.add(header('Names of Allah'));
+        results.add(header(uiText(context, 'Names of Allah', 'نام‌های خداوند', 'أسماء الله الحسنى')));
         for (final n in names) {
           row('${n[1]}  ·  ${n[0]}', n[2] as String, () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NamesScreen())));
         }
       }
       if (results.isEmpty) {
-        results = [const Padding(padding: EdgeInsets.only(top: 80), child: Empty(Icons.search_off_rounded, 'No results', 'Try another word, an Arabic word, or a verse like 2:255.'))];
+        results = [
+          Padding(
+            padding: const EdgeInsets.only(top: 80),
+            child: Empty(
+              Icons.search_off_rounded,
+              uiText(context, 'No results', 'نتیجه‌ای پیدا نشد', 'لا توجد نتائج'),
+              uiText(context, 'Try another word, an Arabic word, or a verse like 2:255.', 'واژهٔ دیگری، یک واژهٔ عربی یا شماره آیه‌ای مانند ۲:۲۵۵ را امتحان کنید.', 'جرّب كلمة أخرى أو كلمة عربية أو مرجع آية مثل ٢:٢٥٥.'),
+            ),
+          ),
+        ];
       }
     }
 

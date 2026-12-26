@@ -241,7 +241,7 @@ class CollectionsScreen extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Align(alignment: Alignment.centerRight, child: Directionality(textDirection: TextDirection.rtl, child: Text(col['ar'] as String, style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 21)))),
                       const Spacer(),
-                      Text(col['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.15)),
+                      Text(localizedField(context, col, 'title'), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.15)),
                       Text(uiText(context, '${(col['items'] as List).length} items', '${(col['items'] as List).length} مورد', '${(col['items'] as List).length} عناصر'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
                     ]),
                   ),
@@ -505,6 +505,7 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    final language = context.watch<AppStore>().languageCode;
     final q = _q.trim().toLowerCase();
     final list = [
       for (final s in Quran.I.surahs)
@@ -548,11 +549,11 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Row(children: [
                           Expanded(child: Text(uiText(context, s.en, 'سوره ${s.n}', s.ar), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
-                          Text(s.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17)),
+                          Directionality(textDirection: TextDirection.rtl, child: Text(s.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17))),
                         ]),
                         Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses · ${s.meccan ? 'Makkan' : 'Madinan'}', '${s.meaning} · ${s.ayahs.length} آیه · ${s.meccan ? 'مکی' : 'مدنی'}', '${s.meaning} · ${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}'), style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 4),
-                        Text(Content.I.surahIntro(s.n), style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.4)),
+                        if (language == 'en') Text(Content.I.surahIntro(s.n), style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.4)),
                       ]),
                     ),
                   ]),

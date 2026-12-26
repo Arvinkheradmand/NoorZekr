@@ -166,6 +166,21 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 label: Text(uiText(context, 'Remove all', 'حذف همه', 'إزالة الكل')),
               ),
             ]),
+            if (_checkingAudioSize)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    LinearProgressIndicator(color: c.accent, backgroundColor: c.bg, minHeight: 5, borderRadius: BorderRadius.circular(4)),
+                    const SizedBox(height: 7),
+                    Text(
+                      uiText(context, 'Checking remote audio file sizes…', 'در حال بررسی حجم فایل‌های صوتی از سرور…', 'جارٍ التحقق من أحجام الملفات الصوتية من الخادم…'),
+                      style: TextStyle(color: c.textSecondary, fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
             if (dl.error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 10),

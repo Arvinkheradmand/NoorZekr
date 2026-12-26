@@ -46,3 +46,8 @@ The application UI uses the bundled **Vazirmatn** family (Regular, Medium, SemiB
 **سازنده و توسعه‌دهنده NoorZekr: آروین خردمند**
 
 IQRA's original authorship and MIT licence remain credited. NoorZekr is an independent downstream project and is not presented as the original IQRA application.
+
+
+## Windows desktop
+
+The Flutter desktop build currently targets **Windows 10/11 x64** and is packaged as `NoorZekr-Setup-x64.exe`. See [Windows compatibility and installer notes](docs/WINDOWS_SUPPORT.md). Windows 7, Windows 8.1 and 32-bit Windows are not claimed as supported by the current Flutter engine.

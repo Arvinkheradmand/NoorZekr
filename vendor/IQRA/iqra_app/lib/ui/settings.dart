@@ -252,12 +252,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Row(children: [
                     Expanded(
                       child: Text(
-                        const [
-                          'Madinah: the call to prayer from the Prophet\'s Mosque, by ejaz215 (CC BY 3.0)',
-                          'Casablanca: the Hassan II Mosque, by Fraguando (CC BY-SA 4.0)',
-                          'Ramadan: a mosque call during Ramadan, by daSupremo (CC BY-SA 4.0)',
-                          'Calm: "Beautiful adhan" by Adam-synagda (CC0)',
-                          'Classic: recorded by Aaqib Azeez (CC BY-SA 4.0)',
+                        [
+                          _settingsText(s, 'Madinah: the call to prayer from the Prophet\\'s Mosque, by ejaz215 (CC BY 3.0)', 'مدینه: اذان مسجدالنبی، اثر ejaz215 (CC BY 3.0)', 'المدينة: أذان المسجد النبوي، أداء ejaz215 (CC BY 3.0)'),
+                          _settingsText(s, 'Casablanca: the Hassan II Mosque, by Fraguando (CC BY-SA 4.0)', 'کازابلانکا: مسجد حسن دوم، اثر Fraguando (CC BY-SA 4.0)', 'الدار البيضاء: مسجد الحسن الثاني، أداء Fraguando (CC BY-SA 4.0)'),
+                          _settingsText(s, 'Ramadan: a mosque call during Ramadan, by daSupremo (CC BY-SA 4.0)', 'رمضان: اذان مسجد در ماه رمضان، اثر daSupremo (CC BY-SA 4.0)', 'رمضان: أذان مسجد خلال شهر رمضان، أداء daSupremo (CC BY-SA 4.0)'),
+                          _settingsText(s, 'Calm: "Beautiful adhan" by Adam-synagda (CC0)', 'آرام: «اذان زیبا» اثر Adam-synagda (CC0)', 'هادئ: «أذان جميل» أداء Adam-synagda (CC0)'),
+                          _settingsText(s, 'Classic: recorded by Aaqib Azeez (CC BY-SA 4.0)', 'کلاسیک: ضبط‌شده توسط Aaqib Azeez (CC BY-SA 4.0)', 'كلاسيكي: تسجيل Aaqib Azeez (CC BY-SA 4.0)'),
                         ][(s.adhanSound - 1).clamp(0, 4)],
                         style: TextStyle(color: context.c.textSecondary, fontSize: 12.5),
                       ),
@@ -580,15 +580,16 @@ class _PhoneControlsTileState extends State<_PhoneControlsTile> with WidgetsBind
         builder: (_, st, __) {
           final off = _allowed == false;
           final failed = st.startsWith('Could not');
+          final store = context.read<AppStore>();
           return ListTile(
             leading: Icon(off || failed ? Icons.notifications_off_rounded : Icons.lock_clock_rounded, color: off || failed ? Colors.orange : c.accent),
             title: Text(_settingsText(context.read<AppStore>(), 'Lock-screen and notification controls', 'کنترل‌های صفحه قفل و اعلان‌ها', 'عناصر التحكم في شاشة القفل والإشعارات')),
             subtitle: Text(
               failed
-                  ? 'Not available: ${st.replaceFirst('Could not start: ', '')}'
+                  ? _settingsText(store, 'Media controls are temporarily unavailable.', 'کنترل‌های رسانه موقتاً در دسترس نیستند.', 'عناصر التحكم بالوسائط غير متاحة مؤقتًا.')
                   : off
-                      ? 'Notifications are off for IQRA, so the controls cannot show. Tap to turn them on.'
-                      : 'On: while a recitation plays you can pause, skip and bookmark from the lock screen and the notification.',
+                      ? _settingsText(store, 'Notifications are off for NoorZekr, so the controls cannot show. Tap to turn them on.', 'اعلان‌های نورذکر خاموش هستند و کنترل‌ها نمایش داده نمی‌شوند. برای فعال‌کردن، لمس کنید.', 'إشعارات نورذكر متوقفة، لذلك لا تظهر عناصر التحكم. اضغط لتفعيلها.')
+                      : _settingsText(store, 'On: while a recitation plays you can pause, skip and bookmark from the lock screen and the notification.', 'فعال: هنگام پخش تلاوت می‌توانید از صفحه قفل یا اعلان، پخش را متوقف کنید، جلو بروید یا نشانه‌گذاری کنید.', 'مفعّلة: أثناء التلاوة يمكنك الإيقاف المؤقت أو التخطي أو وضع إشارة مرجعية من شاشة القفل أو الإشعار.'),
             ),
             trailing: off ? const Icon(Icons.chevron_right_rounded) : null,
             onTap: off ? _fix : null,

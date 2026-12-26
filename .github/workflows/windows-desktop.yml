@@ -3,8 +3,15 @@ name: NoorZekr Windows desktop build
 on:
   workflow_dispatch:
   push:
+    branches:
+      - feature/flutter-iqra-foundation
     tags:
       - "v*"
+    paths:
+      - "vendor/IQRA/iqra_app/**"
+      - "scripts/brand_iqra.py"
+      - "installer/windows/NoorZekr.iss"
+      - ".github/workflows/windows-desktop.yml"
 
 permissions:
   contents: write

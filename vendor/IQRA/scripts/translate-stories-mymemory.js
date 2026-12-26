@@ -34,7 +34,14 @@ function validateTranslation(value, source, lang, label) {
 }
 const jobs = { fa: [], ar: [] };
 const add = (lang, source, current, setter, label) => {
-  if (isText(source) && !isText(current)) jobs[lang].push({ source, setter, label });
+  if (!isText(source) || isText(current)) return;
+  // Keep short, all-uppercase abbreviations (for example ISA) unchanged.
+  // They are names/acronyms, not prose that should be machine-translated.
+  if (/^[A-Z]{2,5}$/u.test(source.trim())) {
+    setter(source.trim());
+    return;
+  }
+  jobs[lang].push({ source, setter, label });
 };
 const ensureArray = (obj, key, length) => {
   if (!Array.isArray(obj[key])) obj[key] = [];
@@ -127,7 +134,7 @@ let stoppedByLanguageTimeout = false;
 let stoppedByLanguageBudget = false;
 const cache = { fa: new Map(), ar: new Map() };
 
-async function translateSegment(text, lang) {
+async function translateSegment(text, lang, label = 'segment') {
   const params = new URLSearchParams({
     q: text,
     langpair: 'en|' + lang,
@@ -149,7 +156,12 @@ async function translateSegment(text, lang) {
       if (!response.ok || body.responseStatus !== 200 || !isText(body.responseData?.translatedText)) {
         throw new Error('MyMemory response ' + response.status + ': ' + (body.responseDetails || body.responseData?.translatedText || response.statusText));
       }
-      return { translatedText: body.responseData.translatedText, httpStatus: response.status, responseStatus: body.responseStatus };
+      // Count each successful API response, including invalid responses that must be retried.
+      usedChars += text.length;
+      usedCharsByLang[lang] += text.length;
+      usedRequests++;
+      const translatedText = validateTranslation(body.responseData.translatedText, text, lang, label);
+      return { translatedText, httpStatus: response.status, responseStatus: body.responseStatus };
     } catch (error) {
       lastError = error;
       if (/limit reached/.test(String(error))) throw error;
@@ -189,7 +201,7 @@ async function run() {
   const smokeSource = 'The book is on the table.';
   for (const lang of ['fa', 'ar']) {
     console.log('[TEST] Starting English -> ' + lang + ' smoke test: ' + smokeSource);
-    const test = await translateSegment(smokeSource, lang);
+    const test = await translateSegment(smokeSource, lang, 'smoke test');
     validateTranslation(test.translatedText, smokeSource, lang, 'smoke test');
     console.log('[TEST] PASS English -> ' + lang + ' | HTTP ' + test.httpStatus + ' | API ' + test.responseStatus + ' | result: ' + test.translatedText);
   }
@@ -217,6 +229,7 @@ async function run() {
       console.log('[FIELD START] ' + lang + ' | ' + job.label + ' | ' + job.source.length + ' chars');
       const parts = splitText(job.source, MAX_SEGMENT);
       const translatedParts = [];
+      let fieldFailed = false;
       for (const part of parts) {
         if (Date.now() - languageStartedAt >= LANGUAGE_TIMEOUT_MS) {
           stoppedByLanguageTimeout = true;
@@ -233,10 +246,7 @@ async function run() {
           break;
         }
         try {
-          const response = await translateSegment(part, lang);
-          usedChars += part.length;
-          usedCharsByLang[lang] += part.length;
-          usedRequests++;
+          const response = await translateSegment(part, lang, job.label);
           translatedParts.push(response.translatedText);
           await new Promise(resolve => setTimeout(resolve, 120));
         } catch (error) {
@@ -244,11 +254,26 @@ async function run() {
             stoppedByBudget = true;
             break;
           }
-          throw error;
+          // A bad/empty/glossary response must not terminate the whole workflow.
+          // Leave this field empty so a later run can retry it, then continue.
+          console.log('[FIELD SKIPPED] ' + lang + ' | ' + job.label + ' | ' + String(error).slice(0, 220));
+          fieldFailed = true;
+          break;
         }
       }
       if (stoppedByBudget || stoppedByLanguageTimeout || stoppedByLanguageBudget) break;
-      const result = validateTranslation(translatedParts.join(' '), job.source, lang, job.label);
+      if (fieldFailed) {
+        if (isLastJobForStory) pushStoryProgress(storyKey);
+        continue;
+      }
+      let result;
+      try {
+        result = validateTranslation(translatedParts.join(' '), job.source, lang, job.label);
+      } catch (error) {
+        console.log('[FIELD SKIPPED] ' + lang + ' | ' + job.label + ' | ' + String(error).slice(0, 220));
+        if (isLastJobForStory) pushStoryProgress(storyKey);
+        continue;
+      }
       cache[lang].set(job.source, result);
       job.setter(result);
       console.log('[FIELD DONE] ' + lang + ' | ' + job.label);

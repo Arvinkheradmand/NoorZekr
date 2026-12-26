@@ -2,12 +2,6 @@ name: Translate IQRA stories (Persian and Arabic)
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - feature/flutter-iqra-foundation
-    paths:
-      - .github/workflows/translate-iqra-stories.yml
-      - vendor/IQRA/scripts/translate-stories-mymemory.js
 
 permissions:
   contents: write
@@ -19,7 +13,6 @@ concurrency:
 jobs:
   translate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     env:
       GIT_CONFIG_COUNT: 1
       GIT_CONFIG_KEY_0: init.defaultObjectFormat
@@ -35,12 +28,12 @@ jobs:
         with:
           node-version: 22
 
-      - name: Verify MyMemory contact email
+      - name: Verify translation credential
         env:
-          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
+          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
         run: |
-          if [ -z "$MYMEMORY_EMAIL" ]; then
-            echo "::error::Add MYMEMORY_EMAIL in repository Actions secrets, then run this workflow again."
+          if [ -z "$GOOGLE_TRANSLATE_API_KEY" ]; then
+            echo "::error::Add GOOGLE_TRANSLATE_API_KEY in repository Actions secrets, then run this workflow again."
             exit 1
           fi
 
@@ -48,22 +41,13 @@ jobs:
         working-directory: vendor/IQRA
         run: node scripts/build-content.js
 
-      - name: Configure translation checkpoint commits
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-      - name: Translate missing story content (resumable)
-        timeout-minutes: 22
+      - name: Translate all missing story content
         working-directory: vendor/IQRA
         env:
-          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
-          MYMEMORY_MAX_CHARS: "48000"
-          MYMEMORY_MAX_REQUESTS: "850"
-        run: node scripts/translate-stories-mymemory.js
+          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+        run: node scripts/translate-stories-google.js
 
-      - name: Commit translation progress
-        if: always()
+      - name: Commit completed translations
         env:
           BRANCH_NAME: ${{ github.ref_name }}
         run: |
@@ -71,8 +55,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add vendor/IQRA/iqra_app/assets/data/content.json
           if git diff --cached --quiet; then
-            echo "No new translations in this run."
+            echo "No missing story translations were found."
           else
-            git commit -m "Translate IQRA stories with resumable MyMemory batches"
+            git commit -m "Translate all IQRA stories into Persian and Arabic"
             git push origin "HEAD:${BRANCH_NAME}"
           fi

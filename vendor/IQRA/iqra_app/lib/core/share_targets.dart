@@ -44,7 +44,7 @@ class ShareTargets {
     }
   }
 
-  /// Saves into Pictures/IQRA. False where that is not possible (Android 9 and older).
+  /// Saves into Pictures/NoorZekr. False where that is not possible (Android 9 and older).
   static Future<bool> saveToGallery(String path, String name) async {
     if (!Platform.isAndroid) return false;
     try {

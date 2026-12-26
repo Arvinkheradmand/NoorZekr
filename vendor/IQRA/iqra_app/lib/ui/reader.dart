@@ -564,7 +564,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 child: Column(children: [
                   Reveal(child: SurahArt(surah: _surah, size: 168)),
                   const SizedBox(height: 16),
-                  Text(sr.en, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+                  Text(uiText(context, sr.en, 'سوره ${sr.n}', 'سورة ${sr.n}'), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
                   const SizedBox(height: 2),
                   Text('${sr.meaning} · ${uiText(context, sr.meccan ? 'Meccan' : 'Medinan', sr.meccan ? 'مکی' : 'مدنی', sr.meccan ? 'مكية' : 'مدنية')} · ${uiText(context, '${sr.ayahs.length} verses', '${sr.ayahs.length} آیه', '${sr.ayahs.length} آية')}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
                   if (intro.isNotEmpty) ...[

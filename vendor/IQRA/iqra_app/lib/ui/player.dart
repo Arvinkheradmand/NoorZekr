@@ -699,8 +699,8 @@ class _ControlsState extends State<_Controls> {
         _chip(context, Icons.speed_rounded, '${store.speed}×', () => _speedSheet(context)),
         _chip(context, Icons.repeat_rounded, audio.repeatEach > 1 ? '${audio.repeatEach}×' : uiText(context, 'Repeat', 'تکرار', 'تكرار'), () => _repeatSheet(context)),
         _chip(context, Icons.record_voice_over_rounded, uiText(context, 'Reciter', 'قاری', 'القارئ'), () => _reciterSheet(context)),
-        _chip(context, Icons.bedtime_rounded, audio.sleepAt == null ? 'Sleep' : 'On', () => _sleepSheet(context)),
-        _chip(context, Icons.menu_book_rounded, 'Open', () {
+        _chip(context, Icons.bedtime_rounded, audio.sleepAt == null ? uiText(context, 'Sleep', 'خواب', 'مؤقت النوم') : uiText(context, 'On', 'فعال', 'مفعّل'), () => _sleepSheet(context)),
+        _chip(context, Icons.menu_book_rounded, uiText(context, 'Open', 'بازکردن', 'فتح'), () {
           final v = audio.current!;
           Navigator.of(context).pop();
           openReader(context, surah: v.s, ayah: v.a);
@@ -767,12 +767,16 @@ class _ControlsState extends State<_Controls> {
     );
   }
 
-  void _speedSheet(BuildContext context) => _pick<double>(context, 'Speed', [for (final s in [0.6, 0.75, 0.9, 1.0, 1.15, 1.25, 1.5, 2.0]) ('$s×', s)], store.speed, audio.setSpeed);
-  void _repeatSheet(BuildContext context) => _pick<int>(context, 'Repeat each verse', [for (final n in [1, 2, 3, 5, 7, 10]) (n == 1 ? 'Off' : '$n times', n)], audio.repeatEach, audio.setRepeat);
-  void _reciterSheet(BuildContext context) => _pick<String>(context, 'Reciter', [for (final r in kReciters) (localizedReciterNameFor(store.languageCode, r.$1), r.$1)], store.reciter, (id) {
+  void _speedSheet(BuildContext context) => _pick<double>(context, uiText(context, 'Speed', 'سرعت پخش', 'سرعة التشغيل'), [for (final s in [0.6, 0.75, 0.9, 1.0, 1.15, 1.25, 1.5, 2.0]) ('$s×', s)], store.speed, audio.setSpeed);
+  void _repeatSheet(BuildContext context) => _pick<int>(context, uiText(context, 'Repeat each verse', 'تکرار هر آیه', 'تكرار كل آية'), [for (final n in [1, 2, 3, 5, 7, 10]) (n == 1 ? uiText(context, 'Off', 'خاموش', 'إيقاف') : '$n ${uiText(context, 'times', 'بار', 'مرات')}', n)], audio.repeatEach, audio.setRepeat);
+  void _reciterSheet(BuildContext context) => _pick<String>(context, uiText(context, 'Reciter', 'قاری', 'القارئ'), [for (final r in kReciters) (localizedReciterNameFor(store.languageCode, r.$1), r.$1)], store.reciter, (id) {
         store.reciter = id;
         final v = audio.current;
         if (v != null) audio.playVerse(v.s, v.a);
       });
-  void _sleepSheet(BuildContext context) => _pick<int>(context, 'Sleep timer', [('Off', 0), ('10 minutes', 10), ('20 minutes', 20), ('30 minutes', 30), ('45 minutes', 45), ('1 hour', 60)], null, audio.sleepIn);
+  void _sleepSheet(BuildContext context) => _pick<int>(context, uiText(context, 'Sleep timer', 'زمان‌سنج خواب', 'مؤقت النوم'), [
+        (uiText(context, 'Off', 'خاموش', 'إيقاف'), 0),
+        for (final n in [10, 20, 30, 45]) ('$n ${uiText(context, 'minutes', 'دقیقه', 'دقيقة')}', n),
+        ('1 ${uiText(context, 'hour', 'ساعت', 'ساعة')}', 60),
+      ], null, audio.sleepIn);
 }

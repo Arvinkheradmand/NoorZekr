@@ -6,8 +6,10 @@ import 'package:flutter/material.dart';
 import 'l10n.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
 import '../core/quran.dart';
+import '../core/store.dart';
 import '../core/theme.dart';
 import 'widgets.dart';
 
@@ -119,7 +121,7 @@ class _MushafPageState extends State<MushafPage> {
     final mid = _words[_words.length ~/ 2]; // the verse in the middle of the page names it (surah, juz, hizb), as in the printed mushaf
     final midAyah = Quran.I.ayah(mid.surah, mid.ayah);
     final juz = midAyah.juz;
-    final hizb = Quran.I.hizbLabel(mid.surah, mid.ayah);
+    final hizb = Quran.I.hizbLabel(mid.surah, mid.ayah, language: context.read<AppStore>().languageCode);
     final headStyle = TextStyle(fontSize: 12.5, color: c.textSecondary, fontWeight: FontWeight.w500);
     return LayoutBuilder(builder: (context, box) {
       final w = box.maxWidth, h = box.maxHeight;
@@ -232,7 +234,7 @@ class _MushafPageState extends State<MushafPage> {
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Flexible(child: Text(uiText(context, 'Surah ${Quran.I.surah(mid.surah).en}', 'سوره ${mid.surah}', 'سورة ${mid.surah}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: headStyle)),
               const SizedBox(width: 8),
-              Text("Juz\u2019 $juz${hizb.isEmpty ? '' : ', $hizb'}", maxLines: 1, style: headStyle),
+              Text(uiText(context, "Juz’ $juz${hizb.isEmpty ? '' : ', $hizb'}", "جزء $juz${hizb.isEmpty ? '' : '، $hizb'}", "الجزء $juz${hizb.isEmpty ? '' : '، $hizb'}"), maxLines: 1, style: headStyle),
             ]),
           ),
           Expanded(

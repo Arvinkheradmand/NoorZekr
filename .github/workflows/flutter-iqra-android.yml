@@ -98,18 +98,18 @@ jobs:
           APK="vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-debug.apk"
           test -s "$APK"
           unzip -t "$APK" >/dev/null
-          echo "Verified release APK: $(du -h "$APK" | cut -f1)"
+          echo "Verified Flutter debug APK: $(du -h "$APK" | cut -f1)"
 
       - name: Prepare universal Android release asset
         run: |
           mkdir -p dist
-          cp vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-release.apk dist/NoorZekr-Android-Flutter-debug.apk
+          cp vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-debug.apk dist/NoorZekr-Android-Flutter-debug.apk
 
-      - name: Upload signed release APK
+      - name: Upload Flutter debug APK
         uses: actions/upload-artifact@v4
         with:
           name: NoorZekr-Android-Flutter-debug
-          path: dist/NoorZekr-Android-all-phones.apk
+          path: dist/NoorZekr-Android-Flutter-debug.apk
           if-no-files-found: error
           retention-days: 30
 

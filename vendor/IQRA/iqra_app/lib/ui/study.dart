@@ -384,18 +384,18 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
             DropdownButton<int>(
               isExpanded: true,
               value: times,
-              items: [for (final t in const [2, 3, 5, 7, 10, 20, 0]) DropdownMenuItem(value: t, child: Text(t == 0 ? uiText(context, 'Until I stop it', 'تا زمان توقف', 'حتى أوقفه') : uiText(context, '$t times', '$t بار', '$t مرات')))],
+              items: [for (final t in const [2, 3, 5, 7, 10, 20, 0]) DropdownMenuItem(value: t, child: Text(t == 0 ? uiTextFor(language, 'Until I stop it', 'تا زمان توقف', 'حتى أوقفه') : uiTextFor(language, '$t times', '$t بار', '$t مرات')))],
               onChanged: (v) => setState(() => times = v ?? times),
             ),
           ]),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(uiText(context, 'Cancel', 'انصراف', 'إلغاء'))),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(uiTextFor(language, 'Cancel', 'انصراف', 'إلغاء'))),
             FilledButton(
               onPressed: () {
                 Navigator.pop(ctx);
                 audio.playRange(s, a, to, repeats: times);
               },
-              child: Text(uiText(context, 'Start', 'شروع', 'ابدأ')),
+              child: Text(uiTextFor(language, 'Start', 'شروع', 'ابدأ')),
             ),
           ],
         );

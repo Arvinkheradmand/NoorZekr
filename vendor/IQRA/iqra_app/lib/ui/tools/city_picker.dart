@@ -58,7 +58,7 @@ Future<Place> locateMe() async {
   }
   final pos = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 25)));
   final near = nearestCity(pos.latitude, pos.longitude);
-  return Place('Near ${near.name}', near.country, double.parse(pos.latitude.toStringAsFixed(4)), double.parse(pos.longitude.toStringAsFixed(4)), near.tz);
+  return Place(near.name, near.country, double.parse(pos.latitude.toStringAsFixed(4)), double.parse(pos.longitude.toStringAsFixed(4)), near.tz);
 }
 
 class CityPicker extends StatefulWidget {
@@ -86,7 +86,7 @@ class _CityPickerState extends State<CityPicker> {
       if (mounted) {
         setState(() {
           _locating = false;
-          _error = e is String ? e : 'Could not find your location. Please choose your city from the list.';
+          _error = uiText(context, 'Could not find your location. Please choose your city from the list.', 'موقعیت شما پیدا نشد. شهر خود را از فهرست انتخاب کنید.', 'تعذر تحديد موقعك. اختر مدينتك من القائمة.');
         });
       }
     }
@@ -195,14 +195,14 @@ class _ManualPlaceState extends State<_ManualPlace> {
   void _save() {
     final lat = double.tryParse(_lat.text.trim()), lon = double.tryParse(_lon.text.trim()), off = double.tryParse(_off.text.trim());
     if (lat == null || lon == null || lat.abs() > 90 || lon.abs() > 180) {
-      setState(() => _error = 'Latitude must be between -90 and 90, longitude between -180 and 180.');
+      setState(() => _error = uiText(context, 'Latitude must be between -90 and 90, longitude between -180 and 180.', 'عرض جغرافیایی باید بین ۹۰- تا ۹۰ و طول جغرافیایی بین ۱۸۰- تا ۱۸۰ باشد.', 'يجب أن يكون خط العرض بين -٩٠ و٩٠ وخط الطول بين -١٨٠ و١٨٠.'));
       return;
     }
     if (off == null || off < -12 || off > 14) {
-      setState(() => _error = 'The time zone is hours from UTC, for example 3 or 5.5.');
+      setState(() => _error = uiText(context, 'The time zone is hours from UTC, for example 3 or 5.5.', 'اختلاف منطقه زمانی با UTC را بر حسب ساعت وارد کنید؛ مانند ۳ یا ۵٫۵.', 'أدخل فرق المنطقة الزمنية عن UTC بالساعات، مثل ٣ أو ٥٫٥.'));
       return;
     }
-    final name = _name.text.trim().isEmpty ? 'My place' : _name.text.trim();
+    final name = _name.text.trim().isEmpty ? uiText(context, 'My place', 'مکان من', 'موقعي') : _name.text.trim();
     Navigator.of(context).pop(Place(name, '', lat, lon, 'UTC${off >= 0 ? '+' : ''}${off == off.roundToDouble() ? off.round() : off}'));
   }
 
@@ -216,10 +216,10 @@ class _ManualPlaceState extends State<_ManualPlace> {
       title: Text(uiText(context, 'Enter a place', 'واردکردن مکان', 'إدخال موقع')),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          field(_name, 'Name', number: false),
-          field(_lat, 'Latitude (for example -6.79)'),
-          field(_lon, 'Longitude (for example 39.21)'),
-          field(_off, 'Hours from UTC (for example 3)'),
+          field(_name, uiText(context, 'Name', 'نام', 'الاسم'), number: false),
+          field(_lat, uiText(context, 'Latitude (for example -6.79)', 'عرض جغرافیایی (برای نمونه ۶٫۷۹-)', 'خط العرض (مثال: -٦٫٧٩)'),),
+          field(_lon, uiText(context, 'Longitude (for example 39.21)', 'طول جغرافیایی (برای نمونه ۳۹٫۲۱)', 'خط الطول (مثال: ٣٩٫٢١)'),),
+          field(_off, uiText(context, 'Hours from UTC (for example 3)', 'اختلاف ساعت با UTC (برای نمونه ۳)', 'فرق الساعات عن UTC (مثال: ٣)'),),
           if (_error != null) Text(_error!, style: TextStyle(color: Colors.redAccent.shade200, fontSize: 13)),
         ]),
       ),

@@ -324,7 +324,7 @@ class _ArtTileState extends State<ArtTile> {
             }),
             const SizedBox(height: 9),
             Text(uiText(context, s.en, s.ar, s.ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
-            Text(uiText(context, '${s.meaning} · ${s.ayahs.length}', '${s.ar} · ${s.ayahs.length} آیه', '${s.ar} · ${s.ayahs.length} آية'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.textSecondary)),
+            Text(uiText(context, '${s.meaning} · ${s.ayahs.length}', '${s.ayahs.length} آیه · ${s.meccan ? 'مکی' : 'مدنی'}', '${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.textSecondary)),
           ]),
         ),
       ),

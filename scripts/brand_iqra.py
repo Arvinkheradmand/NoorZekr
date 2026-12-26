@@ -107,8 +107,19 @@ if importlib.util.find_spec("PIL") is not None:
     from PIL import Image
     icon_source = ROOT / "app" / "src" / "main" / "res" / "drawable-nodpi" / "noor_icon.jpg"
     icon_target = APP / "windows" / "runner" / "resources" / "app_icon.ico"
-    with Image.open(icon_source) as image:
-        image.convert("RGBA").save(icon_target, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    from PIL import ImageDraw
+    with Image.open(icon_source) as source:
+        image = source.convert("RGBA")
+        # Use a transparent rounded-square silhouette so the Windows icon
+        # keeps NoorZekr's native artwork without a hard rectangular edge.
+        side = min(image.size)
+        left = (image.width - side) // 2
+        top = (image.height - side) // 2
+        image = image.crop((left, top, left + side, top + side)).resize((256, 256), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (256, 256), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 255, 255), radius=54, fill=255)
+        image.putalpha(mask)
+        image.save(icon_target, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
 
 # Update only exact quoted product-name literals; do not rewrite source credits,
 # package names, licence notices, URLs or explanatory references to IQRA.

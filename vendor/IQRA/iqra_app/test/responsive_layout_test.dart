@@ -186,6 +186,8 @@ void main() {
         });
       }
     }
+  });
+
   group('welcome screen RTL layout', () {
     for (final size in _viewports) {
       for (final language in const ['fa', 'ar']) {
@@ -213,6 +215,5 @@ void main() {
         });
       }
     }
-  });
   });
 }

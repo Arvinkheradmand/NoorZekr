@@ -64,12 +64,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     setState(() => _checkingAudioSize = false);
 
     final language = context.read<AppStore>().languageCode;
-    final sizeText = bytes == null
-        ? uiTextFor(language,
-            'The estimated download size is about ${_mb(bytes)}.',
-            'حجم دانلود حدود ${_mb(bytes)} است.',
-            'حجم التنزيل التقديري نحو ${_mb(bytes)}.')
-        : uiTextFor(language,
+    final sizeText = uiTextFor(language,
             'Estimated download size: about ${_mb(bytes)}',
             'حجم تقریبی دانلود: حدود ${_mb(bytes)}',
             'حجم التنزيل التقديري: نحو ${_mb(bytes)}');
@@ -94,9 +89,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     if (proceed != true || !mounted) return;
     await context.read<DownloadManager>().downloadSurahs(surahs, reciter);
     if (mounted) {
-      for (final surah in surahs) {
-        _sizeEstimatesFuture = null;
-      }
+      _sizeEstimatesFuture = null;
       _refresh();
     }
   }

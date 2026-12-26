@@ -35,6 +35,27 @@ String _settingsText(AppStore store, String en, String fa, String ar) {
   }
 }
 
+String _themeName(AppStore store, ThemeDef theme) {
+  const fa = {
+    'Light': 'روشن', 'Sepia': 'سپیا', 'Rose': 'رز', 'Ocean': 'اقیانوس',
+    'Lavender': 'اسطوخودوس', 'Dark': 'تاریک', 'Midnight': 'نیمه‌شب',
+    'Forest': 'جنگل', 'Dune': 'تپه شنی', 'Sage': 'مریم‌گلی',
+    'Amethyst': 'آمتیست', 'Ember': 'اخگر', 'Black': 'سیاه',
+  };
+  const ar = {
+    'Light': 'فاتح', 'Sepia': 'بني معتّق', 'Rose': 'وردي', 'Ocean': 'المحيط',
+    'Lavender': 'الخزامى', 'Dark': 'داكن', 'Midnight': 'منتصف الليل',
+    'Forest': 'الغابة', 'Dune': 'الكثبان', 'Sage': 'الميرمية',
+    'Amethyst': 'الجمشت', 'Ember': 'الجمر', 'Black': 'أسود',
+  };
+  return _settingsText(store, theme.name, fa[theme.name] ?? theme.name, ar[theme.name] ?? theme.name);
+}
+
+String _adhanName(AppStore store, String name) {
+  const fa = {'Madinah': 'مدینه', 'Casablanca': 'کازابلانکا', 'Ramadan': 'رمضان', 'Calm': 'آرام', 'Classic': 'کلاسیک'};
+  const ar = {'Madinah': 'المدينة', 'Casablanca': 'الدار البيضاء', 'Ramadan': 'رمضان', 'Calm': 'هادئ', 'Classic': 'كلاسيكي'};
+  return _settingsText(store, name, fa[name] ?? name, ar[name] ?? name);
+}
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -97,7 +118,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               padding: const EdgeInsets.all(14),
               child: Wrap(spacing: 12, runSpacing: 12, children: [
                 _ThemeChip(id: 'auto', name: _settingsText(s, 'Auto', 'خودکار', 'تلقائي'), colors: resolveTheme('auto', MediaQuery.platformBrightnessOf(context)).colors, selected: s.theme == 'auto', onTap: () => s.theme = 'auto'),
-                for (final t in kThemes) _ThemeChip(id: t.id, name: _settingsText(s, t.name, t.name == 'Light' ? 'روشن' : t.name == 'Dark' ? 'تاریک' : t.name, t.name == 'Light' ? 'فاتح' : t.name == 'Dark' ? 'داكن' : t.name), colors: t.colors, selected: s.theme == t.id, onTap: () => s.theme = t.id),
+                for (final t in kThemes) _ThemeChip(id: t.id, name: _themeName(s, t), colors: t.colors, selected: s.theme == t.id, onTap: () => s.theme = t.id),
               ]),
             ),
             const Divider1(indent: 16),
@@ -205,7 +226,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Wrap(spacing: 8, runSpacing: 6, children: [
                     for (final k in const ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'])
                       FilterChip(
-                        label: Text(kPrayerNames[k]!),
+                        label: Text(prayerLabel(k, s.languageCode)),
                         selected: s.alertPrayers.contains(k),
                         showCheckmark: false,
                         selectedColor: context.c.accent.withValues(alpha: 0.2),
@@ -223,7 +244,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     for (var i = 0; i < AdhanPlayer.names.length; i++)
                       ChoiceChip(
-                        label: Text(AdhanPlayer.names[i]),
+                        label: Text(_adhanName(s, AdhanPlayer.names[i])),
                         selected: s.adhanSound == i + 1,
                         showCheckmark: false,
                         selectedColor: context.c.accent.withValues(alpha: 0.2),

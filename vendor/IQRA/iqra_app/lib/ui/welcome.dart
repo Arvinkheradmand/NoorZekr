@@ -150,7 +150,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                         ]),
                       _ => ListView(key: const ValueKey('c'), children: [
                           Wrap(spacing: 14, runSpacing: 14, children: [
-                            for (final t in [('auto', uiText(context, 'Auto', 'خودکار', 'تلقائي')), for (final k in kThemes) (k.id, k.name)])
+                            for (final t in [('auto', uiText(context, 'Auto', 'خودکار', 'تلقائي')), for (final k in kThemes) (k.id, localizedThemeName(context, k))])
                               GestureDetector(
                                 onTap: () => store.theme = t.$1,
                                 child: Column(children: [

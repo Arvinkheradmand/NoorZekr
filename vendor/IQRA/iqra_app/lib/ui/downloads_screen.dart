@@ -47,7 +47,8 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   int _bytes = 0;
   bool _checkingAudioSize = false;
   Map<int, int> _cached = {};
-  Map<int, int?> _estimated = {};
+  final Map<int, Future<int?>> _sizeChecks = {};
+  String? _sizeReciter;
 
   @override
   void initState() {
@@ -92,7 +93,12 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     );
     if (proceed != true || !mounted) return;
     await context.read<DownloadManager>().downloadSurahs(surahs, reciter);
-    if (mounted) _refresh();
+    if (mounted) {
+      for (final surah in surahs) {
+        _sizeChecks.remove(surah);
+      }
+      _refresh();
+    }
   }
 
   Future<void> _refresh() async {
@@ -100,11 +106,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final reciter = context.read<AppStore>().reciter;
     final m = <int, int>{for (final s in Quran.I.surahs) s.n: AudioCache.cachedCount(reciter, s.n)};
     final b = await AudioCache.totalBytes();
-    final estimates = await AudioCache.estimatedSurahBytesAll(reciter);
     if (mounted) {
       setState(() {
         _cached = m;
-        _estimated = estimates;
         _bytes = b;
       });
     }
@@ -116,6 +120,10 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final store = context.watch<AppStore>();
     final dl = context.watch<DownloadManager>();
     final reciter = store.reciter;
+    if (_sizeReciter != reciter) {
+      _sizeReciter = reciter;
+      _sizeChecks.clear();
+    }
     final tafsir = Quran.I.tafsirs.firstWhere((t) => t.id == store.tafsirId, orElse: () => Quran.I.tafsirs.first);
 
     Widget card(List<Widget> children) => Container(
@@ -222,8 +230,23 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               child: Row(children: [
                 SizedBox(width: 34, child: Text('${s.n}', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700))),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(uiText(context, s.en, s.ar, s.ar), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5)),
-                  Text(_estimated[s.n] == null ? uiText(context, 'Size unavailable until downloaded', 'حجم پس از دریافت مشخص می‌شود', 'يتحدد الحجم بعد التنزيل') : uiText(context, 'Approx. ${_mb(_estimated[s.n]!)}', 'حدود ${_mb(_estimated[s.n]!)}', 'حوالي ${_mb(_estimated[s.n]!)}'), style: TextStyle(color: c.textSecondary, fontSize: 11.5)),
+                  store.languageCode == 'en'
+                      ? Text(s.en, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5))
+                      : Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: Text(s.ar, textAlign: TextAlign.start, style: const TextStyle(fontFamily: kArabicFont, fontWeight: FontWeight.w600, fontSize: 14.5)),
+                        ),
+                  FutureBuilder<int?>(
+                    future: _sizeChecks.putIfAbsent(s.n, () => AudioCache.downloadBytesForSurahs(reciter, [s.n])),
+                    builder: (context, snapshot) {
+                      final label = snapshot.connectionState != ConnectionState.done
+                          ? uiText(context, 'Checking exact size…', 'در حال بررسی حجم دقیق…', 'جارٍ التحقق من الحجم الدقيق…')
+                          : snapshot.data == null
+                              ? uiText(context, 'Exact size unavailable', 'حجم دقیق در دسترس نیست', 'الحجم الدقيق غير متاح')
+                              : uiText(context, 'Download size: ${_mb(snapshot.data!)} (${snapshot.data} bytes)', 'حجم دانلود: ${_mb(snapshot.data!)} (${snapshot.data} بایت)', 'حجم التنزيل: ${_mb(snapshot.data!)} (${snapshot.data} بايت)');
+                      return Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 11.5));
+                    },
+                  ),
                 ])),
                 if (prog != null)
                   SizedBox(width: 90, child: LinearProgressIndicator(value: prog, color: c.accent, backgroundColor: c.surface, minHeight: 5, borderRadius: BorderRadius.circular(3)))

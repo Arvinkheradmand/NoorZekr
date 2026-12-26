@@ -1,13 +1,15 @@
 #define AppName "NoorZekr"
-#define AppVersion "3.7.3"
+#ifndef AppVersion
+  #define AppVersion "3.7.3"
+#endif
 #ifndef BuildDir
-  #define BuildDir "vendor\\IQRA\\iqra_app\\build\\windows\\x64\\runner\\Release"
+  #define BuildDir "vendor\IQRA\iqra_app\build\windows\x64\runner\Release"
 #endif
 #ifndef OutputDir
   #define OutputDir "dist"
 #endif
 #ifndef VCRedistPath
-  #define VCRedistPath "dist\\vc_redist.x64.exe"
+  #define VCRedistPath "dist\vc_redist.x64.exe"
 #endif
 
 [Setup]
@@ -17,11 +19,11 @@ AppVersion={#AppVersion}
 AppPublisher=Arvin Kheradmand
 AppPublisherURL=https://github.com/Arvinkheradmand/NoorZekr
 AppSupportURL=https://github.com/Arvinkheradmand/NoorZekr/issues
-DefaultDirName={autopf}\\NoorZekr
+DefaultDirName={autopf}\NoorZekr
 DefaultGroupName=NoorZekr
 UninstallDisplayName=NoorZekr
-UninstallDisplayIcon={app}\\NoorZekr.exe
-SetupIconFile=vendor\\IQRA\\iqra_app\\windows\\runner\\resources\\app_icon.ico
+UninstallDisplayIcon={app}\NoorZekr.exe
+SetupIconFile=vendor\IQRA\iqra_app\windows\runner\resources\app_icon.ico
 OutputDir={#OutputDir}
 OutputBaseFilename=NoorZekr-Setup-x64
 Compression=lzma2
@@ -39,16 +41,16 @@ RestartApplications=no
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "{#BuildDir}\\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#BuildDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#VCRedistPath}"; DestDir: "{tmp}"; Flags: deleteafterinstall
 
 [Icons]
-Name: "{autoprograms}\\NoorZekr"; Filename: "{app}\\NoorZekr.exe"
-Name: "{autodesktop}\\NoorZekr"; Filename: "{app}\\NoorZekr.exe"; Tasks: desktopicon
+Name: "{autoprograms}\NoorZekr"; Filename: "{app}\NoorZekr.exe"
+Name: "{autodesktop}\NoorZekr"; Filename: "{app}\NoorZekr.exe"; Tasks: desktopicon
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"
 
 [Run]
-Filename: "{tmp}\\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Installing Microsoft Visual C++ runtime..."; Flags: waituntilterminated
-Filename: "{app}\\NoorZekr.exe"; Description: "Launch NoorZekr"; Flags: postinstall nowait skipifsilent
+Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Installing Microsoft Visual C++ runtime..."; Flags: waituntilterminated
+Filename: "{app}\NoorZekr.exe"; Description: "Launch NoorZekr"; Flags: postinstall nowait skipifsilent

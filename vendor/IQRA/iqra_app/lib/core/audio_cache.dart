@@ -11,71 +11,54 @@ import 'quran.dart';
 class AudioCache {
   static final http.Client _http = http.Client();
   static final Map<String, Future<String>> _inflight = {};
-  static final Map<String, int> _remoteLengthCache = {};
-  static final Queue<Completer<void>> _sizeWaiters = Queue<Completer<void>>();
-  static int _activeSizeChecks = 0;
-  static const int _maxSizeChecks = 12;
   static Directory? _root;
 
-  static Future<T> _withSizeSlot<T>(Future<T> Function() action) async {
-    if (_activeSizeChecks >= _maxSizeChecks) {
-      final waiter = Completer<void>();
-      _sizeWaiters.addLast(waiter);
-      await waiter.future;
-    } else {
-      _activeSizeChecks++;
-    }
-    try {
-      return await action();
-    } finally {
-      if (_sizeWaiters.isNotEmpty) {
-        _sizeWaiters.removeFirst().complete();
-      } else {
-        _activeSizeChecks--;
+  /// Fast, local-only estimate of the remaining audio download size for every surah.
+  /// It never contacts the audio host and never downloads a sample file.
+  static Future<Map<int, int>> estimatedSurahDownloadBytesAll(String reciter) async {
+    final r = await root();
+    final dir = Directory('${r.path}${Platform.pathSeparator}$reciter');
+    final cachedBytes = <int, int>{};
+    final cachedCounts = <int, int>{};
+    var allCachedBytes = 0;
+    var allCachedCount = 0;
+
+    if (await dir.exists()) {
+      await for (final entity in dir.list(followLinks: false)) {
+        if (entity is! File || !entity.path.toLowerCase().endsWith('.mp3')) continue;
+        final name = entity.uri.pathSegments.last;
+        if (name.length < 9) continue;
+        final surah = int.tryParse(name.substring(0, 3));
+        final ayah = int.tryParse(name.substring(3, 6));
+        if (surah == null || ayah == null || surah < 1 || surah > 114 ||
+            ayah < 1 || ayah > Quran.I.surah(surah).ayahs.length) continue;
+        final size = await entity.length();
+        if (size <= 1024) continue;
+        cachedBytes[surah] = (cachedBytes[surah] ?? 0) + size;
+        cachedCounts[surah] = (cachedCounts[surah] ?? 0) + 1;
+        allCachedBytes += size;
+        allCachedCount++;
       }
     }
+
+    // Prefer the real average of this reciter's files already on the device.
+    // On a fresh install, estimate a 4.5-second verse at the bitrate in the reciter ID.
+    final bitrate = int.tryParse(RegExp(r'_(\\d+)kbps', caseSensitive: false)
+        .firstMatch(reciter)?.group(1) ?? '') ?? 128;
+    final averageBytes = allCachedCount > 0
+        ? allCachedBytes / allCachedCount
+        : bitrate * 1000 * 4.5 / 8;
+
+    return {
+      for (final surah in Quran.I.surahs)
+        surah.n: ((surah.ayahs.length - (cachedCounts[surah.n] ?? 0)).clamp(0, surah.ayahs.length) * averageBytes).round(),
+    };
   }
 
-  /// Exact bytes still needed for the requested surahs. Uses HTTP HEAD
-  /// Content-Length values and excludes files already present on the device.
-  /// Returns null if the host does not disclose a size for every missing file.
-  static Future<int?> downloadBytesForSurahs(String reciter, List<int> surahs) async {
-    final checks = <Future<int?> Function()>[];
-    for (final surah in surahs) {
-      final count = Quran.I.surah(surah).ayahs.length;
-      for (var ayah = 1; ayah <= count; ayah++) {
-        final f = await file(reciter, surah, ayah);
-        if (f.existsSync() && f.lengthSync() > 1024) continue;
-        final key = '$reciter/$surah:$ayah';
-        final known = _remoteLengthCache[key];
-        if (known != null) {
-          checks.add(() async => known);
-          continue;
-        }
-        checks.add(() async {
-          try {
-            final response = await _withSizeSlot(() => _http.head(
-              Uri.parse('https://everyayah.com/data/$reciter/${fileName(surah, ayah)}'),
-            ).timeout(const Duration(seconds: 20)));
-            if (response.statusCode != 200) return null;
-            final length = int.tryParse(response.headers['content-length'] ?? '');
-            if (length == null || length <= 0) return null;
-            _remoteLengthCache[key] = length;
-            return length;
-          } catch (_) {
-            return null;
-          }
-        });
-      }
-    }
-
-    var total = 0;
-    for (var i = 0; i < checks.length; i += 12) {
-      final batch = await Future.wait(checks.skip(i).take(12).map((check) => check()));
-      if (batch.any((size) => size == null)) return null;
-      total += batch.cast<int>().fold<int>(0, (sum, size) => sum + size);
-    }
-    return total;
+  /// Approximate remaining bytes, computed entirely from local cache metadata.
+  static Future<int> downloadBytesForSurahs(String reciter, List<int> surahs) async {
+    final estimates = await estimatedSurahDownloadBytesAll(reciter);
+    return surahs.fold<int>(0, (sum, surah) => sum + (estimates[surah] ?? 0));
   }
 
   static String fileName(int s, int a) => '${s.toString().padLeft(3, '0')}${a.toString().padLeft(3, '0')}.mp3';

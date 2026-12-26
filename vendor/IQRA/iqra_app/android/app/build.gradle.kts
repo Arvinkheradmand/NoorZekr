@@ -45,8 +45,13 @@ android {
 
     buildTypes {
         release {
-            if (!releaseKeystorePath.isNullOrBlank()) {
-                signingConfig = signingConfigs.getByName("release")
+            // Always sign release APKs. Use the protected release keystore when
+            // configured; otherwise use the Gradle debug key so CI artifacts are
+            // valid, installable APKs rather than unsigned packages.
+            signingConfig = if (!releaseKeystorePath.isNullOrBlank()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
             }
             isDebuggable = false
             isJniDebuggable = false

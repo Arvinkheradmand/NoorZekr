@@ -101,7 +101,8 @@ class _QiblaScreenState extends State<QiblaScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final place = context.watch<AppStore>().place;
+    final store = context.watch<AppStore>();
+    final place = store.place;
     if (place == null) {
       return LargePage(title: uiText(context, 'Qibla', 'قبله‌نما', 'القبلة'), slivers: [
         SliverFillRemaining(
@@ -136,13 +137,15 @@ class _QiblaScreenState extends State<QiblaScreen> {
 
     String status;
     if (!Platform.isAndroid || (!_sensor && !_waiting)) {
-      status = 'Face ${bearing.toStringAsFixed(0)}° ${compassName(bearing)} from true north.';
+      status = uiText(context, 'Face ${bearing.toStringAsFixed(0)}° ${compassLabel(bearing, store.languageCode)} from true north.', 'از شمال حقیقی، به سمت ${compassLabel(bearing, store.languageCode)} و زاویه ${bearing.toStringAsFixed(0)}° قرار بگیرید.', 'اتجه من الشمال الحقيقي نحو ${compassLabel(bearing, store.languageCode)} بزاوية ${bearing.toStringAsFixed(0)}°.');
     } else if (heading == null) {
-      status = 'Looking for the compass…';
+      status = uiText(context, 'Looking for the compass…', 'در حال جست‌وجوی قطب‌نما…', 'جارٍ البحث عن البوصلة…');
     } else if (aligned) {
-      status = 'You are facing the Qibla';
+      status = uiText(context, 'You are facing the Qibla', 'رو به قبله قرار دارید', 'أنت تواجه القبلة');
     } else {
-      status = off! > 0 ? 'Turn right ${off.abs().round()}°' : 'Turn left ${off.abs().round()}°';
+      status = off! > 0
+          ? uiText(context, 'Turn right ${off.abs().round()}°', '${off.abs().round()}° به راست بچرخید', 'استدر يمينًا ${off.abs().round()}°')
+          : uiText(context, 'Turn left ${off.abs().round()}°', '${off.abs().round()}° به چپ بچرخید', 'استدر يسارًا ${off.abs().round()}°');
     }
 
     return LargePage(
@@ -174,7 +177,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
                 child: Text(status, key: ValueKey(status), textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: aligned ? good : c.text)),
               ),
               const SizedBox(height: 6),
-              Text(uiText(context, 'Qibla ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} km to the Ka‘bah', 'جهت قبله ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} کیلومتر تا کعبه', 'اتجاه القبلة ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} كم إلى الكعبة'), textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
+              Text(uiText(context, 'Qibla ${bearing.toStringAsFixed(1)}° ${compassLabel(bearing, store.languageCode)} · ${dist.round()} km to the Ka‘bah', 'جهت قبله ${bearing.toStringAsFixed(1)}° ${compassLabel(bearing, store.languageCode)} · ${dist.round()} کیلومتر تا کعبه', 'اتجاه القبلة ${bearing.toStringAsFixed(1)}° ${compassLabel(bearing, store.languageCode)} · ${dist.round()} كم إلى الكعبة'), textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
             ]),
           ),
         ),
@@ -182,7 +185,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-              child: _Note(icon: Icons.sync_rounded, text: 'The compass needs calibrating. Move your phone in a figure-eight a few times, away from metal and magnets.'),
+              child: _Note(icon: Icons.sync_rounded, text: uiText(context, 'The compass needs calibrating. Move your phone in a figure-eight a few times, away from metal and magnets.', 'قطب‌نما به کالیبره‌کردن نیاز دارد. گوشی را چند بار به شکل عدد هشت حرکت دهید و آن را از فلز و آهن‌ربا دور نگه دارید.', 'تحتاج البوصلة إلى المعايرة. حرّك هاتفك على شكل رقم ٨ عدة مرات، بعيدًا عن المعادن والمغناطيس.')),
             ),
           ),
         SliverToBoxAdapter(
@@ -192,9 +195,9 @@ class _QiblaScreenState extends State<QiblaScreen> {
               icon: Icons.info_outline_rounded,
               text: Platform.isAndroid
                   ? (_sensor || _waiting
-                      ? 'Hold the phone flat and level. The green Ka‘bah marker points to the Qibla; turn until it reaches the top. Corrected for magnetic declination (${_declination.toStringAsFixed(1)}°).'
-                      : 'This phone has no compass sensor. Use the bearing above with any compass, or follow the sun: the bearing is measured clockwise from true north.')
-                  : 'A PC has no compass. Use the bearing above with a compass or a phone, measuring clockwise from true north. The IQRA phone app shows a live compass.',
+                      ? uiText(context, 'Hold the phone flat and level. The green Ka‘bah marker points to the Qibla; turn until it reaches the top. Corrected for magnetic declination (${_declination.toStringAsFixed(1)}°).', 'گوشی را صاف و افقی نگه دارید. نشانگر سبز کعبه جهت قبله را نشان می‌دهد؛ گوشی را بچرخانید تا نشانگر به بالای صفحه برسد. اصلاح انحراف مغناطیسی: ${_declination.toStringAsFixed(1)}°.', 'أبقِ الهاتف مستويًا وأفقيًا. يشير مؤشر الكعبة الأخضر إلى القبلة؛ أدر الهاتف حتى يصل المؤشر إلى الأعلى. تم تصحيح الانحراف المغناطيسي بمقدار ${_declination.toStringAsFixed(1)}°.')
+                      : uiText(context, 'This phone has no compass sensor. Use the bearing above with any compass, or follow the sun: the bearing is measured clockwise from true north.', 'این گوشی حسگر قطب‌نما ندارد. از زاویه بالا همراه یک قطب‌نمای دیگر استفاده کنید؛ زاویه از شمال حقیقی و در جهت ساعت‌گرد اندازه‌گیری می‌شود.', 'لا يحتوي هذا الهاتف على مستشعر بوصلة. استخدم الزاوية أعلاه مع أي بوصلة؛ تُقاس الزاوية باتجاه عقارب الساعة انطلاقًا من الشمال الحقيقي.'))
+                  : uiText(context, 'A PC has no compass. Use the bearing above with a compass or a phone, measuring clockwise from true north. The NoorZekr phone app shows a live compass.', 'رایانه قطب‌نما ندارد. زاویه بالا را با یک قطب‌نما یا گوشی تطبیق دهید؛ اندازه‌گیری از شمال حقیقی و در جهت ساعت‌گرد است. نسخه موبایل نورذکر قطب‌نمای زنده دارد.', 'لا يحتوي الكمبيوتر على بوصلة. استخدم الزاوية أعلاه مع بوصلة أو هاتف، مع القياس باتجاه عقارب الساعة من الشمال الحقيقي. يعرض تطبيق نورذكر على الهاتف بوصلة مباشرة.'),
             ),
           ),
         ),

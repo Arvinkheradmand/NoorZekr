@@ -45,6 +45,7 @@ class DownloadsScreen extends StatefulWidget {
 
 class _DownloadsScreenState extends State<DownloadsScreen> {
   int _bytes = 0;
+  bool _checkingAudioSize = false;
   Map<int, int> _cached = {};
   Map<int, int?> _estimated = {};
 

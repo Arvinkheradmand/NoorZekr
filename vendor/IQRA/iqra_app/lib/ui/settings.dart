@@ -421,7 +421,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   for (final t in Quran.I.translations)
                     ListTile(
                       title: Text(t.name),
-                      subtitle: Text(t.lang.toUpperCase()),
+                      subtitle: Text(localizedLanguageName(context, t.lang)),
                       trailing: t.id == s.translationId ? Icon(Icons.check_rounded, color: c.accent) : null,
                       onTap: () {
                         s.translationId = t.id;

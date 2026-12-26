@@ -40,19 +40,18 @@ jobs:
         run: |
           set -euo pipefail
           MANIFEST="vendor/IQRA/iqra_app/android/app/src/main/AndroidManifest.xml"
-          KOTLIN="vendor/IQRA/iqra_app/android/app/src/main/kotlin/com/samaommy/iqra"
-          grep -Fq 'android:name="com.samaommy.iqra.MainActivity"' "$MANIFEST"
-          grep -Fq 'android:name="com.samaommy.iqra.AdhanService"' "$MANIFEST"
-          grep -Fq 'android:name="com.samaommy.iqra.AdhanReceiver"' "$MANIFEST"
-          grep -Fq 'android:name="com.samaommy.iqra.AdhanBootReceiver"' "$MANIFEST"
-          grep -Fq 'android:name="com.samaommy.iqra.DownloadClickReceiver"' "$MANIFEST"
-          grep -Fq 'package com.samaommy.iqra' "$KOTLIN/MainActivity.kt"
+          KOTLIN="vendor/IQRA/iqra_app/android/app/src/main/kotlin/ir/noorzekr/app"
+          for component in MainActivity AdhanService AdhanReceiver AdhanBootReceiver DownloadClickReceiver; do
+            grep -Fq "android:name=\\"ir.noorzekr.app.$component\\"" "$MANIFEST"
+            test -s "$KOTLIN/$component.kt"
+          done
+          grep -Fq 'package ir.noorzekr.app' "$KOTLIN/MainActivity.kt"
           grep -Fq 'class MainActivity' "$KOTLIN/MainActivity.kt"
-          if grep -Eq 'android:name="\\.(MainActivity|AdhanService|AdhanReceiver|AdhanBootReceiver|DownloadClickReceiver)"' "$MANIFEST"; then
-            echo "Manifest contains an applicationId-relative custom component name."
+          if grep -Eq 'android:name="(com\\.samaommy\\.iqra|\\.)(MainActivity|AdhanService|AdhanReceiver|AdhanBootReceiver|DownloadClickReceiver)"' "$MANIFEST"; then
+            echo "Manifest contains a stale or applicationId-relative custom component name."
             exit 1
           fi
-          echo "All custom Android components match the Kotlin namespace."
+          echo "All custom Android components match the branded Kotlin namespace."
  
       - name: Set up Flutter
         uses: subosito/flutter-action@v2

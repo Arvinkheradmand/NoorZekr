@@ -306,7 +306,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 artwork,
                 const SizedBox(height: 20),
-                Text(sr.en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.4)),
+                Text(uiText(context, sr.en, 'سوره ${sr.n}', 'سورة ${sr.n}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.4)),
                 const SizedBox(height: 2),
                 Text(uiText(context, '${sr.meaning} · verse ${v.a} of ${sr.ayahs.length}', '${sr.meaning} · آیه ${v.a} از ${sr.ayahs.length}', '${sr.meaning} · الآية ${v.a} من ${sr.ayahs.length}'), style: TextStyle(color: Colors.white.withValues(alpha: 0.72), fontSize: 14)),
                 const SizedBox(height: 14),
@@ -446,7 +446,7 @@ class _VerseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(mainAxisSize: MainAxisSize.min, children: [
-      Text('$surahName · ${ayah.surah}:${ayah.n}', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800, letterSpacing: -0.3)),
+      Text('${uiText(context, surahName, 'سوره ${ayah.surah}', 'سورة ${ayah.surah}')} · ${ayah.surah}:${ayah.n}', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800, letterSpacing: -0.3)),
       const SizedBox(height: 14),
       LiveVerse(ayah: ayah, fontSize: 30, color: Colors.white, activeColor: Colors.white),
       if (translation.isNotEmpty) ...[

@@ -66,7 +66,7 @@ class AudioCache {
           final local = File('${dir.path}${Platform.pathSeparator}${fileName(surah, ayah)}');
           if (await local.exists()) {
             final length = await local.length();
-            if (length > 1024) return null;
+            if (length > 1024) return 0;
           }
           return _remoteFileBytes(reciter, surah, ayah);
         }(),

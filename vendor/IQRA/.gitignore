@@ -1,0 +1,18 @@
+# Raw downloads; regenerate with `node scripts/fetch-data.js`
+data/raw/
+
+# Authentic Madani mushaf fonts and glyph data (King Fahd Complex / Quran Foundation terms: not to be offered separately)
+data/qcf/
+iqra_app/assets/fonts/mushaf/*
+!iqra_app/assets/fonts/mushaf/.gitkeep
+iqra_app/assets/qcf/*
+!iqra_app/assets/qcf/.gitkeep
+
+# Build output
+iqra_app/dist-public/
+iqra_app/dist-local/
+
+# scratch files
+*.log
+*.tmp.*
+.scratch/

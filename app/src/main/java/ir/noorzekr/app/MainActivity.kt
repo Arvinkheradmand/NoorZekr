@@ -41,7 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private enum class AppPage { COUNTER, LIBRARY }
+private enum class AppPage { COUNTER, LIBRARY, QURAN }
 
 class MainActivity : ComponentActivity() {
  override fun onCreate(savedInstanceState: Bundle?) {
@@ -85,10 +85,11 @@ class MainActivity : ComponentActivity() {
      NavigationBar(containerColor=scheme.surface) {
       NavigationBarItem(selected=page==AppPage.COUNTER,onClick={page=AppPage.COUNTER},icon={Text("◉",fontSize=20.sp)},label={Text(if(language=="en") "Counter" else if(language=="ar") "العداد" else "ذکرشمار")})
       NavigationBarItem(selected=page==AppPage.LIBRARY,onClick={page=AppPage.LIBRARY},icon={Icon(Icons.Rounded.Spa,null)},label={Text(if(language=="en") "Dhikr" else if(language=="ar") "الأذكار" else "اذکار")})
+      NavigationBarItem(selected=page==AppPage.QURAN,onClick={page=AppPage.QURAN},icon={Text("۞",fontSize=22.sp)},label={Text(if(language=="en") "Quran" else if(language=="ar") "القرآن" else "قرآن")})
      }
     }) { padding ->
      Column(Modifier.fillMaxSize().padding(padding).padding(horizontal=20.dp)) {
-      Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=12.dp),verticalAlignment=Alignment.CenterVertically) {
+      if(page!=AppPage.QURAN) Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=12.dp),verticalAlignment=Alignment.CenterVertically) {
        if(page==AppPage.LIBRARY) IconButton(onClick={page=AppPage.COUNTER}) { Icon(Icons.Rounded.ArrowBack,contentDescription="Back") }
        Column(Modifier.weight(1f)) {
         Text(if(language=="fa") "نورِ ذکر" else if(language=="ar") "نور الذكر" else "Noor Dhikr",fontSize=24.sp,fontWeight=FontWeight.Bold)
@@ -97,7 +98,9 @@ class MainActivity : ComponentActivity() {
        IconButton(onClick={dark=!dark;prefs.edit().putBoolean("dark",dark).apply()}) { Icon(if(dark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,contentDescription="Theme") }
        IconButton(onClick={showSettings=true}) { Icon(Icons.Rounded.Settings,contentDescription="Settings") }
       }
-      if(page==AppPage.COUNTER) {
+      if(page==AppPage.QURAN) {
+       QuranScreen(language=language,prefs=prefs,modifier=Modifier.fillMaxSize())
+      } else if(page==AppPage.COUNTER) {
        Spacer(Modifier.height(8.dp))
        Card(colors=CardDefaults.cardColors(containerColor=scheme.surface),shape=RoundedCornerShape(30.dp),modifier=Modifier.fillMaxWidth().weight(1f)) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal=18.dp, vertical=10.dp)) {

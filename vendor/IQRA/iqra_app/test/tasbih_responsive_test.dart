@@ -1,0 +1,15 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:iqra/ui/tools/tools.dart';
+
+void main() {
+  group('Tasbih responsive counter sizing', () {
+    for (final width in <double>[180, 240, 320, 360, 600, 768, 1024, 1440]) {
+      test('fits a viewport of ${width.toInt()} logical pixels', () {
+        final diameter = tasbihCounterDiameter(width);
+        expect(diameter, lessThanOrEqualTo(width - 56));
+        expect(diameter, greaterThanOrEqualTo(120));
+        expect(diameter, lessThanOrEqualTo(248));
+      });
+    }
+  });
+}

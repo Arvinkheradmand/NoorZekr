@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iqra/core/store.dart';
+import 'package:iqra/core/quran.dart';
 import 'package:iqra/core/updates.dart';
 import 'package:iqra/core/theme.dart';
 import 'package:iqra/ui/page_scaffold.dart';
@@ -28,7 +29,10 @@ void _setViewport(WidgetTester tester, Size size) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  tzdata.initializeTimeZones();
+  setUpAll(() async {
+    tzdata.initializeTimeZones();
+    await Quran.I.load();
+  });
 
   group('responsive page scaffold', () {
     for (final size in _viewports) {

@@ -94,6 +94,10 @@ for (const story of discover.stories) {
   }
 }
 
+for (const lang of ['fa', 'ar']) {
+  console.log('[QUEUE] ' + lang + ': ' + jobs[lang].length + ' untranslated fields are queued.');
+}
+
 function splitText(text, maxBytes) {
   const tokens = text.trim().split(/(\\s+)/u).filter(Boolean);
   const parts = [];

@@ -252,23 +252,25 @@ class _AdjustRow extends StatelessWidget {
 
   Future<void> _type(BuildContext context) async {
     final ctl = TextEditingController(text: '${store.prayerAdjust[k] ?? 0}');
+    final faName = prayerLabel(k, 'fa');
+    final arName = prayerLabel(k, 'ar');
     final got = await showDialog<int>(
       context: context,
       builder: (ctx) {
         void done() => Navigator.pop(ctx, int.tryParse(ctl.text.trim().replaceFirst('+', '')));
         return AlertDialog(
-          title: Text(uiText(context, 'Move ${kPrayerNames[k]!}', 'تنظیم ${prayerLabel(k, 'fa')}', 'تعديل ${prayerLabel(k, 'ar')}')),
+          title: Text(uiTextFor(store.languageCode, 'Move ${kPrayerNames[k]!}', 'تنظیم $faName', 'تعديل $arName')),
           content: TextField(
             controller: ctl,
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(signed: true),
-            decoration: InputDecoration(labelText: uiText(context, 'Minutes (−$kMaxPrayerAdjust to +$kMaxPrayerAdjust)', 'دقیقه (از −$kMaxPrayerAdjust تا +$kMaxPrayerAdjust)', 'الدقائق (من −$kMaxPrayerAdjust إلى +$kMaxPrayerAdjust)'), helperText: uiText(context, 'Negative is earlier, positive is later', 'عدد منفی یعنی زودتر و عدد مثبت یعنی دیرتر', 'السالب يعني وقتًا أبكر والموجب يعني وقتًا متأخرًا')),
+            decoration: InputDecoration(labelText: uiTextFor(store.languageCode, 'Minutes (−$kMaxPrayerAdjust to +$kMaxPrayerAdjust', 'دقیقه (از −$kMaxPrayerAdjust تا +$kMaxPrayerAdjust)', 'الدقائق (من −$kMaxPrayerAdjust إلى +$kMaxPrayerAdjust)'), helperText: uiTextFor(store.languageCode, 'Negative is earlier, positive is later', 'عدد منفی یعنی زودتر و عدد مثبت یعنی دیرتر', 'السالب يعني وقتًا أبكر والموجب يعني وقتًا متأخرًا')),
             onSubmitted: (_) => done(),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(uiText(context, 'Cancel', 'انصراف', 'إلغاء'))),
-            TextButton(onPressed: () => Navigator.pop(ctx, 0), child: Text(uiText(context, 'Reset', 'بازنشانی', 'إعادة ضبط'))),
-            FilledButton(onPressed: done, child: Text(uiText(context, 'Set', 'ثبت', 'تعيين'))),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(uiTextFor(store.languageCode, 'Cancel', 'انصراف', 'إلغاء'))),
+            TextButton(onPressed: () => Navigator.pop(ctx, 0), child: Text(uiTextFor(store.languageCode, 'Reset', 'بازنشانی', 'إعادة ضبط'))),
+            FilledButton(onPressed: done, child: Text(uiTextFor(store.languageCode, 'Set', 'ثبت', 'تعيين'))),
           ],
         );
       },

@@ -125,7 +125,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Row(children: [
                   SurahArt(surah: s.n, size: 48, showName: false, radius: 10),
                   const SizedBox(width: 12),
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, s.en, 'سوره ${s.n}', s.ar), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)), Text(uiText(context, '${s.meaning} · ${s.ayahs.length} verses', '${s.meaning} · ${s.ayahs.length} آیه', '${s.meaning} · ${s.ayahs.length} آية'), style: TextStyle(color: c.textSecondary, fontSize: 13))])),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(uiText(context, s.en, 'سوره ${s.n}', s.ar), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)), Text(store.languageCode == 'en' ? '${s.meaning} · ${s.ayahs.length} verses' : store.languageCode == 'fa' ? '${s.ayahs.length} آیه' : '${s.ayahs.length} آية', style: TextStyle(color: c.textSecondary, fontSize: 13))])),
                   Text(s.ar, style: TextStyle(fontFamily: kArabicFont, fontSize: 19, color: c.textSecondary)),
                 ]),
               ),

@@ -680,17 +680,25 @@ class _QuizScreenState extends State<QuizScreen> {
 
   _Q _names() {
     final n = Content.I.names[_rng.nextInt(Content.I.names.length)];
-    final o = _options(n[2] as String, Content.I.names.map((x) => x[2] as String));
-    return _Q('What does this Name of Allah mean?', o.opts, o.a, '${n[1]} means “${n[2]}”.', ar: n[0] as String);
+    final correct = n[1] as String;
+    final o = _options(correct, Content.I.names.map((x) => x[1] as String));
+    final q = _toolText(context, 'Which Name of Allah is shown?', 'کدام نام خداوند نمایش داده شده است؟', 'ما اسم الله الظاهر؟');
+    final why = _toolText(context, '$correct is one of Allah’s beautiful Names.', '$correct یکی از نام‌های نیکوی خداوند است.', '$correct من أسماء الله الحسنى.');
+    return _Q(q, o.opts, o.a, why, ar: n[0] as String);
   }
 
   _Q _surahs() {
+    final language = context.read<AppStore>().languageCode;
     final ss = Quran.I.surahs;
     final s = ss[_rng.nextInt(114)];
-    switch (_rng.nextInt(4)) {
+    final name = language == 'en' ? s.en : s.ar;
+    final kind = language == 'en' ? _rng.nextInt(4) : _rng.nextInt(3);
+    switch (kind) {
       case 0:
-        final o = _options(s.en, ss.map((x) => x.en));
-        return _Q('Which surah is number ${s.n} in the Qur’an?', o.opts, o.a, 'Surah ${s.n} is ${s.en} (${s.meaning}).');
+        final o = _options(name, ss.map((x) => language == 'en' ? x.en : x.ar));
+        final q = _toolText(context, 'Which surah is number ${s.n} in the Qur’an?', 'کدام سوره شماره ${s.n} در قرآن است؟', 'ما السورة التي رقمها ${s.n} في القرآن؟');
+        final why = _toolText(context, 'Surah ${s.n} is ${s.en}.', 'سوره ${s.n} در قرآن قرار دارد.', 'السورة رقم ${s.n} في القرآن هي ${s.ar}.');
+        return _Q(q, o.opts, o.a, why);
       case 1:
         final n = s.ayahs.length;
         final set = <String>{'$n'};
@@ -698,13 +706,17 @@ class _QuizScreenState extends State<QuizScreen> {
           set.add('${math.max(3, n + _rng.nextInt(21) - 10)}');
         }
         final o = _options('$n', set);
-        return _Q('How many verses does Surah ${s.en} have?', o.opts, o.a, '${s.en} has $n verses.');
-      case 2:
-        final o = _options(s.meccan ? 'Makkah' : 'Madinah', const ['Makkah', 'Madinah']);
-        return _Q('Was Surah ${s.en} revealed mainly in Makkah or in Madinah?', o.opts, o.a, '${s.en} is classed as ${s.meccan ? 'Makkan' : 'Madinan'}.');
+        final q = _toolText(context, 'How many verses does Surah $name have?', 'سوره $name چند آیه دارد؟', 'كم عدد آيات سورة $name؟');
+        final why = _toolText(context, '$name has $n verses.', 'سوره $name دارای $n آیه است.', 'تحتوي سورة $name على $n آية.');
+        return _Q(q, o.opts, o.a, why, ar: language == 'en' ? null : s.ar);
       default:
-        final o = _options(s.meaning, ss.map((x) => x.meaning));
-        return _Q('What does the name of Surah ${s.en} mean?', o.opts, o.a, '${s.en}: “${s.meaning}”.', ar: s.ar);
+        final makkah = language == 'fa' ? 'مکه' : language == 'ar' ? 'مكة' : 'Makkah';
+        final madinah = language == 'fa' ? 'مدینه' : language == 'ar' ? 'المدينة' : 'Madinah';
+        final correct = s.meccan ? makkah : madinah;
+        final o = _options(correct, [makkah, madinah]);
+        final q = _toolText(context, 'Was Surah $name revealed mainly in Makkah or Madinah?', 'این سوره بیشتر در مکه نازل شده یا مدینه؟', 'هل نزلت سورة $name أساسًا في مكة أم المدينة؟');
+        final why = _toolText(context, '$name is classed as ${s.meccan ? 'Makkan' : 'Madinan'}.', '$name از سوره‌های ${s.meccan ? 'مکی' : 'مدنی'} است.', '$name من السور ${s.meccan ? 'المكية' : 'المدنية'}.');
+        return _Q(q, o.opts, o.a, why, ar: language == 'en' ? null : s.ar);
     }
   }
 

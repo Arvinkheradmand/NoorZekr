@@ -82,7 +82,7 @@ class MiniPlayer extends StatelessWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text(uiText(context, Quran.I.surah(v.s).en, Quran.I.surah(v.s).ar, Quran.I.surah(v.s).ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                            Text(uiText(context, Quran.I.surah(v.s).en, Quran.I.surah(v.s).ar, Quran.I.surah(v.s).ar), maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: context.watch<AppStore>().languageCode == 'en' ? TextDirection.ltr : TextDirection.rtl, style: TextStyle(fontFamily: context.watch<AppStore>().languageCode == 'en' ? null : kArabicFont, fontWeight: FontWeight.w700, fontSize: 15)),
                             Text(_audioErrorLabel(context, audio.error) ?? uiText(context, 'Verse ${v.a} · ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}', 'آیه ${v.a} · ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}', 'الآية ${v.a} · ${localizedReciterNameFor(context.read<AppStore>().languageCode, context.read<AppStore>().reciter)}'),
                                 maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 12.5)),
                           ]),
@@ -460,7 +460,7 @@ class _VerseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(mainAxisSize: MainAxisSize.min, children: [
-      Text('${uiText(context, surahName, 'سوره ${ayah.surah}', 'سورة ${ayah.surah}')} · ${ayah.surah}:${ayah.n}', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800, letterSpacing: -0.3)),
+      Text('${uiText(context, surahName, 'سوره ${ayah.surah}', 'سورة ${ayah.surah}')} · ${ayah.surah}:${ayah.n}', textDirection: context.watch<AppStore>().languageCode == 'en' ? TextDirection.ltr : TextDirection.rtl, style: TextStyle(fontFamily: context.watch<AppStore>().languageCode == 'en' ? null : kArabicFont, color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800, letterSpacing: -0.3)),
       const SizedBox(height: 14),
       LiveVerse(ayah: ayah, fontSize: 30, color: Colors.white, activeColor: Colors.white),
       if (translation.isNotEmpty) ...[

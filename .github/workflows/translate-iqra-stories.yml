@@ -43,6 +43,7 @@ jobs:
         run: node scripts/build-content.js
 
       - name: Translate missing story content (resumable)
+        timeout-minutes: 22
         working-directory: vendor/IQRA
         env:
           MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}

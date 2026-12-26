@@ -81,7 +81,10 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
             constraints: const BoxConstraints(maxWidth: 560),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(26, 30, 26, 24),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child: Column(children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   for (var i = 0; i < 3; i++)
                     Expanded(
@@ -110,8 +113,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                 const SizedBox(height: 10),
                 Text(subs[_step], style: TextStyle(color: c.textSecondary, fontSize: 16, height: 1.5)),
                 const SizedBox(height: 22),
-                Expanded(
-                  child: AnimatedSwitcher(
+                AnimatedSwitcher(
                     duration: const Duration(milliseconds: 250),
                     child: switch (_step) {
                       0 => const SizedBox(key: ValueKey('a')),
@@ -129,7 +131,8 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                             decoration: InputDecoration(hintText: uiText(context, 'Search a city', 'جستجوی شهر', 'ابحث عن مدينة'), prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
                           ),
                           const SizedBox(height: 8),
-                          Expanded(
+                          SizedBox(
+                            height: 320,
                             child: ListView.builder(
                               itemCount: cities.length,
                               itemBuilder: (_, i) {
@@ -148,7 +151,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                             ),
                           ),
                         ]),
-                      _ => ListView(key: const ValueKey('c'), children: [
+                      _ => Column(key: const ValueKey('c'), crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Wrap(spacing: 14, runSpacing: 14, children: [
                             for (final t in [('auto', uiText(context, 'Auto', 'خودکار', 'تلقائي')), for (final k in kThemes) (k.id, localizedThemeName(context, k))])
                               GestureDetector(
@@ -183,6 +186,8 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                           ),
                         ]),
                     },
+                ),
+                    ]),
                   ),
                 ),
                 const SizedBox(height: 12),

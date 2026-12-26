@@ -21,7 +21,12 @@ def replace_once(path: Path, old: str, new: str) -> None:
 replace_once(GRADLE, 'namespace = "com.samaommy.iqra"', 'namespace = "ir.noorzekr.app"')
 replace_once(GRADLE, 'applicationId = "com.samaommy.iqra"', 'applicationId = "ir.noorzekr.app"')
 replace_once(MANIFEST, 'android:label="IQRA"', 'android:label="NoorZekr"')
-replace_once(MANIFEST, 'android:name="com.samaommy.iqra.MainActivity"', 'android:name="ir.noorzekr.app.MainActivity"')
+for component in ("MainActivity", "AdhanService", "AdhanReceiver", "AdhanBootReceiver", "DownloadClickReceiver"):
+    replace_once(
+        MANIFEST,
+        f'android:name="com.samaommy.iqra.{component}"',
+        f'android:name="ir.noorzekr.app.{component}"',
+    )
 
 # Keep the Kotlin package aligned with the branded Gradle namespace and manifest.
 OLD_KOTLIN = APP / "android" / "app" / "src" / "main" / "kotlin" / "com" / "samaommy" / "iqra"

@@ -6,14 +6,17 @@ import '../core/store.dart';
 
 /// Small shared UI translation helper for app-owned interface copy.
 /// Quran translations remain data-driven and are handled by TranslationModel.
-String uiText(BuildContext context, String en, String fa, String ar) {
-  final language = context.watch<AppStore>().languageCode;
+String uiTextFor(String language, String en, String fa, String ar) {
   return switch (language) {
     'fa' => fa,
     'ar' => ar,
     _ => en,
   };
 }
+
+/// Build-time copy uses [uiText]; callbacks and async handlers use [uiTextFor] with a non-listening read.
+String uiText(BuildContext context, String en, String fa, String ar) =>
+    uiTextFor(context.watch<AppStore>().languageCode, en, fa, ar);
 
 
 String localizedStoryTitle(BuildContext context, Map<String, dynamic> story) {

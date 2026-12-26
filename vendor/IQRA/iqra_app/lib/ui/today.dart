@@ -33,6 +33,16 @@ int dayIndex([DateTime? d]) {
   return DateTime.utc(t.year, t.month, t.day).millisecondsSinceEpoch ~/ 86400000;
 }
 
+String _remainingTimeLabel(String language, int hours, int minutes, int seconds) {
+  if (language == 'fa') {
+    return '${hours > 0 ? '$hours ساعت و ' : ''}$minutes دقیقه و $seconds ثانیه باقی‌مانده';
+  }
+  if (language == 'ar') {
+    return '${hours > 0 ? '$hours ساعة و ' : ''}$minutes دقيقة و $seconds ثانية متبقية';
+  }
+  return '${hours > 0 ? '${hours}h ' : ''}${minutes.toString().padLeft(hours > 0 ? 2 : 1, '0')}m ${seconds.toString().padLeft(2, '0')}s left';
+}
+
 String greeting(String language) {
   final h = DateTime.now().hour;
   if (language == 'fa') return h < 5 ? 'شب آرامی داشته باشید' : h < 12 ? 'صبح بخیر' : h < 17 ? 'روز بخیر' : h < 20 ? 'عصر بخیر' : 'شب بخیر';
@@ -279,14 +289,14 @@ class _PrayerCardState extends State<_PrayerCard> {
                   ]),
                   const SizedBox(height: 8),
                   Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                    Text(kPrayerNames[n.key]!, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
+                    Text(prayerLabel(n.key, store.languageCode), style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
                     const SizedBox(width: 10),
                     Text(kPrayerArabic[n.key]!, style: TextStyle(fontFamily: kArabicFont, fontSize: 22, color: c.textSecondary)),
                   ]),
                   Text(clockText(n.at, place, h24: store.clock24), style: TextStyle(color: c.accent, fontSize: 19, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 22),
                   Text(
-                    '${h > 0 ? '${h}h ' : ''}${m.toString().padLeft(h > 0 ? 2 : 1, '0')}m ${s.toString().padLeft(2, '0')}s left',
+                    _remainingTimeLabel(store.languageCode, h, m, s),
                     style: TextStyle(color: c.textSecondary, fontSize: 14.5, fontFeatures: const [FontFeature.tabularFigures()]),
                   ),
                 ]);

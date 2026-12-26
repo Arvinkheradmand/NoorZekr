@@ -7,7 +7,7 @@ NoorZekr includes the upstream Flutter Windows desktop runner and a per-machine 
 - Windows 10 (x64) and Windows 11 (x64).
 - Installer: `NoorZekr-Setup-x64.exe`.
 - The installer bundles the Flutter release output and installs the Microsoft Visual C++ x64 runtime.
-- Build, Dart analysis, Flutter tests, desktop packaging and installer creation run in `.github/workflows/windows-desktop.yml`.
+- Build, Dart analysis, Flutter tests, desktop packaging, silent installation, application launch and uninstall smoke tests run in `.github/workflows/windows-desktop.yml`.
 - A manual run uploads the installer as a 30-day Actions artifact. A `v*` tag also publishes it to GitHub Releases.
 
 ## Explicit compatibility limits

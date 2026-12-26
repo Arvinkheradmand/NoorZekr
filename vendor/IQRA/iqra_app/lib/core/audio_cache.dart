@@ -22,13 +22,17 @@ class AudioCache {
       final waiter = Completer<void>();
       _sizeWaiters.addLast(waiter);
       await waiter.future;
+    } else {
+      _activeSizeChecks++;
     }
-    _activeSizeChecks++;
     try {
       return await action();
     } finally {
-      _activeSizeChecks--;
-      if (_sizeWaiters.isNotEmpty) _sizeWaiters.removeFirst().complete();
+      if (_sizeWaiters.isNotEmpty) {
+        _sizeWaiters.removeFirst().complete();
+      } else {
+        _activeSizeChecks--;
+      }
     }
   }
 

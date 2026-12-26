@@ -136,7 +136,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${sr.en} ${r.s}:${r.a}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
+                Text(uiText(context, '${sr.en} ${r.s}:${r.a}', 'سوره ${r.s} · آیه ${r.a}', 'سورة ${r.s} · الآية ${r.a}'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
                 const SizedBox(height: 4),
                 Directionality(textDirection: TextDirection.rtl, child: Text(a.ar, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: 19, color: c.textSecondary))),
                 if (note != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(note, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(height: 1.4))),

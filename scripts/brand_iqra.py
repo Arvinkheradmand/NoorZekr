@@ -116,8 +116,8 @@ for dart_file in (APP / "lib").rglob("*.dart"):
 # Keep the upstream debug-only update hook, but make its intentional test API use explicit.
 DEV_HOOK = APP / "lib" / "dev" / "dev_hook.dart"
 dev_source = DEV_HOOK.read_text(encoding="utf-8")
-needle = "      case 'fakeupdate':\\n"
-replacement = "      // ignore: invalid_use_of_visible_for_testing_member\\n" + needle
+needle = "      case 'fakeupdate':\n"
+replacement = "      // ignore: invalid_use_of_visible_for_testing_member\n" + needle
 if "case 'fakeupdate':" in dev_source and "ignore: invalid_use_of_visible_for_testing_member" not in dev_source:
     if needle not in dev_source:
         raise SystemExit("DevHook lint anchor not found")

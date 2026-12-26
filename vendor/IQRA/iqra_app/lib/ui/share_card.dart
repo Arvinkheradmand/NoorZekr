@@ -20,7 +20,7 @@ Future<void> showShareCard(BuildContext context, {required String arabic, requir
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: uiText(context, 'Close', 'بستن', 'إغلاق'),
+    barrierLabel: uiTextFor(context.read<AppStore>().languageCode, 'Close', 'بستن', 'إغلاق'),
     barrierColor: Colors.black.withValues(alpha: 0.78),
     transitionDuration: const Duration(milliseconds: 240),
     pageBuilder: (_, __, ___) => _ShareSheet(arabic: arabic, translation: translation, reference: reference, surah: surah, subtitle: subtitle),
@@ -87,7 +87,7 @@ class _ShareSheetState extends State<_ShareSheet> {
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
     img.dispose();
     final dir = await getTemporaryDirectory();
-    final f = File('${dir.path}${Platform.pathSeparator}iqra-share-${DateTime.now().millisecondsSinceEpoch}.png');
+    final f = File('${dir.path}${Platform.pathSeparator}noorzekr-share-${DateTime.now().millisecondsSinceEpoch}.png');
     await f.writeAsBytes(data!.buffer.asUint8List());
     return f;
   }
@@ -107,17 +107,17 @@ class _ShareSheetState extends State<_ShareSheet> {
 
   void _toApp(ShareApp app) => _run((f) async {
         final ok = await ShareTargets.send(f.path, pkg: app.pkg, text: _caption);
-        if (!ok && mounted) showToast(context, uiText(context, 'Could not open ${app.label}', 'بازکردن ${app.label} ممکن نشد', 'تعذر فتح ${app.label}'));
-      }, uiText(context, 'Could not share the image', 'اشتراک‌گذاری تصویر ممکن نشد', 'تعذّرت مشاركة الصورة'));
+        if (!ok && mounted) showToast(context, uiTextFor(context.read<AppStore>().languageCode, 'Could not open ${app.label}', 'بازکردن ${app.label} ممکن نشد', 'تعذر فتح ${app.label}'));
+      }, uiTextFor(context.read<AppStore>().languageCode, 'Could not share the image', 'اشتراک‌گذاری تصویر ممکن نشد', 'تعذّرت مشاركة الصورة'));
 
   void _system() => _run((f) async {
         if (Platform.isAndroid && await ShareTargets.send(f.path, text: _caption)) return;
         await SharePlus.instance.share(ShareParams(files: [XFile(f.path)], text: _caption));
-      }, uiText(context, 'Could not share the image', 'اشتراک‌گذاری تصویر ممکن نشد', 'تعذّرت مشاركة الصورة'));
+      }, uiTextFor(context.read<AppStore>().languageCode, 'Could not share the image', 'اشتراک‌گذاری تصویر ممکن نشد', 'تعذّرت مشاركة الصورة'));
 
   void _save() => _run((f) async {
         if (await ShareTargets.saveToGallery(f.path, _fileName)) {
-          if (mounted) showToast(context, uiText(context, 'Saved to your gallery (Pictures/NoorZekr)', 'تصویر در گالری شما ذخیره شد (Pictures/NoorZekr)', 'حُفظت الصورة في معرضك (Pictures/NoorZekr)'));
+          if (mounted) showToast(context, uiTextFor(context.read<AppStore>().languageCode, 'Saved to your gallery (Pictures/NoorZekr)', 'تصویر در گالری شما ذخیره شد (Pictures/NoorZekr)', 'حُفظت الصورة في معرضك (Pictures/NoorZekr)'));
           return;
         }
         Directory? target;
@@ -127,8 +127,8 @@ class _ShareSheetState extends State<_ShareSheet> {
         target ??= await getApplicationDocumentsDirectory();
         final out = File('${target.path}${Platform.pathSeparator}$_fileName');
         await f.copy(out.path);
-        if (mounted) showToast(context, uiText(context, 'Saved to ${out.path}', 'تصویر در این مسیر ذخیره شد: ${out.path}', 'حُفظت الصورة في هذا المسار: ${out.path}'));
-      }, uiText(context, 'Could not save the image', 'ذخیره تصویر ممکن نشد', 'تعذّر حفظ الصورة'));
+        if (mounted) showToast(context, uiTextFor(context.read<AppStore>().languageCode, 'Saved to ${out.path}', 'تصویر در این مسیر ذخیره شد: ${out.path}', 'حُفظت الصورة في هذا المسار: ${out.path}'));
+      }, uiTextFor(context.read<AppStore>().languageCode, 'Could not save the image', 'ذخیره تصویر ممکن نشد', 'تعذّر حفظ الصورة'));
 
   /// Windows: puts the picture on the clipboard, ready to paste into WhatsApp Web / Desktop, a document or a message.
   void _copy() => _run((f) async {
@@ -139,8 +139,8 @@ class _ShareSheetState extends State<_ShareSheet> {
           "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$i=[System.Drawing.Image]::FromFile('${f.path}'); [System.Windows.Forms.Clipboard]::SetImage(\$i); \$i.Dispose()",
         ]);
         if (r.exitCode != 0) throw StateError('clipboard');
-        if (mounted) showToast(context, uiText(context, 'Picture copied: paste it into WhatsApp or anywhere', 'تصویر کپی شد؛ می‌توانید آن را در واتساپ یا هر جای دیگری جای‌گذاری کنید', 'نُسخت الصورة؛ يمكنك لصقها في واتساب أو أي مكان آخر'));
-      }, uiText(context, 'Could not copy the image', 'کپی تصویر ممکن نشد', 'تعذّر نسخ الصورة'));
+        if (mounted) showToast(context, uiTextFor(context.read<AppStore>().languageCode, 'Picture copied: paste it into WhatsApp or anywhere', 'تصویر کپی شد؛ می‌توانید آن را در واتساپ یا هر جای دیگری جای‌گذاری کنید', 'نُسخت الصورة؛ يمكنك لصقها في واتساب أو أي مكان آخر'));
+      }, uiTextFor(context.read<AppStore>().languageCode, 'Could not copy the image', 'کپی تصویر ممکن نشد', 'تعذّر نسخ الصورة'));
 
   IconData _icon(String pkg) => switch (pkg) {
         'com.instagram.android' => Icons.camera_alt_rounded,

@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iqra/core/quran.dart';
+import 'package:iqra/core/store.dart';
 import 'package:iqra/core/theme.dart';
 import 'package:iqra/ui/mushaf.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 var _loaded = false;
 Future<void> _load(WidgetTester tester) async {
@@ -18,10 +21,16 @@ void main() {
 
   Future<void> check(WidgetTester tester, int page) async {
     await _load(tester);
-    await tester.pumpWidget(MaterialApp(
-      theme: buildTheme(kThemes.first.colors),
-      home: Scaffold(
-        body: Center(child: SizedBox(width: 700, height: 900, child: MushafPage(page: page))),
+    SharedPreferences.setMockInitialValues({});
+    final store = await AppStore.open();
+    addTearDown(store.dispose);
+    await tester.pumpWidget(ChangeNotifierProvider<AppStore>.value(
+      value: store,
+      child: MaterialApp(
+        theme: buildTheme(kThemes.first.colors),
+        home: Scaffold(
+          body: Center(child: SizedBox(width: 700, height: 900, child: MushafPage(page: page))),
+        ),
       ),
     ));
     await tester.pump(const Duration(milliseconds: 300));

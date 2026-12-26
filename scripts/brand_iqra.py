@@ -90,7 +90,7 @@ for old, new in (
     ('VALUE "CompanyName", "Sama Ommy" "\\0"', 'VALUE "CompanyName", "NoorZekr" "\\0"'),
     ('VALUE "FileDescription", "IQRA" "\\0"', 'VALUE "FileDescription", "NoorZekr" "\\0"'),
     ('VALUE "InternalName", "iqra" "\\0"', 'VALUE "InternalName", "NoorZekr" "\\0"'),
-    ('VALUE "LegalCopyright", "Copyright (C) 2026 Sama Ommy. MIT licence." "\\0"', 'VALUE "LegalCopyright", "Copyright (C) 2026 Arvin Kheradmand. Includes IQRA components under the MIT licence." "\\0"'),
+    ('VALUE "LegalCopyright", "Copyright (C) 2026 Sama Ommy. MIT licence." "\\0"', 'VALUE "LegalCopyright", "Copyright (C) 2026 Arvin Kheradmand; IQRA components by Sama Ommy under MIT." "\\0"'),
     ('VALUE "OriginalFilename", "iqra.exe" "\\0"', 'VALUE "OriginalFilename", "NoorZekr.exe" "\\0"'),
     ('VALUE "ProductName", "IQRA" "\\0"', 'VALUE "ProductName", "NoorZekr" "\\0"'),
 ):

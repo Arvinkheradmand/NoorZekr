@@ -14,9 +14,10 @@ import '../core/translation.dart';
 import 'share_card.dart';
 import 'widgets.dart';
 
-String verseShareText(Ayah a, String translation) {
+String verseShareText(Ayah a, String translation, {String language = 'en'}) {
   final s = Quran.I.surah(a.surah);
-  return '${a.ar}\n\n${translation.isEmpty ? a.t : translation}\n\n— ${s.en} ${a.surah}:${a.n}';
+  final name = language == 'en' ? s.en : s.ar;
+  return '${a.ar}\n\n${translation.isEmpty ? a.t : translation}\n\n— $name ${a.surah}:${a.n}';
 }
 
 /// The verse action sheet and the study panel (translations, words, tafsir, notes).
@@ -125,10 +126,10 @@ class _VerseActions extends StatelessWidget {
         action(Icons.edit_note_rounded, store.noteFor(s, a).isEmpty ? uiText(context, 'Add a note', 'افزودن یادداشت', 'إضافة ملاحظة') : uiText(context, 'Edit note', 'ویرایش یادداشت', 'تعديل الملاحظة'), () => showStudy(context, s, a, tab: 3)),
         action(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, store.memorised.contains(key) ? uiText(context, 'Memorised', 'حفظ شده', 'تم الحفظ') : uiText(context, 'Mark as memorised', 'علامت‌گذاری به‌عنوان حفظ‌شده', 'وضع علامة تم الحفظ'), () => store.toggleMemorised(key), on: store.memorised.contains(key)),
         action(Icons.copy_rounded, uiText(context, 'Copy verse', 'کپی آیه', 'نسخ الآية'), () {
-          Clipboard.setData(ClipboardData(text: verseShareText(ay, tr.text(ay))));
+          Clipboard.setData(ClipboardData(text: verseShareText(ay, tr.text(ay), language: store.languageCode)));
           showToast(context, uiText(context, 'Verse copied', 'آیه کپی شد', 'تم نسخ الآية'));
         }),
-        action(Icons.image_rounded, uiText(context, 'Share as image', 'اشتراک‌گذاری به‌صورت تصویر', 'مشاركة كصورة'), () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${uiText(context, sr.en, sr.ar, sr.ar)} $s:$a', surah: s)),
+        action(Icons.image_rounded, uiText(context, 'Share as image', 'اشتراک‌گذاری به‌صورت تصویر', 'مشاركة كصورة'), () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${uiTextFor(store.languageCode, sr.en, sr.ar, sr.ar)} $s:$a', surah: s)),
         action(Icons.ios_share_rounded, uiText(context, 'Share text', 'اشتراک‌گذاری متن', 'مشاركة النص'), () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
       ]),
     );
@@ -358,6 +359,7 @@ class _NoteTabState extends State<_NoteTab> {
 /// Lets the person choose how many verses to loop from [s]:[a] and how many times: for memorisation.
 Future<void> showLoopDialog(BuildContext context, int s, int a) {
   final audio = context.read<AudioController>();
+  final language = context.read<AppStore>().languageCode;
   final count = Quran.I.surah(s).ayahs.length;
   var to = a;
   var times = 5;
@@ -368,13 +370,13 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
         final c = ctx.c;
         return AlertDialog(
           backgroundColor: c.bg,
-          title: Text(uiText(context, 'Loop ${Quran.I.surah(s).en} from verse $a', 'تکرار سورهٔ ${Quran.I.surah(s).ar} از آیه $a', 'تكرار سورة ${Quran.I.surah(s).ar} من الآية $a')),
+          title: Text(uiTextFor(language, 'Loop ${Quran.I.surah(s).en} from verse $a', 'تکرار سورهٔ ${Quran.I.surah(s).ar} از آیه $a', 'تكرار سورة ${Quran.I.surah(s).ar} من الآية $a')),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(uiText(context, 'Up to verse', 'تا آیه', 'حتى الآية'), style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(uiTextFor(language, 'Up to verse', 'تا آیه', 'حتى الآية'), style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(
               isExpanded: true,
               value: to,
-              items: [for (var v = a; v <= math.min(count, a + 29); v++) DropdownMenuItem(value: v, child: Text(uiText(context, 'Verse $v', 'آیه $v', 'الآية $v')))],
+              items: [for (var v = a; v <= math.min(count, a + 29); v++) DropdownMenuItem(value: v, child: Text(uiTextFor(language, 'Verse $v', 'آیه $v', 'الآية $v')))],
               onChanged: (v) => setState(() => to = v ?? to),
             ),
             const SizedBox(height: 12),

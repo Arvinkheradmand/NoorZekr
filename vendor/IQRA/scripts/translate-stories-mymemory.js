@@ -112,6 +112,7 @@ let usedRequests = 0;
 let completedFields = 0;
 let stoppedByBudget = false;
 let stoppedByLanguageTimeout = false;
+let stoppedByLanguageBudget = false;
 const cache = { fa: new Map(), ar: new Map() };
 
 async function translateSegment(text, lang) {
@@ -157,7 +158,9 @@ async function run() {
   for (const lang of ['fa', 'ar']) {
     console.log('[TEST] Starting English -> ' + lang + ' smoke test: Hello');
     const test = await translateSegment('Hello', lang);
-    if (!isText(test.translatedText)) throw new Error('Smoke test returned an empty translation for ' + lang);
+    if (!isText(test.translatedText) || test.translatedText.toLowerCase().includes('hello') || /\[.*(?:translation|ترجمة|ترجمه).*(?:hello|term|مصطلح).*[\]]/iu.test(test.translatedText)) {
+      throw new Error('Smoke test did not return a genuine translation for ' + lang + ': ' + test.translatedText);
+    }
     console.log('[TEST] PASS English -> ' + lang + ' | HTTP ' + test.httpStatus + ' | API ' + test.responseStatus + ' | result: ' + test.translatedText);
   }
 
@@ -185,8 +188,13 @@ async function run() {
           console.log('[TIME LIMIT] ' + lang + ' reached its 10-minute limit during ' + job.label + '; this field will be retried next run.');
           break;
         }
-        if (usedChars + part.length > MAX_CHARS || usedCharsByLang[lang] + part.length > Math.floor(MAX_CHARS / 2) || usedRequests >= MAX_REQUESTS) {
+        if (usedChars + part.length > MAX_CHARS || usedRequests >= MAX_REQUESTS) {
           stoppedByBudget = true;
+          break;
+        }
+        if (usedCharsByLang[lang] + part.length > Math.floor(MAX_CHARS / 2)) {
+          stoppedByLanguageBudget = true;
+          console.log('[LANGUAGE BUDGET] ' + lang + ' reached its half of the daily quota; continuing with the other language.');
           break;
         }
         try {
@@ -204,7 +212,7 @@ async function run() {
           throw error;
         }
       }
-      if (stoppedByBudget || stoppedByLanguageTimeout) break;
+      if (stoppedByBudget || stoppedByLanguageTimeout || stoppedByLanguageBudget) break;
       const result = translatedParts.join(' ');
       if (!isText(result)) throw new Error('Empty translation: ' + job.label);
       cache[lang].set(job.source, result);
@@ -219,6 +227,10 @@ async function run() {
     }
     summary[lang] = { completed: done, pending: list.length - done };
     if (stoppedByBudget || stoppedByLanguageTimeout) break;
+    if (stoppedByLanguageBudget) {
+      stoppedByLanguageBudget = false;
+      continue;
+    }
   }
 
   saveProgress();
@@ -230,6 +242,7 @@ async function run() {
     requestsSent: usedRequests,
     stoppedByDailyBudget: stoppedByBudget,
     stoppedByLanguageTimeout,
+    stoppedByLanguageBudget,
     summary
   }, null, 2));
   if (stoppedByBudget) console.log('Progress saved. Run this workflow again after the MyMemory quota resets; existing translations are preserved.');

@@ -10,6 +10,9 @@ import '../core/theme.dart';
 import 'widgets.dart';
 
 final _marks = RegExp('[ً-ٰٟۖ-ۭـ]');
+final _invisibleDirectionMarks = RegExp('[\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u206F\\uFEFF]');
+
+String _cleanArabicDisplay(String value) => value.replaceAll(_invisibleDirectionMarks, '');
 
 /// Estimated share of the verse's duration that each word takes: longer words take longer.
 List<double> wordWeights(List<WbwWord> words) => [
@@ -102,7 +105,7 @@ class _LiveVerseState extends State<LiveVerse> with SingleTickerProviderStateMix
       _ticker.stop();
     }
     if (!live || _words == null || _words!.isEmpty) {
-      return Directionality(textDirection: TextDirection.rtl, child: Text(a.ar, textAlign: widget.align == WrapAlignment.center ? TextAlign.center : TextAlign.start, style: style));
+      return Directionality(textDirection: TextDirection.rtl, child: Text(_cleanArabicDisplay(a.ar), textAlign: widget.align == WrapAlignment.center ? TextAlign.center : TextAlign.start, style: style));
     }
     final cursor = context.read<AudioController>().wordCursor(a.surah, a.n, _weights) ?? 0;
     final dim = base.withValues(alpha: widget.dimmed ? 0.45 : 1);
@@ -112,7 +115,7 @@ class _LiveVerseState extends State<LiveVerse> with SingleTickerProviderStateMix
         alignment: widget.align,
         spacing: widget.fontSize * 0.22,
         children: [
-          for (var i = 0; i < _words!.length; i++) _fill(_words![i].ar, (cursor - i).clamp(0.0, 1.0), style, dim, active),
+          for (var i = 0; i < _words!.length; i++) _fill(_cleanArabicDisplay(_words![i].ar), (cursor - i).clamp(0.0, 1.0), style, dim, active),
         ],
       ),
     );

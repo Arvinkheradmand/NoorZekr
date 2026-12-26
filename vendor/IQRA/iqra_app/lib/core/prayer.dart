@@ -7,27 +7,29 @@ import 'store.dart';
 /// Prayer times and qibla, computed offline with the standard astronomical method (sun position, twilight angles, Asr shadow
 /// length), the same approach as the PrayTimes / Adhan libraries. Times are estimates: confirm against your local mosque.
 class PrayerMethod {
-  const PrayerMethod(this.id, this.name, this.fajr, {this.isha = 0, this.ishaMinutes = 0});
-  final String id, name;
+  const PrayerMethod(this.id, this.name, this.fajr, {this.isha = 0, this.ishaMinutes = 0, this.faName = '', this.arName = ''});
+  final String id, name, faName, arName;
   final double fajr, isha;
   final int ishaMinutes;
+
+  String localizedName(String language) => language == 'fa' ? faName : language == 'ar' ? arName : name;
 }
 
 const kPrayerMethods = <PrayerMethod>[
-  PrayerMethod('mwl', 'Muslim World League', 18, isha: 17),
-  PrayerMethod('isna', 'ISNA (North America)', 15, isha: 15),
-  PrayerMethod('egypt', 'Egyptian General Authority', 19.5, isha: 17.5),
-  PrayerMethod('makkah', 'Umm al-Qura (Makkah)', 18.5, ishaMinutes: 90),
-  PrayerMethod('karachi', 'University of Islamic Sciences, Karachi', 18, isha: 18),
-  PrayerMethod('gulf', 'Gulf region', 19.5, ishaMinutes: 90),
-  PrayerMethod('kuwait', 'Kuwait', 18, isha: 17.5),
-  PrayerMethod('qatar', 'Qatar', 18, ishaMinutes: 90),
-  PrayerMethod('dubai', 'Dubai (UAE)', 18.2, isha: 18.2),
-  PrayerMethod('singapore', 'Singapore (MUIS)', 20, isha: 18),
-  PrayerMethod('jakim', 'Malaysia (JAKIM) and Indonesia', 18, isha: 18),
-  PrayerMethod('turkey', 'Turkey (Diyanet)', 18, isha: 17),
-  PrayerMethod('morocco', 'Morocco', 19, isha: 17),
-  PrayerMethod('france', 'France (UOIF)', 12, isha: 12),
+  PrayerMethod('mwl', 'Muslim World League', 18, isha: 17, faName: 'اتحادیه جهانی مسلمانان', arName: 'رابطة العالم الإسلامي'),
+  PrayerMethod('isna', 'ISNA (North America)', 15, isha: 15, faName: 'انجمن اسلامی آمریکای شمالی', arName: 'الجمعية الإسلامية لأمريكا الشمالية'),
+  PrayerMethod('egypt', 'Egyptian General Authority', 19.5, isha: 17.5, faName: 'سازمان کل امور مصر', arName: 'الهيئة المصرية العامة للمساحة'),
+  PrayerMethod('makkah', 'Umm al-Qura (Makkah)', 18.5, ishaMinutes: 90, faName: 'ام‌القری (مکه)', arName: 'أم القرى (مكة)'),
+  PrayerMethod('karachi', 'University of Islamic Sciences, Karachi', 18, isha: 18, faName: 'دانشگاه علوم اسلامی کراچی', arName: 'جامعة العلوم الإسلامية، كراتشي'),
+  PrayerMethod('gulf', 'Gulf region', 19.5, ishaMinutes: 90, faName: 'منطقه خلیج فارس', arName: 'منطقة الخليج'),
+  PrayerMethod('kuwait', 'Kuwait', 18, isha: 17.5, faName: 'کویت', arName: 'الكويت'),
+  PrayerMethod('qatar', 'Qatar', 18, ishaMinutes: 90, faName: 'قطر', arName: 'قطر'),
+  PrayerMethod('dubai', 'Dubai (UAE)', 18.2, isha: 18.2, faName: 'دبی (امارات متحده عربی)', arName: 'دبي (الإمارات)'),
+  PrayerMethod('singapore', 'Singapore (MUIS)', 20, isha: 18, faName: 'سنگاپور (MUIS)', arName: 'سنغافورة (MUIS)'),
+  PrayerMethod('jakim', 'Malaysia (JAKIM) and Indonesia', 18, isha: 18, faName: 'مالزی (JAKIM) و اندونزی', arName: 'ماليزيا (JAKIM) وإندونيسيا'),
+  PrayerMethod('turkey', 'Turkey (Diyanet)', 18, isha: 17, faName: 'ترکیه (دیانت)', arName: 'تركيا (ديانت)'),
+  PrayerMethod('morocco', 'Morocco', 19, isha: 17, faName: 'مراکش', arName: 'المغرب'),
+  PrayerMethod('france', 'France (UOIF)', 12, isha: 12, faName: 'فرانسه (UOIF)', arName: 'فرنسا (UOIF)'),
 ];
 
 /// The method most people in a country follow, used as the starting choice when a city is picked.
@@ -65,6 +67,21 @@ const kPrayerArabic = {
   'maghrib': 'المغرب',
   'isha': 'العشاء',
 };
+const kPrayerPersian = {
+  'fajr': 'فجر',
+  'sunrise': 'طلوع آفتاب',
+  'dhuhr': 'ظهر',
+  'asr': 'عصر',
+  'maghrib': 'مغرب',
+  'isha': 'عشا',
+};
+
+String prayerLabel(String key, String language) => language == 'fa'
+    ? (kPrayerPersian[key] ?? kPrayerNames[key] ?? key)
+    : language == 'ar'
+        ? (kPrayerArabic[key] ?? kPrayerNames[key] ?? key)
+        : (kPrayerNames[key] ?? key);
+
 
 const _kaabaLat = 21.4225, _kaabaLon = 39.8262;
 
@@ -193,7 +210,15 @@ double distanceToKaabaKm(double lat, double lon) {
 }
 
 const _compass = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
-String compassName(double b) => _compass[(b / 22.5).round() % 16];
+const _compassFa = ['شمال', 'شمال-شمال‌شرق', 'شمال‌شرق', 'شرق-شمال‌شرق', 'شرق', 'شرق-جنوب‌شرق', 'جنوب‌شرق', 'جنوب-جنوب‌شرق', 'جنوب', 'جنوب-جنوب‌غرب', 'جنوب‌غرب', 'غرب-جنوب‌غرب', 'غرب', 'غرب-شمال‌غرب', 'شمال‌غرب', 'شمال-شمال‌غرب'];
+const _compassAr = ['شمال', 'شمال شمال شرق', 'شمال شرق', 'شرق شمال شرق', 'شرق', 'شرق جنوب شرق', 'جنوب شرق', 'جنوب جنوب شرق', 'جنوب', 'جنوب جنوب غرب', 'جنوب غرب', 'غرب جنوب غرب', 'غرب', 'غرب شمال غرب', 'شمال غرب', 'شمال شمال غرب'];
+int _compassIndex(double b) => (b / 22.5).round() % 16;
+String compassName(double b) => _compass[_compassIndex(b)];
+String compassLabel(double b, String language) => language == 'fa'
+    ? _compassFa[_compassIndex(b)]
+    : language == 'ar'
+        ? _compassAr[_compassIndex(b)]
+        : compassName(b);
 
 class NextPrayer {
   NextPrayer(this.key, this.at, this.today);

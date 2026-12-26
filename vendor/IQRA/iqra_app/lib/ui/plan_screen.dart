@@ -41,7 +41,7 @@ class PlanScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
               child: Text(
-                uiText(context, 'Pick how long you want to take. IQRA splits the 604 pages evenly, shows what to read each day and keeps you on track as you read.', 'مدت‌زمان دلخواهتان را انتخاب کنید. برنامه، ۶۰۴ صفحهٔ قرآن را به‌طور مساوی تقسیم می‌کند، مقدار مطالعهٔ روزانه را نشان می‌دهد و روند پیشرفتتان را پیگیری می‌کند.', 'اختر المدة التي تناسبك. تقسم الخطة صفحات المصحف الـ604 بالتساوي، وتعرض ما تقرؤه كل يوم، وتساعدك على متابعة تقدمك.'),
+                uiText(context, 'Pick how long you want to take. NoorZekr splits the 604 pages evenly, shows what to read each day and keeps you on track as you read.', 'مدت‌زمان دلخواهتان را انتخاب کنید. برنامه، ۶۰۴ صفحهٔ قرآن را به‌طور مساوی تقسیم می‌کند، مقدار مطالعهٔ روزانه را نشان می‌دهد و روند پیشرفتتان را پیگیری می‌کند.', 'اختر المدة التي تناسبك. تقسم الخطة صفحات المصحف الـ604 بالتساوي، وتعرض ما تقرؤه كل يوم، وتساعدك على متابعة تقدمك.'),
                 style: TextStyle(color: c.textSecondary, height: 1.5, fontSize: 15),
               ),
             ),

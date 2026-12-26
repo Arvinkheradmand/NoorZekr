@@ -119,7 +119,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 onPressed: dl.busy ? null : () async {
                   await AudioCache.clear();
                   _refresh();
-                  if (mounted) showToast(context, uiText(context, 'Downloaded recitations removed', 'تلاوت‌های دانلودشده حذف شدند', 'تم حذف التلاوات التي تم تنزيلها'));
+                  if (mounted) showToast(context, uiTextFor(context.read<AppStore>().languageCode, 'Downloaded recitations removed', 'تلاوت‌های دانلودشده حذف شدند', 'تم حذف التلاوات التي تم تنزيلها'));
                 },
                 icon: const Icon(Icons.delete_outline_rounded),
                 label: Text(uiText(context, 'Remove all', 'حذف همه', 'إزالة الكل')),

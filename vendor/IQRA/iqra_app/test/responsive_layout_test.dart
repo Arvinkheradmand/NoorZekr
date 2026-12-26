@@ -145,9 +145,7 @@ void main() {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
-          SharedPreferences.setMockInitialValues({});
-          final store = await AppStore.open();
-          store.languageCode = language;
+          final store = await _openStore(language: language);
           final updates = UpdateChecker();
           addTearDown(store.dispose);
           addTearDown(updates.dispose);
@@ -200,10 +198,7 @@ void main() {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
-          SharedPreferences.setMockInitialValues({});
-          final store = await AppStore.open();
-          store.languageCode = language;
-          store.place = const Place('Tehran', 'Iran', 35.7, 51.4, 'UTC');
+          final store = await _openStore(language: language, place: const Place('Tehran', 'Iran', 35.7, 51.4, 'UTC'));
           addTearDown(store.dispose);
           await tester.pumpWidget(MultiProvider(
             providers: [ChangeNotifierProvider<AppStore>.value(value: store)],

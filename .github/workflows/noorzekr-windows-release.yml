@@ -32,11 +32,21 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
-      - name: Check out the triggering branch or tag
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
+      - name: Download the triggering branch or tag snapshot
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_REF: ${{ github.ref }}
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'noorzekr-source.tar.gz'
+          curl.exe --fail --location --silent --show-error `
+            -H 'Accept: application/vnd.github+json' `
+            -H "Authorization: Bearer $env:GH_TOKEN" `
+            "https://api.github.com/repos/$env:GITHUB_REPOSITORY/tarball/$env:SOURCE_REF" `
+            --output $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the source snapshot.' }
+          tar.exe -xzf $archive --strip-components=1 -C $env:GITHUB_WORKSPACE
+          if ($LASTEXITCODE -ne 0) { throw 'Could not extract the source snapshot.' }
 
       - name: Set up Python
         uses: actions/setup-python@v5

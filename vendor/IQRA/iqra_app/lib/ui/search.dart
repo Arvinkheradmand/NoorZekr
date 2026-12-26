@@ -86,15 +86,15 @@ class _SearchScreenState extends State<SearchScreen> {
           if (tr.text(all[i]).toLowerCase().contains(lower)) verses.add(all[i]);
         }
       }
-      final stories = content.stories.where((s) => (s['title'] as String).toLowerCase().contains(lower) || ((s['p'] as List).first as String).toLowerCase().contains(lower)).take(8).toList();
-      final hadith = content.hadith.cast<Map<String, dynamic>>().where((h) => '${h['title']} ${h['en']}'.toLowerCase().contains(lower) || normalizeArabic(h['ar'] as String).contains(normalizeArabic(q))).take(6).toList();
-      final collections = content.collections.where((x) => '${x['title']} ${x['blurb']}'.toLowerCase().contains(lower)).take(5).toList();
-      final guides = content.guides.where((x) => '${x['title']} ${x['blurb']}'.toLowerCase().contains(lower)).take(5).toList();
+      final stories = content.stories.where((s) => localizedStoryTitle(context, s).toLowerCase().contains(lower) || localizedStoryParagraph(context, s, 0).toLowerCase().contains(lower)).take(8).toList();
+      final hadith = content.hadith.cast<Map<String, dynamic>>().where((h) => '${localizedField(context, h, 'title')} ${localizedField(context, h, 'en')}'.toLowerCase().contains(lower) || normalizeArabic(h['ar'] as String).contains(normalizeArabic(q))).take(6).toList();
+      final collections = content.collections.where((x) => '${localizedField(context, x, 'title')} ${localizedField(context, x, 'blurb')}'.toLowerCase().contains(lower)).take(5).toList();
+      final guides = content.guides.where((x) => '${localizedField(context, x, 'title')} ${localizedField(context, x, 'blurb')}'.toLowerCase().contains(lower)).take(5).toList();
       final hisn = <int>[
         for (var i = 0; i < content.hisn.length; i++)
-          if ((content.hisn[i] as Map)['en'].toString().toLowerCase().contains(lower)) i,
+          if ('${localizedField(context, (content.hisn[i] as Map).cast<String, dynamic>(), 'title')} ${localizedField(context, (content.hisn[i] as Map).cast<String, dynamic>(), 'en')}'.toLowerCase().contains(lower) || normalizeArabic((content.hisn[i] as Map)['ar'].toString()).contains(normalizeArabic(q))) i,
       ].take(6).toList();
-      final names = content.names.where((n) => (n[1] as String).toLowerCase().contains(lower) || (n[2] as String).toLowerCase().contains(lower) || normalizeArabic(n[0] as String).contains(normalizeArabic(q))).take(6).toList();
+      final names = content.names.where((n) => '${n[1]} ${n[2]} ${n[3]} ${n[4]}'.toLowerCase().contains(lower) || normalizeArabic(n[0] as String).contains(normalizeArabic(q))).take(6).toList();
 
       Widget header(String t) => SectionHeader(t, padding: const EdgeInsets.fromLTRB(24, 22, 24, 6));
       if (surahs.isNotEmpty) {
@@ -172,18 +172,18 @@ class _SearchScreenState extends State<SearchScreen> {
           ));
       if (collections.isNotEmpty || guides.isNotEmpty || hisn.isNotEmpty) results.add(header(uiText(context, 'More', 'موارد بیشتر', 'المزيد')));
       for (final x in collections) {
-        row(x['title'] as String, uiText(context, 'Collection', 'مجموعه', 'مجموعة'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
+        row(localizedField(context, x, 'title'), uiText(context, 'Collection', 'مجموعه', 'مجموعة'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
       }
       for (final g in guides) {
-        row(g['title'] as String, uiText(context, 'Guide', 'راهنما', 'دليل'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
+        row(localizedField(context, g, 'title'), uiText(context, 'Guide', 'راهنما', 'دليل'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
       }
       for (final i in hisn) {
-        row((content.hisn[i] as Map)['en'] as String, uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
+        row(localizedField(context, (content.hisn[i] as Map).cast<String, dynamic>(), 'title'), uiText(context, 'Hisn al-Muslim', 'حصن المسلم', 'حصن المسلم'), () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
       }
       if (names.isNotEmpty) {
         results.add(header(uiText(context, 'Names of Allah', 'نام‌های خداوند', 'أسماء الله الحسنى')));
         for (final n in names) {
-          row('${n[1]}  ·  ${n[0]}', n[2] as String, () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NamesScreen())));
+          row(store.languageCode == 'fa' ? '${n[1]}  ·  ${n[0]}' : store.languageCode == 'ar' ? '${n[0]}' : '${n[1]}  ·  ${n[0]}', (store.languageCode == 'fa' ? n[3] : store.languageCode == 'ar' ? n[4] : n[2]) as String, () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NamesScreen())));
         }
       }
       if (results.isEmpty) {

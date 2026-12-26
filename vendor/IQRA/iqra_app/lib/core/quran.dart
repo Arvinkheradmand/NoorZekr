@@ -213,7 +213,7 @@ class Quran {
   }
 
   List<PageWord> pageWords(int p) => [
-        for (final w in _pages[p - 1]) PageWord(w[0], w[1], w[2], w[3], w[4]),
+        for (final w in _pages[p - 1]) PageWord(w[0], w[1], _cleanArabicText(w[2]), w[3], w[4]),
       ];
 
   /// The authentic glyph string of every word on the page (same order as [pageWords]), or null.

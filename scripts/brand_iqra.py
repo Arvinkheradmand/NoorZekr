@@ -3,6 +3,7 @@
 from pathlib import Path
 import importlib.util
 import re
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "vendor" / "IQRA" / "iqra_app"
@@ -21,6 +22,43 @@ def replace_once(path: Path, old: str, new: str) -> None:
 replace_once(GRADLE, 'namespace = "com.samaommy.iqra"', 'namespace = "ir.noorzekr.app"')
 replace_once(GRADLE, 'applicationId = "com.samaommy.iqra"', 'applicationId = "ir.noorzekr.app"')
 replace_once(MANIFEST, 'android:label="IQRA"', 'android:label="NoorZekr"')
+replace_once(MANIFEST, 'android:name="com.samaommy.iqra.MainActivity"', 'android:name="ir.noorzekr.app.MainActivity"')
+
+# Keep the Kotlin package aligned with the branded Gradle namespace and manifest.
+OLD_KOTLIN = APP / "android" / "app" / "src" / "main" / "kotlin" / "com" / "samaommy" / "iqra"
+NEW_KOTLIN = APP / "android" / "app" / "src" / "main" / "kotlin" / "ir" / "noorzekr" / "app"
+if OLD_KOTLIN.exists():
+    NEW_KOTLIN.mkdir(parents=True, exist_ok=True)
+    for kotlin_file in sorted(OLD_KOTLIN.glob("*.kt")):
+        replace_once(kotlin_file, "package com.samaommy.iqra", "package ir.noorzekr.app")
+        if kotlin_file.name == "MainActivity.kt":
+            replace_once(kotlin_file, '?: "IQRA"', '?: "NoorZekr"')
+            replace_once(
+                kotlin_file,
+                '?: "Prayer reminders are working."',
+                '?: when (java.util.Locale.getDefault().language) { "fa" -> "یادآوری اوقات نماز فعال است."; "ar" -> "تذكيرات الصلاة تعمل."; else -> "Prayer reminders are working." }',
+            )
+        elif kotlin_file.name == "Downloads.kt":
+            replace_once(
+                kotlin_file,
+                '.setTitle("IQRA update")',
+                '.setTitle(when (java.util.Locale.getDefault().language) { "fa" -> "به‌روزرسانی نورذکر"; "ar" -> "تحديث نورذكر"; else -> "NoorZekr update" })',
+            )
+        elif kotlin_file.name == "ShareTargets.kt":
+            replace_once(kotlin_file, '"Pictures/IQRA"', '"Pictures/NoorZekr"')
+        target = NEW_KOTLIN / kotlin_file.name
+        if target.exists():
+            raise SystemExit(f"Duplicate Kotlin source while branding: {target}")
+        kotlin_file.replace(target)
+    OLD_KOTLIN.rmdir()
+    for parent in (OLD_KOTLIN.parent, OLD_KOTLIN.parent.parent):
+        try:
+            parent.rmdir()
+        except OSError:
+            pass
+elif NEW_KOTLIN.exists():
+    for kotlin_file in NEW_KOTLIN.glob("*.kt"):
+        replace_once(kotlin_file, "package com.samaommy.iqra", "package ir.noorzekr.app")
 
 # Give the Windows desktop executable and its file metadata the same identity.
 WINDOWS_CMAKE = APP / "windows" / "CMakeLists.txt"

@@ -200,7 +200,7 @@ class _ContinueCard extends StatelessWidget {
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(started ? uiText(context, 'CONTINUE READING', 'ادامه مطالعه', 'متابعة القراءة') : uiText(context, 'START READING', 'شروع مطالعه', 'ابدأ القراءة'), style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
             const SizedBox(height: 6),
-            Text(store.languageCode == 'en' ? sr.en : sr.ar, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)), 
+            Text(uiText(context, sr.en, 'سوره $s', 'سورة $s'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)), 
             Text(started ? uiText(context, 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}', 'آیه $a از ${sr.ayahs.length} · صفحه ${Quran.I.ayah(s, a).page}', 'الآية $a من ${sr.ayahs.length} · الصفحة ${Quran.I.ayah(s, a).page}') : uiText(context, sr.meaning, 'سورهٔ $s', 'سورة $s'), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)), 
             const Spacer(),
             Row(children: [

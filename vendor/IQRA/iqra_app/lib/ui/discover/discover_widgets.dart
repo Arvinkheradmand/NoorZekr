@@ -268,17 +268,17 @@ class _DuaBlockState extends State<DuaBlock> {
           const SizedBox(height: 8),
           Text(widget.tl!, style: TextStyle(color: c.accent, fontStyle: FontStyle.italic, height: 1.4, fontSize: 14.5)),
         ],
-        if (widget.en != null && widget.en!.isNotEmpty) ...[
+        if (translation != null && translation.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text(widget.en!, style: TextStyle(fontSize: 15.5, height: 1.5, color: c.text)),
+          Text(translation, style: TextStyle(fontSize: 15.5, height: 1.5, color: c.text)),
         ],
-        if (widget.note != null && widget.note!.isNotEmpty) ...[
+        if (note != null && note.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text(widget.note!, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.45)),
+          Text(note, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.45)),
         ],
-        if (widget.source != null && widget.source!.isNotEmpty) ...[
+        if (source != null && source.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text(widget.source!, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.4)),
+          Text(source, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.4)),
         ],
         const SizedBox(height: 12),
         Row(children: [

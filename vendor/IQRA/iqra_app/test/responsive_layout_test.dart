@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:iqra/core/store.dart';
 import 'package:iqra/core/theme.dart';
 import 'package:iqra/ui/page_scaffold.dart';
+import 'package:iqra/ui/plan_screen.dart';
 import 'package:iqra/ui/tools/tools.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -89,3 +90,33 @@ void main() {
     }
   });
 }
+
+  group('Khatam plan RTL layout', () {
+    for (final size in _viewports) {
+      for (final language in const ['fa', 'ar']) {
+        testWidgets('renders $language without overflow at ${size.width.toInt()}px', (tester) async {
+          _setViewport(tester, size);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          SharedPreferences.setMockInitialValues({});
+          final store = await AppStore.open();
+          store.languageCode = language;
+          addTearDown(store.dispose);
+          await tester.pumpWidget(MultiProvider(
+            providers: [ChangeNotifierProvider<AppStore>.value(value: store)],
+            child: MaterialApp(
+              theme: buildTheme(kThemes.first.colors),
+              home: Directionality(
+                textDirection: TextDirection.rtl,
+                child: const PlanScreen(),
+              ),
+            ),
+          ));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 250));
+          expect(tester.takeException(), isNull);
+          expect(find.text(language == 'fa' ? 'یک هفته' : 'أسبوع واحد'), findsOneWidget);
+        });
+      }
+    }
+  });

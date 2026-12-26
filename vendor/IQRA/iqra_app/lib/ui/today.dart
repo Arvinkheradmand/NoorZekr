@@ -358,7 +358,7 @@ class _DailyVerse extends StatelessWidget {
           Text(text, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 16, height: 1.5)),
           const SizedBox(height: 14),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text('${Quran.I.surah(s).en} ${b == a ? '$s:$a' : '$s:$a–$b'}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+            Text('${uiText(context, Quran.I.surah(s).en, 'سوره $s', 'سورة $s')} · ${b == a ? '$s:$a' : '$s:$a–$b'}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
             const SizedBox(width: 12),
             IconButton(
               onPressed: () => audio.playVerse(s, a, scope: PlayScope.page, page: Quran.I.ayah(s, a).page),

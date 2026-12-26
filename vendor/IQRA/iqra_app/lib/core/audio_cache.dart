@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:collection';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
@@ -43,7 +42,7 @@ class AudioCache {
 
     // Prefer the real average of this reciter's files already on the device.
     // On a fresh install, estimate a 4.5-second verse at the bitrate in the reciter ID.
-    final bitrate = int.tryParse(RegExp(r'_(\\d+)kbps', caseSensitive: false)
+    final bitrate = int.tryParse(RegExp(r'_(\d+)kbps', caseSensitive: false)
         .firstMatch(reciter)?.group(1) ?? '') ?? 128;
     final averageBytes = allCachedCount > 0
         ? allCachedBytes / allCachedCount

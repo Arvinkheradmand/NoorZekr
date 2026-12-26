@@ -19,6 +19,14 @@ String uiTextFor(String language, String en, String fa, String ar) {
 String uiText(BuildContext context, String en, String fa, String ar) =>
     uiTextFor(context.watch<AppStore>().languageCode, en, fa, ar);
 
+String localizedLanguageName(BuildContext context, String code) {
+  final language = code.split(RegExp(r'[_-]')).first.toLowerCase();
+  const en = {'en': 'English', 'fa': 'Persian', 'ar': 'Arabic'};
+  const fa = {'en': 'انگلیسی', 'fa': 'فارسی', 'ar': 'عربی'};
+  const ar = {'en': 'الإنجليزية', 'fa': 'الفارسية', 'ar': 'العربية'};
+  return uiText(context, en[language] ?? code.toUpperCase(), fa[language] ?? code.toUpperCase(), ar[language] ?? code.toUpperCase());
+}
+
 String localizedThemeName(BuildContext context, ThemeDef theme) {
   const fa = {
     'Light': 'روشن', 'Sepia': 'سپیا', 'Rose': 'رز', 'Ocean': 'اقیانوس',

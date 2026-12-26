@@ -86,7 +86,7 @@ class _CityPickerState extends State<CityPicker> {
       if (mounted) {
         setState(() {
           _locating = false;
-          _error = uiText(context, 'Could not find your location. Please choose your city from the list.', 'موقعیت شما پیدا نشد. شهر خود را از فهرست انتخاب کنید.', 'تعذر تحديد موقعك. اختر مدينتك من القائمة.');
+          _error = uiTextFor(context.read<AppStore>().languageCode, 'Could not find your location. Please choose your city from the list.', 'موقعیت شما پیدا نشد. شهر خود را از فهرست انتخاب کنید.', 'تعذر تحديد موقعك. اختر مدينتك من القائمة.');
         });
       }
     }
@@ -195,14 +195,14 @@ class _ManualPlaceState extends State<_ManualPlace> {
   void _save() {
     final lat = double.tryParse(_lat.text.trim()), lon = double.tryParse(_lon.text.trim()), off = double.tryParse(_off.text.trim());
     if (lat == null || lon == null || lat.abs() > 90 || lon.abs() > 180) {
-      setState(() => _error = uiText(context, 'Latitude must be between -90 and 90, longitude between -180 and 180.', 'عرض جغرافیایی باید بین ۹۰- تا ۹۰ و طول جغرافیایی بین ۱۸۰- تا ۱۸۰ باشد.', 'يجب أن يكون خط العرض بين -٩٠ و٩٠ وخط الطول بين -١٨٠ و١٨٠.'));
+      setState(() => _error = uiTextFor(context.read<AppStore>().languageCode, 'Latitude must be between -90 and 90, longitude between -180 and 180.', 'عرض جغرافیایی باید بین ۹۰- تا ۹۰ و طول جغرافیایی بین ۱۸۰- تا ۱۸۰ باشد.', 'يجب أن يكون خط العرض بين -٩٠ و٩٠ وخط الطول بين -١٨٠ و١٨٠.'));
       return;
     }
     if (off == null || off < -12 || off > 14) {
-      setState(() => _error = uiText(context, 'The time zone is hours from UTC, for example 3 or 5.5.', 'اختلاف منطقه زمانی با UTC را بر حسب ساعت وارد کنید؛ مانند ۳ یا ۵٫۵.', 'أدخل فرق المنطقة الزمنية عن UTC بالساعات، مثل ٣ أو ٥٫٥.'));
+      setState(() => _error = uiTextFor(context.read<AppStore>().languageCode, 'The time zone is hours from UTC, for example 3 or 5.5.', 'اختلاف منطقه زمانی با UTC را بر حسب ساعت وارد کنید؛ مانند ۳ یا ۵٫۵.', 'أدخل فرق المنطقة الزمنية عن UTC بالساعات، مثل ٣ أو ٥٫٥.'));
       return;
     }
-    final name = _name.text.trim().isEmpty ? uiText(context, 'My place', 'مکان من', 'موقعي') : _name.text.trim();
+    final name = _name.text.trim().isEmpty ? uiTextFor(context.read<AppStore>().languageCode, 'My place', 'مکان من', 'موقعي') : _name.text.trim();
     Navigator.of(context).pop(Place(name, '', lat, lon, 'UTC${off >= 0 ? '+' : ''}${off == off.roundToDouble() ? off.round() : off}'));
   }
 

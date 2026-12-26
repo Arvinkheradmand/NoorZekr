@@ -28,6 +28,38 @@ const kHadithThemes = <(String, String)>[
   ('quran', 'The Qur’an'),
 ];
 
+const _hadithThemeFa = <String, String>{
+  'manners': 'اخلاق و آداب',
+  'mercy': 'مهربانی و خانواده',
+  'faith': 'ایمان و توکل به خدا',
+  'worship': 'عبادت و یاد خدا',
+  'knowledge': 'دانش و نیکی پایدار',
+  'charity': 'صدقه و بخشندگی',
+  'dua': 'دعا و ذکر',
+  'family': 'والدین و خانواده',
+  'brotherhood': 'برادری و جامعه',
+  'trade': 'کار و دادوستد درستکارانه',
+  'hardship': 'سختی‌ها و آخرت',
+  'quran': 'قرآن',
+};
+const _hadithThemeAr = <String, String>{
+  'manners': 'الأخلاق والآداب',
+  'mercy': 'الرحمة والأسرة',
+  'faith': 'الإيمان والتوكل على الله',
+  'worship': 'العبادة والذكر',
+  'knowledge': 'العلم والعمل الصالح المستمر',
+  'charity': 'الصدقة والجود',
+  'dua': 'الدعاء والذكر',
+  'family': 'الوالدان والأسرة',
+  'brotherhood': 'الأخوة والمجتمع',
+  'trade': 'العمل والمعاملات بأمانة',
+  'hardship': 'الشدائد والآخرة',
+  'quran': 'القرآن',
+};
+
+String _hadithThemeTitle(BuildContext context, (String, String) theme) =>
+    uiText(context, theme.$2, _hadithThemeFa[theme.$1] ?? theme.$2, _hadithThemeAr[theme.$1] ?? theme.$2);
+
 Widget _pad(Widget w) => Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6), child: w));
 
 class ShelfScreen extends StatelessWidget {
@@ -89,7 +121,7 @@ class _HadithScreenState extends State<HadithScreen> {
   Widget build(BuildContext context) {
     final all = [for (final h in Content.I.hadith) h as Map<String, dynamic>];
     final list = _theme == null ? all : all.where((h) => h['theme'] == _theme).toList();
-    final title = _theme == null ? uiText(context, 'Hadith', 'حدیث', 'حديث') : kHadithThemes.firstWhere((t) => t.$1 == _theme).$2;
+    final title = _theme == null ? uiText(context, 'Hadith', 'حدیث', 'حديث') : _hadithThemeTitle(context, kHadithThemes.firstWhere((t) => t.$1 == _theme));
     return LargePage(
       title: title,
       subtitle: uiText(context, '${list.length} hadith · Arabic, translation and explanation', '${list.length} حدیث · متن عربی، ترجمه و شرح', '${list.length} حديث · النص العربي والترجمة والشرح'),
@@ -97,11 +129,11 @@ class _HadithScreenState extends State<HadithScreen> {
       slivers: [
         SliverToBoxAdapter(
           child: Shelf(height: 54, gap: 8, padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8), children: [
-            Pill('All (${all.length})', selected: _theme == null, onTap: () {
+            Pill(uiText(context, 'All (${all.length})', 'همه (${all.length})', 'الكل (${all.length})'), selected: _theme == null, onTap: () {
               setState(() => _theme = null);
               context.read<AppStore>().setUiStr('hadithTheme', null);
             }),
-            for (final t in kHadithThemes) Pill(t.$2, selected: _theme == t.$1, onTap: () {
+            for (final t in kHadithThemes) Pill(_hadithThemeTitle(context, t), selected: _theme == t.$1, onTap: () {
               setState(() => _theme = t.$1);
               context.read<AppStore>().setUiStr('hadithTheme', t.$1);
             }),
@@ -633,7 +665,7 @@ class SavedScreen extends StatelessWidget {
       maxWidth: 860,
       slivers: [
         if (children.isEmpty)
-          SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.favorite_border_rounded, 'Nothing saved yet', 'Tap the heart on a story, hadith or verse to keep it here.'))
+          SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.favorite_border_rounded, uiText(context, 'Nothing saved yet', 'هنوز چیزی ذخیره نکرده‌اید', 'لم تحفظ شيئًا بعد'), uiText(context, 'Tap the heart on a story, hadith or verse to keep it here.', 'برای ذخیره داستان، حدیث یا آیه، نشان قلب را لمس کنید.', 'اضغط على رمز القلب لحفظ قصة أو حديث أو آية هنا.')))
         else
           SliverList.builder(itemCount: children.length, itemBuilder: (_, i) => children[i]),
       ],

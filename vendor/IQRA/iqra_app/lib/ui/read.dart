@@ -95,7 +95,7 @@ class _ReadScreenState extends State<ReadScreen> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(uiText(context, 'Juz $juz', 'جزء $juz', 'الجزء $juz'), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                         const Spacer(),
-                        Text('${Quran.I.surah(start.surah).ar} ${start.surah}:${start.n}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5)),
+                        Directionality(textDirection: TextDirection.rtl, child: Text('${Quran.I.surah(start.surah).ar} ${start.surah}:${start.n}', style: TextStyle(fontFamily: kArabicFont, color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5))),
                       ]),
                     ),
                   ),

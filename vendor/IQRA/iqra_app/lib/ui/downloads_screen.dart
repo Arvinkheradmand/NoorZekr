@@ -68,15 +68,15 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
             'سرور صوتی حجم دقیق همه فایل‌ها را اعلام نکرد؛ بنابراین حجم کل پیش از شروع قابل تأیید نیست.',
             'لم يوفّر خادم الصوت حجمًا موثوقًا لكل الملفات؛ لذلك لا يمكن تأكيد الحجم الإجمالي قبل البدء.')
         : uiTextFor(language,
-            'Exact download size: ${_mb(bytes)}',
-            'حجم دقیق دانلود: ${_mb(bytes)}',
-            'حجم التنزيل الدقيق: ${_mb(bytes)}');
+            'Exact download size: ${_mb(bytes)} (${bytes.toString()} bytes)',
+            'حجم دقیق دانلود: ${_mb(bytes)} (${bytes.toString()} بایت)',
+            'حجم التنزيل الدقيق: ${_mb(bytes)} (${bytes.toString()} بايت)');
 
     final proceed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(uiTextFor(language, 'Confirm audio download', 'تأیید دریافت صوت', 'تأكيد تنزيل الصوت')),
-        content: Text('$sizeText\\n\\n${uiTextFor(language, 'Already downloaded files will be skipped.', 'فایل‌هایی که قبلاً دریافت شده‌اند دوباره دانلود نمی‌شوند.', 'سيتم تخطي الملفات التي تم تنزيلها مسبقًا.')}'),
+        content: Text('$sizeText\n\n${uiTextFor(language, 'Already downloaded files will be skipped.', 'فایل‌هایی که قبلاً دریافت شده‌اند دوباره دانلود نمی‌شوند.', 'سيتم تخطي الملفات التي تم تنزيلها مسبقًا.')}'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),

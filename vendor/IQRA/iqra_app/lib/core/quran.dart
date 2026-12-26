@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+String _cleanArabicText(String value) => value.replaceAll(RegExp('[\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u206F\\uFEFF]'), '');
+
 class Ayah {
   Ayah(this.surah, this.n, this.global, this.ar, this.t, this.juz, this.page, this.sajda);
   final int surah, n, global, juz, page;
@@ -111,9 +113,9 @@ class Quran {
     var g = 0;
     surahs = [
       for (final s in q['surahs'])
-        Surah(s['n'], s['ar'], s['en'], s['meaning'], s['type'], [
+        Surah(s['n'], _cleanArabicText(s['ar']), s['en'], s['meaning'], s['type'], [
           for (final a in s['ayahs'])
-            Ayah(s['n'], a['n'], ++g, a['a'], a['t'] ?? '', a['juz'], a['page'], a['sajda'] == true),
+            Ayah(s['n'], a['n'], ++g, _cleanArabicText(a['a']), a['t'] ?? '', a['juz'], a['page'], a['sajda'] == true),
         ]),
     ];
     _juzStart = {};
@@ -207,7 +209,7 @@ class Quran {
 
   PageWord firstWordOf(int p) {
     final w = _pages[p - 1][0];
-    return PageWord(w[0], w[1], w[2], w[3], w[4]);
+    return PageWord(w[0], w[1], _cleanArabicText(w[2]), w[3], w[4]);
   }
 
   List<PageWord> pageWords(int p) => [
@@ -224,7 +226,7 @@ class Quran {
     _wordsLoad ??= _json('assets/data/words.json').then((v) => v as List<dynamic>);
     _words ??= await _wordsLoad;
     final list = (_words![s - 1] as List)[a - 1] as List;
-    return [for (final w in list) WbwWord(w[0], w[1], w[2])];
+    return [for (final w in list) WbwWord(_cleanArabicText(w[0]), w[1], w[2])];
   }
 
   /// A translation as a list of 6,236 strings (verse order). The default one is inside quran.json; the rest are fetched once

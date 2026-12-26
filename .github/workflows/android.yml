@@ -1,4 +1,4 @@
-name: Android CI
+name: Android Release CI
 
 on:
   push:
@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   flutter-android:
-    name: Analyze, test and build current Flutter Android app
+    name: Analyze, test and build optimized Android release APKs
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -27,6 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           mkdir -p source
           curl --fail --location --retry 3 \
             -H "Accept: application/vnd.github+json" \
@@ -58,7 +59,7 @@ jobs:
           MANIFEST="vendor/IQRA/iqra_app/android/app/src/main/AndroidManifest.xml"
           KOTLIN="vendor/IQRA/iqra_app/android/app/src/main/kotlin/ir/noorzekr/app"
           for component in MainActivity AdhanService AdhanReceiver AdhanBootReceiver DownloadClickReceiver; do
-            grep -Fq "android:name=\"ir.noorzekr.app.$component\"" "$MANIFEST"
+            grep -Fq "android:name=\\"ir.noorzekr.app.$component\\"" "$MANIFEST"
             grep -R -Eq "(class|object) $component([[:space:]:({]|$)" "$KOTLIN"
           done
           for kotlin_file in "$KOTLIN"/*.kt; do
@@ -89,24 +90,37 @@ jobs:
         working-directory: source/vendor/IQRA/iqra_app
         run: flutter test --no-pub
 
-      - name: Build Flutter Android debug APK
+      - name: Build optimized, ABI-split Android release APKs
         working-directory: source/vendor/IQRA/iqra_app
-        run: flutter build apk --debug
+        run: |
+          flutter build apk --release --split-per-abi \
+            --obfuscate \
+            --split-debug-info=build/symbols/android
 
-      - name: Verify APK
+      - name: Verify release APKs and report sizes
         shell: bash
         run: |
-          APK="source/vendor/IQRA/iqra_app/build/app/outputs/flutter-apk/app-debug.apk"
-          test -s "$APK"
-          unzip -t "$APK" >/dev/null
+          set -euo pipefail
+          APK_DIR="source/vendor/IQRA/iqra_app/build/app/outputs/flutter-apk"
           mkdir -p dist
-          cp "$APK" dist/NoorZekr-Flutter-Android-debug.apk
-          sha256sum dist/NoorZekr-Flutter-Android-debug.apk
+          count=0
+          for apk in "$APK_DIR"/app-*-release.apk; do
+            test -s "$apk"
+            unzip -t "$apk" >/dev/null
+            cp "$apk" "dist/NoorZekr-$(basename "$apk" | sed 's/^app-//')"
+            count=$((count + 1))
+            printf '%s  %s bytes\n' "$(basename "$apk")" "$(stat -c '%s' "$apk")"
+          done
+          test "$count" -ge 1
+          sha256sum dist/*.apk
+          test -d source/vendor/IQRA/iqra_app/build/symbols/android
+          tar -czf dist/NoorZekr-Android-obfuscation-symbols.tar.gz \
+            -C source/vendor/IQRA/iqra_app/build/symbols android
 
-      - name: Upload Flutter Android debug APK
+      - name: Upload optimized Android release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: NoorZekr-Flutter-Android-debug
-          path: dist/NoorZekr-Flutter-Android-debug.apk
+          name: NoorZekr-Android-Release
+          path: dist/*
           if-no-files-found: error
           retention-days: 30

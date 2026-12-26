@@ -23,6 +23,7 @@ import 'plan_screen.dart';
 import 'theme_wave.dart';
 import 'tools/prayer_screen.dart';
 import 'widgets.dart';
+import 'l10n.dart';
 
 String _settingsText(AppStore store, String en, String fa, String ar) {
   switch (store.languageCode) {
@@ -33,22 +34,6 @@ String _settingsText(AppStore store, String en, String fa, String ar) {
     default:
       return en;
   }
-}
-
-String _themeName(AppStore store, ThemeDef theme) {
-  const fa = {
-    'Light': 'روشن', 'Sepia': 'سپیا', 'Rose': 'رز', 'Ocean': 'اقیانوس',
-    'Lavender': 'اسطوخودوس', 'Dark': 'تاریک', 'Midnight': 'نیمه‌شب',
-    'Forest': 'جنگل', 'Dune': 'تپه شنی', 'Sage': 'مریم‌گلی',
-    'Amethyst': 'آمتیست', 'Ember': 'اخگر', 'Black': 'سیاه',
-  };
-  const ar = {
-    'Light': 'فاتح', 'Sepia': 'بني معتّق', 'Rose': 'وردي', 'Ocean': 'المحيط',
-    'Lavender': 'الخزامى', 'Dark': 'داكن', 'Midnight': 'منتصف الليل',
-    'Forest': 'الغابة', 'Dune': 'الكثبان', 'Sage': 'الميرمية',
-    'Amethyst': 'الجمشت', 'Ember': 'الجمر', 'Black': 'أسود',
-  };
-  return _settingsText(store, theme.name, fa[theme.name] ?? theme.name, ar[theme.name] ?? theme.name);
 }
 
 String _adhanName(AppStore store, String name) {
@@ -118,7 +103,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               padding: const EdgeInsets.all(14),
               child: Wrap(spacing: 12, runSpacing: 12, children: [
                 _ThemeChip(id: 'auto', name: _settingsText(s, 'Auto', 'خودکار', 'تلقائي'), colors: resolveTheme('auto', MediaQuery.platformBrightnessOf(context)).colors, selected: s.theme == 'auto', onTap: () => s.theme = 'auto'),
-                for (final t in kThemes) _ThemeChip(id: t.id, name: _themeName(s, t), colors: t.colors, selected: s.theme == t.id, onTap: () => s.theme = t.id),
+                for (final t in kThemes) _ThemeChip(id: t.id, name: localizedThemeName(context, t), colors: t.colors, selected: s.theme == t.id, onTap: () => s.theme = t.id),
               ]),
             ),
             const Divider1(indent: 16),

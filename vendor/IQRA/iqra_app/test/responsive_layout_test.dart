@@ -22,7 +22,7 @@ const _viewports = <Size>[
   Size(768, 1024), Size(820, 1180), Size(1024, 768), Size(1280, 720),
   Size(1366, 768), Size(1440, 900), Size(1536, 864), Size(1600, 900),
   Size(1920, 1080), Size(2560, 1440), Size(3440, 1440), Size(3840, 2160),
-  Size(5120, 900), Size(7680, 900),
+  Size(5120, 2880), Size(7680, 4320),
 ];
 
 void _setViewport(WidgetTester tester, Size size) {

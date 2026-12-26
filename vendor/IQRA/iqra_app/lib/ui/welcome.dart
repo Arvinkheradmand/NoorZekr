@@ -41,7 +41,9 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
       if (mounted) {
         setState(() {
           _locating = false;
-          _locError = e is String ? 'Could not use location. Choose a city below.' : 'Could not find your location. Choose a city below.';
+          _locError = e is String
+              ? uiText(context, 'Could not use location. Choose a city below.', 'استفاده از موقعیت مکانی ممکن نیست. شهر خود را از فهرست زیر انتخاب کنید.', 'تعذر استخدام الموقع. اختر مدينة من القائمة أدناه.')
+              : uiText(context, 'Could not find your location. Choose a city below.', 'موقعیت شما پیدا نشد. شهر خود را از فهرست زیر انتخاب کنید.', 'تعذر تحديد موقعك. اختر مدينة من القائمة أدناه.');
         });
       }
     }
@@ -62,9 +64,9 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
     final store = context.watch<AppStore>();
     final titles = [uiText(context, 'Welcome to NoorZekr', 'به نورذکر خوش آمدید', 'مرحبًا بك في نورذكر'), uiText(context, 'Where are you?', 'کجا هستید؟', 'أين أنت؟'), uiText(context, 'Make it yours', 'برنامه را شخصی‌سازی کنید', 'خصّص تجربتك')];
     final subs = [
-      'A quiet place to read, listen to and learn from the Qur’an. Everything works offline, nothing is tracked, and it is free.',
-      'Choose a city for accurate prayer times and the qibla direction. You can skip this and set it later.',
-      'Pick a look and the translation you read in. Both can be changed any time in Settings.',
+      uiText(context, 'A quiet place to read, listen to and learn from the Qur’an. Everything works offline, nothing is tracked, and it is free.', 'فضایی آرام برای خواندن، شنیدن و آموختن قرآن؛ امکانات برنامه آفلاین کار می‌کنند، فعالیت شما ردیابی نمی‌شود و استفاده از آن رایگان است.', 'مساحة هادئة لقراءة القرآن والاستماع إليه وتعلّمه. تعمل الميزات دون اتصال، ولا يتم تتبع نشاطك، والتطبيق مجاني.'),
+      uiText(context, 'Choose a city for accurate prayer times and the qibla direction. You can skip this and set it later.', 'برای محاسبه دقیق اوقات نماز و جهت قبله، شهر خود را انتخاب کنید. می‌توانید از این مرحله بگذرید و بعداً آن را تنظیم کنید.', 'اختر مدينتك لحساب أوقات الصلاة واتجاه القبلة بدقة. يمكنك تخطي هذه الخطوة وإعدادها لاحقاً.'),
+      uiText(context, 'Pick a look and the translation you read in. Both can be changed any time in Settings.', 'ظاهر برنامه و ترجمه‌ای را که می‌خوانید انتخاب کنید. هر دو را هر زمان از تنظیمات می‌توانید تغییر دهید.', 'اختر مظهر التطبيق والترجمة التي تقرؤها. يمكنك تغيير كليهما في أي وقت من الإعدادات.'),
     ];
     final cities = [
       for (final p in kCities)
@@ -148,7 +150,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                         ]),
                       _ => ListView(key: const ValueKey('c'), children: [
                           Wrap(spacing: 14, runSpacing: 14, children: [
-                            for (final t in [('auto', 'Auto'), for (final k in kThemes) (k.id, k.name)])
+                            for (final t in [('auto', uiText(context, 'Auto', 'خودکار', 'تلقائي')), for (final k in kThemes) (k.id, k.name)])
                               GestureDetector(
                                 onTap: () => store.theme = t.$1,
                                 child: Column(children: [

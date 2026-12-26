@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: iqra-story-translation-\${{ github.ref }}
+  group: iqra-story-translation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - name: Check out selected branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -26,7 +26,7 @@ jobs:
 
       - name: Verify translation credential
         env:
-          GOOGLE_TRANSLATE_API_KEY: \${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
         run: |
           if [ -z "$GOOGLE_TRANSLATE_API_KEY" ]; then
             echo "::error::Add GOOGLE_TRANSLATE_API_KEY in repository Actions secrets, then run this workflow again."
@@ -40,12 +40,12 @@ jobs:
       - name: Translate all missing story content
         working-directory: vendor/IQRA
         env:
-          GOOGLE_TRANSLATE_API_KEY: \${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
         run: node scripts/translate-stories-google.js
 
       - name: Commit completed translations
         env:
-          BRANCH_NAME: \${{ github.ref_name }}
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,5 +54,5 @@ jobs:
             echo "No missing story translations were found."
           else
             git commit -m "Translate all IQRA stories into Persian and Arabic"
-            git push origin "HEAD:\${BRANCH_NAME}"
+            git push origin "HEAD:${BRANCH_NAME}"
           fi

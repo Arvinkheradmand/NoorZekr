@@ -43,10 +43,11 @@ jobs:
           KOTLIN="vendor/IQRA/iqra_app/android/app/src/main/kotlin/ir/noorzekr/app"
           for component in MainActivity AdhanService AdhanReceiver AdhanBootReceiver DownloadClickReceiver; do
             grep -Fq "android:name=\\"ir.noorzekr.app.$component\\"" "$MANIFEST"
-            test -s "$KOTLIN/$component.kt"
+            grep -R -Eq "(class|object) $component([[:space:]:({]|$)" "$KOTLIN"
           done
-          grep -Fq 'package ir.noorzekr.app' "$KOTLIN/MainActivity.kt"
-          grep -Fq 'class MainActivity' "$KOTLIN/MainActivity.kt"
+          for kotlin_file in "$KOTLIN"/*.kt; do
+            grep -Fq 'package ir.noorzekr.app' "$kotlin_file"
+          done
           if grep -Eq 'android:name="(com\\.samaommy\\.iqra|\\.)(MainActivity|AdhanService|AdhanReceiver|AdhanBootReceiver|DownloadClickReceiver)"' "$MANIFEST"; then
             echo "Manifest contains a stale or applicationId-relative custom component name."
             exit 1

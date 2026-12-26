@@ -100,7 +100,10 @@ jobs:
           $buildDir = Join-Path $env:GITHUB_WORKSPACE "vendor/IQRA/iqra_app/build/windows/x64/runner/Release"
           $outputDir = Join-Path $env:GITHUB_WORKSPACE "dist"
           $redist = Join-Path $outputDir "vc_redist.x64.exe"
-          & $iscc "installer/windows/NoorZekr.iss" "/DBuildDir=$buildDir" "/DOutputDir=$outputDir" "/DVCRedistPath=$redist"
+          $versionLine = Select-String -Path "vendor/IQRA/iqra_app/pubspec.yaml" -Pattern '^version:\s*([0-9]+\.[0-9]+\.[0-9]+)'
+          if (-not $versionLine) { throw "Could not read application version from pubspec.yaml." }
+          $appVersion = $versionLine.Matches[0].Groups[1].Value
+          & $iscc "installer/windows/NoorZekr.iss" "/DBuildDir=$buildDir" "/DOutputDir=$outputDir" "/DVCRedistPath=$redist" "/DAppVersion=$appVersion"
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE." }
           if (-not (Test-Path "dist/NoorZekr-Setup-x64.exe")) { throw "Windows installer was not produced." }
 

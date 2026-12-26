@@ -296,7 +296,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
       backgroundColor: colors.bg,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.only(bottom: MediaQuery.sizeOf(context).width < 860 ? 78 : 0),
+          padding: EdgeInsets.only(bottom: MediaQuery.sizeOf(context).width < 860 ? 116 : 0),
           child: LayoutBuilder(builder: (context, constraints) {
           final compact = constraints.maxHeight < 640;
           final diameter = math.min(

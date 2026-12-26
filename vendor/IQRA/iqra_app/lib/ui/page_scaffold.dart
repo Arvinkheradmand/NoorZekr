@@ -46,7 +46,7 @@ class _LargePageState extends State<LargePage> {
     final canPop = Navigator.of(context).canPop();
     final compactShell = AppShell.of(context) != null && MediaQuery.sizeOf(context).width < 860;
     // Keep the final item reachable above the floating tabs and mini player.
-    final footerClearance = compactShell ? 8.0 + MediaQuery.paddingOf(context).bottom : 0.0;
+    final footerClearance = compactShell ? 120.0 + MediaQuery.paddingOf(context).bottom : 0.0;
     return Scaffold(
       backgroundColor: c.bg,
       body: Center(

@@ -567,7 +567,7 @@ class _Sidebar extends StatelessWidget {
           if (collapsed)
             Padding(padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10), child: Container(height: 0.8, color: c.separator))
           else
-            const Padding(padding: EdgeInsets.fromLTRB(24, 18, 12, 6), child: Align(alignment: Alignment.centerLeft, child: _GroupLabel('Library'))),
+            Padding(padding: const EdgeInsets.fromLTRB(24, 18, 12, 6), child: Align(alignment: Alignment.centerLeft, child: _GroupLabel(language))),
           item(Section.library),
           const Spacer(),
           // light / dark at a press, the wave starts from here
@@ -584,10 +584,13 @@ class _Sidebar extends StatelessWidget {
 }
 
 class _GroupLabel extends StatelessWidget {
-  const _GroupLabel(this.text);
-  final String text;
+  const _GroupLabel(this.language);
+  final String language;
   @override
-  Widget build(BuildContext context) => Text(text.toUpperCase(), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: context.c.textSecondary));
+  Widget build(BuildContext context) {
+    final label = language == 'fa' ? 'کتابخانه' : language == 'ar' ? 'المكتبة' : 'Library';
+    return Text(label.toUpperCase(), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: language == 'en' ? 0.8 : 0, color: context.c.textSecondary));
+  }
 }
 
 class _TopBar extends StatelessWidget {

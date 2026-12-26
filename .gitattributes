@@ -1,0 +1,3 @@
+# Include the maintained IQRA application source in GitHub language statistics.
+# The application lives under a directory named vendor/, which Linguist normally excludes.
+vendor/IQRA/iqra_app/** -linguist-vendored

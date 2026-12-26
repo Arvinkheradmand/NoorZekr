@@ -185,13 +185,12 @@ function pushStoryProgress(label) {
 async function run() {
   const summary = {};
 
-  // Smoke-test the API with one harmless English word before touching story data.
+  // Use a short sentence rather than an isolated word: MyMemory may return a glossary placeholder for single-word Arabic lookups.
+  const smokeSource = 'The book is on the table.';
   for (const lang of ['fa', 'ar']) {
-    console.log('[TEST] Starting English -> ' + lang + ' smoke test: Hello');
-    const test = await translateSegment('Hello', lang);
-    if (!isText(test.translatedText) || test.translatedText.toLowerCase().includes('hello') || !hasTargetScript(test.translatedText) || /\[.*(?:translation|ترجمة|ترجمه).*(?:hello|term|مصطلح).*\]/iu.test(test.translatedText)) {
-      throw new Error('Smoke test did not return a genuine translation for ' + lang + ': ' + test.translatedText);
-    }
+    console.log('[TEST] Starting English -> ' + lang + ' smoke test: ' + smokeSource);
+    const test = await translateSegment(smokeSource, lang);
+    validateTranslation(test.translatedText, smokeSource, lang, 'smoke test');
     console.log('[TEST] PASS English -> ' + lang + ' | HTTP ' + test.httpStatus + ' | API ' + test.responseStatus + ' | result: ' + test.translatedText);
   }
 

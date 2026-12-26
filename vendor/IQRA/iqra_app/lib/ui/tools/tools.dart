@@ -542,7 +542,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   width: 64,
                   padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
                   decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(10)),
-                  child: Column(children: [Text('${occasions[i]['d']}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 17)), FittedBox(fit: BoxFit.scaleDown, child: Text(_hijriShort[(occasions[i]['m'] as int) - 1], style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w700)))]),
+                  child: Column(children: [Text('${occasions[i]['d']}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 17)), FittedBox(fit: BoxFit.scaleDown, child: Text(_hijriMonthName(occasions[i]['m'] as int, language), style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w700)))]),
                 ),
                 const SizedBox(width: 14),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(localizedField(context, occasions[i], 'name'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)), const SizedBox(height: 2), Text(localizedField(context, occasions[i], 'note'), style: TextStyle(color: c.textSecondary, height: 1.4, fontSize: 14)), if (occasions[i]['story'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(_toolText(context, 'Read the story  ›', 'خواندن داستان  ›', 'اقرأ القصة  ›'), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13)))])),

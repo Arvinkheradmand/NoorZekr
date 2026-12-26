@@ -62,6 +62,8 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     int? bytes;
     try {
       bytes = await AudioCache.downloadBytesForSurahs(reciter, surahs);
+    } catch (_) {
+      bytes = null;
     } finally {
       if (mounted) setState(() => _checkingAudioSize = false);
     }
@@ -120,7 +122,6 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
       _sizeReciter = reciter;
       _sizeChecks.clear();
     }
-    final sizeEstimatesFuture = _sizeEstimatesFuture ??= AudioCache.estimatedSurahDownloadBytesAll(reciter);
     final tafsir = Quran.I.tafsirs.firstWhere((t) => t.id == store.tafsirId, orElse: () => Quran.I.tafsirs.first);
 
     Widget card(List<Widget> children) => Container(
@@ -236,7 +237,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   FutureBuilder<int?>(
                     future: _sizeChecks.putIfAbsent(s.n, () => AudioCache.downloadBytesForSurah(reciter, s.n)),
                     builder: (context, snapshot) {
-                      final size = snapshot.data?[s.n];
+                      final size = snapshot.data;
                       final label = snapshot.connectionState != ConnectionState.done
                           ? uiText(context, 'Checking exact size…', 'در حال بررسی حجم دقیق…', 'جارٍ التحقق من الحجم الدقيق…')
                           : size == null

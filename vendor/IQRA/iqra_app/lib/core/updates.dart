@@ -132,14 +132,14 @@ class UpdateChecker extends ChangeNotifier {
     if (_assets.isEmpty || personal) return false;
     if (Platform.isAndroid) return true;
     // a portable copy is not replaced by the installer, so it is sent to the download page instead
-    if (Platform.isWindows) return Platform.resolvedExecutable.toLowerCase().contains(r'\programs\iqra\');
+    if (Platform.isWindows) return Platform.resolvedExecutable.toLowerCase().contains(r'\noorzekr\');
     return false;
   }
 
   Future<_Asset?> _pick() async {
     if (Platform.isWindows) {
       for (final a in _assets) {
-        if (a.name.endsWith('Windows-Setup.exe')) return a;
+        if (a.name.toLowerCase().endsWith('noorzekr-setup-x64.exe') || a.name.endsWith('Windows-Setup.exe')) return a;
       }
     }
     if (Platform.isAndroid) {
@@ -226,7 +226,7 @@ class UpdateChecker extends ChangeNotifier {
   Future<void> _installApk(String path) async {
     try {
       final r = await _geo.invokeMethod<String>('installApk', {'path': path});
-      installMessage = r == 'permission' ? 'Allow IQRA to install apps in the settings page that opened, then tap Install again.' : 'Follow the prompt to finish updating.';
+      installMessage = r == 'permission' ? 'Allow NoorZekr to install apps in the settings page that opened, then tap Install again.' : 'Follow the prompt to finish updating.';
     } catch (e) {
       installMessage = 'The update could not be installed ($e).';
     }
@@ -328,7 +328,7 @@ class UpdateChecker extends ChangeNotifier {
     final path = setup.path.replaceAll("'", "''");
     await Process.start(
       'powershell',
-      ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', "Start-Sleep -Seconds 2; Start-Process -FilePath '$path' -ArgumentList '/S' -Wait; Start-Process -FilePath '$exe'"],
+      ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', "Start-Sleep -Seconds 2; Start-Process -FilePath '$path' -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-' -Wait; Start-Process -FilePath '$exe'"],
       mode: ProcessStartMode.detached,
     );
     await Future<void>.delayed(const Duration(milliseconds: 600));

@@ -260,21 +260,26 @@ class _DuaBlockState extends State<DuaBlock> {
     final source = store.languageCode == 'en' ? widget.source : store.languageCode == 'fa' ? widget.faSource : widget.arSource;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(color: fin ? c.accent.withValues(alpha: 0.12) : c.surface, borderRadius: BorderRadius.circular(18)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Directionality(textDirection: TextDirection.rtl, child: Text(widget.ar, style: TextStyle(fontFamily: kArabicFont, fontSize: 25, height: 1.9, color: c.text))),
+        Directionality(textDirection: TextDirection.rtl, child: Text(widget.ar, textAlign: TextAlign.start, style: TextStyle(fontFamily: kArabicFont, fontSize: 25, height: 2.05, color: c.text))),
         if (store.languageCode == 'en' && widget.tl != null && widget.tl!.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(widget.tl!, style: TextStyle(color: c.accent, fontStyle: FontStyle.italic, height: 1.4, fontSize: 14.5)),
         ],
         if (translation != null && translation.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(translation, style: TextStyle(fontSize: 15.5, height: 1.5, color: c.text)),
+          const SizedBox(height: 12),
+          Text(translation, textAlign: TextAlign.start, style: TextStyle(fontSize: 15.5, height: 1.7, color: c.text)),
         ],
         if (note != null && note.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(note, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.45)),
+          const SizedBox(height: 14),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
+            decoration: BoxDecoration(color: c.surfaceAlt, borderRadius: BorderRadius.circular(12)),
+            child: Text(note, textAlign: TextAlign.start, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.65)),
+          ),
         ],
         if (source != null && source.isNotEmpty) ...[
           const SizedBox(height: 8),

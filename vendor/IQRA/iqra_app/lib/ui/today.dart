@@ -386,13 +386,13 @@ class _QuickTools extends StatelessWidget {
   Widget build(BuildContext context) {
     void push(Widget w) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
     final items = <(String, IconData, VoidCallback)>[
-      ('Prayer times', Icons.access_time_filled_rounded, () => push(const PrayerScreen())),
-      ('Qibla', Icons.explore_rounded, () => push(const QiblaScreen())),
-      ('Tasbih', Icons.touch_app_rounded, () => push(const TasbihScreen())),
-      ('Khatam plan', Icons.flag_rounded, () => push(const PlanScreen())),
-      ('Calendar', Icons.calendar_month_rounded, () => push(const CalendarScreen())),
-      ('Quiz', Icons.quiz_rounded, () => push(const QuizScreen())),
-      ('Downloads', Icons.cloud_download_rounded, () => push(const DownloadsScreen())),
+      (uiText(context, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة'), Icons.access_time_filled_rounded, () => push(const PrayerScreen())),
+      (uiText(context, 'Qibla', 'قبله‌نما', 'القبلة'), Icons.explore_rounded, () => push(const QiblaScreen())),
+      (uiText(context, 'Tasbih', 'ذکرشمار', 'المسبحة'), Icons.touch_app_rounded, () => push(const TasbihScreen())),
+      (uiText(context, 'Khatam plan', 'برنامه ختم قرآن', 'خطة ختم القرآن'), Icons.flag_rounded, () => push(const PlanScreen())),
+      (uiText(context, 'Calendar', 'تقویم', 'التقويم'), Icons.calendar_month_rounded, () => push(const CalendarScreen())),
+      (uiText(context, 'Quiz', 'آزمون', 'اختبار'), Icons.quiz_rounded, () => push(const QuizScreen())),
+      (uiText(context, 'Downloads', 'دریافت‌ها', 'التنزيلات'), Icons.cloud_download_rounded, () => push(const DownloadsScreen())),
     ];
     return Shelf(height: 104, gap: 12, children: [
       for (var i = 0; i < items.length; i++)
@@ -686,9 +686,13 @@ class _DuaOfDay extends StatelessWidget {
     return DuaBlock(
       ar: d['ar'] as String,
       en: d['en'] as String?,
+      fa: d['fa'] as String?,
+      arTranslation: d['arTranslation'] as String?,
       tl: d['tl'] as String?,
       count: (d['count'] as num?)?.toInt() ?? 1,
       note: ch['en'] as String?,
+      faNote: ch['faTitle'] as String?,
+      arNote: ch['arTitle'] as String?,
       favKey: 'hisn:$idx:${items.indexOf(d)}',
     );
   }

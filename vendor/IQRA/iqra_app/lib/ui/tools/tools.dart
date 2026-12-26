@@ -295,7 +295,9 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     return Scaffold(
       backgroundColor: colors.bg,
       body: SafeArea(
-        child: LayoutBuilder(builder: (context, constraints) {
+        child: Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.sizeOf(context).width < 860 ? 78 : 0),
+          child: LayoutBuilder(builder: (context, constraints) {
           final compact = constraints.maxHeight < 640;
           final diameter = math.min(
             math.min(constraints.maxWidth - 48, constraints.maxHeight * (compact ? 0.24 : 0.34)),
@@ -392,9 +394,16 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
               ],
             ),
           );
-        }),
+          }),
+        ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
   }
 }
 

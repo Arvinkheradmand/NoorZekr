@@ -106,6 +106,9 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 250));
         expect(tester.takeException(), isNull);
+        if (size.width < 860) {
+          expect(tester.getBottomLeft(find.text('Reset')).dy, lessThan(size.height - 60));
+        }
       });
     }
   });

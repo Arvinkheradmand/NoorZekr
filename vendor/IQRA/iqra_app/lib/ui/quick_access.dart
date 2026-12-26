@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/store.dart';
 import '../core/theme.dart';
 import 'theme_wave.dart';
+import 'l10n.dart';
 
 /// A small button that floats over every screen (the reader too) and opens a row of the things a person wants at any moment:
 /// light/dark, search, home and settings. Drag it up or down, or to the other edge, and it stays where it is put.
@@ -50,10 +51,10 @@ class _QuickAccessState extends State<QuickAccess> {
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             const ThemeToggleButton(),
-            icon(Icons.search_rounded, 'Search', () => act(widget.onSearch)),
-            icon(Icons.home_rounded, 'Home', () => act(widget.onHome)),
-            icon(Icons.settings_rounded, 'Settings', () => act(widget.onSettings)),
-            icon(Icons.close_rounded, 'Close', close),
+            icon(Icons.search_rounded, uiText(context, 'Search', 'جستجو', 'بحث'), () => act(widget.onSearch)),
+            icon(Icons.home_rounded, uiText(context, 'Home', 'خانه', 'الرئيسية'), () => act(widget.onHome)),
+            icon(Icons.settings_rounded, uiText(context, 'Settings', 'تنظیمات', 'الإعدادات'), () => act(widget.onSettings)),
+            icon(Icons.close_rounded, uiText(context, 'Close', 'بستن', 'إغلاق'), close),
           ]),
         ),
       );

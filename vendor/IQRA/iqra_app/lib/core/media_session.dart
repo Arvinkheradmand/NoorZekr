@@ -18,6 +18,9 @@ class IqraMediaSession extends BaseAudioHandler with SeekHandler {
   }
   final AudioController _audio;
 
+  static String _text(String language, String en, String fa, String ar) =>
+      language == 'fa' ? fa : language == 'ar' ? ar : en;
+
   /// What happened when the media session was started, shown in Settings so a problem can be seen and fixed on the phone.
   static final ValueNotifier<String> status = ValueNotifier('Not started');
 
@@ -33,10 +36,10 @@ class IqraMediaSession extends BaseAudioHandler with SeekHandler {
     try {
       await AudioService.init(
         builder: () => IqraMediaSession(audio),
-        config: const AudioServiceConfig(
+        config: AudioServiceConfig(
           androidNotificationChannelId: 'com.samaommy.iqra.recitation',
-          androidNotificationChannelName: 'Recitation',
-          androidNotificationChannelDescription: 'The recitation that is playing, with its controls',
+          androidNotificationChannelName: _text(audio.store.languageCode, 'Recitation', 'تلاوت', 'التلاوة'),
+          androidNotificationChannelDescription: _text(audio.store.languageCode, 'The recitation that is playing, with its controls', 'تلاوت در حال پخش و کنترل‌های آن', 'التلاوة الجاري تشغيلها وعناصر التحكم بها'),
           androidNotificationIcon: 'drawable/ic_stat_iqra',
           androidNotificationOngoing: false,
           androidStopForegroundOnPause: false,
@@ -54,9 +57,9 @@ class IqraMediaSession extends BaseAudioHandler with SeekHandler {
         MediaControl.skipToPrevious,
         _audio.playing ? MediaControl.pause : MediaControl.play,
         MediaControl.skipToNext,
-        MediaControl.custom(androidIcon: 'drawable/ic_np_repeat', label: 'Repeat verse', name: 'repeat'),
-        MediaControl.custom(androidIcon: 'drawable/ic_np_speed', label: 'Speed', name: 'speed'),
-        MediaControl.custom(androidIcon: 'drawable/ic_np_bookmark', label: 'Bookmark', name: 'bookmark'),
+        MediaControl.custom(androidIcon: 'drawable/ic_np_repeat', label: _text(_audio.store.languageCode, 'Repeat verse', 'تکرار آیه', 'تكرار الآية'), name: 'repeat'),
+        MediaControl.custom(androidIcon: 'drawable/ic_np_speed', label: _text(_audio.store.languageCode, 'Speed', 'سرعت', 'السرعة'), name: 'speed'),
+        MediaControl.custom(androidIcon: 'drawable/ic_np_bookmark', label: _text(_audio.store.languageCode, 'Bookmark', 'نشانک', 'إشارة مرجعية'), name: 'bookmark'),
       ];
 
   void _publishItem(int s, int a) {
@@ -64,10 +67,10 @@ class IqraMediaSession extends BaseAudioHandler with SeekHandler {
     final cover = _art[s];
     mediaItem.add(MediaItem(
       id: '$s:$a',
-      title: '${sr.en} · ${sr.ar}',
-      artist: 'Verse $a of ${sr.ayahs.length} · ${reciterName(_audio.store.reciter)}',
-      album: '${sr.meaning} · IQRA',
-      genre: "Qur'an",
+      title: _audio.store.languageCode == 'en' ? '${sr.en} · ${sr.ar}' : sr.ar,
+      artist: _text(_audio.store.languageCode, 'Verse $a of ${sr.ayahs.length}', 'آیه $a از ${sr.ayahs.length}', 'الآية $a من ${sr.ayahs.length}') + ' · ${reciterName(_audio.store.reciter)}',
+      album: _text(_audio.store.languageCode, "Qur'an · NoorZekr", 'قرآن کریم · نورذکر', 'القرآن الكريم · نورذكر'),
+      genre: _text(_audio.store.languageCode, "Qur'an", 'قرآن', 'القرآن'),
       duration: _audio.duration,
       artUri: cover,
     ));

@@ -119,16 +119,28 @@ class _PrayerScreenState extends State<PrayerScreen> {
                   Builder(builder: (_) {
                     final k = kPrayerKeys[i];
                     final isNext = k == next.key;
+                    final icon = Icon(k == 'sunrise' ? Icons.wb_twilight_rounded : Icons.circle, size: k == 'sunrise' ? 20 : 10, color: isNext ? c.accent : c.textSecondary);
+                    final name = Text(prayerLabel(k, store.languageCode), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16.5, fontWeight: isNext ? FontWeight.w800 : FontWeight.w600, color: isNext ? c.accent : c.text));
+                    final arabic = Directionality(textDirection: TextDirection.rtl, child: Text(kPrayerArabic[k]!, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17)));
+                    final time = Text(clockText(times[k]!, place, h24: store.clock24), style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: isNext ? c.accent : c.text, fontFeatures: const [FontFeature.tabularFigures()]));
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-                      child: Row(children: [
-                        Icon(k == 'sunrise' ? Icons.wb_twilight_rounded : Icons.circle, size: k == 'sunrise' ? 20 : 10, color: isNext ? c.accent : c.textSecondary),
-                        const SizedBox(width: 14),
-                        Expanded(child: Text(prayerLabel(k, store.languageCode), style: TextStyle(fontSize: 16.5, fontWeight: isNext ? FontWeight.w800 : FontWeight.w600, color: isNext ? c.accent : c.text))),
-                        Directionality(textDirection: TextDirection.rtl, child: Text(kPrayerArabic[k]!, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17))),
-                        const SizedBox(width: 18),
-                        Text(clockText(times[k]!, place, h24: store.clock24), style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: isNext ? c.accent : c.text, fontFeatures: const [FontFeature.tabularFigures()])),
-                      ]),
+                      child: LayoutBuilder(builder: (context, box) {
+                        if (box.maxWidth < 280) {
+                          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                            Row(children: [icon, const SizedBox(width: 10), Expanded(child: name), const SizedBox(width: 8), time]),
+                            Padding(padding: const EdgeInsets.only(top: 4, left: 24), child: Align(alignment: AlignmentDirectional.centerStart, child: arabic)),
+                          ]);
+                        }
+                        return Row(children: [
+                          icon,
+                          const SizedBox(width: 14),
+                          Expanded(child: name),
+                          arabic,
+                          const SizedBox(width: 18),
+                          time,
+                        ]);
+                      }),
                     );
                   }),
                 ],

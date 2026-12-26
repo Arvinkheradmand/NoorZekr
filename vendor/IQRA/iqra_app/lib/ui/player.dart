@@ -4,6 +4,18 @@ import 'dart:ui' show FontFeature, ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'l10n.dart';
+
+String? _audioErrorLabel(BuildContext context, String? error) {
+  if (error == null) return null;
+  final lower = error.toLowerCase();
+  final connection = lower.contains('audio unavailable') ||
+      lower.contains('connection') ||
+      lower.contains('network') ||
+      lower.contains('timeout');
+  return connection
+      ? uiText(context, 'Audio could not be loaded. Check your connection and try again.', 'بارگذاری صدا انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'تعذّر تحميل الصوت. تحقق من اتصالك بالإنترنت ثم حاول مجددًا.')
+      : uiText(context, 'Audio playback failed. Please try again.', 'پخش صدا انجام نشد. دوباره تلاش کنید.', 'تعذّر تشغيل الصوت. حاول مرة أخرى.');
+}
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
@@ -70,7 +82,7 @@ class MiniPlayer extends StatelessWidget {
                         Expanded(
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(uiText(context, Quran.I.surah(v.s).en, Quran.I.surah(v.s).ar, Quran.I.surah(v.s).ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                            Text(audio.error ?? uiText(context, 'Verse ${v.a} · ${reciterName(context.read<AppStore>().reciter)}', 'آیه ${v.a} · ${reciterName(context.read<AppStore>().reciter)}', 'الآية ${v.a} · ${reciterName(context.read<AppStore>().reciter)}'),
+                            Text(_audioErrorLabel(context, audio.error) ?? uiText(context, 'Verse ${v.a} · ${reciterName(context.read<AppStore>().reciter)}', 'آیه ${v.a} · ${reciterName(context.read<AppStore>().reciter)}', 'الآية ${v.a} · ${reciterName(context.read<AppStore>().reciter)}'),
                                 maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 12.5)),
                           ]),
                         ),
@@ -154,7 +166,7 @@ class DesktopNowPlaying extends StatelessWidget {
                     Expanded(
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(uiText(context, '${Quran.I.surah(v.s).en} · verse ${v.a}', 'سوره ${v.s} · آیه ${v.a}', 'سورة ${v.s} · الآية ${v.a}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-                        Text(audio.error ?? (ay == null ? '' : ay.ar), maxLines: 1, overflow: TextOverflow.ellipsis,
+                        Text(_audioErrorLabel(context, audio.error) ?? (ay == null ? '' : ay.ar), maxLines: 1, overflow: TextOverflow.ellipsis,
                             textDirection: audio.error != null ? TextDirection.ltr : TextDirection.rtl,
                             style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 13, fontFamily: audio.error != null ? null : kArabicFont)),
                       ]),
@@ -693,7 +705,7 @@ class _ControlsState extends State<_Controls> {
           openReader(context, surah: v.s, ayah: v.a);
         }),
       ]),
-      if (audio.error != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(audio.error!, style: const TextStyle(color: Colors.white70, fontSize: 12.5))),
+      if (audio.error != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(_audioErrorLabel(context, audio.error)!, style: const TextStyle(color: Colors.white70, fontSize: 12.5))),
     ]);
   }
 

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iqra/core/store.dart';
+import 'package:iqra/core/updates.dart';
 import 'package:iqra/core/theme.dart';
 import 'package:iqra/ui/page_scaffold.dart';
 import 'package:iqra/ui/plan_screen.dart';
+import 'package:iqra/ui/settings.dart';
+import 'package:iqra/ui/tools/prayer_screen.dart';
 import 'package:iqra/ui/tools/tools.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -115,6 +118,64 @@ void main() {
           await tester.pump(const Duration(milliseconds: 250));
           expect(tester.takeException(), isNull);
           expect(find.text(language == 'fa' ? 'یک هفته' : 'أسبوع واحد'), findsOneWidget);
+        });
+      }
+    }
+  });
+
+  group('settings and prayer screen layouts', () {
+    for (final size in _viewports) {
+      for (final language in const ['fa', 'ar']) {
+        testWidgets('settings page $language at ${size.width.toInt()}px', (tester) async {
+          _setViewport(tester, size);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          SharedPreferences.setMockInitialValues({});
+          final store = await AppStore.open();
+          store.languageCode = language;
+          final updates = UpdateChecker();
+          addTearDown(store.dispose);
+          addTearDown(updates.dispose);
+          await tester.pumpWidget(MultiProvider(
+            providers: [
+              ChangeNotifierProvider<AppStore>.value(value: store),
+              ChangeNotifierProvider<UpdateChecker>.value(value: updates),
+            ],
+            child: MaterialApp(
+              theme: buildTheme(kThemes.first.colors),
+              home: Directionality(
+                textDirection: TextDirection.rtl,
+                child: const SettingsScreen(),
+              ),
+            ),
+          ));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 250));
+          expect(tester.takeException(), isNull);
+        });
+
+        testWidgets('prayer page $language at ${size.width.toInt()}px', (tester) async {
+          _setViewport(tester, size);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          SharedPreferences.setMockInitialValues({});
+          final store = await AppStore.open();
+          store.languageCode = language;
+          store.place = const Place('Tehran', 'Iran', 35.7, 51.4, 'UTC');
+          addTearDown(store.dispose);
+          await tester.pumpWidget(MultiProvider(
+            providers: [ChangeNotifierProvider<AppStore>.value(value: store)],
+            child: MaterialApp(
+              theme: buildTheme(kThemes.first.colors),
+              home: Directionality(
+                textDirection: TextDirection.rtl,
+                child: const PrayerScreen(),
+              ),
+            ),
+          ));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 250));
+          expect(tester.takeException(), isNull);
         });
       }
     }

@@ -264,7 +264,7 @@ class _AdjustRow extends StatelessWidget {
             controller: ctl,
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(signed: true),
-            decoration: InputDecoration(labelText: uiTextFor(store.languageCode, 'Minutes (−$kMaxPrayerAdjust to +$kMaxPrayerAdjust', 'دقیقه (از −$kMaxPrayerAdjust تا +$kMaxPrayerAdjust)', 'الدقائق (من −$kMaxPrayerAdjust إلى +$kMaxPrayerAdjust)'), helperText: uiTextFor(store.languageCode, 'Negative is earlier, positive is later', 'عدد منفی یعنی زودتر و عدد مثبت یعنی دیرتر', 'السالب يعني وقتًا أبكر والموجب يعني وقتًا متأخرًا')),
+            decoration: InputDecoration(labelText: uiTextFor(store.languageCode, 'Minutes (−$kMaxPrayerAdjust to +$kMaxPrayerAdjust)', 'دقیقه (از −$kMaxPrayerAdjust تا +$kMaxPrayerAdjust)', 'الدقائق (من −$kMaxPrayerAdjust إلى +$kMaxPrayerAdjust)'), helperText: uiTextFor(store.languageCode, 'Negative is earlier, positive is later', 'عدد منفی یعنی زودتر و عدد مثبت یعنی دیرتر', 'السالب يعني وقتًا أبكر والموجب يعني وقتًا متأخرًا')),
             onSubmitted: (_) => done(),
           ),
           actions: [

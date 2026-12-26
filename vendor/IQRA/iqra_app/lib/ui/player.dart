@@ -224,9 +224,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
     for (var i = 1; i < list.length; i++) {
       if (list[i] != list[i - 1] + 1) consecutive = false;
     }
-    final surahLabel = uiText(context, '${sr.en} $surah', 'سوره $surah', 'سورة $surah');
+    final surahLabel = uiTextFor(context.read<AppStore>().languageCode, '${sr.en} $surah', 'سوره $surah', 'سورة $surah');
     final ref = list.length == 1 ? '$surahLabel:${list.first}' : (consecutive ? '$surahLabel:${list.first}–${list.last}' : '$surahLabel:${list.join(', ')}');
-    showShareCard(context, arabic: ayahs.map((a) => a.ar).join(' '), translation: ayahs.map((a) => tr.text(a)).join(' '), reference: ref, surah: surah, subtitle: uiText(context, 'Recited by ${reciterName(context.read<AppStore>().reciter)}', 'با صدای ${reciterName(context.read<AppStore>().reciter)}', 'بصوت ${reciterName(context.read<AppStore>().reciter)}'));
+    showShareCard(context, arabic: ayahs.map((a) => a.ar).join(' '), translation: ayahs.map((a) => tr.text(a)).join(' '), reference: ref, surah: surah, subtitle: uiTextFor(context.read<AppStore>().languageCode, 'Recited by ${reciterName(context.read<AppStore>().reciter)}', 'با صدای ${reciterName(context.read<AppStore>().reciter)}', 'بصوت ${reciterName(context.read<AppStore>().reciter)}'));
   }
 
   KeyEventResult _key(FocusNode n, KeyEvent e, AudioController audio) {

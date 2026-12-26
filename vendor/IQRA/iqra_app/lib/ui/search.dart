@@ -96,8 +96,9 @@ class _SearchScreenState extends State<SearchScreen> {
               ? (item['arTitle'] ?? item['ar'] ?? item['en'] ?? '').toString()
               : (item['en'] ?? '').toString();
       String hisnSearchText(Map<String, dynamic> item) {
-        final first = (item['items'] as List?)?.firstOrNull as Map?;
-        if (first == null) return '';
+        final items = item['items'] as List?;
+        if (items == null || items.isEmpty) return '';
+        final first = items.first as Map;
         return store.languageCode == 'fa'
             ? (first['fa'] ?? first['en'] ?? '').toString()
             : store.languageCode == 'ar'

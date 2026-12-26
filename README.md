@@ -1,54 +1,54 @@
 <div align="center">
 
-<img src="vendor/IQRA/iqra_app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" height="112" alt="NoorZekr app icon">
+<img src="app/src/main/res/drawable-nodpi/noor_icon.jpg" width="112" height="112" alt="NoorZekr app icon">
 
 # NoorZekr | نورذکر
 
-**A calm companion for Quran reading, recitation and daily dhikr.**
+**Qur'an reading, recitation and daily remembrance.**
 
-[![Android CI](https://github.com/Arvinkheradmand/NoorZekr/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/Arvinkheradmand/NoorZekr/actions/workflows/android.yml)
-[![Windows CI](https://github.com/Arvinkheradmand/NoorZekr/actions/workflows/windows-desktop.yml/badge.svg?branch=main)](https://github.com/Arvinkheradmand/NoorZekr/actions/workflows/windows-desktop.yml)
-[![Latest Release](https://img.shields.io/github/v/release/Arvinkheradmand/NoorZekr?display_name=tag&color=527fca)](https://github.com/Arvinkheradmand/NoorZekr/releases/latest)
-
-[**Download latest version**](https://github.com/Arvinkheradmand/NoorZekr/releases/latest) · [Report an issue](https://github.com/Arvinkheradmand/NoorZekr/issues)
+[Download the latest release](https://github.com/Arvinkheradmand/NoorZekr/releases/latest) · [Report a bug](https://github.com/Arvinkheradmand/NoorZekr/issues) · [View source](https://github.com/Arvinkheradmand/NoorZekr)
 
 </div>
 
 ---
 
-<div align="center">
-<img src="docs/noorzekr-preview.svg" alt="Illustrative NoorZekr interface preview" width="92%">
-<sub>Illustrative interface preview · Quran, prayer times and dhikr</sub>
-</div>
+## Explore NoorZekr
 
-## Features
+NoorZekr brings Qur'an reading, audio recitation, translations and everyday Islamic tools together in one thoughtfully designed application.
 
-- 604-page Madani Mushaf and verse-by-verse Quran reading.
-- Persian and English translations, word meanings, tafsir and search.
-- Recitation library, playback speed, verse repeat and synchronized reading.
-- Bookmarks, notes, reading plans and memorisation progress.
-- Adhkar, duas, hadith, tasbih and custom dhikr goals.
-- Prayer times, Qibla compass, Hijri calendar and prayer tracker.
-- Persian, Arabic and English interface with RTL-aware responsive layouts.
-- Android and Windows desktop builds.
+- **Qur'an:** Read the 604-page Madani Mushaf or browse verse by verse.
+- **Translations and study:** Explore translations, word-by-word meanings, tafsir and search.
+- **Audio recitation:** Listen to multiple reciters, control playback speed, repeat verses and follow along.
+- **Reading tools:** Save bookmarks and notes, track reading plans and continue where you left off.
+- **Daily remembrance:** Use adhkar, duas, hadith, tasbih and personal dhikr goals.
+- **Prayer tools:** Check prayer times, Qibla direction, the Hijri calendar and prayer tracking.
+- **Languages:** Persian, Arabic and English, with right-to-left layouts.
+- **Platforms:** Android and Windows desktop.
 
 ## Downloads
 
-Download published builds from [GitHub Releases](https://github.com/Arvinkheradmand/NoorZekr/releases).
+Get the latest stable build from **[GitHub Releases](https://github.com/Arvinkheradmand/NoorZekr/releases/latest)**.
 
-| Platform | Asset |
-|---|---|
-| Android (recommended) | `NoorZekr-Universal-release.apk` |
-| Android ARM64 | `NoorZekr-arm64-v8a-release.apk` |
-| Android ARMv7 | `NoorZekr-armeabi-v7a-release.apk` |
-| Android x86_64 | `NoorZekr-x86_64-release.apk` |
-| Windows 10/11 x64 | `NoorZekr-Setup-x64.exe` |
+| Platform | Release asset |
+| --- | --- |
+| Android · Universal | `NoorZekr-Universal-release.apk` |
+| Android · ARM64 | `NoorZekr-arm64-v8a-release.apk` |
+| Android · ARMv7 | `NoorZekr-armeabi-v7a-release.apk` |
+| Android · x86_64 | `NoorZekr-x86_64-release.apk` |
+| Windows · x64 | `NoorZekr-Setup-x64.exe` |
 
-The in-app updater checks GitHub Releases. Android downloads the matching APK and opens the system package installer. Windows downloads and launches the installer. Android upgrades require the same application ID and persistent signing certificate as the installed build.
+Choose the Universal APK if you are unsure which Android package your device needs. Android updates are signed with the same persistent release certificate. The in-app updater checks published releases and selects the compatible package.
 
 ## Build from source
 
-Flutter source: `vendor/IQRA/iqra_app`. Requirements: Flutter stable matching the Dart constraint in `pubspec.yaml`, Java 17 for Android, and Visual Studio 2022 with Desktop development with C++ for Windows.
+### Requirements
+
+- Flutter stable and the Dart SDK version specified in `vendor/IQRA/iqra_app/pubspec.yaml`
+- Java 17 or later for Android builds
+- Android SDK and build tools
+- Windows 10/11 with Visual Studio 2022 and the Desktop development with C++ workload for Windows builds
+
+### Android
 
 ```bash
 cd vendor/IQRA/iqra_app
@@ -58,16 +58,42 @@ flutter test --no-pub
 flutter build apk --release
 ```
 
-For Windows, run `flutter build windows --release` from the same directory.
+### Windows
 
-## Releases and updates
+Run the following from `vendor/IQRA/iqra_app` on a Windows development machine:
 
-Pushing a version tag such as `v3.7.4` starts Android and Windows release pipelines. Android attaches the universal and ABI-specific APKs plus obfuscation symbols; Windows attaches the x64 installer.
+```powershell
+flutter pub get
+flutter analyze --no-pub --no-fatal-infos
+flutter test --no-pub
+flutter build windows --release
+```
 
-Before creating an Android release tag, configure repository Actions secrets: `ANDROID_KEYSTORE_BASE64` (base64-encoded persistent JKS/PKCS12 keystore), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Tag builds intentionally fail without these values so CI cannot publish an APK signed with a temporary key that cannot update an existing installation. Back up the keystore securely.
+## Automated releases
 
-## Credits
+Pushing a version tag in the format `vX.Y.Z` starts the Android and Windows release workflows. The pipelines validate the source, run Flutter analysis and tests, build optimized packages, and attach the verified installers to the matching GitHub Release.
 
-**سازنده و توسعه‌دهنده NoorZekr: آروین خردمند**
+For Android release signing, configure these repository **Actions secrets**:
 
-NoorZekr incorporates the [IQRA (اقرأ)](https://github.com/SamaOmmy/IQRA) Flutter foundation by Sama Ommy. Upstream MIT licensing and third-party attributions are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [the upstream notice](vendor/IQRA/NOTICE.md), and [content sources](docs/QURAN_DATA_SOURCES.md).
+| Secret | Description |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | Base64-encoded persistent release keystore |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Signing key alias |
+| `ANDROID_KEY_PASSWORD` | Signing key password |
+
+The same keystore must be retained for every future Android update. Never commit the keystore, its passwords or the generated signing credentials to the repository.
+
+## Credits and licensing
+
+NoorZekr is developed and maintained by **Arvin Kheradmand**.
+
+The application incorporates the [IQRA Flutter foundation](https://github.com/SamaOmmy/IQRA) by Sama Ommy. Upstream notices, MIT license terms and third-party attributions are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [the upstream notice](vendor/IQRA/NOTICE.md) and [Qur'an data sources](docs/QURAN_DATA_SOURCES.md).
+
+---
+
+<div align="center">
+
+**NoorZekr · نورذکر**
+
+</div>

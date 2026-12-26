@@ -93,10 +93,11 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     );
     if (proceed != true || !mounted) return;
     await context.read<DownloadManager>().downloadSurahs(surahs, reciter);
-    if (mounted) {
-      for (final surah in surahs) { _sizeChecks.remove(surah); }
-      _refresh();
+    for (final surah in surahs) {
+      AudioCache.invalidateSurahSize(reciter, surah);
+      _sizeChecks.remove(surah);
     }
+    if (mounted) _refresh();
   }
 
   Future<void> _refresh() async {

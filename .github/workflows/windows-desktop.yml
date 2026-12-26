@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: noorzekr-windows-release
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   windows-x64:

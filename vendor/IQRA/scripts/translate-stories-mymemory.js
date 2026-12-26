@@ -17,6 +17,8 @@ if (!discover || !Array.isArray(discover.stories) || !discover.deep) {
 const MAX_CHARS = Number(process.env.MYMEMORY_MAX_CHARS || 45000);
 const MAX_REQUESTS = Number(process.env.MYMEMORY_MAX_REQUESTS || 850);
 const MAX_SEGMENT = 450; // MyMemory's documented maximum is 500 UTF-8 bytes.
+const REQUEST_TIMEOUT_MS = 20000;
+const LANGUAGE_TIMEOUT_MS = 10 * 60 * 1000;
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const jobs = { fa: [], ar: [] };
 const add = (lang, source, current, setter, label) => {
@@ -108,6 +110,7 @@ let usedChars = 0;
 let usedRequests = 0;
 let completedFields = 0;
 let stoppedByBudget = false;
+let stoppedByLanguageTimeout = false;
 const cache = { fa: new Map(), ar: new Map() };
 
 async function translateSegment(text, lang) {
@@ -117,11 +120,11 @@ async function translateSegment(text, lang) {
     de: CONTACT_EMAIL
   });
   let lastError;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const response = await fetch('https://api.mymemory.translated.net/get?' + params.toString(), {
         headers: { accept: 'application/json' },
-        signal: AbortSignal.timeout(25000)
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
       });
       const body = await response.json();
       if (response.status === 429 || body.responseStatus === 429) {
@@ -132,11 +135,11 @@ async function translateSegment(text, lang) {
       if (!response.ok || body.responseStatus !== 200 || !isText(body.responseData?.translatedText)) {
         throw new Error('MyMemory response ' + response.status + ': ' + (body.responseDetails || body.responseData?.translatedText || response.statusText));
       }
-      return body.responseData.translatedText;
+      return { translatedText: body.responseData.translatedText, httpStatus: response.status, responseStatus: body.responseStatus };
     } catch (error) {
       lastError = error;
       if (/limit reached/.test(String(error))) throw error;
-      if (attempt < 4) await new Promise(resolve => setTimeout(resolve, 1200 * (2 ** attempt)));
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (2 ** attempt)));
     }
   }
   throw lastError;
@@ -148,15 +151,31 @@ function saveProgress() {
 
 async function run() {
   const summary = {};
+
+  // Smoke-test the API with one harmless English word before touching story data.
   for (const lang of ['fa', 'ar']) {
+    console.log('[TEST] Starting English -> ' + lang + ' smoke test: Hello');
+    const test = await translateSegment('Hello', lang);
+    if (!isText(test.translatedText)) throw new Error('Smoke test returned an empty translation for ' + lang);
+    console.log('[TEST] PASS English -> ' + lang + ' | HTTP ' + test.httpStatus + ' | API ' + test.responseStatus + ' | result: ' + test.translatedText);
+  }
+
+  for (const lang of ['fa', 'ar']) {
+    const languageStartedAt = Date.now();
     const list = jobs[lang];
     let done = 0;
     for (const job of list) {
+      if (Date.now() - languageStartedAt >= LANGUAGE_TIMEOUT_MS) {
+        stoppedByLanguageTimeout = true;
+        console.log('[TIME LIMIT] ' + lang + ' reached its 10-minute limit; remaining fields will be resumed next run.');
+        break;
+      }
       if (cache[lang].has(job.source)) {
         job.setter(cache[lang].get(job.source));
         done++;
         continue;
       }
+      console.log('[FIELD START] ' + lang + ' | ' + job.label + ' | ' + job.source.length + ' chars');
       const parts = splitText(job.source, MAX_SEGMENT);
       const translatedParts = [];
       for (const part of parts) {
@@ -165,10 +184,10 @@ async function run() {
           break;
         }
         try {
-          const translated = await translateSegment(part, lang);
+          const response = await translateSegment(part, lang);
           usedChars += part.length;
           usedRequests++;
-          translatedParts.push(translated);
+          translatedParts.push(response.translatedText);
           await new Promise(resolve => setTimeout(resolve, 120));
         } catch (error) {
           if (/limit reached|429/.test(String(error))) {
@@ -178,11 +197,12 @@ async function run() {
           throw error;
         }
       }
-      if (stoppedByBudget) break;
+      if (stoppedByBudget || stoppedByLanguageTimeout) break;
       const result = translatedParts.join(' ');
       if (!isText(result)) throw new Error('Empty translation: ' + job.label);
       cache[lang].set(job.source, result);
       job.setter(result);
+      console.log('[FIELD DONE] ' + lang + ' | ' + job.label);
       done++;
       completedFields++;
       if (completedFields % 10 === 0) {
@@ -201,6 +221,7 @@ async function run() {
     sourceCharactersSent: usedChars,
     requestsSent: usedRequests,
     stoppedByDailyBudget: stoppedByBudget,
+    stoppedByLanguageTimeout,
     summary
   }, null, 2));
   if (stoppedByBudget) console.log('Progress saved. Run this workflow again after the MyMemory quota resets; existing translations are preserved.');

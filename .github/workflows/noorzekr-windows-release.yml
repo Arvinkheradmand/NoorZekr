@@ -69,6 +69,10 @@ jobs:
         working-directory: vendor/IQRA/iqra_app
         run: flutter pub get
 
+      - name: Analyze Flutter application
+        working-directory: vendor/IQRA/iqra_app
+        run: flutter analyze --no-pub
+
       - name: Build Windows x64 release
         working-directory: vendor/IQRA/iqra_app
         run: flutter build windows --release

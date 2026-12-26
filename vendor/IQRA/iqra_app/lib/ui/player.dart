@@ -5,17 +5,6 @@ import 'dart:ui' show FontFeature, ImageFilter;
 import 'package:flutter/material.dart';
 import 'l10n.dart';
 
-String? _audioErrorLabel(BuildContext context, String? error) {
-  if (error == null) return null;
-  final lower = error.toLowerCase();
-  final connection = lower.contains('audio unavailable') ||
-      lower.contains('connection') ||
-      lower.contains('network') ||
-      lower.contains('timeout');
-  return connection
-      ? uiText(context, 'Audio could not be loaded. Check your connection and try again.', 'بارگذاری صدا انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'تعذّر تحميل الصوت. تحقق من اتصالك بالإنترنت ثم حاول مجددًا.')
-      : uiText(context, 'Audio playback failed. Please try again.', 'پخش صدا انجام نشد. دوباره تلاش کنید.', 'تعذّر تشغيل الصوت. حاول مرة أخرى.');
-}
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
@@ -34,6 +23,18 @@ import 'share_card.dart';
 import 'window_controls.dart';
 import 'gradients.dart';
 import 'widgets.dart';
+
+String? _audioErrorLabel(BuildContext context, String? error) {
+  if (error == null) return null;
+  final lower = error.toLowerCase();
+  final connection = lower.contains('audio unavailable') ||
+      lower.contains('connection') ||
+      lower.contains('network') ||
+      lower.contains('timeout');
+  return connection
+      ? uiText(context, 'Audio could not be loaded. Check your connection and try again.', 'بارگذاری صدا انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'تعذّر تحميل الصوت. تحقق من اتصالك بالإنترنت ثم حاول مجددًا.')
+      : uiText(context, 'Audio playback failed. Please try again.', 'پخش صدا انجام نشد. دوباره تلاش کنید.', 'تعذّر تشغيل الصوت. حاول مرة أخرى.');
+}
 
 String _fmt(Duration d) {
   final m = d.inMinutes, s = d.inSeconds % 60;

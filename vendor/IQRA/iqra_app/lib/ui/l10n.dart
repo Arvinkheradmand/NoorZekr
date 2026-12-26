@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 import '../core/store.dart';
+import '../core/theme.dart';
 
 /// Small shared UI translation helper for app-owned interface copy.
 /// Quran translations remain data-driven and are handled by TranslationModel.
@@ -18,6 +19,21 @@ String uiTextFor(String language, String en, String fa, String ar) {
 String uiText(BuildContext context, String en, String fa, String ar) =>
     uiTextFor(context.watch<AppStore>().languageCode, en, fa, ar);
 
+String localizedThemeName(BuildContext context, ThemeDef theme) {
+  const fa = {
+    'Light': 'روشن', 'Sepia': 'سپیا', 'Rose': 'رز', 'Ocean': 'اقیانوس',
+    'Lavender': 'اسطوخودوس', 'Dark': 'تاریک', 'Midnight': 'نیمه‌شب',
+    'Forest': 'جنگل', 'Dune': 'تپه شنی', 'Sage': 'مریم‌گلی',
+    'Amethyst': 'آمتیست', 'Ember': 'اخگر', 'Black': 'سیاه',
+  };
+  const ar = {
+    'Light': 'فاتح', 'Sepia': 'بني معتّق', 'Rose': 'وردي', 'Ocean': 'المحيط',
+    'Lavender': 'الخزامى', 'Dark': 'داكن', 'Midnight': 'منتصف الليل',
+    'Forest': 'الغابة', 'Dune': 'الكثبان', 'Sage': 'الميرمية',
+    'Amethyst': 'الجمشت', 'Ember': 'الجمر', 'Black': 'أسود',
+  };
+  return uiText(context, theme.name, fa[theme.name] ?? theme.name, ar[theme.name] ?? theme.name);
+}
 
 String localizedStoryTitle(BuildContext context, Map<String, dynamic> story) {
   final language = context.watch<AppStore>().languageCode;

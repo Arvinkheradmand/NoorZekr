@@ -89,7 +89,6 @@ void main() {
       });
     }
   });
-}
 
   group('Khatam plan RTL layout', () {
     for (final size in _viewports) {
@@ -120,3 +119,4 @@ void main() {
       }
     }
   });
+}

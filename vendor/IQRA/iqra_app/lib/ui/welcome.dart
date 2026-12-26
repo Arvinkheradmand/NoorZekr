@@ -42,8 +42,8 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
         setState(() {
           _locating = false;
           _locError = e is String
-              ? uiText(context, 'Could not use location. Choose a city below.', 'استفاده از موقعیت مکانی ممکن نیست. شهر خود را از فهرست زیر انتخاب کنید.', 'تعذر استخدام الموقع. اختر مدينة من القائمة أدناه.')
-              : uiText(context, 'Could not find your location. Choose a city below.', 'موقعیت شما پیدا نشد. شهر خود را از فهرست زیر انتخاب کنید.', 'تعذر تحديد موقعك. اختر مدينة من القائمة أدناه.');
+              ? uiTextFor(context.read<AppStore>().languageCode, 'Could not use location. Choose a city below.', 'استفاده از موقعیت مکانی ممکن نیست. شهر خود را از فهرست زیر انتخاب کنید.', 'تعذر استخدام الموقع. اختر مدينة من القائمة أدناه.')
+              : uiTextFor(context.read<AppStore>().languageCode, 'Could not find your location. Choose a city below.', 'موقعیت شما پیدا نشد. شهر خود را از فهرست زیر انتخاب کنید.', 'تعذر تحديد موقعك. اختر مدينة من القائمة أدناه.');
         });
       }
     }

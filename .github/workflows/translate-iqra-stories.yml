@@ -58,7 +58,7 @@ jobs:
         working-directory: vendor/IQRA
         env:
           MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
-          MYMEMORY_MAX_CHARS: "45000"
+          MYMEMORY_MAX_CHARS: "48000"
           MYMEMORY_MAX_REQUESTS: "850"
         run: node scripts/translate-stories-mymemory.js
 

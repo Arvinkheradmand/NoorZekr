@@ -24,6 +24,9 @@ class PrayerNotifier {
   static const _native = MethodChannel('iqra/adhan');
   static final List<Timer> _timers = [];
 
+  static String _localized(String language, String en, String fa, String ar) =>
+      language == 'fa' ? fa : language == 'ar' ? ar : en;
+
   static Future<void> init() async {
     if (_ready || !Platform.isAndroid) return;
     try {
@@ -85,8 +88,8 @@ class PrayerNotifier {
             notificationDetails: NotificationDetails(
               android: AndroidNotificationDetails(
                 adhan ? 'prayer_adhan' : channel,
-                adhan ? 'Adhan' : (channel == 'prayer_times' ? 'Prayer times' : 'Verse of the day'),
-                channelDescription: adhan ? 'The call to prayer when a prayer time begins' : (channel == 'prayer_times' ? 'A reminder when a prayer time begins' : 'One verse each day'),
+                adhan ? _localized(s.languageCode, 'Adhan', 'اذان', 'الأذان') : (channel == 'prayer_times' ? _localized(s.languageCode, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة') : _localized(s.languageCode, 'Verse of the day', 'آیه روز', 'آية اليوم')),
+                channelDescription: adhan ? _localized(s.languageCode, 'The call to prayer when a prayer time begins', 'هنگام آغاز وقت نماز، اذان پخش می‌شود', 'يُشغّل الأذان عند دخول وقت الصلاة') : (channel == 'prayer_times' ? _localized(s.languageCode, 'A reminder when a prayer time begins', 'یادآوری هنگام آغاز وقت نماز', 'تذكير عند دخول وقت الصلاة') : _localized(s.languageCode, 'One verse each day', 'هر روز یک آیه', 'آية واحدة كل يوم')),
                 importance: Importance.max,
                 priority: Priority.high,
                 playSound: true,
@@ -119,7 +122,9 @@ class PrayerNotifier {
           if (!s.alertPrayers.contains(k)) continue;
           final at = times[k]!;
           if (!at.isAfter(now)) continue;
-          final title = '${kPrayerNames[k]} · ${kPrayerArabic[k]}', body = 'It is time for ${kPrayerNames[k]} in ${place.name}';
+          final prayer = prayerLabel(k, s.languageCode);
+          final title = s.languageCode == 'en' ? '$prayer · ${kPrayerArabic[k]}' : prayer;
+          final body = _localized(s.languageCode, 'It is time for $prayer in ${place.name}', 'وقت نماز $prayer در ${place.name} است', 'حان وقت صلاة $prayer في ${place.name}');
           if (Platform.isAndroid) {
             // alarm-clock alarms handled by the app itself, so the adhan rings like an alarm even when the app is closed
             native.add({'id': id++, 'at': at.millisecondsSinceEpoch, 'title': title, 'body': body, 'adhan': s.adhan});
@@ -144,6 +149,10 @@ class PrayerNotifier {
 
     // one verse a day at the chosen time
     if (s.dailyVerseAt >= 0) {
+      List<String>? dailyTranslation;
+      try {
+        dailyTranslation = await Quran.I.translation(s.translationId);
+      } catch (_) {}
       final local = DateTime.now();
       for (var d = 0; d < days + 1; d++) {
         final day = DateTime(local.year, local.month, local.day).add(Duration(days: d));
@@ -153,9 +162,11 @@ class PrayerNotifier {
         final ref = refs[(DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/ 86400000) % refs.length];
         final surah = ref[0] as int, ayah = ref[1] as int;
         final a = Quran.I.ayah(surah, ayah);
-        var text = a.t;
+        var text = dailyTranslation != null && a.global > 0 && a.global <= dailyTranslation.length ? dailyTranslation[a.global - 1] : a.t;
         if (text.length > 170) text = '${text.substring(0, 168)}…';
-        await schedule(100 + d, at.toUtc(), 'Verse of the day · ${Quran.I.surah(surah).en} $surah:$ayah', text, 'daily_verse');
+        final ref = s.languageCode == 'en' ? '${Quran.I.surah(surah).en} $surah:$ayah' : s.languageCode == 'fa' ? 'سوره $surah، آیه $ayah' : 'سورة $surah، الآية $ayah';
+        final title = _localized(s.languageCode, 'Verse of the day · $ref', 'آیه روز · $ref', 'آية اليوم · $ref');
+        await schedule(100 + d, at.toUtc(), title, text, 'daily_verse');
       }
     }
   }
@@ -168,9 +179,9 @@ class PrayerNotifier {
     } catch (_) {}
   }
 
-  static Future<void> test({bool adhan = false, int sound = 1, String? file}) async {
+  static Future<void> test({bool adhan = false, int sound = 1, String? file, String language = 'en'}) async {
     if (Platform.isWindows) {
-      await _windowsToast('NoorZekr', 'Prayer reminders are working.');
+      await _windowsToast('NoorZekr', _localized(language, 'Prayer reminders are working.', 'یادآوری اوقات نماز فعال است.', 'تذكيرات أوقات الصلاة تعمل.'));
       if (adhan) AdhanPlayer.play(sound: sound, file: file);
       return;
     }
@@ -178,7 +189,7 @@ class PrayerNotifier {
       await requestPermission();
       try {
         await setSound(sound, path: file);
-        await _native.invokeMethod('test', {'title': 'NoorZekr', 'body': 'Prayer reminders are working.', 'adhan': adhan});
+        await _native.invokeMethod('test', {'title': 'NoorZekr', 'body': _localized(language, 'Prayer reminders are working.', 'یادآوری اوقات نماز فعال است.', 'تذكيرات أوقات الصلاة تعمل.'), 'adhan': adhan});
         return;
       } catch (_) {}
     }
@@ -187,11 +198,11 @@ class PrayerNotifier {
     await _plugin.show(
       id: 999,
       title: 'NoorZekr',
-      body: 'Prayer reminders are working.',
+      body: _localized(language, 'Prayer reminders are working.', 'یادآوری اوقات نماز فعال است.', 'تذكيرات أوقات الصلاة تعمل.'),
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           adhan ? 'prayer_adhan' : 'prayer_times',
-          adhan ? 'Adhan' : 'Prayer times',
+          adhan ? _localized(language, 'Adhan', 'اذان', 'الأذان') : _localized(language, 'Prayer times', 'اوقات نماز', 'أوقات الصلاة'),
           importance: Importance.max,
           priority: Priority.high,
           playSound: true,

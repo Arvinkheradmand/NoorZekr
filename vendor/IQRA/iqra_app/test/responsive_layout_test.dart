@@ -104,7 +104,7 @@ void main() {
 
   group('Khatam plan RTL layout', () {
     for (final size in _viewports) {
-      for (final language in const ['fa', 'ar']) {
+      for (final language in const ['en', 'fa', 'ar']) {
         testWidgets('renders $language without overflow at ${size.width.toInt()}px', (tester) async {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);
@@ -134,7 +134,7 @@ void main() {
 
   group('settings and prayer screen layouts', () {
     for (final size in _viewports) {
-      for (final language in const ['fa', 'ar']) {
+      for (final language in const ['en', 'fa', 'ar']) {
         testWidgets('settings page $language at ${size.width.toInt()}px', (tester) async {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);
@@ -192,7 +192,7 @@ void main() {
 
   group('Qibla and city picker RTL layouts', () {
     for (final size in _viewports) {
-      for (final language in const ['fa', 'ar']) {
+      for (final language in const ['en', 'fa', 'ar']) {
         testWidgets('Qibla page $language at ${size.width.toInt()}px', (tester) async {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);
@@ -243,7 +243,7 @@ void main() {
 
   group('welcome screen RTL layout', () {
     for (final size in _viewports) {
-      for (final language in const ['fa', 'ar']) {
+      for (final language in const ['en', 'fa', 'ar']) {
         testWidgets('renders onboarding in $language at ${size.width.toInt()}px', (tester) async {
           _setViewport(tester, size);
           addTearDown(tester.view.resetPhysicalSize);

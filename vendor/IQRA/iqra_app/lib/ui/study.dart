@@ -127,10 +127,10 @@ class _VerseActions extends StatelessWidget {
         action(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, store.memorised.contains(key) ? uiText(context, 'Memorised', 'حفظ شده', 'تم الحفظ') : uiText(context, 'Mark as memorised', 'علامت‌گذاری به‌عنوان حفظ‌شده', 'وضع علامة تم الحفظ'), () => store.toggleMemorised(key), on: store.memorised.contains(key)),
         action(Icons.copy_rounded, uiText(context, 'Copy verse', 'کپی آیه', 'نسخ الآية'), () {
           Clipboard.setData(ClipboardData(text: verseShareText(ay, tr.text(ay), language: store.languageCode)));
-          showToast(context, uiText(context, 'Verse copied', 'آیه کپی شد', 'تم نسخ الآية'));
+          showToast(context, uiTextFor(store.languageCode, 'Verse copied', 'آیه کپی شد', 'تم نسخ الآية'));
         }),
         action(Icons.image_rounded, uiText(context, 'Share as image', 'اشتراک‌گذاری به‌صورت تصویر', 'مشاركة كصورة'), () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${uiTextFor(store.languageCode, sr.en, sr.ar, sr.ar)} $s:$a', surah: s)),
-        action(Icons.ios_share_rounded, uiText(context, 'Share text', 'اشتراک‌گذاری متن', 'مشاركة النص'), () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
+        action(Icons.ios_share_rounded, uiText(context, 'Share text', 'اشتراک‌گذاری متن', 'مشاركة النص'), () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay), language: store.languageCode)))),
       ]),
     );
   }
@@ -380,7 +380,7 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
               onChanged: (v) => setState(() => to = v ?? to),
             ),
             const SizedBox(height: 12),
-            Text(uiText(context, 'Repeat', 'تکرار', 'تكرار'), style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(uiTextFor(language, 'Repeat', 'تکرار', 'تكرار'), style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(
               isExpanded: true,
               value: times,

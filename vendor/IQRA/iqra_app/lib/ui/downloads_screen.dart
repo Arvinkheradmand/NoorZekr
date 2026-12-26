@@ -54,6 +54,46 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     _refresh();
   }
 
+  Future<void> _downloadAudio(List<int> surahs, String reciter) async {
+    if (_checkingAudioSize || context.read<DownloadManager>().busy) return;
+    setState(() => _checkingAudioSize = true);
+    final bytes = await AudioCache.downloadBytesForSurahs(reciter, surahs);
+    if (!mounted) return;
+    setState(() => _checkingAudioSize = false);
+
+    final language = context.read<AppStore>().languageCode;
+    final sizeText = bytes == null
+        ? uiTextFor(language,
+            'The audio host did not provide a reliable total size. The download size cannot be confirmed before starting.',
+            'سرور صوتی حجم دقیق همه فایل‌ها را اعلام نکرد؛ بنابراین حجم کل پیش از شروع قابل تأیید نیست.',
+            'لم يوفّر خادم الصوت حجمًا موثوقًا لكل الملفات؛ لذلك لا يمكن تأكيد الحجم الإجمالي قبل البدء.')
+        : uiTextFor(language,
+            'Exact download size: ${_mb(bytes)}',
+            'حجم دقیق دانلود: ${_mb(bytes)}',
+            'حجم التنزيل الدقيق: ${_mb(bytes)}');
+
+    final proceed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(uiTextFor(language, 'Confirm audio download', 'تأیید دریافت صوت', 'تأكيد تنزيل الصوت')),
+        content: Text('$sizeText\\n\\n${uiTextFor(language, 'Already downloaded files will be skipped.', 'فایل‌هایی که قبلاً دریافت شده‌اند دوباره دانلود نمی‌شوند.', 'سيتم تخطي الملفات التي تم تنزيلها مسبقًا.')}'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(uiTextFor(language, 'Cancel', 'لغو', 'إلغاء')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(uiTextFor(language, 'Download', 'دریافت', 'تنزيل')),
+          ),
+        ],
+      ),
+    );
+    if (proceed != true || !mounted) return;
+    await context.read<DownloadManager>().downloadSurahs(surahs, reciter);
+    if (mounted) _refresh();
+  }
+
   Future<void> _refresh() async {
     await AudioCache.root();
     final reciter = context.read<AppStore>().reciter;

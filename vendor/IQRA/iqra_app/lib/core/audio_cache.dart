@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:collection';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
@@ -10,7 +12,25 @@ class AudioCache {
   static final http.Client _http = http.Client();
   static final Map<String, Future<String>> _inflight = {};
   static final Map<String, int> _remoteLengthCache = {};
+  static final Queue<Completer<void>> _sizeWaiters = Queue<Completer<void>>();
+  static int _activeSizeChecks = 0;
+  static const int _maxSizeChecks = 12;
   static Directory? _root;
+
+  static Future<T> _withSizeSlot<T>(Future<T> Function() action) async {
+    if (_activeSizeChecks >= _maxSizeChecks) {
+      final waiter = Completer<void>();
+      _sizeWaiters.addLast(waiter);
+      await waiter.future;
+    }
+    _activeSizeChecks++;
+    try {
+      return await action();
+    } finally {
+      _activeSizeChecks--;
+      if (_sizeWaiters.isNotEmpty) _sizeWaiters.removeFirst().complete();
+    }
+  }
 
   /// Exact bytes still needed for the requested surahs. Uses HTTP HEAD
   /// Content-Length values and excludes files already present on the device.
@@ -30,9 +50,9 @@ class AudioCache {
         }
         checks.add(() async {
           try {
-            final response = await _http.head(
+            final response = await _withSizeSlot(() => _http.head(
               Uri.parse('https://everyayah.com/data/$reciter/${fileName(surah, ayah)}'),
-            ).timeout(const Duration(seconds: 20));
+            ).timeout(const Duration(seconds: 20)));
             if (response.statusCode != 200) return null;
             final length = int.tryParse(response.headers['content-length'] ?? '');
             if (length == null || length <= 0) return null;

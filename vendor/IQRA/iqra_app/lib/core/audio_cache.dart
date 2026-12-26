@@ -73,8 +73,8 @@ class AudioCache {
       ]);
       var total = 0;
       for (final size in sizes) {
-        if (size == null || size <= 0) return null;
-        total += size;
+        if (size == null) return null;
+        if (size > 0) total += size;
       }
       return total;
     });

@@ -603,7 +603,7 @@ class SalahScreen extends StatelessWidget {
                       child: Row(children: [
                         AnimatedSwitcher(duration: const Duration(milliseconds: 220), child: Icon(doneToday.contains(p) ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, key: ValueKey(doneToday.contains(p)), color: doneToday.contains(p) ? c.accent : c.textSecondary, size: 28)),
                         const SizedBox(width: 14),
-                        Expanded(child: Text(kPrayerNames[p]!, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+                        Expanded(child: Text(prayerLabel(p, store.languageCode), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
                         Directionality(textDirection: TextDirection.rtl, child: Text(kPrayerArabic[p]!, style: TextStyle(fontFamily: kArabicFont, fontSize: 20, color: c.textSecondary))),
                       ]),
                     ),

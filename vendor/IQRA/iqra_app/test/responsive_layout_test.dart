@@ -8,6 +8,7 @@ import 'package:iqra/ui/page_scaffold.dart';
 import 'package:iqra/ui/plan_screen.dart';
 import 'package:iqra/ui/settings.dart';
 import 'package:iqra/ui/tools/prayer_screen.dart';
+import 'package:iqra/ui/welcome.dart';
 import 'package:iqra/ui/tools/tools.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -185,5 +186,33 @@ void main() {
         });
       }
     }
+  group('welcome screen RTL layout', () {
+    for (final size in _viewports) {
+      for (final language in const ['fa', 'ar']) {
+        testWidgets('renders onboarding in $language at ${size.width.toInt()}px', (tester) async {
+          _setViewport(tester, size);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          SharedPreferences.setMockInitialValues({});
+          final store = await AppStore.open();
+          store.languageCode = language;
+          addTearDown(store.dispose);
+          await tester.pumpWidget(MultiProvider(
+            providers: [ChangeNotifierProvider<AppStore>.value(value: store)],
+            child: MaterialApp(
+              theme: buildTheme(kThemes.first.colors),
+              home: Directionality(
+                textDirection: TextDirection.rtl,
+                child: const WelcomeScreen(),
+              ),
+            ),
+          ));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 250));
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  });
   });
 }

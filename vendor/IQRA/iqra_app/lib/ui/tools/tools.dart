@@ -722,9 +722,11 @@ class _QuizScreenState extends State<QuizScreen> {
 
   _Q _basicsQ() {
     final b = _basics[_rng.nextInt(_basics.length)] as Map;
-    final o = (b['o'] as List).cast<String>();
+    final language = context.read<AppStore>().languageCode;
+    final localized = (b[language] as Map?) ?? b;
+    final o = (localized['o'] as List).cast<String>();
     final opts = _shuffle(o);
-    return _Q(b['q'] as String, opts, opts.indexOf(o.first), b['why'] as String);
+    return _Q(localized['q'] as String, opts, opts.indexOf(o.first), localized['why'] as String);
   }
 
   String _mask(String sentence, String title) {
@@ -737,14 +739,34 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   _Q _stories() {
-    final all = Content.I.stories;
+    final language = context.read<AppStore>().languageCode;
+    String titleFor(Map<String, dynamic> story) => language == 'fa'
+        ? (story['faTitle'] as String? ?? '')
+        : language == 'ar'
+            ? (story['arTitle'] as String? ?? '')
+            : (story['title'] as String? ?? '');
+    String paragraphFor(Map<String, dynamic> story) {
+      final paragraphs = story[language == 'fa' ? 'faP' : language == 'ar' ? 'arP' : 'p'] as List?;
+      return paragraphs != null && paragraphs.isNotEmpty ? paragraphs.first.toString() : '';
+    }
+    final all = Content.I.stories.where((raw) {
+      final story = raw.cast<String, dynamic>();
+      final title = titleFor(story);
+      final paragraph = paragraphFor(story);
+      return title.trim().isNotEmpty && paragraph.trim().isNotEmpty &&
+          (language == 'en' || (title != story['title'] && paragraph != (story['p'] as List).first));
+    }).map((story) => story.cast<String, dynamic>()).toList();
+    if (all.isEmpty) return _surahs();
     final st = all[_rng.nextInt(all.length)];
-    final sentences = ((st['p'] as List).first as String).split(RegExp(r'(?<=[.!?])\s+'));
-    var clue = sentences.first;
-    if (clue.length < 70 && sentences.length > 1) clue += ' ${sentences[1]}';
-    final same = all.where((x) => x['shelf'] == st['shelf']).map((x) => x['title'] as String).toList();
-    final o = _options(st['title'] as String, same.length >= 4 ? same : all.map((x) => x['title'] as String));
-    return _Q('Which story begins like this?', o.opts, o.a, 'This is “${st['title']}”, in the Stories section.', clue: _mask(clue, st['title'] as String));
+    final clueSource = paragraphFor(st);
+    final clue = language == 'en' ? _mask(clueSource, titleFor(st)) : clueSource;
+    final shelf = st['shelf'];
+    final same = all.where((x) => x['shelf'] == shelf).map(titleFor).toList();
+    final title = titleFor(st);
+    final o = _options(title, same.length >= 4 ? same : all.map(titleFor));
+    final question = _toolText(context, 'Which story begins like this?', 'این آغاز کدام داستان است؟', 'بأي قصة تبدأ هذه الفقرة؟');
+    final why = _toolText(context, 'This is “$title”, in the Stories section.', 'این بخش از داستان «$title» است.', 'هذا مقتطف من قصة «$title» في قسم القصص.');
+    return _Q(question, o.opts, o.a, why, clue: clue);
   }
 
   void _start(String mode) {

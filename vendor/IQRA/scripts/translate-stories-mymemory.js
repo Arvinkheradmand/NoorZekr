@@ -120,7 +120,8 @@ async function translateSegment(text, lang) {
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
       const response = await fetch('https://api.mymemory.translated.net/get?' + params.toString(), {
-        headers: { accept: 'application/json' }
+        headers: { accept: 'application/json' },
+        signal: AbortSignal.timeout(25000)
       });
       const body = await response.json();
       if (response.status === 429 || body.responseStatus === 429) {
@@ -184,7 +185,10 @@ async function run() {
       job.setter(result);
       done++;
       completedFields++;
-      if (completedFields % 10 === 0) saveProgress();
+      if (completedFields % 10 === 0) {
+        saveProgress();
+        console.log('Progress: ' + completedFields + ' fields completed; ' + usedRequests + ' API requests; ' + usedChars + ' source characters.');
+      }
     }
     summary[lang] = { completed: done, pending: list.length - done };
     if (stoppedByBudget) break;

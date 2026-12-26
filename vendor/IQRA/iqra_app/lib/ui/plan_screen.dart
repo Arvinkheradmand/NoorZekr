@@ -18,9 +18,22 @@ class PlanScreen extends StatelessWidget {
     final c = context.c;
     final store = context.watch<AppStore>();
     final plan = KhatamPlan.from(store);
+    final dayNumber = plan == null ? 0 : plan.dayIndex().clamp(0, plan.days - 1) + 1;
+    final subtitle = plan == null
+        ? uiText(context, 'Finish the Qur’an in a time you choose', 'قرآن را در مدت دلخواه خود ختم کنید', 'اختم القرآن خلال المدة التي تختارها')
+        : uiText(context, 'Day $dayNumber of ${plan.days}', 'روز $dayNumber از ${plan.days}', 'اليوم $dayNumber من ${plan.days}');
+    final planOptions = <(int, String, String)>[
+      (7, uiText(context, 'One week', 'یک هفته', 'أسبوع واحد'), uiText(context, '≈ 87 pages a day', 'حدود ۸۷ صفحه در روز', 'نحو ٨٧ صفحة يومياً')),
+      (15, uiText(context, 'Two weeks', 'دو هفته', 'أسبوعان'), uiText(context, '≈ 41 pages a day', 'حدود ۴۱ صفحه در روز', 'نحو ٤١ صفحة يومياً')),
+      (30, uiText(context, 'One month (Ramadan pace)', 'یک ماه (با برنامهٔ رمضان)', 'شهر واحد (وتيرة رمضان)'), uiText(context, '≈ 21 pages a day, a juz a day', 'حدود ۲۱ صفحه در روز، یک جزء در روز', 'نحو ٢١ صفحة يومياً، جزء واحد يومياً')),
+      (60, uiText(context, 'Two months', 'دو ماه', 'شهران'), uiText(context, '≈ 11 pages a day', 'حدود ۱۱ صفحه در روز', 'نحو ١١ صفحة يومياً')),
+      (90, uiText(context, 'Three months', 'سه ماه', 'ثلاثة أشهر'), uiText(context, '≈ 7 pages a day', 'حدود ۷ صفحه در روز', 'نحو ٧ صفحات يومياً')),
+      (180, uiText(context, 'Six months', 'شش ماه', 'ستة أشهر'), uiText(context, '≈ 4 pages a day', 'حدود ۴ صفحه در روز', 'نحو ٤ صفحات يومياً')),
+      (365, uiText(context, 'One year', 'یک سال', 'سنة واحدة'), uiText(context, '≈ 2 pages a day', 'حدود ۲ صفحه در روز', 'نحو صفحتين يومياً')),
+    ];
     return LargePage(
       title: uiText(context, 'Khatam plan', 'برنامه ختم قرآن', 'خطة ختم القرآن'),
-      subtitle: plan == null ? uiText(context, 'Finish the Qur’an in a time you choose', 'قرآن را در مدت دلخواه خود ختم کنید', 'اختم القرآن خلال المدة التي تختارها') : 'Day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}',
+      subtitle: subtitle,
       maxWidth: 760,
       slivers: [
         if (plan == null) ...[
@@ -28,12 +41,12 @@ class PlanScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
               child: Text(
-                'Pick how long you want to take. IQRA splits the 604 pages evenly, shows what to read each day and keeps you on track as you read.',
+                uiText(context, 'Pick how long you want to take. IQRA splits the 604 pages evenly, shows what to read each day and keeps you on track as you read.', 'مدت‌زمان دلخواهتان را انتخاب کنید. برنامه، ۶۰۴ صفحهٔ قرآن را به‌طور مساوی تقسیم می‌کند، مقدار مطالعهٔ روزانه را نشان می‌دهد و روند پیشرفتتان را پیگیری می‌کند.', 'اختر المدة التي تناسبك. تقسم الخطة صفحات المصحف الـ604 بالتساوي، وتعرض ما تقرؤه كل يوم، وتساعدك على متابعة تقدمك.'),
                 style: TextStyle(color: c.textSecondary, height: 1.5, fontSize: 15),
               ),
             ),
           ),
-          for (final o in const [(7, 'One week', '≈ 87 pages a day'), (15, 'Two weeks', '≈ 41 pages a day'), (30, 'One month (Ramadan pace)', '≈ 21 pages a day, a juz a day'), (60, 'Two months', '≈ 11 pages a day'), (90, 'Three months', '≈ 7 pages a day'), (180, 'Six months', '≈ 4 pages a day'), (365, 'One year', '≈ 2 pages a day')])
+          for (final o in planOptions)
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
@@ -99,7 +112,10 @@ class _Active extends StatelessWidget {
               Text(complete ? uiText(context, 'KHATAM COMPLETE', 'ختم قرآن کامل شد', 'اكتملت الختمة') : uiText(context, 'TODAY', 'امروز', 'اليوم'), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
               const SizedBox(height: 6),
               Text(complete ? uiText(context, 'MashaAllah', 'ماشاءالله', 'ما شاء الله') : (from == to ? uiText(context, 'Page $from', 'صفحه $from', 'صفحة $from') : uiText(context, 'Pages $from – $to', 'صفحات $from تا $to', 'الصفحات من $from إلى $to')), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
-              Text(complete ? uiText(context, 'You finished the Qur’an on this plan.', 'شما قرآن را طبق این برنامه به پایان رساندید.', 'أتممت القرآن وفق هذه الخطة.') : '${Quran.I.surah(first.surah).en} · $todayDone of $todayTotal pages read today', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
+              Text(complete
+                  ? uiText(context, 'You finished the Qur’an on this plan.', 'شما قرآن را طبق این برنامه به پایان رساندید.', 'أتممت القرآن وفق هذه الخطة.')
+                  : uiText(context, '$todayDone of $todayTotal pages read today', 'امروز $todayDone صفحه از $todayTotal صفحه را خوانده‌اید', 'قُرئت $todayDone من أصل $todayTotal صفحة اليوم'),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
               const Spacer(),
               if (!complete)
                 FilledButton.icon(

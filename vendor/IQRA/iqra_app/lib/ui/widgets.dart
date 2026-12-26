@@ -283,6 +283,7 @@ class _ArtTileState extends State<ArtTile> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    final language = context.watch<AppStore>().languageCode;
     final s = Quran.I.surah(widget.surah);
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
@@ -323,7 +324,7 @@ class _ArtTileState extends State<ArtTile> {
               ]);
             }),
             const SizedBox(height: 9),
-            Text(uiText(context, s.en, s.ar, s.ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+            Text(uiText(context, s.en, s.ar, s.ar), maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl, style: TextStyle(fontFamily: language == 'en' ? null : kArabicFont, fontSize: 14.5, fontWeight: FontWeight.w700)),
             Text(uiText(context, '${s.meaning} · ${s.ayahs.length}', '${s.ayahs.length} آیه · ${s.meccan ? 'مکی' : 'مدنی'}', '${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.textSecondary)),
           ]),
         ),

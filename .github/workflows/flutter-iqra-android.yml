@@ -1,6 +1,9 @@
 name: NoorZekr Flutter migration (IQRA foundation)
 
 on:
+  push:
+    branches:
+      - feature/flutter-iqra-foundation
   workflow_dispatch:
 
 permissions:

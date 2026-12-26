@@ -326,6 +326,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       }
                     },
             ),
+            ListTile(
+              leading: const Icon(Icons.new_releases_outlined),
+              title: Text(_settingsText(s, 'What’s new', 'تغییرات نسخه', 'ما الجديد')),
+              subtitle: Text(up.latest == null ? _settingsText(s, 'Release notes for the latest version', 'یادداشت تغییرات آخرین نسخه', 'ملاحظات أحدث إصدار') : _settingsText(s, 'Version ${up.latest}', 'نسخه ${up.latest}', 'الإصدار ${up.latest}')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () {
+                final notes = up.releaseNotes.trim();
+                showDialog<void>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: Text(_settingsText(s, 'What’s new', 'تغییرات نسخه', 'ما الجديد')),
+                    content: SizedBox(
+                      width: 520,
+                      child: SingleChildScrollView(
+                        child: SelectableText(
+                          notes.isEmpty
+                              ? _settingsText(s, 'No release notes were published for this version.', 'برای این نسخه یادداشت تغییراتی منتشر نشده است.', 'لم تُنشر ملاحظات لهذا الإصدار.').replaceAll('this version', up.latest ?? '')
+                              : notes,
+                          style: const TextStyle(height: 1.55),
+                        ),
+                      ),
+                    ),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(_settingsText(s, 'Close', 'بستن', 'إغلاق'))),
+                      if (up.url != null)
+                        TextButton(onPressed: () => launchUrl(Uri.parse(up.url!), mode: LaunchMode.externalApplication), child: Text(_settingsText(s, 'Open release page', 'صفحه انتشار', 'فتح صفحة الإصدار'))),
+                    ],
+                  ),
+                );
+              },
+            ),
             ListTile(title: Text(_settingsText(s, 'Source code and licences', 'کد منبع و مجوزها', 'الشيفرة المصدرية والتراخيص')), subtitle: const Text('github.com/Arvinkheradmand/NoorZekr'), trailing: const Icon(Icons.open_in_new_rounded), onTap: () => launchUrl(Uri.parse('https://github.com/$kRepo'))),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),

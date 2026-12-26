@@ -27,6 +27,8 @@ class UpdateChecker extends ChangeNotifier {
   String current = '';
   String? latest;
   String? url;
+  String releaseNotes = '';
+  DateTime? releasePublishedAt;
   bool checking = false;
   bool checkedOnce = false;
   String? message;
@@ -109,6 +111,8 @@ class UpdateChecker extends ChangeNotifier {
         final j = jsonDecode(res.body) as Map<String, dynamic>;
         latest = (j['tag_name'] as String).replaceFirst('v', '');
         url = j['html_url'] as String;
+        releaseNotes = (j['body'] as String? ?? '').trim();
+        releasePublishedAt = DateTime.tryParse(j['published_at'] as String? ?? '');
         _assets = [
           for (final a in (j['assets'] as List? ?? const []))
             _Asset((a as Map)['name'] as String, a['browser_download_url'] as String, (a['size'] as num?)?.toInt() ?? 0),

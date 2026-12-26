@@ -45,6 +45,7 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
           release_id="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.id' 2>/dev/null || true)"
+          [[ "$release_id" =~ ^[0-9]+$ ]] || release_id=""
           if [[ -n "$release_id" ]]; then
             draft="$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" --jq '.draft')"
             if [[ "$draft" != "true" ]]; then

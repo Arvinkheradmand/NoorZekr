@@ -349,43 +349,57 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                   ]),
                 ),
                 Expanded(
-                  child: Center(
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _increment(store, selected),
-                      child: AnimatedBuilder(
-                        animation: _pulse,
-                        builder: (context, child) => Transform.scale(
-                          scale: 1 - 0.025 * math.sin(_pulse.value * math.pi),
-                          child: SizedBox(
-                            width: diameter, height: diameter,
-                            child: Stack(alignment: Alignment.center, children: [
-                              Padding(
-                                padding: const EdgeInsets.all(6),
-                                child: SizedBox.expand(
-                                  child: CircularProgressIndicator(
-                                    value: progress,
-                                    strokeWidth: diameter < 180 ? 7 : 9,
-                                    strokeCap: StrokeCap.round,
-                                    backgroundColor: colors.surface,
-                                    color: colors.accent,
+                  child: LayoutBuilder(
+                    builder: (context, available) {
+                      final circleSize = math.min(
+                        diameter,
+                        math.min(available.maxWidth, available.maxHeight),
+                      );
+                      return Align(
+                        alignment: Alignment.bottomCenter,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => _increment(store, selected),
+                          child: AnimatedBuilder(
+                            animation: _pulse,
+                            builder: (context, child) => Transform.scale(
+                              scale: 1 - 0.025 * math.sin(_pulse.value * math.pi),
+                              child: SizedBox.square(
+                                dimension: circleSize,
+                                child: Stack(alignment: Alignment.center, children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(6),
+                                    child: SizedBox.expand(
+                                      child: CircularProgressIndicator(
+                                        value: progress,
+                                        strokeWidth: circleSize < 180 ? 7 : 9,
+                                        strokeCap: StrokeCap.round,
+                                        backgroundColor: colors.surface,
+                                        color: colors.accent,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ),
-                              Container(
-                                width: diameter * 0.82, height: diameter * 0.82,
-                                decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface, boxShadow: [BoxShadow(color: colors.accent.withValues(alpha: 0.16), blurRadius: 18, offset: const Offset(0, 6))]),
-                                alignment: Alignment.center,
-                                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                                  Text('${store.tasbihCount}', style: TextStyle(fontSize: diameter * 0.27, fontWeight: FontWeight.w800)),
-                                  Text(target == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '${_t('of', 'از', 'من')} $target', style: TextStyle(color: colors.textSecondary, fontSize: 12)),
+                                  Container(
+                                    width: circleSize * 0.82,
+                                    height: circleSize * 0.82,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: colors.surface,
+                                      boxShadow: [BoxShadow(color: colors.accent.withValues(alpha: 0.16), blurRadius: 18, offset: const Offset(0, 6))],
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                                      Text('${store.tasbihCount}', style: TextStyle(fontSize: circleSize * 0.27, fontWeight: FontWeight.w800)),
+                                      Text(target == 0 ? _t('No limit', 'نامحدود', 'بلا حد') : '${_t('of', 'از', 'من')} $target', style: TextStyle(color: colors.textSecondary, fontSize: 12)),
+                                    ]),
+                                  ),
                                 ]),
                               ),
-                            ]),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
                 ),
                 if (sequence.isEmpty)

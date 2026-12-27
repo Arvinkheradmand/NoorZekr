@@ -17,6 +17,8 @@ class AudioCache {
   // Exact remote sizes are memoized per reciter/surah for this app session.
   static final Map<String, Future<int?>> _exactSurahSizeCache = {};
   static final Map<String, int> _storedExactSurahSizes = {};
+  static final Map<String, int> _storedExactSurahSavedAt = {};
+  static final Map<String, Future<void>> _sizeWarmups = {};
   static Future<void>? _sizeCacheLoad;
   static Future<void> _sizeCacheWrites = Future<void>.value();
 
@@ -31,16 +33,19 @@ class AudioCache {
         final file = await _sizeCacheFile();
         if (!await file.exists()) return;
         final decoded = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-        final savedAt = decoded['savedAt'] as int? ?? 0;
-        if (DateTime.now().millisecondsSinceEpoch - savedAt > const Duration(days: 7).inMilliseconds) {
-          await file.delete();
-          return;
-        }
+        final legacySavedAt = decoded['savedAt'] as int? ?? 0;
         final sizes = decoded['sizes'];
+        final timestamps = decoded['timestamps'];
+        final now = DateTime.now().millisecondsSinceEpoch;
         if (sizes is Map) {
           for (final entry in sizes.entries) {
+            final key = entry.key.toString();
             final value = entry.value;
-            if (value is int && value >= 0) _storedExactSurahSizes[entry.key.toString()] = value;
+            final savedAt = timestamps is Map ? (timestamps[key] as int? ?? legacySavedAt) : legacySavedAt;
+            if (value is int && value >= 0 && savedAt > 0 && now - savedAt <= const Duration(days: 30).inMilliseconds) {
+              _storedExactSurahSizes[key] = value;
+              _storedExactSurahSavedAt[key] = savedAt;
+            }
           }
         }
       } catch (_) {
@@ -56,6 +61,7 @@ class AudioCache {
       await temp.writeAsString(jsonEncode({
         'savedAt': DateTime.now().millisecondsSinceEpoch,
         'sizes': _storedExactSurahSizes,
+        'timestamps': _storedExactSurahSavedAt,
       }), flush: true);
       if (await file.exists()) await file.delete();
       await temp.rename(file.path);
@@ -105,7 +111,12 @@ class AudioCache {
   static Future<int?> downloadBytesForSurah(String reciter, int surah) async {
     await _loadStoredExactSizes();
     final key = '$reciter/$surah';
-    if (_storedExactSurahSizes.containsKey(key)) return _storedExactSurahSizes[key];
+    final savedAt = _storedExactSurahSavedAt[key] ?? 0;
+    if (_storedExactSurahSizes.containsKey(key) && DateTime.now().millisecondsSinceEpoch - savedAt <= const Duration(days: 30).inMilliseconds) {
+      return _storedExactSurahSizes[key];
+    }
+    _storedExactSurahSizes.remove(key);
+    _storedExactSurahSavedAt.remove(key);
     final future = _exactSurahSizeCache.putIfAbsent(key, () async {
       final cached = await root();
       final dir = Directory('${cached.path}${Platform.pathSeparator}$reciter');
@@ -133,6 +144,7 @@ class AudioCache {
       return null;
     }
     _storedExactSurahSizes[key] = size;
+    _storedExactSurahSavedAt[key] = DateTime.now().millisecondsSinceEpoch;
     await _persistStoredExactSizes();
     return size;
   }
@@ -141,7 +153,31 @@ class AudioCache {
     final key = '$reciter/$surah';
     _exactSurahSizeCache.remove(key);
     _storedExactSurahSizes.remove(key);
+    _storedExactSurahSavedAt.remove(key);
     unawaited(_persistStoredExactSizes());
+  }
+
+  /// Refreshes exact metadata for every surah of the selected reciter in the background.
+  /// Each surah is persisted independently, so interruption never discards completed work.
+  static Future<void> warmExactAudioSizes(String reciter) {
+    return _sizeWarmups.putIfAbsent(reciter, () async {
+      try {
+        await _loadStoredExactSizes();
+        for (var surah = 1; surah <= 114; surah++) {
+          final key = '$reciter/$surah';
+          final savedAt = _storedExactSurahSavedAt[key] ?? 0;
+          final fresh = _storedExactSurahSizes.containsKey(key) &&
+              DateTime.now().millisecondsSinceEpoch - savedAt <= const Duration(days: 30).inMilliseconds;
+          if (!fresh) {
+            try { await downloadBytesForSurah(reciter, surah); } catch (_) {}
+          }
+          // Yield between surahs to keep startup and foreground interactions responsive.
+          await Future<void>.delayed(const Duration(milliseconds: 60));
+        }
+      } finally {
+        _sizeWarmups.remove(reciter);
+      }
+    });
   }
 
   /// Exact total for the selected surahs. Per-file requests are bounded and

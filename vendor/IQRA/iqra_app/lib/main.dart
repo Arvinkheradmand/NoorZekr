@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' show PointerDeviceKind;
@@ -12,6 +13,7 @@ import 'package:screen_retriever/screen_retriever.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'core/audio.dart';
+import 'core/audio_cache.dart';
 import 'core/audio_focus.dart';
 import 'core/content.dart';
 import 'core/downloads.dart';
@@ -179,6 +181,8 @@ class IqraApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
+    // Fetch exact audio sizes without blocking first paint or user interaction.
+    unawaited(AudioCache.warmExactAudioSizes(store.reciter));
     final system = MediaQuery.platformBrightnessOf(context);
     final def = resolveTheme(store.theme, system);
     final colors = def.colors.withAccent(store.accent == 0 ? null : Color(store.accent));

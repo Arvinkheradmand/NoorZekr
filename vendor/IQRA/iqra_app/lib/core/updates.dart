@@ -299,17 +299,24 @@ class UpdateChecker extends ChangeNotifier {
   }
 
   Future<void> _runInstaller(File setup) async {
-    installMessage = 'Installing…';
+    installMessage = 'Opening the installer…';
     progress = 1;
     notifyListeners();
-    final exe = Platform.resolvedExecutable.replaceAll("'", "''");
-    final path = setup.path.replaceAll("'", "''");
-    await Process.start(
-      'powershell',
-      ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', "Start-Sleep -Seconds 2; Start-Process -FilePath '$path' -Wait; Start-Process -FilePath '$exe'"],
+
+    // Start Inno Setup directly in the interactive desktop session. A hidden
+    // PowerShell parent can swallow or obscure the UAC/setup window on Windows.
+    // Inno Setup is configured to close the running app and launch the new
+    // installed copy after a successful installation.
+    final process = await Process.start(
+      setup.path,
+      const [],
       mode: ProcessStartMode.detached,
+      runInShell: false,
     );
-    await Future<void>.delayed(const Duration(milliseconds: 600));
+    if (process.pid <= 0) {
+      throw StateError('The Windows installer did not start.');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 900));
     exit(0);
   }
 }

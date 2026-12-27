@@ -150,6 +150,19 @@ class AudioCache {
     return size;
   }
 
+  static Future<void> _recordDownloadedAudio(String reciter, int surah, int bytes) async {
+    await _loadStoredExactSizes();
+    final key = '$reciter/$surah';
+    final current = _storedExactSurahSizes[key];
+    if (current == null || current < bytes) {
+      invalidateSurahSize(reciter, surah);
+      return;
+    }
+    _storedExactSurahSizes[key] = current - bytes;
+    _storedExactSurahSavedAt[key] = DateTime.now().millisecondsSinceEpoch;
+    await _persistStoredExactSizes();
+  }
+
   static void invalidateSurahSize(String reciter, int surah) {
     final key = '$reciter/$surah';
     _exactSurahSizeCache.remove(key);
@@ -231,6 +244,7 @@ class AudioCache {
         final tmp = File('${f.path}.part');
         await tmp.writeAsBytes(res.bodyBytes, flush: true);
         await tmp.rename(f.path);
+        await _recordDownloadedAudio(reciter, s, res.bodyBytes.length);
         return f.path;
       } finally {
         _inflight.remove(key);
@@ -313,6 +327,10 @@ class AudioCache {
     final r = await root();
     if (await r.exists()) await r.delete(recursive: true);
     _root = null;
+    _storedExactSurahSizes.clear();
+    _storedExactSurahSavedAt.clear();
+    _exactSurahSizeCache.clear();
+    await _persistStoredExactSizes();
     await root();
   }
 }

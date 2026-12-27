@@ -20,7 +20,6 @@ class AudioCache {
   static final Map<String, int> _storedExactSurahSavedAt = {};
   static final Map<String, Future<void>> _sizeWarmups = {};
   static final Set<String> _sizeWarmupCompleted = {};
-  static final Set<String> _sizeWarmupCompleted = {};
   static Future<void>? _sizeCacheLoad;
   static Future<void> _sizeCacheWrites = Future<void>.value();
 

@@ -19,6 +19,7 @@ class AudioCache {
   static final Map<String, int> _storedExactSurahSizes = {};
   static final Map<String, int> _storedExactSurahSavedAt = {};
   static final Map<String, Future<void>> _sizeWarmups = {};
+  static final Set<String> _sizeWarmupCompleted = {};
   static Future<void>? _sizeCacheLoad;
   static Future<void> _sizeCacheWrites = Future<void>.value();
 
@@ -160,6 +161,7 @@ class AudioCache {
   /// Refreshes exact metadata for every surah of the selected reciter in the background.
   /// Each surah is persisted independently, so interruption never discards completed work.
   static Future<void> warmExactAudioSizes(String reciter) {
+    if (_sizeWarmupCompleted.contains(reciter)) return Future<void>.value();
     return _sizeWarmups.putIfAbsent(reciter, () async {
       try {
         await _loadStoredExactSizes();
@@ -174,6 +176,7 @@ class AudioCache {
           // Yield between surahs to keep startup and foreground interactions responsive.
           await Future<void>.delayed(const Duration(milliseconds: 60));
         }
+        _sizeWarmupCompleted.add(reciter);
       } finally {
         _sizeWarmups.remove(reciter);
       }

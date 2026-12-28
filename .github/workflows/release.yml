@@ -10,8 +10,6 @@ on:
       - "scripts/validate_quran_data.py"
       - "installer/windows/**"
       - ".github/workflows/release.yml"
-      - ".github/workflows/android.yml"
-      - ".github/workflows/windows-desktop.yml"
   workflow_dispatch:
     inputs:
       version:

@@ -8,7 +8,6 @@ on:
       - main
   push:
     branches:
-      - main
       - feature/flutter-iqra-foundation
     tags:
       - "v*"

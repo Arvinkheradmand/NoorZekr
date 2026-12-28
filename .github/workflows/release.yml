@@ -5,7 +5,10 @@ on:
     branches:
       - main
     paths:
-      - "vendor/IQRA/iqra_app/pubspec.yaml"
+      - "vendor/IQRA/iqra_app/**"
+      - "scripts/brand_iqra.py"
+      - "scripts/validate_quran_data.py"
+      - "installer/windows/**"
       - ".github/workflows/release.yml"
   workflow_dispatch:
     inputs:
@@ -24,6 +27,7 @@ concurrency:
 
 jobs:
   release:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip release]')
     name: Create release, build both platforms, and publish only after success
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -36,11 +40,47 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          branch="main"
           source_url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/vendor/IQRA/iqra_app/pubspec.yaml"
-          actual_version="$(curl --fail --silent --show-error --location "$source_url" | sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+$/\1/p')"
+          current_yaml="$(curl --fail --silent --show-error --location "$source_url")"
+          actual_version="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$/\1/p' <<< "$current_yaml")"
+          build_number="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$/\2/p' <<< "$current_yaml")"
           version="${REQUESTED_VERSION:-$actual_version}"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid release version: $version"; exit 1; }
-          [[ "$version" == "$actual_version" ]] || { echo "Requested version does not match pubspec.yaml ($actual_version)."; exit 1; }
+          target_sha="$GITHUB_SHA"
+
+          if [[ -z "$REQUESTED_VERSION" ]]; then
+            latest_tag="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == false)] | sort_by(.published_at) | last | .tag_name // ""')"
+            latest_version="${latest_tag#v}"
+            if [[ "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              needs_bump="$(python - "$version" "$latest_version" <<'PY'
+          import sys
+          def parts(v): return tuple(int(x) for x in v.split("."))
+          print("yes" if parts(sys.argv[1]) <= parts(sys.argv[2]) else "no")
+          PY
+              )"
+              if [[ "$needs_bump" == "yes" ]]; then
+                version="$(python - "$latest_version" <<'PY'
+          import sys
+          a,b,c = map(int, sys.argv[1].split("."))
+          print(f"{a}.{b}.{c+1}")
+          PY
+                )"
+                build_number="$((build_number + 1))"
+                updated_yaml="$(sed -E "s/^version: [0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$/version: $version+$build_number/" <<< "$current_yaml")"
+                content_b64="$(printf '%s' "$updated_yaml" | base64 -w0)"
+                file_sha="$(gh api "repos/$GITHUB_REPOSITORY/contents/vendor/IQRA/iqra_app/pubspec.yaml?ref=$branch" --jq '.sha')"
+                update_result="$(gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/vendor/IQRA/iqra_app/pubspec.yaml" \
+                  -f message="chore(release): bump version to $version+$build_number [skip release]" \
+                  -f content="$content_b64" -f sha="$file_sha" -f branch="$branch")"
+                target_sha="$(jq -r '.commit.sha' <<< "$update_result")"
+              fi
+            fi
+          fi
+
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid release version: $version"; exit 1; }
+          echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           tag="v$version"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
@@ -58,7 +98,7 @@ jobs:
             if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
               gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
                 -f "ref=refs/tags/$tag" \
-                -f "sha=$GITHUB_SHA" >/dev/null
+                -f "sha=${{ steps.release.outputs.target_sha }}" >/dev/null
             fi
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft \
               --title "NoorZekr $tag" \

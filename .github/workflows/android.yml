@@ -168,14 +168,18 @@ jobs:
           set -euo pipefail
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
           current="dist/NoorZekr-Universal-release.apk"
-          current_cert="$("$BUILD_TOOLS/apksigner" verify --print-certs "$current" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n 1)"
-          test -n "$current_cert" || { echo "Could not read the release signing certificate."; exit 1; }
+          current_cert_output="$("$BUILD_TOOLS/apksigner" verify --print-certs "$current" 2>&1)"
+          printf '%s\\n' "$current_cert_output"
+          current_cert="$(printf '%s\\n' "$current_cert_output" | awk '/certificate SHA-256 digest:/ { sub(/^.*certificate SHA-256 digest: /, ""); print; exit }')"
+          test -n "$current_cert" || { echo "::error::Could not read the release signing certificate from $current."; exit 1; }
           for baseline_tag in v3.7.5 v3.7.6; do
             mkdir -p "baseline/$baseline_tag"
             if gh release download "$baseline_tag" --repo "$GITHUB_REPOSITORY" --pattern "NoorZekr-Universal-release.apk" --dir "baseline/$baseline_tag"; then
               baseline_apk="baseline/$baseline_tag/NoorZekr-Universal-release.apk"
-              baseline_cert="$("$BUILD_TOOLS/apksigner" verify --print-certs "$baseline_apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n 1)"
-              test -n "$baseline_cert" || { echo "Could not read signing certificate from $baseline_tag."; exit 1; }
+              baseline_cert_output="$("$BUILD_TOOLS/apksigner" verify --print-certs "$baseline_apk" 2>&1)"
+              printf '%s\\n' "$baseline_cert_output"
+              baseline_cert="$(printf '%s\\n' "$baseline_cert_output" | awk '/certificate SHA-256 digest:/ { sub(/^.*certificate SHA-256 digest: /, ""); print; exit }')"
+              test -n "$baseline_cert" || { echo "::error::Could not read signing certificate from $baseline_tag APK."; exit 1; }
               if [[ "$current_cert" != "$baseline_cert" ]]; then
                 echo "::error::Signing certificate changed compared with $baseline_tag. Refusing to publish an APK that cannot update existing installations."
                 exit 1

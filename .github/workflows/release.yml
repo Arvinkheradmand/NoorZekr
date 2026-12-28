@@ -82,9 +82,29 @@ jobs:
               echo "already_published=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
+          fi
+
+          # A GitHub Release must point to a real Git tag. Creating the Release
+          # first can produce an untagged-<hash> page and leave no refs/tags entry.
+          if ! tag_ref="$(gh api "$api/git/ref/tags/$tag" 2>/dev/null)"; then
+            if [[ -n "$release_id" ]]; then
+              gh api --method DELETE "$api/releases/$release_id"
+              release_id=""
+            fi
+            gh api --method POST "$api/git/refs" -f ref="refs/tags/$tag" -f sha="$target_sha" >/dev/null
           else
+            existing_tag_sha="$(jq -r '.object.sha' <<< "$tag_ref")"
+            existing_tag_type="$(jq -r '.object.type' <<< "$tag_ref")"
+            if [[ "$existing_tag_type" == "tag" ]]; then
+              existing_tag_sha="$(gh api "$api/git/tags/$existing_tag_sha" --jq '.object.sha')"
+            fi
+            [[ "$existing_tag_sha" == "$target_sha" ]] || { echo "Existing tag $tag points to a different commit; refusing to move it."; exit 1; }
+          fi
+
+          if [[ -z "$release_id" ]]; then
             gh api --method POST "$api/releases" -f tag_name="$tag" -f target_commitish="$target_sha" -F draft=true -F prerelease=false -f name="NoorZekr $tag" -f body="Automated release. Both platform builds and asset validation must pass before publication." >/dev/null
             release_id="$(gh api "$api/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id" | head -n1)"
+            [[ -n "$release_id" ]] || { echo "Draft release creation failed for $tag"; exit 1; }
           fi
 
           tag_sha="$(gh api "$api/git/ref/tags/$tag" --jq '.object.sha')"

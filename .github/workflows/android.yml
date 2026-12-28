@@ -98,6 +98,7 @@ jobs:
           echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          echo "REQUIRE_RELEASE_SIGNING=true" >> "$GITHUB_ENV"
 
       - name: Resolve Flutter dependencies
         working-directory: source/vendor/IQRA/iqra_app
@@ -158,6 +159,35 @@ jobs:
           tar -czf dist/NoorZekr-Android-obfuscation-symbols.tar.gz \
             -C source/vendor/IQRA/iqra_app/build/symbols android
 
+      - name: Verify release signing identity matches published updates
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          current="dist/NoorZekr-Universal-release.apk"
+          current_cert="$("$BUILD_TOOLS/apksigner" verify --print-certs "$current" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n 1)"
+          test -n "$current_cert" || { echo "Could not read the release signing certificate."; exit 1; }
+          for baseline_tag in v3.7.5 v3.7.6; do
+            mkdir -p "baseline/$baseline_tag"
+            if gh release download "$baseline_tag" --repo "$GITHUB_REPOSITORY" --pattern "NoorZekr-Universal-release.apk" --dir "baseline/$baseline_tag"; then
+              baseline_apk="baseline/$baseline_tag/NoorZekr-Universal-release.apk"
+              baseline_cert="$("$BUILD_TOOLS/apksigner" verify --print-certs "$baseline_apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n 1)"
+              test -n "$baseline_cert" || { echo "Could not read signing certificate from $baseline_tag."; exit 1; }
+              if [[ "$current_cert" != "$baseline_cert" ]]; then
+                echo "::error::Signing certificate changed compared with $baseline_tag. Refusing to publish an APK that cannot update existing installations."
+                exit 1
+              fi
+              echo "Signing certificate matches $baseline_tag."
+            else
+              echo "::error::Could not download the published APK for signing continuity check ($baseline_tag)."
+              exit 1
+            fi
+          done
+          echo "Persistent Android signing identity verified."
+          
       - name: Upload optimized Android release artifacts
         uses: actions/upload-artifact@v4
         with:

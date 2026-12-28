@@ -32,6 +32,10 @@ android {
     }
 
     val releaseKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+    val requireReleaseSigning = System.getenv("REQUIRE_RELEASE_SIGNING") == "true"
+    if (requireReleaseSigning && releaseKeystorePath.isNullOrBlank()) {
+        throw GradleException("Release builds require the persistent NoorZekr signing keystore; refusing to use a debug certificate.")
+    }
     signingConfigs {
         if (!releaseKeystorePath.isNullOrBlank()) {
             create("release") {
@@ -45,9 +49,8 @@ android {
 
     buildTypes {
         release {
-            // Always sign release APKs. Use the protected release keystore when
-            // configured; otherwise use the Gradle debug key so CI artifacts are
-            // valid, installable APKs rather than unsigned packages.
+            // CI release publishing sets REQUIRE_RELEASE_SIGNING=true. In that mode
+            // the persistent private keystore is mandatory and debug signing is forbidden.
             signingConfig = if (!releaseKeystorePath.isNullOrBlank()) {
                 signingConfigs.getByName("release")
             } else {

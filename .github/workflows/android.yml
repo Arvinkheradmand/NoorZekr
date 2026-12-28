@@ -3,7 +3,6 @@ name: Android Release CI
 on:
   push:
     branches:
-      - main
       - feature/flutter-iqra-foundation
     tags:
       - 'v*'

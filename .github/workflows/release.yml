@@ -40,83 +40,64 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          branch="main"
           source_url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/vendor/IQRA/iqra_app/pubspec.yaml"
           current_yaml="$(curl --fail --silent --show-error --location "$source_url")"
-          actual_version="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$/\1/p' <<< "$current_yaml")"
-          build_number="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$/\2/p' <<< "$current_yaml")"
-          version="${REQUESTED_VERSION:-$actual_version}"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid release version: $version"; exit 1; }
-          target_sha="$GITHUB_SHA"
+          version="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+$/\1/p' <<< "$current_yaml")"
+          build_number="$(sed -nE 's/^version: [0-9]+\.[0-9]+\.[0-9]+\+([0-9]+)$/\1/p' <<< "$current_yaml")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Could not read pubspec version"; exit 1; }
 
-          if [[ -z "$REQUESTED_VERSION" ]]; then
-            latest_tag="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == false)] | sort_by(.published_at) | last | .tag_name // ""')"
-            latest_version="${latest_tag#v}"
-            if [[ "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-              needs_bump="$(python - "$version" "$latest_version" <<'PY'
+          latest_tag="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == false)] | sort_by(.published_at) | last | .tag_name // ""')"
+          latest_version="${latest_tag#v}"
+          if [[ -z "$REQUESTED_VERSION" && "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            if python - "$version" "$latest_version" <<'PY'
           import sys
-          def parts(v): return tuple(int(x) for x in v.split("."))
-          print("yes" if parts(sys.argv[1]) <= parts(sys.argv[2]) else "no")
+          print("yes" if tuple(map(int,sys.argv[1].split("."))) <= tuple(map(int,sys.argv[2].split("."))) else "no")
           PY
-              )"
-              if [[ "$needs_bump" == "yes" ]]; then
-                version="$(python - "$latest_version" <<'PY'
+            then
+              version="$(python - "$latest_version" <<'PY'
           import sys
-          a,b,c = map(int, sys.argv[1].split("."))
+          a,b,c=map(int,sys.argv[1].split("."))
           print(f"{a}.{b}.{c+1}")
           PY
-                )"
-                build_number="$((build_number + 1))"
-                updated_yaml="$(sed -E "s/^version: [0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$/version: $version+$build_number/" <<< "$current_yaml")"
-                content_b64="$(printf '%s' "$updated_yaml" | base64 -w0)"
-                file_sha="$(gh api "repos/$GITHUB_REPOSITORY/contents/vendor/IQRA/iqra_app/pubspec.yaml?ref=$branch" --jq '.sha')"
-                update_result="$(gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/vendor/IQRA/iqra_app/pubspec.yaml" \
-                  -f message="chore(release): bump version to $version+$build_number [skip release]" \
-                  -f content="$content_b64" -f sha="$file_sha" -f branch="$branch")"
-                target_sha="$(jq -r '.commit.sha' <<< "$update_result")"
-              fi
+              )"
+              build_number="$((build_number + 1))"
+              updated_yaml="$(sed -E "s/^version: [0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$/version: $version+$build_number/" <<< "$current_yaml")"
+              content_b64="$(printf '%s' "$updated_yaml" | base64 -w0)"
+              file_sha="$(gh api "repos/$GITHUB_REPOSITORY/contents/vendor/IQRA/iqra_app/pubspec.yaml?ref=main" --jq '.sha')"
+              update_result="$(gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/vendor/IQRA/iqra_app/pubspec.yaml" -f message="chore(release): bump version to $version+$build_number [skip release]" -f content="$content_b64" -f sha="$file_sha" -f branch=main)"
+              target_sha="$(jq -r '.commit.sha' <<< "$update_result")"
+            else
+              target_sha="$GITHUB_SHA"
             fi
+          else
+            target_sha="$GITHUB_SHA"
           fi
-
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid release version: $version"; exit 1; }
-          echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ -n "$REQUESTED_VERSION" ]]; then version="$REQUESTED_VERSION"; fi
           tag="v$version"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "already_published=false" >> "$GITHUB_OUTPUT"
 
-          release_id="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id" | head -n 1 || true)"
-          [[ "$release_id" =~ ^[0-9]+$ ]] || release_id=""
-          if [[ -n "$release_id" ]]; then
-            draft="$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" --jq '.draft')"
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | [.id,.draft] | @tsv" | head -n 1 || true)"
+          if [[ -n "$existing" ]]; then
+            release_id="$(cut -f1 <<< "$existing")"
+            draft="$(cut -f2 <<< "$existing")"
             if [[ "$draft" != "true" ]]; then
-              echo "Release $tag is already published; nothing to do."
               echo "already_published=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            echo "Resuming existing draft release $tag."
           else
-            if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
-              gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
-                -f "ref=refs/tags/$tag" \
-                -f "sha=$target_sha" >/dev/null
-            fi
-            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft \
-              --title "NoorZekr $tag" \
-              --notes "NoorZekr $tag\n\nThis release is published only after the Android and Windows builds, tests, signing checks, and installer smoke test succeed."
+            gh api --method POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name="$tag" -f target_commitish="$target_sha" -F draft=true -F prerelease=false -f name="NoorZekr $tag" -f body="Automated NoorZekr release. Android and Windows builds must both pass before publication."
           fi
-          echo "already_published=false" >> "$GITHUB_OUTPUT"
-          release_id="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id" | head -n 1)"
-          assets="$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" --jq '.assets[].name')"
-          assets_ready=true
-          for required in \
-            "NoorZekr-Universal-release.apk" \
-            "NoorZekr-arm64-v8a-release.apk" \
-            "NoorZekr-armeabi-v7a-release.apk" \
-            "NoorZekr-x86_64-release.apk" \
-            "NoorZekr-Setup-x64.exe"; do
-            grep -Fxq "$required" <<< "$assets" || assets_ready=false
-          done
-          echo "assets_ready=$assets_ready" >> "$GITHUB_OUTPUT"
+
+      - name: Dispatch Android and Windows builds for the release tag
+        if: steps.release.outputs.already_published != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/android.yml/dispatches" -f ref="$RELEASE_TAG"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/windows-desktop.yml/dispatches" -f ref="$RELEASE_TAG"
 
       - name: Wait for both release workflows and require success
         if: steps.release.outputs.already_published != 'true'
@@ -136,7 +117,7 @@ jobs:
 
             for attempt in $(seq 1 90); do
               run_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=$RELEASE_TAG&per_page=10" \
-                --jq '.workflow_runs[] | select(.event == "push") | .id' | head -n 1 || true)"
+                --jq '.workflow_runs[] | select(.event == "workflow_dispatch") | .id' | head -n 1 || true)"
               [[ -n "$run_id" ]] && break
               sleep 5
             done

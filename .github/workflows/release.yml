@@ -49,11 +49,12 @@ jobs:
           latest_tag="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == false)] | sort_by(.published_at) | last | .tag_name // ""')"
           latest_version="${latest_tag#v}"
           if [[ -z "$REQUESTED_VERSION" && "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            if python - "$version" "$latest_version" <<'PY'
+            needs_bump="$(python - "$version" "$latest_version" <<'PY'
           import sys
           print("yes" if tuple(map(int,sys.argv[1].split("."))) <= tuple(map(int,sys.argv[2].split("."))) else "no")
           PY
-            then
+            )"
+            if [[ "$needs_bump" == "yes" ]]; then
               version="$(python - "$latest_version" <<'PY'
           import sys
           a,b,c=map(int,sys.argv[1].split("."))

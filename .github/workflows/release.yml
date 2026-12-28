@@ -94,7 +94,7 @@ jobs:
           if [[ "$tag_type" == "tag" ]]; then
             tag_sha="$(gh api "$api/git/tags/$tag_sha" --jq '.object.sha')"
           fi
-          [[ "${#tag_sha}" -eq 40 && "$tag_sha" != *[!0-9a-f]* ]] || { echo "Could not resolve immutable tag commit (value: $tag_sha)"; exit 1; }
+          [[ ( "${#tag_sha}" -eq 40 || "${#tag_sha}" -eq 64 ) && "$tag_sha" != *[!0-9a-f]* ]] || { echo "Could not resolve immutable tag commit (value: $tag_sha)"; exit 1; }
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "tag_sha=$tag_sha" >> "$GITHUB_OUTPUT"
           echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
